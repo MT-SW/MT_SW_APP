@@ -94,7 +94,7 @@ Kai viskas sukonfigūruota:
 - Pokalbių žinutės gali būti perduodamos tarp mesh ir TAK tinklų
 - Pozicijos atnaujinimai keliauja abiem kryptimis tarp MT_SW ir TAK
 - TAK sekiklių mazgai automatiškai transliuoja PLI — jų pozicijos rodomos ATAK žemėlapiuose be jokio ATAK pusės nustatymo
-- Android sistemoje maršrutai, gauti iš mesh tinklo, taip pat išsaugomi kaip duomenų paketas (`.zip`) aplanke **Downloads**; importuokite jį ATAK, kad pridėtumėte maršrutą. Atnaujinimas to paties maršruto perrašo jo failą, o ne prideda kopiją. Po programos iš naujo įdiegimo pirmas to maršruto atnaujinimas išsaugo vieną kopiją su pervadinimu, o vėlesni atnaujinimai ją perrašo. Android 9 ir senesnėse versijose failas vietoj to įrašomas į programos aplanką `Android/data`. Darbalaukio programa maršrutų failų neišsaugo
+- Android sistemoje maršrutai, gauti iš mesh tinklo, taip pat išsaugomi kaip duomenų paketas (`.zip`) aplanke **Downloads**; importuokite jį ATAK, kad pridėtumėte maršrutą. Maršrutas, kurį siuntėjas turėjo sutrumpinti, išsaugomas pavadinime su „(incomplete)“, o maršrutas su tašku už galiojančių koordinačių ribų arba su daugiau nei 64 taškais neišsaugomas. Atnaujinimas to paties maršruto perrašo jo failą, o ne prideda kopiją. Po programos iš naujo įdiegimo pirmas to maršruto atnaujinimas išsaugo vieną kopiją su pervadinimu, o vėlesni atnaujinimai ją perrašo. Android 9 ir senesnėse versijose failas vietoj to įrašomas į programos aplanką `Android/data`. Darbalaukio programa maršrutų failų neišsaugo
 
 > ℹ️ **Pastaba:** TAK integracija reikalauja konkrečių mazgų vaidmenų. Standartiniai klientų mazgai automatiškai nedalyvauja TAK operacijose — nors įjungus **Mesh į CoT keitiklį**, jie vis tiek rodomi ATAK žemėlapyje kaip kontaktai.
 

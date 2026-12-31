@@ -59,6 +59,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **TAK-útvonalak (Android).** Az ATAK útvonalfájl most már helyesen készül; a rövidített útvonal nevében „(incomplete)” szerepel, az érvénytelen pontokat tartalmazó útvonal pedig nem mentődik.
 - **Reakciók az üzenet alatt.** A jelvény megérintése megmutatja, ki reagált, és semmit sem küld; hosszú nyomásra megnyílik a gyorsreakció-sáv. Korábban az érintés azonnal elküldte ugyanazt a reakciót.
 - **Linux: a tálcaikon menüje.** A kattintások már olyan környezetekben is működnek, amelyek csoportosan küldik őket (pl. Cinnamon).
 - **Statisztika csatlakozás után.** Csatlakozás vagy újraindítás után már nem látszanak egy ideig nullák (küldött, fogadott).

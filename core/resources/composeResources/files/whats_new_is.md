@@ -59,6 +59,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **TAK-leiðir (Android).** Leiðaskráin fyrir ATAK er nú búin til rétt; stytt leið hefur „(incomplete)“ í nafninu og leið með ógildum punktum er ekki vistuð.
 - **Viðbrögð undir skilaboðum.** Ýtt á merki sýnir hver brást við og sendir ekkert; langt ýti opnar stikuna fyrir flýtiviðbrögð. Áður sendi eitt ýti strax sömu viðbrögð.
 - **Linux: valmynd bakkatáknsins.** Smellir virka nú líka í umhverfum sem senda þá í hópum (t.d. Cinnamon).
 - **Tölfræði eftir tengingu.** Eftir tengingu eða endurræsingu sjást ekki lengur núll um stund (send, móttekin).

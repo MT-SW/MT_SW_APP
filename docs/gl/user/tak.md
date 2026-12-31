@@ -104,7 +104,7 @@ Unha vez configurado:
 - as mensaxes de chat poden facer a ponte entre as redes da malla e TAK
 - as actualizacións de posición fluen en dous sentidos entre MT_SW e TAK
 - os nodos Rastrexador TAK emiten PLI automaticamente — as súas posicións aparecen nos mapas de ATAK sen configuración do lado de ATAK
-- En Android, as rutas recibidas da malla gárdanse tamén como paquete de datos (`.zip`) en **Descargas**; impórtao en ATAK para engadir a ruta. Unha actualización da mesma ruta sobrescribe o seu ficheiro en vez de engadir unha copia. Despois de reinstalar a aplicación, a primeira actualización dunha ruta garda unha copia renomeada, e as seguintes sobrescríbena. En Android 9 e anteriores o ficheiro vai á carpeta propia da aplicación dentro de `Android/data`. A aplicación de escritorio non garda ficheiros de rutas
+- En Android, as rutas recibidas da malla gárdanse tamén como paquete de datos (`.zip`) en **Descargas**; impórtao en ATAK para engadir a ruta. Unha ruta que o remitente tivo que acurtar gárdase con «(incomplete)» no nome, e unha ruta cun punto fóra das coordenadas válidas ou con máis de 64 puntos non se garda. Unha actualización da mesma ruta sobrescribe o seu ficheiro en vez de engadir unha copia. Despois de reinstalar a aplicación, a primeira actualización dunha ruta garda unha copia renomeada, e as seguintes sobrescríbena. En Android 9 e anteriores o ficheiro vai á carpeta propia da aplicación dentro de `Android/data`. A aplicación de escritorio non garda ficheiros de rutas
 
 > ℹ️ **Nota:** a integración con TAK require funcións de nodo específicas. Os nodos cliente estándar non participan automaticamente nas operacións de TAK — aínda que, con **Conversor de malla a CoT** activado, seguen aparecendo no mapa de ATAK como contactos.
 

@@ -94,7 +94,7 @@ Odată configurat:
 - mesajele de chat pot face legătura între rețelele mesh și TAK
 - actualizările de poziție circulă în ambele sensuri între MT_SW și TAK
 - nodurile TAK Tracker transmit automat PLI — pozițiile lor apar pe hărțile ATAK fără nicio configurare în ATAK
-- Pe Android, rutele primite din mesh se salvează și ca pachet de date (`.zip`) în **Descărcări**; importați-l în ATAK pentru a adăuga ruta. O actualizare a aceleiași rute suprascrie fișierul ei, în loc să adauge o copie. După reinstalarea aplicației, prima actualizare a unei rute salvează o copie redenumită, iar actualizările următoare o suprascriu pe aceasta. Pe Android 9 și versiunile mai vechi, fișierul merge în folderul propriu al aplicației din `Android/data`. Aplicația de desktop nu salvează fișiere de rută
+- Pe Android, rutele primite din mesh se salvează și ca pachet de date (`.zip`) în **Descărcări**; importați-l în ATAK pentru a adăuga ruta. O rută pe care expeditorul a trebuit să o scurteze este salvată cu „(incomplete)” în nume, iar o rută cu un punct în afara coordonatelor valide sau cu mai mult de 64 de puncte nu este salvată. O actualizare a aceleiași rute suprascrie fișierul ei, în loc să adauge o copie. După reinstalarea aplicației, prima actualizare a unei rute salvează o copie redenumită, iar actualizările următoare o suprascriu pe aceasta. Pe Android 9 și versiunile mai vechi, fișierul merge în folderul propriu al aplicației din `Android/data`. Aplicația de desktop nu salvează fișiere de rută
 
 > ℹ️ **Notă:** Integrarea TAK necesită roluri specifice pentru noduri. Nodurile client standard nu participă automat la operațiunile TAK — deși, cu **Convertorul Mesh în CoT** activat, apar în continuare pe harta ATAK ca contacte.
 

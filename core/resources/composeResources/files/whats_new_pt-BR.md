@@ -59,6 +59,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Rotas TAK (Android).** O arquivo de rota para o ATAK agora é criado corretamente; uma rota encurtada tem “(incomplete)” no nome, e uma rota com pontos inválidos não é salva.
 - **Reações abaixo de uma mensagem.** Tocar em um selo mostra quem reagiu e não envia nada; tocar e segurar abre a barra de reações rápidas. Antes, um toque enviava na hora a mesma reação.
 - **Linux: menu do ícone na bandeja.** Os cliques agora funcionam também em ambientes que os enviam em grupo (ex.: Cinnamon).
 - **Estatísticas após conectar.** Depois de conectar ou reiniciar, não aparecem mais zeros por um tempo (enviados, recebidos).

@@ -94,7 +94,7 @@ Yapılandırdıktan sonra:
 - Sohbet mesajları mesh ve TAK ağları arasında köprülenebilir
 - Konum güncellemeleri MT_SW ile TAK arasında iki yönlü akar
 - TAK Tracker düğümleri PLI'yi otomatik olarak yayımlar — konumları ATAK tarafında herhangi bir yapılandırma olmadan haritalarda görünür
-- Android'de, mesh'ten alınan rotalar da **İndirilenler** klasöründe bir veri paketi (`.zip`) olarak kaydedilir; rotayı eklemek için bunu ATAK'a içe aktarın. Aynı rotadaki bir güncelleme dosyasının üzerine yazar, kopya eklemez. Uygulama yeniden kurulduktan sonra bir rotadaki ilk güncelleme, yeniden adlandırılmış bir kopya kaydeder; sonrakiler bunun üzerine yazar. Android 9 ve daha eski sürümlerde dosya bunun yerine `Android/data` altındaki uygulama klasörüne gider. Masaüstü uygulaması rota dosyası kaydetmez
+- Android'de, mesh'ten alınan rotalar da **İndirilenler** klasöründe bir veri paketi (`.zip`) olarak kaydedilir; rotayı eklemek için bunu ATAK'a içe aktarın. Gönderen tarafından kısaltılması gereken bir rota, adında „(incomplete)“ ile kaydedilir; geçerli olmayan koordinatlarda bir nokta içeren ya da 64'ten fazla nokta içeren rota ise kaydedilmez. Aynı rotadaki bir güncelleme dosyasının üzerine yazar, kopya eklemez. Uygulama yeniden kurulduktan sonra bir rotadaki ilk güncelleme, yeniden adlandırılmış bir kopya kaydeder; sonrakiler bunun üzerine yazar. Android 9 ve daha eski sürümlerde dosya bunun yerine `Android/data` altındaki uygulama klasörüne gider. Masaüstü uygulaması rota dosyası kaydetmez
 
 > ℹ️ **Not:** TAK entegrasyonu belirli düğüm rolleri gerektirir. Standart istemci düğümleri TAK operasyonlarına otomatik olarak katılmaz — ancak **Mesh'ten CoT'ye Dönüştürücü** açıkken yine de ATAK haritasında kişi olarak görünürler.
 

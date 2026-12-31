@@ -94,7 +94,7 @@ Kui seadistus on tehtud:
 - vestlussõnumid võivad sildude kärgvõrgu ja TAK-võrkude vahel
 - asukohauuendused liiguvad kahesuunaliselt MT_SW ja TAK vahel
 - TAK Tracker sõlmed edastavad PLI automaatselt — nende asukohad ilmuvad ATAK kaartidel ilma ATAK-poolse seadistuseta
-- Androidis salvestatakse kärgvõrgust saadud marsruudid ka andmepaketina (`.zip`) kausta **Allalaadimised**; impordi see ATAK-is, et marsruut lisada. Sama marsruudi uuendus kirjutab faili üle, mitte ei lisa koopiat. Pärast rakenduse uuesti paigaldamist salvestab marsruudi esimene uuendus ühe ümbernimetatud koopia ja hilisemad uuendused kirjutavad selle üle. Androidis 9 ja vanemal läheb fail selle asemel rakenduse enda kausta kataloogis `Android/data`. Töölauarakendus marsruudifaile ei salvesta
+- Androidis salvestatakse kärgvõrgust saadud marsruudid ka andmepaketina (`.zip`) kausta **Allalaadimised**; impordi see ATAK-is, et marsruut lisada. Marsruut, mille saatja pidi lühendama, salvestatakse nimes „(incomplete)“, ning marsruut, mille punkt on kehtivate koordinaatide vahemikust väljas või millel on rohkem kui 64 punkti, ei salvestata. Sama marsruudi uuendus kirjutab faili üle, mitte ei lisa koopiat. Pärast rakenduse uuesti paigaldamist salvestab marsruudi esimene uuendus ühe ümbernimetatud koopia ja hilisemad uuendused kirjutavad selle üle. Androidis 9 ja vanemal läheb fail selle asemel rakenduse enda kausta kataloogis `Android/data`. Töölauarakendus marsruudifaile ei salvesta
 
 > ℹ️ **Märkus:** TAK-integratsioon nõuab kindlaid sõlmerolle. Tavalised kliendisõlmed ei osale TAK-tegevuses automaatselt — kuigi kui **Kärgvõrgu → CoT teisendaja** on sisse lülitatud, ilmuvad nad ATAK kaardil ikka kontaktidena.
 

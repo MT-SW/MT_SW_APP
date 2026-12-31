@@ -104,7 +104,7 @@ Po nastavení:
 - Chatové správy môžu prepájať mesh a siete TAK
 - Aktualizácie polohy prúdia obojsmerne medzi MT_SW a TAK
 - Uzly TAK Tracker vysielajú PLI automaticky — ich polohy sa zobrazia na mapách ATAK bez akéhokoľvek nastavenia na strane ATAK
-- V Androide sa trasy prijaté z mesh siete ukladajú aj ako dátový balík (`.zip`) do **Stiahnuté súbory**; na pridanie trasy ho naimportujte do ATAK. Aktualizácia tej istej trasy prepíše jej súbor namiesto pridania kópie. Po preinštalovaní aplikácie prvá aktualizácia trasy uloží jednu kópiu s novým názvom a ďalšie aktualizácie ju prepisujú. Na Androide 9 a staršom sa súbor namiesto toho uloží do vlastného priečinka aplikácie v `Android/data`. Desktopová aplikácia súbory trás neukladá.
+- V Androide sa trasy prijaté z mesh siete ukladajú aj ako dátový balík (`.zip`) do **Stiahnuté súbory**; na pridanie trasy ho naimportujte do ATAK. Trasa, ktorú odosielateľ musel skrátiť, sa uloží s „(incomplete)“ v názve a trasa s bodom mimo platných súradníc alebo s viac ako 64 bodmi sa neuloží. Aktualizácia tej istej trasy prepíše jej súbor namiesto pridania kópie. Po preinštalovaní aplikácie prvá aktualizácia trasy uloží jednu kópiu s novým názvom a ďalšie aktualizácie ju prepisujú. Na Androide 9 a staršom sa súbor namiesto toho uloží do vlastného priečinka aplikácie v `Android/data`. Desktopová aplikácia súbory trás neukladá.
 
 > ℹ️ **Poznámka:** Integrácia TAK vyžaduje špecifické úlohy uzlov. Štandardné klientske uzly automaticky nezapájajú do operácií TAK — hoci pri zapnutom **Mesh to CoT Converter** sa stále zobrazujú na mape ATAK ako kontakty.
 

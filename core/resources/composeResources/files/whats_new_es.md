@@ -59,6 +59,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Rutas TAK (Android).** El archivo de ruta para ATAK ahora se genera correctamente; una ruta acortada lleva «(incomplete)» en su nombre, y una ruta con puntos no válidos no se guarda.
 - **Reacciones bajo un mensaje.** Al tocar una insignia se ve quién reaccionó y no se envía nada; si la mantienes pulsada se abre la barra de reacciones rápidas. Antes, un toque enviaba enseguida la misma reacción.
 - **Linux: menú del icono de la bandeja.** Los clics funcionan también en escritorios que los envían agrupados (p. ej., Cinnamon).
 - **Estadísticas tras conectar.** Al conectar o reiniciar ya no aparecen ceros durante un rato (enviados, recibidos).

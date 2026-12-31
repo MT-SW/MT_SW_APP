@@ -59,6 +59,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Rrugët TAK (Android).** Skedari i rrugës për ATAK tani krijohet saktë; një rrugë e shkurtuar ka „(incomplete)“ në emër, dhe një rrugë me pika të pavlefshme nuk ruhet.
 - **Reagimet nën një mesazh.** Prekja e një shenje tregon kush reagoi dhe nuk dërgon asgjë; mbajtja shtypur hap shiritin e reagimeve të shpejta. Më parë, një prekje dërgonte menjëherë të njëjtin reagim.
 - **Linux: menyja e ikonës në tabaka.** Klikimet tani funksionojnë edhe në mjedise që i dërgojnë në grupe (p.sh. Cinnamon).
 - **Statistikat pas lidhjes.** Pas lidhjes ose rinisjes nuk shfaqen më për pak kohë vetëm zero (dërguar, marrë).

@@ -94,7 +94,7 @@ Kad je podešeno:
 - poruke za ćaskanje mogu se premošćavati između mreže i TAK mreža
 - ažuriranja položaja teku u oba smera između MT_SW-a i TAK-a
 - čvorovi TAK Tracker automatski emituju PLI — njihovi položaji se pojavljuju na ATAK mapama bez ikakve podešavanja na strani ATAK-a
-- Na Android-u se rute primljene iz mreže takođe čuvaju kao paket podataka (`.zip`) u **Preuzimanjima**; uvezite ga u ATAK da dodate rutu. Ažuriranje iste rute prepisuje njenu datoteku, a ne dodaje kopiju. Nakon ponovnog instaliranja aplikacije, prvo ažuriranje rute sačuva jednu kopiju sa drugim nazivom, a kasnija ažuriranja prepisuju tu. Na Android-u 9 i starijem datoteka ide u fasciklu same aplikacije pod `Android/data`. Aplikacija za računar ne čuva datoteke ruta
+- Na Android-u se rute primljene iz mreže takođe čuvaju kao paket podataka (`.zip`) u **Preuzimanjima**; uvezite ga u ATAK da dodate rutu. Ruta koju je pošiljalac morao da skrati čuva se sa „(incomplete)” u nazivu, a ruta sa tačkom van važećih koordinata ili sa više od 64 tačke se ne čuva. Ažuriranje iste rute prepisuje njenu datoteku, a ne dodaje kopiju. Nakon ponovnog instaliranja aplikacije, prvo ažuriranje rute sačuva jednu kopiju sa drugim nazivom, a kasnija ažuriranja prepisuju tu. Na Android-u 9 i starijem datoteka ide u fasciklu same aplikacije pod `Android/data`. Aplikacija za računar ne čuva datoteke ruta
 
 > ℹ️ **Napomena:** Saradnja sa TAK-om zahteva određene uloge čvorova. Standardni klijentski čvorovi ne učestvuju automatski u TAK operacijama — iako se, sa uključenim **Konvertorom Mesh u CoT**, i dalje pojavljuju na ATAK mapi kao kontakti.
 

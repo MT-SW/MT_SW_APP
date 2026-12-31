@@ -102,7 +102,7 @@ Yon fwa konfigire:
 - Mesaj chat ka pase ant rezo mesh ak rezo TAK
 - Mizajou pozisyon yo koule nan de direksyon ant MT_SW ak TAK
 - Node TAK Tracker difize PLI otomatikman — pozisyon yo parèt sou kat ATAK san okenn konfigirasyon ATAK
-- Sou Android, wout ki resevwa soti nan mesh yo sove tou kòm yon pake done (`.zip`) nan **Telechaje**; enpòte l nan ATAK pou ajoute wout la. Yon mizajou pou menm wout la ranplase fichye li olye ajoute yon kopi. Apre aplikasyon an reinstale, premye mizajou pou yon wout sove yon kopi ki chanje non, epi mizajou annapre yo ranplase kopi sa a. Sou Android 9 ak pi ansyen fichye a ale nan dosye pwòp aplikasyon an anba `Android/data` olye. Aplikasyon òdinatè a pa sove fichye wout yo
+- Sou Android, wout ki resevwa soti nan mesh yo sove tou kòm yon pake done (`.zip`) nan **Telechaje**; enpòte l nan ATAK pou ajoute wout la. Yon wout ekspeditè a te oblije kout la sove ak “(incomplete)” nan non li, epi yon wout ak yon pwen deyò kòdone valab yo oswa ak plis pase 64 pwen pa sove. Yon mizajou pou menm wout la ranplase fichye li olye ajoute yon kopi. Apre aplikasyon an reinstale, premye mizajou pou yon wout sove yon kopi ki chanje non, epi mizajou annapre yo ranplase kopi sa a. Sou Android 9 ak pi ansyen fichye a ale nan dosye pwòp aplikasyon an anba `Android/data` olye. Aplikasyon òdinatè a pa sove fichye wout yo
 
 > ℹ️ **Nòt:** Entegrasyon TAK mande espesifik wòl node yo. Node kliyan estanda yo pa patisipe otomatikman nan operasyon TAK yo — men ak **Konvètè Mesh nan CoT** limen, yo toujou parèt sou kat ATAK la kòm kontak.
 

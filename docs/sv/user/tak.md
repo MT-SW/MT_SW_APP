@@ -104,7 +104,7 @@ När det är konfigurerat:
 - chattmeddelanden kan överföras mellan mesh- och TAK-nätverk
 - positionsuppdateringar flödar åt båda hållen mellan MT_SW och TAK
 - TAK Tracker-noder sänder PLI automatiskt — deras positioner visas på ATAK-kartor utan någon konfiguration på ATAK-sidan
-- På Android sparas även rutter som tas emot från mesh som ett datapaket (`.zip`) i **Hämtade filer**. Du importerar det i ATAK för att lägga till rutten. En uppdatering av samma rutt skriver över dess fil i stället för att skapa en kopia. Efter att appen har installerats om sparar första uppdateringen av en rutt en kopia med nytt namn, och senare uppdateringar skriver över den. På Android 9 och äldre hamnar filen i appens egen mapp under `Android/data` i stället. Skrivbordsappen sparar inga ruttfiler
+- På Android sparas även rutter som tas emot från mesh som ett datapaket (`.zip`) i **Hämtade filer**. Du importerar det i ATAK för att lägga till rutten. En rutt som avsändaren behövde förkorta sparas med ”(incomplete)” i namnet, och en rutt med en punkt utanför giltiga koordinater eller med fler än 64 punkter sparas inte. En uppdatering av samma rutt skriver över dess fil i stället för att skapa en kopia. Efter att appen har installerats om sparar första uppdateringen av en rutt en kopia med nytt namn, och senare uppdateringar skriver över den. På Android 9 och äldre hamnar filen i appens egen mapp under `Android/data` i stället. Skrivbordsappen sparar inga ruttfiler
 
 > ℹ️ **Obs:** TAK-integrationen kräver särskilda nodroller. Vanliga klientnoder deltar inte automatiskt i TAK-verksamhet, men med **Mesh till CoT-konverterare** påslagen visas de ändå på ATAK-kartan som kontakter.
 

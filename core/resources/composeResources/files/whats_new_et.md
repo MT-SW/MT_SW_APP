@@ -59,6 +59,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **TAK-marsruudid (Android).** ATAK-i marsruudifail luuakse nüüd õigesti; lühendatud marsruudi nimes on „(incomplete)“ ja vigaste punktidega marsruuti ei salvestata.
 - **Reaktsioonid sõnumi all.** Märgi puudutamine näitab, kes reageeris, ega saada midagi; pikk vajutus avab kiirreaktsioonide riba. Varem saatis puudutus kohe sama reaktsiooni.
 - **Linux: salveikooni menüü.** Klõpsud töötavad nüüd ka keskkondades, mis saadavad neid rühmana (nt Cinnamon).
 - **Statistika pärast ühendamist.** Pärast ühendamist või taaskäivitust ei kuvata enam mõnda aega nulle (saadetud, vastuvõetud).

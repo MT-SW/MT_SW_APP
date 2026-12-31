@@ -59,6 +59,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Rute TAK (Android).** Fișierul de rută pentru ATAK se creează acum corect; o rută scurtată are „(incomplete)” în nume, iar o rută cu puncte invalide nu se salvează.
 - **Reacții sub un mesaj.** Atingerea unei insigne arată cine a reacționat și nu trimite nimic; atingerea lungă deschide bara de reacții rapide. Înainte, o atingere trimitea imediat aceeași reacție.
 - **Linux: meniul pictogramei din bara de sistem.** Clicurile funcționează acum și în medii care le trimit grupat (de ex. Cinnamon).
 - **Statistici după conectare.** După conectare sau repornire nu mai apar pentru o vreme doar zerouri (trimise, primite).

@@ -103,7 +103,7 @@ Po skonfigurowaniu:
 - Wiadomości czatu mogą być mostkowane między siecią mesh a sieciami TAK
 - Aktualizacje pozycji płyną dwukierunkowo między MT_SW a TAK
 - Węzły TAK Tracker automatycznie rozsyłają PLI — ich pozycje pojawiają się na mapach ATAK bez żadnej konfiguracji po stronie ATAK
-- Na Androidzie trasy odebrane z sieci mesh są też zapisywane jako pakiet danych (`.zip`) w **Pobrane**; zaimportuj go w ATAK, aby dodać trasę. Aktualizacja tej samej trasy nadpisuje jej plik, a nie dodaje kopii. Po ponownej instalacji aplikacji pierwsza aktualizacja trasy zapisuje jedną kopię ze zmienioną nazwą, a kolejne ją nadpisują. W Androidzie 9 i starszych plik trafia zamiast tego do własnego folderu aplikacji w `Android/data`. Aplikacja na komputer nie zapisuje plików tras
+- Na Androidzie trasy odebrane z sieci mesh są też zapisywane jako pakiet danych (`.zip`) w **Pobrane**; zaimportuj go w ATAK, aby dodać trasę. Trasa, którą nadawca musiał skrócić, jest zapisywana z dopiskiem „(incomplete)” (niepełna) w nazwie, a trasa z punktem o nieprawidłowych współrzędnych lub z więcej niż 64 punktami nie jest zapisywana. Aktualizacja tej samej trasy nadpisuje jej plik, a nie dodaje kopii. Po ponownej instalacji aplikacji pierwsza aktualizacja trasy zapisuje jedną kopię ze zmienioną nazwą, a kolejne ją nadpisują. W Androidzie 9 i starszych plik trafia zamiast tego do własnego folderu aplikacji w `Android/data`. Aplikacja na komputer nie zapisuje plików tras
 
 > ℹ️ **Uwaga:** Integracja TAK wymaga określonych ról węzłów. Standardowe węzły klienckie nie uczestniczą automatycznie w operacjach TAK — choć przy włączonym **Konwerter Mesh na CoT** nadal pojawiają się na mapie ATAK jako kontakty.
 

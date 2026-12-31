@@ -94,7 +94,7 @@ Hnútur endurvarpar enn eldri V1-pökkum frá eldri hnútum jafnvel þegar hann 
 - Spjallskilaboð geta brúast milli mesh-nets og TAK-neta
 - Staðsetningaruppfærslur flæða í báðar áttir milli MT_SW og TAK
 - TAK Tracker-hnútar senda PLI sjálfkrafa — staðsetningar þeirra birtast á ATAK-kortum án nokkurrar uppsetningar á ATAK-hliðinni
-- Á Android eru leiðir sem berast af mesh-netinu einnig vistaðar sem gagnapakki (`.zip`) í **Downloads**; fluttu hann inn í ATAK til að bæta leiðinni við. Uppfærsla á sömu leið skrifar yfir skrána hennar í stað þess að bæta við afriti. Eftir að appið er sett upp aftur vistar fyrsta uppfærsla á leið eitt endurnefnt afrit, og síðari uppfærslur skrifa yfir það. Á Android 9 og eldri fer skráin í möppu appsins sjálfs undir `Android/data` í staðinn. Skjáborðsappið vistar ekki leiðarskrár
+- Á Android eru leiðir sem berast af mesh-netinu einnig vistaðar sem gagnapakki (`.zip`) í **Downloads**; fluttu hann inn í ATAK til að bæta leiðinni við. Leið sem sendandinn þurfti að stytta er vistuð með „(incomplete)“ í nafninu, og leið með punkt utan gildra hnita eða með fleiri en 64 punkta er ekki vistuð. Uppfærsla á sömu leið skrifar yfir skrána hennar í stað þess að bæta við afriti. Eftir að appið er sett upp aftur vistar fyrsta uppfærsla á leið eitt endurnefnt afrit, og síðari uppfærslur skrifa yfir það. Á Android 9 og eldri fer skráin í möppu appsins sjálfs undir `Android/data` í staðinn. Skjáborðsappið vistar ekki leiðarskrár
 
 > ℹ️ **Athugið:** TAK-samþætting krefst sérstakra hnútahlutverka. Venjulegir viðskiptavinahnútar taka ekki sjálfkrafa þátt í TAK-aðgerðum — þó birtast þeir enn á ATAK-kortinu sem tengiliðir ef **Mesh to CoT Converter** er virkt.
 

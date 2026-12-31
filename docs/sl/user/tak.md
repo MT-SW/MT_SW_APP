@@ -94,7 +94,7 @@ Ko je nastavljeno:
 - sporočila klepeta se lahko mostijo med omrežjema mesh in TAK
 - posodobitve položaja tečejo dvosmerno med MT_SW in TAK
 - vozlišča TAK Tracker samodejno oddajajo PLI — njihovi položaji se prikažejo na zemljevidih ATAK brez kakršne koli nastavitve na strani ATAK
-- v sistemu Android se poti, prejete iz mesha, shranijo tudi kot paket podatkov (`.zip`) v **Prenosih**; uvozite ga v ATAK, da dodate pot. Posodobitev iste poti prepiše njeno datoteko, namesto da bi dodala kopijo. Po ponovni namestitvi aplikacije prva posodobitev poti shrani eno preimenovano kopijo, kasnejše posodobitve pa jo prepišejo. V sistemu Android 9 in starejšem datoteka namesto tega konča v mapi aplikacije pod `Android/data`. Namizna aplikacija datotek poti ne shranjuje
+- v sistemu Android se poti, prejete iz mesha, shranijo tudi kot paket podatkov (`.zip`) v **Prenosih**; uvozite ga v ATAK, da dodate pot. Pot, ki jo je pošiljatelj moral skrajšati, se shrani z »(incomplete)« v imenu, pot s točko zunaj veljavnih koordinat ali z več kot 64 točkami pa se ne shrani. Posodobitev iste poti prepiše njeno datoteko, namesto da bi dodala kopijo. Po ponovni namestitvi aplikacije prva posodobitev poti shrani eno preimenovano kopijo, kasnejše posodobitve pa jo prepišejo. V sistemu Android 9 in starejšem datoteka namesto tega konča v mapi aplikacije pod `Android/data`. Namizna aplikacija datotek poti ne shranjuje
 
 > ℹ️ **Opomba:** Integracija TAK zahteva posebne vloge vozlišč. Standardna vozlišča odjemalcev ne sodelujejo samodejno v operacijah TAK — čeprav se z vklopljenim **Pretvornikom Mesh v CoT** še vedno prikazujejo na zemljevidu ATAK kot stiki.
 

@@ -59,6 +59,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Trasy TAK (Android).** Soubor trasy pro ATAK se nyní vytváří správně; zkrácená trasa má v názvu „(incomplete)“ a trasa s neplatnými body se neuloží.
 - **Reakce pod zprávou.** Klepnutí na odznak ukáže, kdo reagoval, a nic neodešle; podržení otevře lištu rychlých reakcí. Dříve klepnutí rovnou odeslalo stejnou reakci.
 - **Linux: nabídka ikony v liště.** Kliknutí nyní fungují i v prostředích, která je posílají hromadně (např. Cinnamon).
 - **Statistiky po připojení.** Po připojení nebo restartu se už chvíli nezobrazují samé nuly (odeslané, přijaté).

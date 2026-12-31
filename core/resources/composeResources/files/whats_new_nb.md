@@ -59,6 +59,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **TAK-ruter (Android).** Rutefilen for ATAK lages nå riktig; en forkortet rute har «(incomplete)» i navnet, og en rute med ugyldige punkter lagres ikke.
 - **Reaksjoner under en melding.** Et trykk på en brikke viser hvem som reagerte og sender ingenting; trykk og hold åpner linjen for hurtigreaksjoner. Før sendte et trykk straks den samme reaksjonen.
 - **Linux: menyen i systemstatusfeltet.** Klikk virker nå også i miljøer som sender dem i grupper (f.eks. Cinnamon).
 - **Statistikk etter tilkobling.** Etter tilkobling eller omstart vises det ikke lenger bare nuller en stund (sendt, mottatt).

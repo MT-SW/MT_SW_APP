@@ -59,6 +59,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **TAK rotaları (Android).** ATAK için rota dosyası artık doğru oluşturuluyor; kısaltılmış bir rotanın adında „(incomplete)“ bulunur ve geçersiz noktaları olan bir rota kaydedilmez.
 - **Mesajın altındaki tepkiler.** Bir rozete dokunmak kimin tepki verdiğini gösterir ve hiçbir şey göndermez; basılı tutmak hızlı tepki çubuğunu açar. Önceden tek dokunuş aynı tepkiyi hemen gönderiyordu.
 - **Linux: sistem tepsisi menüsü.** Tıklamalar artık bunları toplu gönderen masaüstlerinde de çalışıyor (ör. Cinnamon).
 - **Bağlantıdan sonra istatistikler.** Bağlandıktan veya yeniden başlattıktan sonra bir süre sıfır görünmüyor (gönderilen, alınan).

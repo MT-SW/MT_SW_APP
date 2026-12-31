@@ -59,6 +59,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Bealaí TAK (Android).** Tá comhad an bhealaigh do ATAK á chruthú i gceart anois; tá „(incomplete)“ i logainm an bhealaigh ghearr, agus ní shábhálfar bealach a bhfuil pointí neamhbhailí air.
 - **Frithghníomhartha faoi theachtaireacht.** Taispeánann tapáil ar bhathais cé a d’imoibrigh agus ní sheoltar aon rud; osclaíonn brú fada an barra imoibrithe tapa. Roimhe seo sheoladh tapáil an t-imoibriú céanna láithreach.
 - **Linux: roghchlár dheilbhín an tráidire.** Oibríonn cliceanna anois ar thimpeallachtaí a sheolann i ngrúpaí iad (m.sh. Cinnamon).
 - **Staitisticí tar éis nasctha.** Tar éis nasctha nó atosaithe ní thaispeántar náideanna ar feadh tamaill a thuilleadh (seolta, faighte).

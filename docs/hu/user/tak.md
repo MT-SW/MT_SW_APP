@@ -94,7 +94,7 @@ Beállítás után:
 - a csevegőüzenetek átjuthatnak a mesh- és a TAK-hálózat között
 - a pozíciófrissítések kétirányúan áramlanak az MT_SW és a TAK között
 - a TAK Tracker csomópontok automatikusan sugározzák a PLI-t — pozíciójuk az ATAK-térképen látszik, ATAK-oldali beállítás nélkül
-- Androidon a meshből érkező útvonalak `.zip` adatcsomagként is mentődnek a **Letöltések** mappába; az ATAK-ba importálva hozzáadják az útvonalat. Ugyanazon útvonal frissítése felülírja a fájlját, nem készít másolatot. Az alkalmazás újratelepítése után az útvonal első frissítése egy átnevezett másolatot ment, a későbbi frissítések pedig ezt írják felül. Android 9-es és régebbi verzióin a fájl helyette az alkalmazás saját mappájába, az `Android/data` alá kerül. Az asztali alkalmazás nem ment útvonalfájlokat
+- Androidon a meshből érkező útvonalak `.zip` adatcsomagként is mentődnek a **Letöltések** mappába; az ATAK-ba importálva hozzáadják az útvonalat. A küldő által lerövidített útvonal neve „(incomplete)” jelzést kap, az érvénytelen koordinátájú ponttal vagy 64-nél több ponttal rendelkező útvonal pedig nem mentődik. Ugyanazon útvonal frissítése felülírja a fájlját, nem készít másolatot. Az alkalmazás újratelepítése után az útvonal első frissítése egy átnevezett másolatot ment, a későbbi frissítések pedig ezt írják felül. Android 9-es és régebbi verzióin a fájl helyette az alkalmazás saját mappájába, az `Android/data` alá kerül. Az asztali alkalmazás nem ment útvonalfájlokat
 
 > ℹ️ **Megjegyzés:** A TAK-integrációhoz meghatározott csomópontszerepek szükségesek. A szokásos kliens-csomópontok nem vesznek automatikusan részt a TAK-műveletekben — bár a **Mesh–CoT átalakító** bekapcsolásával kontaktusként még megjelennek az ATAK-térképen.
 

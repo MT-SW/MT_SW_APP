@@ -103,7 +103,7 @@ Kun asetukset on määritetty:
 - Viestit voivat välittyä mesh-verkon ja TAK-verkon välillä
 - Sijaintipäivitykset kulkevat kaksisuuntaisesti MT_SW ja TAK-järjestelmän välillä
 - TAK Tracker -radiot lähettävät PLI-sijaintia automaattisesti — niiden sijainti näkyy ATAK-kartoilla ilman erillistä ATAK-asetusta
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+- Androidissa mesh-verkosta vastaanotetut reitit tallennetaan myös datapakettina (`.zip`) **Lataukset**-kansioon; lisää reitti tuomalla paketti ATAKiin. Reitti, jonka lähettäjä joutui lyhentämään, tallennetaan nimeen «(incomplete)», ja reitti, jossa on piste kelvollisten koordinaattien ulkopuolella tai yli 64 pistettä, ei tallennu. Saman reitin päivitys korvaa tiedoston eikä lisää kopiota. Kun sovellus on asennettu uudelleen, reitin ensimmäinen päivitys tallentaa yhden uudelleennimetyn kopion, ja myöhemmät päivitykset korvaavat sen. Android 9:ssä ja vanhemmissa tiedosto menee sen sijaan sovelluksen omaan kansioon `Android/data`-hakemistoon. Työpöytäsovellus ei tallenna reittitiedostoja
 
 > ℹ️ **Huomautus:** TAK-integraatio edellyttää tiettyjä radiorooleja. Tavalliset Client-roolin radiot eivät osallistu automaattisesti TAK-toimintoihin — mutta kun **Mesh to CoT Converter** on käytössä, ne näkyvät silti ATAK-kartalla yhteystietoina.
 

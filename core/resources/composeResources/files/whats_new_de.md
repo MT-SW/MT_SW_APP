@@ -59,6 +59,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **TAK-Routen (Android).** Die Routendatei für ATAK wird jetzt richtig erstellt; eine gekürzte Route hat „(incomplete)“ im Namen, und eine Route mit ungültigen Punkten wird nicht gespeichert.
 - **Reaktionen unter einer Nachricht.** Ein Tipp auf eine Markierung zeigt, wer reagiert hat, und sendet nichts; langes Drücken öffnet die Schnellreaktionsleiste. Früher hat ein Tipp sofort dieselbe Reaktion gesendet.
 - **Linux: Menü im Infobereich.** Klicks funktionieren jetzt auch auf Desktops, die sie gebündelt senden (z. B. Cinnamon).
 - **Statistik nach dem Verbinden.** Nach dem Verbinden oder Neustart stehen nicht mehr kurz lauter Nullen da (gesendet, empfangen).

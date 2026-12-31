@@ -59,6 +59,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **TAK-rutter (Android).** Ruttfilen för ATAK skapas nu korrekt; en förkortad rutt har ”(incomplete)” i namnet, och en rutt med ogiltiga punkter sparas inte.
 - **Reaktioner under ett meddelande.** Ett tryck på en bricka visar vem som reagerade och skickar ingenting; håll intryckt för att öppna fältet med snabbreaktioner. Förut skickade ett tryck direkt samma reaktion.
 - **Linux: menyn i aktivitetsfältet.** Klick fungerar nu även i miljöer som skickar dem i grupp (t.ex. Cinnamon).
 - **Statistik efter anslutning.** Efter anslutning eller omstart visas inte längre bara nollor en stund (skickade, mottagna).
