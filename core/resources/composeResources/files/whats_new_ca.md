@@ -11,6 +11,7 @@
 ## better | Millores
 - **Ja no hi ha la barra sobre una pausa sense ràdio.** Als canals ja no es mostra «Sense ràdio durant uns X h». «Recuperació de la xarxa» continua sota el botó del núvol, al costat de la cerca.
 - **Ampliació de la imatge del dispositiu.** A pantalla completa, amplieu la imatge amb els botons + i −, amb dos dits o amb la roda del ratolí, i arrossegueu-la; el dibuix es manté nítid.
+- **Descripcions a la imatge ampliada.** A pantalla completa es veu només el dispositiu, i el botó de llista mostra els pins i les parts descrits (per als dispositius que en tenen).
 - A l’actualització del microprogramari es poden triar més aparells a mà: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ja tenen dibuix propi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ja tenen dibuix propi.

@@ -16,6 +16,8 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -80,6 +82,12 @@ private const val MAX_ZOOM = 8f
 private const val SHARP_PIXELS = 4096
 private const val BUTTON_STEP = 1.5f
 private const val WHEEL_STEP = 1.2f
+
+/** MT_SW: drawings whose fuller version is only front and back, with nothing described; it is shown at once. */
+private val FRONT_AND_BACK = setOf("heltec-t096", "heltec-wireless-paper-v1_0", "tlora-t3s3-epaper")
+
+private const val LABELS_ANIMATION_MS = 350
+private const val LABELS_GROW = 0.15f
 
 /** MT_SW: our drawing for a model whose entry in the device list names a picture shared with other boards. */
 private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "meshstick-1262")
@@ -200,13 +208,27 @@ fun DeviceHardwareImage(
 
 /**
  * MT_SW: the picture of [deviceHardware] alone on the whole screen. It is enlarged with the buttons, two fingers or the
- * mouse wheel and moved by dragging; only the cross, Back or Esc closes it.
+ * mouse wheel and moved by dragging; only the cross, Back or Esc closes it. Where the fuller drawing describes the pins
+ * and parts, the device is shown alone first and the list button brings the descriptions up.
  */
 @Composable
 fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
     var zoom by remember { mutableFloatStateOf(1f) }
     var shift by remember { mutableStateOf(Offset.Zero) }
     var area by remember { mutableStateOf(IntSize.Zero) }
+    var labels by remember { mutableStateOf(false) }
+    val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
+    val name = bundledDeviceImageName(deviceHardware)?.let { chosenDeviceDrawing(it, boardOnly) }
+    // A cased device is described on its bare board, where we have drawn one.
+    val described = name?.let { chosenDeviceDrawing(it, boardOnly = true) }
+    val hasLabels = described != null && "$described-duzy" in DEVICE_IMAGE_NAMES && described !in FRONT_AND_BACK
+
+    fun toggleLabels() {
+        labels = !labels
+        zoom = 1f
+        shift = Offset.Zero
+        Logger.i { "Device picture: descriptions ${if (labels) "shown" else "hidden"}" }
+    }
 
     // [around] is measured from the middle of the picture; the point under it stays there while the size changes.
     fun move(factor: Float, around: Offset = Offset.Zero, pan: Offset = Offset.Zero) {
@@ -240,8 +262,10 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                 Box(
                     Modifier.fillMaxSize().clipToBounds().onSizeChanged { area = it }.zoomGestures(::move),
                 ) {
-                    DeviceHardwareImage(
+                    ViewedPicture(
                         deviceHardware,
+                        described.takeIf { hasLabels },
+                        labels,
                         Modifier.fillMaxSize()
                             .graphicsLayer {
                                 scaleX = zoom
@@ -250,9 +274,6 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                                 translationY = shift.y
                             }
                             .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp),
-                        contentDescription = deviceHardware.displayName,
-                        full = true,
-                        sharpWhenZoomed = true,
                     )
                 }
                 IconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
@@ -263,11 +284,54 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                     onZoomIn = { move(BUTTON_STEP) },
                     onZoomOut = { move(1f / BUTTON_STEP) },
                     shadow = false,
+                    onToggleLabels = if (hasLabels) ::toggleLabels else null,
+                    labelsShown = labels,
                     modifier =
                     Modifier.align(if (buttonsOnLeft()) Alignment.BottomStart else Alignment.BottomEnd)
                         .padding(horizontal = 20.dp, vertical = 24.dp),
                 )
             }
+        }
+    }
+}
+
+/**
+ * MT_SW: the picture of the viewer: the device alone, and with a [described] drawing also that one, which grows in over
+ * it when [labels] is on. Both are loaded from the start, so that the change does not wait.
+ */
+@Composable
+private fun ViewedPicture(
+    deviceHardware: DeviceHardware,
+    described: String?,
+    labels: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val shown by animateFloatAsState(if (labels) 1f else 0f, tween(LABELS_ANIMATION_MS))
+    Box(modifier) {
+        DeviceHardwareImage(
+            deviceHardware,
+            Modifier.fillMaxSize().graphicsLayer {
+                alpha = 1f - shown
+                scaleX = 1f - LABELS_GROW * shown
+                scaleY = scaleX
+            },
+            contentDescription = deviceHardware.displayName,
+            full = described == null,
+            sharpWhenZoomed = true,
+        )
+        if (described != null) {
+            AsyncImage(
+                model = rememberDeviceImageModel("$described-duzy", sharpWhenZoomed = true),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier =
+                Modifier.fillMaxSize().graphicsLayer {
+                    alpha = shown
+                    scaleX = 1f - LABELS_GROW * (1f - shown)
+                    scaleY = scaleX
+                    translationY = size.height * LABELS_GROW * (1f - shown)
+                },
+            )
         }
     }
 }

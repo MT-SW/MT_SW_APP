@@ -32,11 +32,14 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.ElementLook
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.device_labels_hide
+import org.meshtastic.core.resources.device_labels_show
 import org.meshtastic.core.resources.map_view_3d
 import org.meshtastic.core.resources.map_view_flat
 import org.meshtastic.core.resources.zoom_in
 import org.meshtastic.core.resources.zoom_out
 import org.meshtastic.core.ui.icon.Add
+import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Remove
 import org.meshtastic.core.ui.icon.View3d
@@ -64,6 +67,9 @@ fun MapZoomControls(
     tilted: Boolean = false,
     /** MT_SW: false where the pair must cast no shadow or glow at all (the device picture on the whole screen). */
     shadow: Boolean = true,
+    /** MT_SW: the button of the descriptions, above the pair (the device picture on the whole screen). */
+    onToggleLabels: (() -> Unit)? = null,
+    labelsShown: Boolean = false,
 ) {
     val style = rememberUiOptions().element(UiOptions.GROUP_MAP)
     // The small thumbnail map is short: a smaller pair leaves its credit strip free.
@@ -75,6 +81,15 @@ fun MapZoomControls(
                 icon = MeshtasticIcons.View3d,
                 contentDescription = stringResource(if (tilted) Res.string.map_view_flat else Res.string.map_view_3d),
                 onClick = onToggleTilt,
+                modifier = if (style.look == ElementLook.FLAT) Modifier else Modifier.size(buttonDp.dp),
+            )
+        }
+        if (onToggleLabels != null) {
+            MapButton(
+                icon = MeshtasticIcons.List,
+                contentDescription =
+                stringResource(if (labelsShown) Res.string.device_labels_hide else Res.string.device_labels_show),
+                onClick = onToggleLabels,
                 modifier = if (style.look == ElementLook.FLAT) Modifier else Modifier.size(buttonDp.dp),
             )
         }

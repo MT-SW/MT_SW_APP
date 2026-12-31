@@ -11,6 +11,7 @@
 ## better | Fejlesztések
 - **Nincs többé sáv a rádió nélküli szünetről.** A csatornákon már nem jelenik meg a „Nincs rádió kb. X órája“. A „Kiegészítés az internetről“ továbbra is a felhőgomb alatt van a keresés mellett.
 - **Az eszközkép nagyítása.** Teljes képernyőn a + és − gombokkal, két ujjal vagy az egér görgőjével nagyíthatja a képet, és húzással mozgathatja; a rajz éles marad.
+- **Feliratok a nagyított képen.** Teljes képernyőn csak az eszköz látszik, a lista gomb pedig megjeleníti a lábak és alkatrészek feliratait (ahol van ilyen).
 - A firmware frissítésekor kézzel több eszköz is választható: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Saját képet kapott: XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Saját képet kapott: T-Connect Pro, Feather DIY, WisMesh Dongle.

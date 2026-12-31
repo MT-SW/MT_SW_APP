@@ -11,6 +11,7 @@
 ## better | Ulepszenia
 - **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
 - **Powiększanie obrazka urządzenia.** Na całym ekranie obrazek powiększysz przyciskami + i −, dwoma palcami albo kółkiem myszy i przesuniesz palcem lub myszą; rysunek zostaje ostry.
+- **Opisy w powiększeniu.** Na całym ekranie widać samo urządzenie, a przycisk z listą pokazuje opisy pinów i części (przy urządzeniach, które je mają).
 - W aktualizacji oprogramowania można ręcznie wybrać więcej urządzeń: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - Własny obrazek mają też XIAO RP2040, XIAO RP2350, XIAO nRF54L15.
 - Własny obrazek mają też T-Connect Pro, Feather DIY, WisMesh Dongle.

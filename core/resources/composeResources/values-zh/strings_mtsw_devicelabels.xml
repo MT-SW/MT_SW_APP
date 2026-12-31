@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_labels_hide">隐藏标注</string>
+    <string name="device_labels_show">显示标注</string>
+</resources>

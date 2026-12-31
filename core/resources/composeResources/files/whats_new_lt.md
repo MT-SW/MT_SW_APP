@@ -11,6 +11,7 @@
 ## better | Patobulinimai
 - **Nebėra juostos apie pertrauką be radijo.** Kanaluose neberodoma „Nėra radijo apie X val.“. „Papildyti iš interneto“ vis dar yra po debesies mygtuku šalia paieškos.
 - **Įrenginio paveikslėlio didinimas.** Visame ekrane paveikslėlį didinkite mygtukais + ir −, dviem pirštais arba pelės ratuku ir tempkite; brėžinys išlieka aiškus.
+- **Aprašai padidintame vaizde.** Visame ekrane matomas tik įrenginys, o sąrašo mygtukas parodo kontaktų ir dalių aprašus (įrenginiams, kurie juos turi).
 - Atnaujinant programinę įrangą rankiniu būdu galima pasirinkti daugiau įrenginių: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 dabar turi savo paveikslėlius.
 - T-Connect Pro, Feather DIY, WisMesh Dongle dabar turi savo paveikslėlius.

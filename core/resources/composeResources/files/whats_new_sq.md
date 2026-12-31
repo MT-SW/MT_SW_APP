@@ -11,6 +11,7 @@
 ## better | Përmirësime
 - **Nuk ka më shirit për ndërprerjen pa radio.** Kanalet nuk shfaqin më „Pa radio për rreth X orë“. „Plotëso nga interneti“ mbetet nën butonin me re, pranë kërkimit.
 - **Zmadhimi i figurës së pajisjes.** Në ekran të plotë, zmadhoni figurën me butonat + dhe −, me dy gishta ose me rrotullën e miut, dhe tërhiqeni; vizatimi mbetet i qartë.
+- **Përshkrimet në figurën e zmadhuar.** Në ekran të plotë shihet vetëm pajisja, dhe butoni i listës shfaq përshkrimet e pineve dhe pjesëve (për pajisjet që i kanë).
 - Te përditësimi i firmware-it mund të zgjidhen me dorë më shumë pajisje: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 tani kanë figurën e vet.
 - T-Connect Pro, Feather DIY, WisMesh Dongle tani kanë figurën e vet.

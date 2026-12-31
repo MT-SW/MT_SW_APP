@@ -11,6 +11,7 @@
 ## better | Améliorations
 - **Plus de bandeau sur une coupure sans radio.** Les canaux n’affichent plus « Pas de radio depuis environ X h ». « Compléter depuis internet » reste sous le bouton nuage, à côté de la recherche.
 - **Agrandissement de l’image de l’appareil.** En plein écran, agrandissez l’image avec les boutons + et −, avec deux doigts ou la molette de la souris, puis déplacez-la ; le dessin reste net.
+- **Légendes dans l’image agrandie.** En plein écran, l’appareil apparaît seul et le bouton liste affiche les broches et les composants légendés (pour les appareils qui en ont).
 - La mise à jour du micrologiciel permet de choisir plus d’appareils à la main: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 ont désormais leur propre dessin.
 - T-Connect Pro, Feather DIY, WisMesh Dongle ont désormais leur propre dessin.

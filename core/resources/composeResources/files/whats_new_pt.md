@@ -11,6 +11,7 @@
 ## better | Melhorias
 - **Não há mais barra sobre uma pausa sem rádio.** Os canais não mostram mais “Sem rádio há cerca de X h”. “Completar a partir da internet” continua abaixo do botão de nuvem, ao lado da pesquisa.
 - **Ampliar a imagem do dispositivo.** Em ecrã inteiro, amplie a imagem com os botões + e −, com dois dedos ou com a roda do rato, e arraste-a; o desenho mantém-se nítido.
+- **Legendas na imagem ampliada.** Em ecrã inteiro vê-se apenas o dispositivo, e o botão de lista mostra os pinos e as peças legendados (nos dispositivos que os têm).
 - Na atualização do firmware é possível escolher mais dispositivos à mão: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 têm agora desenho próprio.
 - T-Connect Pro, Feather DIY, WisMesh Dongle têm agora desenho próprio.

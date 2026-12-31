@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_labels_hide">Fela lýsingar</string>
+    <string name="device_labels_show">Sýna lýsingar</string>
+</resources>

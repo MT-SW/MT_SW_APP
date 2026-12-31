@@ -47,6 +47,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 * **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
 * **Powiększanie obrazka urządzenia.** Na całym ekranie obrazek powiększysz przyciskami + i −, dwoma palcami albo kółkiem myszy i przesuniesz palcem lub myszą; rysunek zostaje ostry.
+* **Opisy w powiększeniu.** Na całym ekranie widać samo urządzenie, a przycisk z listą pokazuje opisy pinów i części (przy urządzeniach, które je mają).
 * Lista węzłów mniej obciąża urządzenie przy dużej, długo zbieranej historii.
 * W szczegółach węzła własny lub nieznany sprzęt ma obrazek nieznanego urządzenia.
 * Jasny motyw: złoty kolor jest ciemniejszy, żeby małe napisy były czytelne.
@@ -1448,6 +1449,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 * **No more bar about a break without the radio.** Channels no longer show “No radio for about X h”. “Fill in from the internet” is still under the cloud button next to search.
 * **Enlarging the device picture.** On the whole screen, enlarge the picture with the + and − buttons, two fingers or the mouse wheel, and drag it around; the drawing stays sharp.
+* **Descriptions in the enlarged picture.** The whole screen shows the device alone, and the list button brings up the pins and parts described (for devices that have them).
 * The node list is lighter on the device when a long history has been collected.
 * Node details show an unknown-device picture for private or unknown hardware.
 * Light theme: the gold colour is darker, so small text is readable.

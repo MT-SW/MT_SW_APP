@@ -11,6 +11,7 @@
 ## better | Verbesserungen
 - **Kein Hinweisbalken mehr über eine Unterbrechung ohne Radio.** In den Kanälen wird nicht mehr „Kein Radio seit ca. X Std.“ angezeigt. „Aus dem Internet ergänzen“ steht weiterhin unter dem Wolken-Button neben der Suche.
 - **Gerätebild vergrößern.** Auf dem ganzen Bildschirm vergrößern Sie das Bild mit den Tasten + und −, mit zwei Fingern oder dem Mausrad und verschieben es durch Ziehen; die Zeichnung bleibt scharf.
+- **Beschriftungen in der Großansicht.** Der ganze Bildschirm zeigt nur das Gerät, die Listentaste blendet die beschrifteten Pins und Bauteile ein (bei Geräten, die sie haben).
 - Beim Firmware-Update lassen sich jetzt mehr Geräte von Hand wählen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 haben jetzt eigene Bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle haben jetzt eigene Bilder.

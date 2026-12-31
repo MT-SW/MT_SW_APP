@@ -11,6 +11,7 @@
 ## better | Forbedringer
 - **Ikke mer linje om avbrudd uten radio.** Kanaler viser ikke lenger «Ingen radio i ca. X t». «Fyll inn fra internett» står fortsatt under skyknappen ved siden av søket.
 - **Forstørre enhetsbildet.** På hele skjermen forstørrer du bildet med knappene + og −, med to fingre eller musehjulet, og drar det dit du vil; tegningen forblir skarp.
+- **Beskrivelser i forstørret bilde.** På hele skjermen vises bare enheten, og listeknappen henter frem beskrivelser av pinner og deler (for enheter som har dem).
 - Ved fastvareoppdatering kan flere enheter velges for hånd: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 har fått egne bilder.
 - T-Connect Pro, Feather DIY, WisMesh Dongle har fått egne bilder.

@@ -11,6 +11,7 @@
 ## better | Endurbætur
 - **Ekki lengur stika um hlé án útvarps.** Rásirnar sýna ekki lengur „Enginn útvarpsmerki í u.þ.b. X klst.“. „Fylla inn af netinu“ er enn undir skýjahnappinum við hliðina á leitinni.
 - **Stækkun á mynd tækisins.** Á öllum skjánum stækkarðu myndina með + og − hnöppunum, með tveimur fingrum eða músarhjólinu og dregur hana til; teikningin helst skörp.
+- **Lýsingar í stækkaðri mynd.** Á öllum skjánum sést tækið eitt og listahnappurinn sýnir lýsingar á pinnum og hlutum (fyrir tæki sem hafa þær).
 - Í uppfærslu fastbúnaðar má nú velja fleiri tæki handvirkt: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 fá nú eigin mynd.
 - T-Connect Pro, Feather DIY, WisMesh Dongle fá nú eigin mynd.

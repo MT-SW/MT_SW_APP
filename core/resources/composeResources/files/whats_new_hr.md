@@ -11,6 +11,7 @@
 ## better | Poboljšanja
 - **Više nema trake o prekidu bez radija.** Kanali više ne prikazuju „Nema radija već oko X h“. „Dopuni s interneta“ i dalje je ispod gumba oblaka pokraj pretraživanja.
 - **Povećavanje slike uređaja.** Na cijelom zaslonu povećajte sliku gumbima + i −, dvama prstima ili kotačićem miša te je povucite; crtež ostaje oštar.
+- **Opisi u povećanom prikazu.** Na cijelom zaslonu vidi se samo uređaj, a gumb s popisom prikazuje opise pinova i dijelova (za uređaje koji ih imaju).
 - U ažuriranju firmvera mogu se ručno odabrati dodatni uređaji: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 sada imaju vlastitu sliku.
 - T-Connect Pro, Feather DIY, WisMesh Dongle sada imaju vlastitu sliku.

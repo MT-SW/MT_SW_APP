@@ -11,6 +11,7 @@
 ## better | 改進
 - **不再顯示無電台時的中斷提示列。** 頻道中不再顯示「約 X 小時無電台」。「從網路補齊」仍在搜尋旁的雲端按鈕下方。
 - **放大裝置圖片。** 全螢幕時，可用 + 和 − 按鈕、雙指或滑鼠滾輪放大圖片，並拖曳查看；圖片保持清晰。
+- **放大圖中的標註.** 全螢幕時只顯示裝置，點按清單按鈕顯示接腳與零件標註（僅限有標註的裝置）。
 - 韌體更新現在可以手動選擇更多裝置: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 現在有了自己的圖片。
 - T-Connect Pro, Feather DIY, WisMesh Dongle 現在有了自己的圖片。

@@ -11,6 +11,7 @@
 ## better | 改进
 - **不再显示无电台时的中断提示条。** 频道中不再显示“约 X 小时无电台”。“从网络补全”仍在搜索旁的云按钮下方。
 - **放大设备图片。** 全屏时，可用 + 和 − 按钮、双指或鼠标滚轮放大图片，并拖动查看；图片保持清晰。
+- **放大图中的标注.** 全屏时只显示设备，点按列表按钮显示引脚和部件标注（仅限有标注的设备）。
 - 固件更新现在可以手动选择更多设备: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 现在有了自己的图片。
 - T-Connect Pro, Feather DIY, WisMesh Dongle 现在有了自己的图片。

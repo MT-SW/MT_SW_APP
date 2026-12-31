@@ -11,6 +11,7 @@
 ## better | Verbeteringen
 - **Geen balk meer over een onderbreking zonder radio.** In de kanalen staat niet langer „Geen radio sinds ca. X u“. „Aanvullen van internet“ staat nog onder de wolkknop naast zoeken.
 - **Apparaatfoto vergroten.** Vergroot de foto op het volledige scherm met de knoppen + en −, met twee vingers of het muiswiel, en sleep hem; de tekening blijft scherp.
+- **Labels in de vergrote afbeelding.** Op het hele scherm zie je alleen het apparaat; de lijstknop toont de pinnen en onderdelen met labels (bij apparaten die ze hebben).
 - Bij de firmware-update kunnen meer apparaten met de hand worden gekozen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 hebben nu een eigen afbeelding.
 - T-Connect Pro, Feather DIY, WisMesh Dongle hebben nu een eigen afbeelding.

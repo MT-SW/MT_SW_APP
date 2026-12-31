@@ -11,6 +11,7 @@
 ## better | Amelyorasyon
 - **Pa gen plis baraj sou yon koupi san radyo.** Kanal yo pa montre „Pa gen radyo depi apeprè X è“ ankò. „Ranpli soti sou entènèt“ rete anba bouton nwaj la, toupre rechèch la.
 - **Agrandi imaj aparèy la.** Sou tout ekran an, agrandi imaj la ak bouton + ak −, ak de dwèt oswa woulèt souris la, epi deplase l; desen an rete klè.
+- **Deskripsyon sou gwo imaj la.** Sou tout ekran an ou wè aparèy la sèlman, epi bouton lis la montre pin yo ak pyès yo (pou aparèy ki genyen yo).
 - Nan mizajou firmware a ou ka chwazi plis aparèy alamen: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 gen pwòp imaj yo kounye a.
 - T-Connect Pro, Feather DIY, WisMesh Dongle gen pwòp imaj yo kounye a.

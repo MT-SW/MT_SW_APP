@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_labels_hide">説明を非表示</string>
+    <string name="device_labels_show">説明を表示</string>
+</resources>

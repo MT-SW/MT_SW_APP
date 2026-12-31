@@ -11,6 +11,7 @@
 ## better | Parannukset
 - **Ei enää palkkia radiottomasta tauosta.** Kanavilla ei enää näytetä „Ei radiota noin X h“. „Täydennä internetistä“ on edelleen pilvinapin alla haun vieressä.
 - **Laitekuvan suurentaminen.** Koko näytöllä kuvaa suurennetaan + ja − painikkeilla, kahdella sormella tai hiiren rullalla, ja kuvaa voi siirtää; piirros pysyy terävänä.
+- **Selitteet suurennetussa kuvassa.** Koko näytöllä näkyy pelkkä laite, ja luettelopainike näyttää nastojen ja osien selitteet (laitteissa, joissa ne on).
 - Laiteohjelmiston päivityksessä voi valita käsin useampia laitteita: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 saivat omat kuvat.
 - T-Connect Pro, Feather DIY, WisMesh Dongle saivat omat kuvat.

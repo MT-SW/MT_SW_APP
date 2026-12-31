@@ -11,6 +11,7 @@
 ## better | Täiustused
 - **Enam ei ole ribaa raadiota puudumise kohta.** Kanalites ei kuvata enam „Raadio puudub umbes X tundi“. „Täienda internetist“ on endiselt pilvenupu all otsingu kõrval.
 - **Seadme pildi suurendamine.** Täisekraanil suurendate pilti nuppudega + ja −, kahe sõrmega või hiireratta abil ning lohistate seda; joonis jääb teravaks.
+- **Kirjeldused suurendatud pildil.** Täisekraanil on näha ainult seade ja loendinupp näitab viikude ja osade kirjeldusi (seadmetel, millel need on).
 - Püsivara uuendamisel saab käsitsi valida rohkem seadmeid: M5Stack CoreInk, RadioMaster 900 Bandit, Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY, Wio-WM1110 Dev Kit.
 - XIAO RP2040, XIAO RP2350, XIAO nRF54L15 said oma pildi.
 - T-Connect Pro, Feather DIY, WisMesh Dongle said oma pildi.
