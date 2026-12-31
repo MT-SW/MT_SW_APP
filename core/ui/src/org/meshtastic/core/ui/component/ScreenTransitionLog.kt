@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import co.touchlab.kermit.Logger
+import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 /** What screens tell the log about themselves: only numbers, never anything about people. */
@@ -62,21 +63,26 @@ internal fun ScreenTransitionLog(key: Any?, what: () -> String) {
         var slow = 0
         var longest = 0L
         var complete = false
+        var lastFrame: TimeMark? = null
         try {
             val start = withFrameNanos { it }
             firstFrame = began.elapsedNow().inWholeMilliseconds
             var previous = start
+            lastFrame = TimeSource.Monotonic.markNow()
             while (previous - start < WATCHED_NANOS) {
                 val now = withFrameNanos { it }
                 val gap = (now - previous) / NANOS_PER_MS
                 if (gap > SLOW_MS) slow++
                 longest = maxOf(longest, gap)
                 previous = now
+                lastFrame = TimeSource.Monotonic.markNow()
             }
             complete = true
         } finally {
             val heavy = ScreenFacts.settledAt?.let { (it - began).inWholeMilliseconds }
             val after = memorySnapshot()
+            // A screen left while nothing was being drawn: the gap has no next frame that would count it.
+            val quiet = lastFrame?.takeIf { !complete }?.elapsedNow()?.inWholeMilliseconds ?: 0L
             val line = buildString {
                 append(change)
                 append(", first frame $firstFrame ms")
@@ -89,10 +95,11 @@ internal fun ScreenTransitionLog(key: Any?, what: () -> String) {
                     val was = before?.cleanings
                     if (was != null && after.cleanings != null) append(", cleanings ${after.cleanings - was}")
                 }
+                if (quiet >= STALL_MS) append(", no frame for the last $quiet ms")
                 if (!complete) append(", left after ${began.elapsedNow().inWholeMilliseconds} ms")
             }
             val log = Logger.withTag("Transition")
-            if (longest >= STALL_MS) log.w { line } else log.i { line }
+            if (longest >= STALL_MS || quiet >= STALL_MS) log.w { line } else log.i { line }
         }
     }
 }

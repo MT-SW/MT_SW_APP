@@ -327,6 +327,7 @@ private fun rememberPageTransitions(
     val pageScale = options[UiOptions.PAGE_MOTION_SCALE]
     val motionTracker = remember { NavMotionTracker() }
     val top = backStack.lastOrNull()
+    MainThreadWatch()
     ScreenTransitionLog(top to backStack.size) { motionTracker.describe(pageStyle, pageScale) }
     motionTracker.update(backStack)
     LaunchedEffect(pageStyle, pageScale) {
