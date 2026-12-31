@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Lábkiosztás és alkatrészek leírása a nagyított nézetben: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: Heltec Wireless Tracker, LILYGO T3-S3.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: Heltec V4, Heltec Wireless Stick Lite V3.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: T-Beam, T-LoRa V2.1-1.6.

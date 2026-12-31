@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Descricións dos pins e das pezas na vista ampliada: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Descricións dos pins e das pezas na vista ampliada: Heltec Wireless Tracker, LILYGO T3-S3.
 - Descricións dos pins e das pezas na vista ampliada: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descricións dos pins e das pezas na vista ampliada: T-Beam, T-LoRa V2.1-1.6.

@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Nastojen ja osien kuvaukset suurennetussa näkymässä: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: Heltec Wireless Tracker, LILYGO T3-S3.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: Heltec V4, Heltec Wireless Stick Lite V3.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: T-Beam, T-LoRa V2.1-1.6.

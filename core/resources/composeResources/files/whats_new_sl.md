@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Opisi priključkov in delov v povečanem pogledu: Heltec Wireless Tracker, LILYGO T3-S3.
 - Opisi priključkov in delov v povečanem pogledu: Heltec V4, Heltec Wireless Stick Lite V3.
 - Opisi priključkov in delov v povečanem pogledu: T-Beam, T-LoRa V2.1-1.6.

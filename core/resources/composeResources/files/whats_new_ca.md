@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Descripcions dels pins i les parts a la vista ampliada: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Descripcions dels pins i les parts a la vista ampliada: Heltec Wireless Tracker, LILYGO T3-S3.
 - Descripcions dels pins i les parts a la vista ampliada: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descripcions dels pins i les parts a la vista ampliada: T-Beam, T-LoRa V2.1-1.6.

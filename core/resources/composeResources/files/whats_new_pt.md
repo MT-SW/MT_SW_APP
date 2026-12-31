@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Descrições dos pinos e componentes na vista ampliada: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Descrições dos pinos e componentes na vista ampliada: Heltec Wireless Tracker, LILYGO T3-S3.
 - Descrições dos pinos e componentes na vista ampliada: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descrições dos pinos e componentes na vista ampliada: T-Beam, T-LoRa V2.1-1.6.

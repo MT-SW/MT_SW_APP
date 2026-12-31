@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec Wireless Tracker, LILYGO T3-S3.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec V4, Heltec Wireless Stick Lite V3.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: T-Beam, T-LoRa V2.1-1.6.

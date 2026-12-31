@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec Wireless Tracker, LILYGO T3-S3.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec V4, Heltec Wireless Stick Lite V3.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: T-Beam, T-LoRa V2.1-1.6.
