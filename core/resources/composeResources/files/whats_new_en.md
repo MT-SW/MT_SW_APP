@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Pin and part descriptions in the enlarged view: Heltec Wireless Tracker, LILYGO T3-S3.
 - Pin and part descriptions in the enlarged view: Heltec V4, Heltec Wireless Stick Lite V3.
 - Pin and part descriptions in the enlarged view: T-Beam, T-LoRa V2.1-1.6.
 - Pin and part descriptions in the enlarged view: RAK4631, Heltec V3.

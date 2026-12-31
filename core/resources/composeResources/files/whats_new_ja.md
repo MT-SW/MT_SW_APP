@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- 拡大表示にピンと部品の説明を追加: Heltec Wireless Tracker, LILYGO T3-S3.
 - 拡大表示にピンと部品の説明を追加: Heltec V4, Heltec Wireless Stick Lite V3.
 - 拡大表示にピンと部品の説明を追加: T-Beam, T-LoRa V2.1-1.6.
 - 拡大表示にピンと部品の説明を追加: RAK4631, Heltec V3.

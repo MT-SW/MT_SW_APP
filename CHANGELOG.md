@@ -36,6 +36,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Opisy RAK4631 i Heltec V3.** W powiększeniu widać opisy pinów i części.
 * **Opisy T-Beam i T-LoRa.** T-Beam i T-LoRa V2.1-1.6 mają w powiększeniu opisy pinów i części.
 * **Opisy Heltec V4 i WSL V3.** Heltec V4 i Wireless Stick Lite V3 mają w powiększeniu opisy pinów i części.
+* **Opisy Wireless Tracker i T3-S3.** Heltec Wireless Tracker i LILYGO T3-S3 mają w powiększeniu opisy pinów i części.
 * **Raspberry Pi i Linux.** Węzły działające na Linuksie mają zamiast znaku zapytania rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do widoku z płytkami, złączami i pinami.
 * **Aktualizacja oprogramowania dla kolejnych urządzeń.** Plik pobiera się sam (z naszych i oryginalnych wydań) także dla: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator i ThinkNode G3 aplikacja rozpoznaje tylko przy podłączonym radiu.
 * **Więcej urządzeń na liście aktualizacji.** Ręcznie w aktualizacji można wybrać też: M5Stack CoreInk, RadioMaster 900 Bandit i Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY i Wio-WM1110 Dev Kit.
@@ -1442,6 +1443,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **RAK4631 and Heltec V3 described.** The enlarged view shows pin and part descriptions.
 * **T-Beam and T-LoRa described.** T-Beam and T-LoRa V2.1-1.6 show pin and part descriptions in the enlarged view.
 * **Heltec V4 and WSL V3 described.** Heltec V4 and Wireless Stick Lite V3 show pin and part descriptions in the enlarged view.
+* **Wireless Tracker and T3-S3 described.** Heltec Wireless Tracker and LILYGO T3-S3 show pin and part descriptions in the enlarged view.
 * **Raspberry Pi and Linux.** Nodes running on Linux show a drawing of a Raspberry Pi 5 with a LoRa HAT instead of a question mark; in the node details it enlarges to a view with the boards, connectors and pins.
 * **Firmware update for more devices.** The file is downloaded for you (from our and the original releases) also for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator and ThinkNode G3 are recognised only on the connected radio.
 * **More devices in the update list.** You can now also pick by hand in the firmware update: M5Stack CoreInk, RadioMaster 900 Bandit and Bandit Micro, T-LoRa V2.1-1.6 TCXO, Feather DIY and Wio-WM1110 Dev Kit.

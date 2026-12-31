@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Deskripsyon pin ak pyès yo nan gwo afichaj la: Heltec Wireless Tracker, LILYGO T3-S3.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: Heltec V4, Heltec Wireless Stick Lite V3.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: T-Beam, T-LoRa V2.1-1.6.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: RAK4631, Heltec V3.

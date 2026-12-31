@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Descrizione di pin e componenti nella vista ingrandita: Heltec Wireless Tracker, LILYGO T3-S3.
 - Descrizione di pin e componenti nella vista ingrandita: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descrizione di pin e componenti nella vista ingrandita: T-Beam, T-LoRa V2.1-1.6.
 - Descrizione di pin e componenti nella vista ingrandita: RAK4631, Heltec V3.

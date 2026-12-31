@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Opisy pinów i części w powiększeniu: Heltec Wireless Tracker, LILYGO T3-S3.
 - Opisy pinów i części w powiększeniu: Heltec V4, Heltec Wireless Stick Lite V3.
 - Opisy pinów i części w powiększeniu: T-Beam, T-LoRa V2.1-1.6.
 - Opisy pinów i części w powiększeniu: RAK4631, Heltec V3.

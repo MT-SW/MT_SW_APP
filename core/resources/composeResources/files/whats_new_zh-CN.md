@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- 放大视图中的引脚和部件说明: Heltec Wireless Tracker, LILYGO T3-S3.
 - 放大视图中的引脚和部件说明: Heltec V4, Heltec Wireless Stick Lite V3.
 - 放大视图中的引脚和部件说明: T-Beam, T-LoRa V2.1-1.6.
 - 放大视图中的引脚和部件说明: RAK4631, Heltec V3.

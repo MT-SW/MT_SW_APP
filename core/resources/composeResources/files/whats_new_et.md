@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Viikude ja osade kirjeldused suurendatud vaates: Heltec Wireless Tracker, LILYGO T3-S3.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec V4, Heltec Wireless Stick Lite V3.
 - Viikude ja osade kirjeldused suurendatud vaates: T-Beam, T-LoRa V2.1-1.6.
 - Viikude ja osade kirjeldused suurendatud vaates: RAK4631, Heltec V3.
