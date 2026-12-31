@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Description des broches et des composants dans la vue agrandie: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Description des broches et des composants dans la vue agrandie: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Description des broches et des composants dans la vue agrandie: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Description des broches et des composants dans la vue agrandie: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.

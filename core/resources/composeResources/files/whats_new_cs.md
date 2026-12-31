@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Popisy pinů a součástí ve zvětšeném zobrazení: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Popisy pinů a součástí ve zvětšeném zobrazení: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Popisy pinů a součástí ve zvětšeném zobrazení: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Popisy pinů a součástí ve zvětšeném zobrazení: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.

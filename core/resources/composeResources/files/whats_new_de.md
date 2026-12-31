@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: ProMicro (nRF52840), LILYGO T-Beam V0.7.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
