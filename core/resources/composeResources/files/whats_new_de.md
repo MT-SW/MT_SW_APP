@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: RP2040-LoRa, LILYGO T-LoRa C6.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht — Angaben ohne Gewähr: Sie sollten stimmen, aber einzelne Teile können abweichen und Fehler sind möglich.

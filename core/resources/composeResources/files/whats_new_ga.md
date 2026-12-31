@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: RP2040-LoRa, LILYGO T-LoRa C6.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe — Treoir amháin: ba cheart go mbeadh na cur síos ceart, ach d'fhéadfadh roinnt míreanna a bheith difriúil agus d'fhéadfadh earráidí a bheith ann.

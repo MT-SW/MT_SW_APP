@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: RP2040-LoRa, LILYGO T-LoRa C6.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar — Përshkrime orientuese: duhet të jenë të sakta, por disa elemente mund të ndryshojnë dhe mund të ketë gabime.

@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Beskrivningar av stift och delar i förstorad vy: Heltec V1, LILYGO T-LoRa V1.3, T3 V1.6 TCXO.
 - Beskrivningar av stift och delar i förstorad vy: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Beskrivningar av stift och delar i förstorad vy: RP2040-LoRa, LILYGO T-LoRa C6.
 - Beskrivningar av stift och delar i förstorad vy — Vägledande beskrivningar: de bör stämma, men vissa delar kan avvika och fel kan förekomma.
