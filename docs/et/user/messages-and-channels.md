@@ -2,7 +2,7 @@
 title: Sõnumid ja kanalid
 parent: Kasutusjuhend
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reageeri sõnumitele emojiga:
 - Reaktsioonid ilmuvad sõnumimulli alla
 - Sama sõnumi kohta võivad reageerida mitu kasutajat
 - Reageeri nii oma kui teiste sõnumitele
+- Puuduta reaktsioonimärki pikalt, et avada sama riba
 - Puuduta reaktsioonimärki, et näha, kes reageeris. Saadud reaktsioon nimetab sõlme, mis selle edastas, ja sinu enda reaktsiooni kohaletoimetamise üksikasjad nimetavad edastaja samamoodi nagu saadetud sõnumi puhul
 
 ![Emoji reaktsioonimärgid sõnumi all](../../assets/screenshots/messages_reaction.png)

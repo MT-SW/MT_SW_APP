@@ -2,7 +2,7 @@
 title: Mesazhet dhe kanalet
 parent: Udhëzuesi i përdoruesit
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -229,6 +229,7 @@ Reagoni ndaj mesazheve me emoji:
 - Reagimet shfaqen nën flluskën e mesazhit
 - Disa përdorues mund të reagojnë ndaj të njëjtit mesazh
 - Reagoni ndaj mesazheve tuaja ose të të tjerëve
+- Prekni dhe mbaj një shenjë reagimi për të hapur të njëjtin shirit
 - Prekni një shenjë reagimi për të parë kush reagoi. Një reagim i marrë emëron nyjen që e përcolli, dhe detajet e dorëzimit të reagimit tuaj emërojnë përcjellësin në të njëjtën mënyrë si një mesazh i dërguar
 
 ![Shenjat e reagimeve me emoji të shfaqura nën një mesazh](../../assets/screenshots/messages_reaction.png)

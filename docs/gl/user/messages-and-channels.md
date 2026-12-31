@@ -2,7 +2,7 @@
 title: Mensaxes e canles
 parent: Guía de usuario
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reacciona ás mensaxes con emoji:
 - As reaccións aparecen debaixo da burbulla da mensaxe
 - Varias persoas poden reaccionar á mesma mensaxe
 - Podes reaccionar ás túas propias mensaxes ou ás doutras
+- Mantén premida unha insignia de reacción para abrir a mesma barra
 - Toca unha insignia de reacción para ver quen reaccionou. Unha reacción recibida indica o nodo que a retransmitiu, e os detalles de entrega da túa propia reacción indican o retransmisor do mesmo xeito que unha mensaxe enviada
 
 ![Insignias de reacción con emoji debaixo dunha mensaxe](../../assets/screenshots/messages_reaction.png)

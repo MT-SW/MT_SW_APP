@@ -2,7 +2,7 @@
 title: Poruke i kanali
 parent: Korisnički priručnik
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reagirajte na poruke emojijem:
 - Reakcije se pojavljuju ispod balončića poruke
 - Više korisnika može reagirati na istu poruku
 - Reagirajte na vlastite poruke ili na tuđe
+- Dodirnite i zadržite značku reakcije za otvaranje iste trake
 - Dodirnite značku reakcije za vidjeti tko je reagirao. Primljena reakcija navodi čvor koji ju je prosljedio, a detalji dostave vaše reakcije navode prosljeditelja na isti način kao poslana poruka
 
 ![Značke emoji reakcija prikazane ispod poruke](../../assets/screenshots/messages_reaction.png)

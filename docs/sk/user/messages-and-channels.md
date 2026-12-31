@@ -2,7 +2,7 @@
 title: Správy a kanály
 parent: Používateľská príručka
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reagujte na správy emodži:
 - Reakcie sa zobrazia pod bublinou správy
 - Na tú istú správu môže reagovať viacero používateľov
 - Reagovať môžete na vlastné aj na cudzie správy
+- Podržaním odznaku reakcie otvoríte rovnakú lištu
 - Klepnutím na odznak reakcie zistíte, kto reagoval. Prijatá reakcia pomenuje uzol, ktorý ju preposlal, a podrobnosti doručenia vašej reakcie pomenujú preposielač rovnako ako odoslaná správa
 
 ![Odznaky emodži reakcií zobrazené pod správou](../../assets/screenshots/messages_reaction.png)

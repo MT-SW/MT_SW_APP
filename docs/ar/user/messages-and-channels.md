@@ -2,7 +2,7 @@
 title: الرسائل والقنوات
 parent: دليل المستخدم
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -241,6 +241,7 @@ aliases:
 - التفاعلات تظهر تحت فقاعة الرسالة
 - يستطيع عدة مستخدمين التفاعل مع الرسالة نفسها
 - تفاعل مع رسائلك أو رسائل الآخرين
+- المس مطولًا شارة التفاعل لفتح الشريط نفسه
 - اضغط شارة التفاعل لترى من تفاعل. التفاعل المستلم يسمي العقدة التي أعادت بثه، وتفاصيل تسليم تفاعلك أنت تسمي المُعيد بالطريقة نفسها التي تسمي بها الرسالة المرسلة
 
 ![شارات تفاعل بالإيموجي تظهر أسفل رسالة](../../assets/screenshots/messages_reaction.png)

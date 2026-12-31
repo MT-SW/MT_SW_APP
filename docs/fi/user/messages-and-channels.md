@@ -2,7 +2,7 @@
 title: Viestit ja kanavat
 parent: Käyttöopas
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reagoi viesteihin emojilla:
 - Reaktiot näkyvät viestikuplan alla
 - Useat käyttäjät voivat reagoida samaan viestiin
 - Voit reagoida omiin tai muiden viesteihin
+- Kosketa ja pidä reaktiomerkkiä avataksesi saman palkin
 - Napauta reaktiomerkkiä nähdäksesi, kuka reagoi. Vastaanotetussa reaktiossa nimetään solmu, joka sen välitti, ja oman reaktiosi toimitustiedoissa välittäjä nimetään samalla tavalla kuin lähetetyssä viestissä
 
 ![Emoji-reaktiomerkit viestin alla](../../assets/screenshots/messages_reaction.png)

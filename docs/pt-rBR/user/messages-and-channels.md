@@ -2,7 +2,7 @@
 title: Mensagens e canais
 parent: Guia do usuário
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Envie e receba mensagens, gerencie canais, configure a criptografia, pesquise conversas e use o chat rápido, reações e ações de mensagem.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reaja às mensagens com emojis:
 - As reações aparecem abaixo do balão da mensagem
 - Vários usuários podem reagir à mesma mensagem
 - Você pode reagir às suas próprias mensagens ou às de outras pessoas
+- Toque e segure um selo de reação para abrir a mesma barra
 - Toque em um selo de reação para ver quem reagiu. Uma reação recebida informa o nó que a retransmitiu, e os detalhes de entrega da sua própria reação informam o retransmissor do mesmo jeito que uma mensagem enviada
 
 ![Selos de reação com emojis exibidos abaixo de uma mensagem](../../assets/screenshots/messages_reaction.png)

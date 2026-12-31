@@ -2,7 +2,7 @@
 title: Skilaboð og rásir
 parent: Notendahandbók
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Sendu og taktu á móti skilaboðum, stjórnaðu rásum, stilltu dulkóðun, leitaðu í samtölum, og notaðu skyndispjall, viðbrögð og aðgerðir skilaboða.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Bregstu við skilaboðum með emoji:
 - Viðbrögð birtast undir skilaboðabólunni
 - Margir notendur geta brugðist við sömu skilaboðunum
 - Þú getur brugðist við þínum eigin skilaboðum eða skilaboðum annarra
+- Haltu fingri á viðbragðsmerki til að opna sömu stikuna
 - Ýttu á viðbragðsmerki til að sjá hver brást við. Móttekin viðbrögð nefna hnútinn sem endursendi þau, og afhendingarupplýsingar þinna eigin viðbragða nefna endursendandann á sama hátt og útsend skilaboð gera
 
 ![Emoji-viðbragðsmerki sýnd undir skilaboðum](../../assets/screenshots/messages_reaction.png)

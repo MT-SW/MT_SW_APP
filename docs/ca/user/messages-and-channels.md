@@ -2,7 +2,7 @@
 title: Missatges i canals
 parent: Guia d'usuari
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reaccioneu als missatges amb emoji:
 - Les reaccions apareixen sota la bombolla del missatge
 - Diversos usuaris poden reaccionar al mateix missatge
 - Podeu reaccionar als vostres missatges o als dels altres
+- Toqueu i manteniu premuda una insígnia de reacció per obrir la mateixa barra
 - Toqueu una insígnia de reacció per veure qui ha reaccionat. Una reacció rebuda indica el node que la va retransmetre, i els detalls d'entrega de la vostra pròpia reacció indiquen la retransmissió de la mateixa manera que un missatge enviat
 
 ![Insígnies de reaccions amb emoji sota un missatge](../../assets/screenshots/messages_reaction.png)

@@ -2,7 +2,7 @@
 title: 消息与频道
 parent: 使用文档
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -241,6 +241,7 @@ MT_SW 支持两种通信模式：**频道广播**和**私信**。
 - 回应显示在消息气泡下方
 - 多个用户可以对同一条消息作出回应
 - 您可以回应自己的消息，也可以回应他人的消息
+- 长按回应徽章可打开同一个快捷栏
 - 点击回应徽章可查看是谁作出了回应。收到的回应会注明中继它的节点，而您自己回应的送达详情则会像发送的消息一样注明中继节点
 
 ![消息下方显示的表情回应徽章](../../assets/screenshots/messages_reaction.png)

@@ -2,7 +2,7 @@
 title: Mensajes y canales
 parent: Guía del usuario
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Envía y recibe mensajes, gestiona canales, configura el cifrado, busca en las conversaciones y usa el chat rápido, las reacciones y las acciones de mensaje.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reacciona a los mensajes con emojis:
 - Las reacciones aparecen debajo de la burbuja del mensaje.
 - Varias personas pueden reaccionar al mismo mensaje.
 - Puedes reaccionar a tus propios mensajes o a los de otros.
+- Mantén pulsada una insignia de reacción para abrir la misma barra.
 - Toca una insignia de reacción para ver quién reaccionó. Una reacción recibida indica el nodo que la retransmitió, y los detalles de entrega de tu propia reacción indican el relé de la misma forma que un mensaje enviado.
 
 ![Insignias de reacción con emojis mostradas debajo de un mensaje](../../assets/screenshots/messages_reaction.png)

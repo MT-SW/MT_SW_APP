@@ -2,7 +2,7 @@
 title: 메시지 및 채널
 parent: 사용자 가이드
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Android 11 이상에서는 메시지 알림을 **말풍선**으로 열 수 있�
 - 반응은 메시지 말풍선 아래에 나타납니다.
 - 같은 메시지에 여러 사람이 반응할 수 있습니다.
 - 내 메시지나 다른 사람의 메시지에 반응할 수 있습니다.
+- 반응 배지를 길게 누르면 같은 반응 표시줄이 열립니다.
 - 반응 배지를 누르면 누가 반응했는지 볼 수 있습니다. 받은 반응은 그것을 중계한 노드의 이름을 보여 주며, 내 반응의 전달 정보는 내가 보낸 메시지와 같은 방식으로 중계 노드를 보여 줍니다.
 
 ![메시지 아래에 표시된 이모지 반응 배지](../../assets/screenshots/messages_reaction.png)

@@ -2,7 +2,7 @@
 title: Meldinger og kanaler
 parent: Brukerveiledning
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send og motta meldinger, administrer kanaler, konfigurer kryptering, søk i samtaler, og bruk hurtigchat, reaksjoner og meldingshandlinger.
 aliases:
   - channels
@@ -240,6 +240,7 @@ Reager på meldinger med emoji:
 - Reaksjoner vises under meldingsboblen
 - Flere brukere kan reagere på samme melding
 - Du kan reagere på dine egne meldinger eller andres
+- Trykk og hold på en reaksjonsbrikke for å åpne den samme linjen
 - Trykk på en reaksjonsbrikke for å se hvem som reagerte. En mottatt reaksjon nevner noden som videresendte
   den, og leveringsdetaljene for din egen reaksjon nevner videresenderen på samme måte som for en sendt melding
 

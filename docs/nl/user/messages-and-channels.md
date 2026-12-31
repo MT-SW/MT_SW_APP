@@ -2,7 +2,7 @@
 title: Berichten & kanalen
 parent: Gebruikershandleiding
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Stuur en ontvang berichten, beheer kanalen, stel versleuteling in, zoek in gesprekken en gebruik snelchat, reacties en berichtacties.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reageer op berichten met emoji:
 - Reacties verschijnen onder de berichtbubbel
 - Meerdere gebruikers kunnen op hetzelfde bericht reageren
 - Je kunt op je eigen berichten of op berichten van anderen reageren
+- Houd een reactiebadge ingedrukt om dezelfde balk te openen
 - Tik op een reactiebadge om te zien wie heeft gereageerd. Een ontvangen reactie noemt de node die hem heeft doorgestuurd, en de afleverdetails van je eigen reactie noemen de doorgever op dezelfde manier als bij een verzonden bericht
 
 ![Emoji-reactiebadges onder een bericht](../../assets/screenshots/messages_reaction.png)

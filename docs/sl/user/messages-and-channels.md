@@ -2,7 +2,7 @@
 title: Sporočila in kanali
 parent: Uporabniški priročnik
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Na sporočila se odzovite z emotikoni:
 - Odzivi se prikažejo pod mehurčkom sporočila
 - Na isto sporočilo se lahko odzove več uporabnikov
 - Odzovete se lahko na svoja sporočila ali na sporočila drugih
+- Pritisnite in pridržite značko odziva, da odprete isto vrstico
 - Tapnite značko odziva, da vidite, kdo se je odzval. Prejeti odziv imenuje vozlišče, ki ga je posredovalo, podrobnosti dostave vašega odziva pa ga imenujejo na enak način kot poslano sporočilo.
 
 ![Značke emotikonskih odzivov pod sporočilom](../../assets/screenshots/messages_reaction.png)

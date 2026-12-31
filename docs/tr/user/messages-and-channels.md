@@ -2,7 +2,7 @@
 title: Mesajlar ve Kanallar
 parent: Kullanım Kılavuzu
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Mesajlara emojiyle tepki verin:
 - Tepkiler mesaj balonunun altında görünür
 - Aynı mesaja birden fazla kullanıcı tepki verebilir
 - Kendi mesajlarınıza veya başkalarının mesajlarına tepki verebilirsiniz
+- Aynı çubuğu açmak için bir tepki rozetine dokunup basılı tutun
 - Kimin tepki verdiğini görmek için bir tepki rozetine dokunun. Alınan bir tepki, onu aktaran düğümün adını gösterir; kendi tepkinizin teslim ayrıntıları ise gönderdiğiniz bir mesajla aynı şekilde aktarıcıyı adlandırır
 
 ![Bir mesajın altında görünen emoji tepki rozetleri](../../assets/screenshots/messages_reaction.png)

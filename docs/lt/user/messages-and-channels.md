@@ -2,7 +2,7 @@
 title: Žinutės ir kanalai
 parent: Naudotojo vadovas
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reaguokite į žinutes emodzi:
 - Reakcijos rodomos po žinutės burbulu
 - Ta pačią žinutę gali pareikšti daugiau naudotojų
 - Reaguokite į savo ar kitų žinutes
+- Palieskite ir palaikykite reakcijos ženkliuką, kad atvertumėte tą pačią juostą
 - Palieskite reakcijos ženkliuką, kad pamatytumėte, kas reagavo. Gauta reakcija nurodo mazgą, kuris ją perdavė, o jūsų reakcijos pristatymo išsami informacija nurodo perdavėją taip pat, kaip išsiųstos žinutės atveju
 
 ![Emodzi reakcijų ženkliukai po žinute](../../assets/screenshots/messages_reaction.png)

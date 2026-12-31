@@ -970,6 +970,7 @@ fun MessageItem(
         canReact = canReact,
         onSendReaction = sendReaction,
         onShowReactions = onShowReactions,
+        onReact = { if (!inSelectionMode) onQuickReactionsOpenChange(true) },
     )
 }
 

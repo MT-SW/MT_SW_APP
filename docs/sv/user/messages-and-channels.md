@@ -2,7 +2,7 @@
 title: Meddelanden och kanaler
 parent: Användarguide
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Skicka och ta emot meddelanden, hantera kanaler, ställ in kryptering, sök i konversationer och använd snabbchatt, reaktioner och meddelandeåtgärder.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reagera på meddelanden med emojis:
 - Reaktioner visas under meddelandebubblan
 - Flera användare kan reagera på samma meddelande
 - Du kan reagera på dina egna meddelanden eller andras
+- Tryck och håll på en reaktionsbricka för att öppna samma fält
 - Tryck på en reaktionsbricka för att se vem som reagerade. En mottagen reaktion anger noden som vidarebefordrade den, och leveransdetaljerna för din egen reaktion anger vidarebefordraren på samma sätt som ett skickat meddelande gör
 
 ![Emojireaktionsbrickor visade under ett meddelande](../../assets/screenshots/messages_reaction.png)

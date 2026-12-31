@@ -2,7 +2,7 @@
 title: Mesaj ak kanal yo
 parent: Gid Itilizatè
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Voye ak resevwa mesaj, jere kanal yo, konfigire chifreman, chèche konvèsasyon yo, epi itilize chat rapid, reyaksyon ak aksyon mesaj yo.
 aliases:
   - channels
@@ -225,6 +225,7 @@ Reyaji ak mesaj yo ak emoji:
 - Reyaksyon yo parèt anba bul mesaj la
 - Plizyè itilizatè ka reyaji ak menm mesaj la
 - Reyaji ak pwòp mesaj ou yo oswa ak mesaj lòt moun yo
+- Peze epi kenbe yon badj reyaksyon pou louvri menm ba a
 - Tape yon badj reyaksyon pou wè ki moun ki reyaji. Yon reyaksyon ki resevwa non nœud ki relaye li, e detay livrezon reyaksyon pa ou nonmen relè a menm jan ak yon mesaj voye.
 
 ![Badj reyaksyon emoji ki parèt anba yon mesaj](../../assets/screenshots/messages_reaction.png)

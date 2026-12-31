@@ -2,7 +2,7 @@
 title: Zprávy a kanály
 parent: Uživatelská příručka
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Posílejte a přijímejte zprávy, spravujte kanály, nastavte šifrování, hledejte v konverzacích a používejte rychlý chat, reakce a akce se zprávami.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reagujte na zprávy emoji:
 - Reakce se zobrazují pod bublinou zprávy
 - Na stejnou zprávu může reagovat více uživatelů
 - Reagovat můžete na své zprávy i na zprávy ostatních
+- Podržením odznaku reakce otevřete stejnou lištu
 - Klepnutím na odznak reakce zjistíte, kdo reagoval. U přijaté reakce je uveden uzel, který ji předal, a doručovací údaje vaší reakce uvádějí předávající uzel stejně jako u odeslané zprávy.
 
 ![Odznaky emoji reakcí pod zprávou](../../assets/screenshots/messages_reaction.png)

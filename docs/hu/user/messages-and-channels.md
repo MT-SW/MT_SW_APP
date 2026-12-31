@@ -2,7 +2,7 @@
 title: Üzenetek és csatornák
 parent: Felhasználói útmutató
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Emodzsival reagálj az üzenetekre:
 - A reakciók a buborék alatt jelennek meg
 - Több felhasználó is reagálhat ugyanarra az üzenetre
 - Reagálhatsz a saját üzeneteidre vagy másokéra is
+- Tartsd nyomva a reakciójelvényt ugyanennek a sávnak a megnyitásához
 - Koppints a reakciójelvényre, hogy lásd, ki reagált. A fogadott reakció megnevezi a továbbító csomópontot, a saját reakciód kézbesítési részletei pedig ugyanúgy nevezik meg a továbbítót, ahogyan az elküldött üzenetnél
 
 ![Emodzsi-reakciójelvények egy üzenet alatt](../../assets/screenshots/messages_reaction.png)

@@ -2,7 +2,7 @@
 title: Wiadomości i kanały
 parent: Przewodnik użytkownika
 nav_order: 3
-last_updated: 2026-11-28
+last_updated: 2026-12-30
 description: Wysyłanie i odbieranie wiadomości, zarządzanie kanałami, konfiguracja szyfrowania, wyszukiwanie w rozmowach oraz szablony wiadomości, reakcje i działania na wiadomościach.
 aliases:
   - channels
@@ -240,6 +240,7 @@ Reaguj na wiadomości za pomocą emoji:
 - Wielu użytkowników może reagować na tę samą wiadomość
 - Możesz reagować na własne wiadomości lub cudze
 
+- Dotknij i przytrzymaj plakietkę reakcji, aby otworzyć ten sam pasek
 - Dotknij plakietki reakcji, aby zobaczyć, kto zareagował. Odebrana reakcja podaje węzeł, który ją przekazał, a szczegóły dostarczenia Twojej własnej reakcji podają przekaźnik tak samo jak przy wysłanej wiadomości
 
 ![Plakietki reakcji emoji wyświetlane pod wiadomością](../../assets/screenshots/messages_reaction.png)

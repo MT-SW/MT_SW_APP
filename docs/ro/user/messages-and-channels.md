@@ -2,7 +2,7 @@
 title: Mesaje și canale
 parent: Ghidul utilizatorului
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Reacționați la mesaje cu emoji:
 - Reacțiile apar sub balonul mesajului
 - Mai mulți utilizatori pot reacționa la același mesaj
 - Puteți reacționa la propriile mesaje sau la ale altora
+- Atingeți lung insigna unei reacții ca să deschideți aceeași bară
 - Atingeți insigna unei reacții ca să vedeți cine a reacționat. O reacție primită numește nodul care a retransmis-o, iar detaliile livrării reacției dvs. numesc releul la fel cum o face pentru un mesaj trimis
 
 ![Insigne de reacții emoji afișate sub un mesaj](../../assets/screenshots/messages_reaction.png)

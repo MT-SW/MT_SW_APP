@@ -2,7 +2,7 @@
 title: Messages et canaux
 parent: User Guide
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Envoyer et recevoir des messages, gérer les canaux, configurer le chiffrement, rechercher dans les conversations, et utiliser le chat rapide, les réactions et les actions sur les messages.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Réagissez aux messages avec des emojis :
 - Les réactions apparaissent sous la bulle du message.
 - Plusieurs utilisateurs peuvent réagir au même message.
 - Vous pouvez réagir à vos propres messages ou à ceux des autres.
+- Appuyez longuement sur un badge de réaction pour ouvrir la même barre.
 - Appuyez sur un badge de réaction pour voir qui a réagi. Une réaction reçue indique le nœud qui l'a relayée, et les détails de remise de votre propre réaction nomment le relais de la même façon qu'un message envoyé.
 
 ![Badges de réaction emoji affichés sous un message](../../assets/screenshots/messages_reaction.png)

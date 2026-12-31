@@ -2,7 +2,7 @@
 title: Teachtaireachtaí & Cainéil
 parent: Treoir Úsáideora
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ Imoibrigh le teachtaireachtaí le emoji:
 - Léirítear imoibrithe faoin mburbail teachtaireachta
 - Is féidir le roinnt úsáideoirí imoibriú ar an teachtaireacht chéanna
 - Imoibrigh ar do theachtaireachtaí féin nó ar theachtaireachtaí daoine eile
+- Teagmhaigh agus coinnigh bathais imoibrithe chun an barra céanna a oscailt
 - Tapáil bathais imoibrithe chun a fheiceáil cé a d'imoibrigh. Ainmníonn imoibriú a fuarthas an nód a athsheol é, agus ainmníonn mionsonraí seachadta d'imoibrithe féin an athsheoltóir ar an gcaoi chéanna is a dhéanann teachtaireacht sheolta
 
 ![Baitheanna imoibrithe emoji ar taispeáint faoi theachtaireacht](../../assets/screenshots/messages_reaction.png)

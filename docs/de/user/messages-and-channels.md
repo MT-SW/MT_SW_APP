@@ -2,7 +2,7 @@
 title: Nachrichten & Kanäle
 parent: Benutzerhandbuch
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Nachrichten senden und empfangen, Kanäle verwalten, Verschlüsselung einrichten, Unterhaltungen durchsuchen sowie Schnellchat, Reaktionen und Nachrichtenaktionen nutzen.
 aliases:
   - channels
@@ -241,6 +241,7 @@ Reagiere auf Nachrichten mit Emojis:
 - Reaktionen erscheinen unter der Nachrichtenblase.
 - Mehrere Nutzer können auf dieselbe Nachricht reagieren.
 - Du kannst auf deine eigenen und auf fremde Nachrichten reagieren.
+- Halte eine Reaktionsmarkierung gedrückt, um dieselbe Leiste zu öffnen.
 - Tippe auf eine Reaktionsmarkierung, um zu sehen, wer reagiert hat. Eine empfangene Reaktion nennt den Knoten, der sie weitergeleitet hat. Die Zustellungsdetails deiner eigenen Reaktion nennen das Relais genauso wie bei einer gesendeten Nachricht.
 
 ![Emoji-Reaktionsmarkierungen unter einer Nachricht](../../assets/screenshots/messages_reaction.png)

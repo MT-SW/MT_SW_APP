@@ -2,7 +2,7 @@
 title: הודעות וערוצים
 parent: מדריך למשתמש
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -241,6 +241,7 @@ MT_SW תומך בשני מצבי תקשורת: **שידורי ערוץ** ו**ה�
 - תגובות מופיעות מתחת לבועת ההודעה
 - כמה משתמשים יכולים להגיב לאותה הודעה
 - אפשר להגיב להודעות שלך או להודעות של אחרים
+- גע בתג תגובה והחזק כדי לפתוח את אותו סרגל
 - הקש על תג תגובה כדי לראות מי הגיב. תגובה שהתקבלה מציינת את הצומת שהעביר אותה, ופרטי המסירה של התגובה שלך מציינים את המעביר באותו אופן שבו הודעה שנשלחה מציינת אותו
 
 ![תגי תגובת אמוג'י שמוצגים מתחת להודעה](../../assets/screenshots/messages_reaction.png)

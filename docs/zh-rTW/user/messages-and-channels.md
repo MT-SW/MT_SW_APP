@@ -2,7 +2,7 @@
 title: 訊息與頻道
 parent: 使用者指南
 nav_order: 3
-last_updated: 2026-12-22
+last_updated: 2026-12-30
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
   - channels
@@ -224,6 +224,7 @@ MT_SW 支援兩種通訊模式：**頻道廣播**與**私訊**。
 - 表情反應會顯示在訊息泡泡下方
 - 多位使用者可以對同一則訊息做出反應
 - 您可以對自己的訊息或他人的訊息做出反應
+- 按住表情反應標章即可開啟同一個反應列
 - 點按表情反應標章即可查看是誰做出的反應。收到的表情反應會顯示轉送它的節點名稱，而您自己表情反應的傳送詳細資料，會以與已傳送訊息相同的方式標示中繼。
 
 ![顯示在訊息下方的表情反應標章](../../assets/screenshots/messages_reaction.png)
