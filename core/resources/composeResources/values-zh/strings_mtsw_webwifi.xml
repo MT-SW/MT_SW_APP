@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">在浏览器中，Wi-Fi 连接的方式与应用不同。可能需要更新设备固件，或在浏览器中允许访问本地网络。如果无法连接：请更新设备、允许访问，或换用其他浏览器（Chrome、Edge）。</string>
+    <string name="web_wifi_note">在浏览器中，Wi-Fi 连接的方式与应用不同。可能需要更新设备固件，或在浏览器中允许访问本地网络。如果无法连接：请更新设备、允许访问，或换用其他浏览器（例如基于 Chromium 内核的浏览器）。</string>
 </resources>

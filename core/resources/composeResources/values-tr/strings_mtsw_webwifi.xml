@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Tarayıcıda Wi-Fi bağlantısı uygulamadakinden farklı çalışır. Cihazda daha yeni bir yazılım veya tarayıcıda yerel ağa erişim izniniz gerekebilir. Bağlanmıyorsa: cihazı güncelleyin, erişime izin verin veya başka bir tarayıcı (Chrome, Edge) deneyin.</string>
+    <string name="web_wifi_note">Tarayıcıda Wi-Fi bağlantısı uygulamadakinden farklı çalışır. Cihazda daha yeni bir yazılım veya tarayıcıda yerel ağa erişim izniniz gerekebilir. Bağlanmıyorsa: cihazı güncelleyin, erişime izin verin veya başka bir tarayıcı (örneğin Chromium motoruna dayalı bir tarayıcı) deneyin.</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Selaimessa Wi-Fi-yhteys toimii eri tavalla kuin sovelluksessa. Se voi vaatia laitteeseen uudemman laiteohjelmiston tai luvan selaimessa paikallisverkon käyttöön. Jos yhteys ei synny: päivitä laite, salli käyttö tai kokeile toista selainta (Chrome, Edge).</string>
+    <string name="web_wifi_note">Selaimessa Wi-Fi-yhteys toimii eri tavalla kuin sovelluksessa. Se voi vaatia laitteeseen uudemman laiteohjelmiston tai luvan selaimessa paikallisverkon käyttöön. Jos yhteys ei synny: päivitä laite, salli käyttö tai kokeile toista selainta (esim. Chromium-moottoriin perustuvaa).</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">I en nettleser virker tilkobling over Wi-Fi annerledes enn i appen. Det kan kreve nyere fastvare på enheten eller din tillatelse i nettleseren til å nå lokalnettet. Hvis den ikke kobler til: oppdater enheten, tillat tilgangen eller prøv en annen nettleser (Chrome, Edge).</string>
+    <string name="web_wifi_note">I en nettleser virker tilkobling over Wi-Fi annerledes enn i appen. Det kan kreve nyere fastvare på enheten eller din tillatelse i nettleseren til å nå lokalnettet. Hvis den ikke kobler til: oppdater enheten, tillat tilgangen eller prøv en annen nettleser (for eksempel en basert på Chromium-motoren).</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">V prohlížeči funguje připojení přes Wi-Fi jinak než v aplikaci. Může vyžadovat novější firmware v zařízení nebo váš souhlas v prohlížeči s přístupem do místní sítě. Když se nepřipojí: aktualizujte zařízení, povolte přístup nebo zkuste jiný prohlížeč (Chrome, Edge).</string>
+    <string name="web_wifi_note">V prohlížeči funguje připojení přes Wi-Fi jinak než v aplikaci. Může vyžadovat novější firmware v zařízení nebo váš souhlas v prohlížeči s přístupem do místní sítě. Když se nepřipojí: aktualizujte zařízení, povolte přístup nebo zkuste jiný prohlížeč (např. založený na jádře Chromium).</string>
 </resources>

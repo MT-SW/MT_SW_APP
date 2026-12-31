@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">V brskalniku povezava prek Wi-Fi deluje drugače kot v aplikaciji. Morda potrebuje novejšo strojno programsko opremo na napravi ali vaše dovoljenje v brskalniku za dostop do krajevnega omrežja. Če se ne poveže: posodobite napravo, dovolite dostop ali poskusite drug brskalnik (Chrome, Edge).</string>
+    <string name="web_wifi_note">V brskalniku povezava prek Wi-Fi deluje drugače kot v aplikaciji. Morda potrebuje novejšo strojno programsko opremo na napravi ali vaše dovoljenje v brskalniku za dostop do krajevnega omrežja. Če se ne poveže: posodobite napravo, dovolite dostop ali poskusite drug brskalnik (npr. na pogonu Chromium).</string>
 </resources>

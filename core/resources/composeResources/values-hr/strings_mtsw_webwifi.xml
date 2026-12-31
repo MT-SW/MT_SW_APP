@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">U pregledniku veza putem Wi-Fi radi drukčije nego u aplikaciji. Može zahtijevati noviji firmver na uređaju ili vaše dopuštenje u pregledniku za pristup lokalnoj mreži. Ako se ne spaja: ažurirajte uređaj, dopustite pristup ili isprobajte drugi preglednik (Chrome, Edge).</string>
+    <string name="web_wifi_note">U pregledniku veza putem Wi-Fi radi drukčije nego u aplikaciji. Može zahtijevati noviji firmver na uređaju ili vaše dopuštenje u pregledniku za pristup lokalnoj mreži. Ako se ne spaja: ažurirajte uređaj, dopustite pristup ili isprobajte drugi preglednik (npr. temeljen na pogonu Chromium).</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (Chrome, Edge).</string>
+    <string name="web_wifi_note">En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (por ejemplo, uno basado en el motor Chromium).</string>
 </resources>

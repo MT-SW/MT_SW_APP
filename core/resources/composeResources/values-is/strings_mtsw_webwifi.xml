@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Í vafra virkar Wi-Fi tenging öðruvísi en í forritinu. Hún getur krafist nýrri fastbúnaðar á tækinu eða leyfis þíns í vafranum til að ná í staðarnetið. Ef ekki tengist: uppfærðu tækið, leyfðu aðganginn eða prófaðu annan vafra (Chrome, Edge).</string>
+    <string name="web_wifi_note">Í vafra virkar Wi-Fi tenging öðruvísi en í forritinu. Hún getur krafist nýrri fastbúnaðar á tækinu eða leyfis þíns í vafranum til að ná í staðarnetið. Ef ekki tengist: uppfærðu tækið, leyfðu aðganginn eða prófaðu annan vafra (t.d. vafra sem byggir á Chromium-vélinni).</string>
 </resources>

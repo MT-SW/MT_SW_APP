@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (Chrome, Edge).</string>
+    <string name="web_wifi_note">Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (z. B. einen auf der Chromium-Engine).</string>
 </resources>
