@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Beskrivelser av pinner og deler i forstørret visning — Veiledende beskrivelser: de skal stemme, men enkelte deler kan avvike, og det kan forekomme feil.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec Wireless Tracker, LILYGO T3-S3.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec V4, Heltec Wireless Stick Lite V3.

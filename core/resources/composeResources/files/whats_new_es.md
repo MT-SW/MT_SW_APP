@@ -9,6 +9,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- Descripciones de pines y componentes en la vista ampliada — Descripciones orientativas: deberían ser correctas, pero algunos elementos pueden variar y puede haber errores.
 - Descripciones de pines y componentes en la vista ampliada: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Descripciones de pines y componentes en la vista ampliada: Heltec Wireless Tracker, LILYGO T3-S3.
 - Descripciones de pines y componentes en la vista ampliada: Heltec V4, Heltec Wireless Stick Lite V3.

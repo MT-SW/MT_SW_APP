@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Beschrijvingen van pinnen en onderdelen in de vergrote weergave — Beschrijvingen ter indicatie: ze zouden moeten kloppen, maar sommige onderdelen kunnen afwijken en er kunnen fouten in zitten.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Heltec Wireless Tracker, LILYGO T3-S3.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Heltec V4, Heltec Wireless Stick Lite V3.

@@ -20,12 +20,15 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,6 +48,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.center
 import androidx.compose.ui.unit.dp
@@ -63,6 +67,7 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.heroImageFile
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
+import org.meshtastic.core.resources.device_drawing_note
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -88,6 +93,7 @@ private val FRONT_AND_BACK = setOf("heltec-t096", "heltec-wireless-paper-v1_0", 
 
 private const val LABELS_ANIMATION_MS = 350
 private const val LABELS_GROW = 0.15f
+private val NOTE_SIDE = 64.dp
 
 /** MT_SW: our drawing for a model whose entry in the device list names a picture shared with other boards. */
 private val OWN_DRAWING_BY_MODEL = mapOf(HardwareModel.MESHSTICK_1262.value to "meshstick-1262")
@@ -320,18 +326,30 @@ private fun ViewedPicture(
             sharpWhenZoomed = true,
         )
         if (described != null) {
-            AsyncImage(
-                model = rememberDeviceImageModel("$described-duzy", sharpWhenZoomed = true),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier =
+            // The note stands under the described drawing and grows with it.
+            Column(
                 Modifier.fillMaxSize().graphicsLayer {
                     alpha = shown
                     scaleX = 1f - LABELS_GROW * (1f - shown)
                     scaleY = scaleX
                     translationY = size.height * LABELS_GROW * (1f - shown)
                 },
-            )
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                AsyncImage(
+                    model = rememberDeviceImageModel("$described-duzy", sharpWhenZoomed = true),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+                // Room at the sides for the + and - buttons in the lower corner.
+                Text(
+                    text = stringResource(Res.string.device_drawing_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(start = NOTE_SIDE, end = NOTE_SIDE, top = 8.dp),
+                )
+            }
         }
     }
 }
