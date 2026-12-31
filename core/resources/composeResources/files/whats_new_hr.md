@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Opisi pinova i dijelova u uvećanom prikazu: RP2040-LoRa, LILYGO T-LoRa C6.
 - Opisi pinova i dijelova u uvećanom prikazu — Opisi su okvirni: trebali bi biti točni, ali neki se elementi mogu razlikovati i moguće su pogreške.
 - Opisi pinova i dijelova u uvećanom prikazu: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Opisi pinova i dijelova u uvećanom prikazu: Heltec Wireless Tracker, LILYGO T3-S3.

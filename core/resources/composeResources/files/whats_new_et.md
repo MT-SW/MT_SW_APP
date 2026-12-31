@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Viikude ja osade kirjeldused suurendatud vaates: RP2040-LoRa, LILYGO T-LoRa C6.
 - Viikude ja osade kirjeldused suurendatud vaates — Kirjeldused on näitlikud: need peaksid olema õiged, kuid mõned osad võivad erineda ja võib esineda vigu.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec Wireless Tracker, LILYGO T3-S3.

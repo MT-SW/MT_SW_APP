@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Description des broches et des composants dans la vue agrandie: RP2040-LoRa, LILYGO T-LoRa C6.
 - Description des broches et des composants dans la vue agrandie — Descriptions indicatives : elles devraient être exactes, mais certains éléments peuvent différer et des erreurs sont possibles.
 - Description des broches et des composants dans la vue agrandie: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - Description des broches et des composants dans la vue agrandie: Heltec Wireless Tracker, LILYGO T3-S3.

@@ -9,6 +9,7 @@
 - **电脑版：** startup.log 文件记录每次启动；如果错误导致应用停止，提示会说明原因并指出该文件。
 - **电视版：** FOSS 版本中的地图可以用遥控器操作。
 ## better | 改进
+- 放大视图中的引脚和部件说明: RP2040-LoRa, LILYGO T-LoRa C6.
 - 放大视图中的引脚和部件说明 — 说明仅供参考：内容应当正确，但部分元件可能有所不同，也可能存在错误。
 - 放大视图中的引脚和部件说明: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
 - 放大视图中的引脚和部件说明: Heltec Wireless Tracker, LILYGO T3-S3.
