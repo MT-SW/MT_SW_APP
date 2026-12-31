@@ -1,5 +1,6 @@
 # 7 | Versie v7 (2.8.7)
 ## new | Nieuwe functies
+- **Apparaten in het netwerkoverzicht.** Bovenaan het overzicht kies je een periode van een dag tot "Alles". Daarvoor zie je het verkeer, hoeveel apparaten er kwamen en gingen, de vaste bezoekers, de korte bezoeken, hoe lang ze meestal blijven en wegblijven, en wanneer er het meest zijn (geschat; ook in rapporten).
 - Je kunt kiezen of afbeeldingen het apparaat in de behuizing of alleen de printplaat tonen (weergave-instellingen).
 - **Eigen apparaatafbeeldingen.** De app heeft onze tekeningen van de apparaten ingebouwd en downloadt geen afbeeldingen meer van internet. Tikken op de afbeelding in de nodedetails toont die op het hele scherm (bij sommige apparaten voor- en achterkant).
 - **Wachtwoord voor Multiplexer TCP/BT (standaard uit).** Functies van MT_SW → Verbindingscentrum → Multiplexer TCP/BT → „Toegangswachtwoord“. De apps van MT_SW, de officiële apps en de officiële webpagina vragen er zelf om; andere programma’s kunnen dat misschien niet en maken dan geen verbinding.
@@ -9,6 +10,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Verkeer in Netwerkstatus.** In plaats van steeds groeiende tellers zie je het tempo: pakketten per minuut, uur of dag (jouw keuze), naast de aantallen van het laatste uur, vandaag en 24 uur. Bij lange bereiken en in het netwerkoverzicht verschijnen trends per dagdeel, dag van de week en uur (gemiddelden, benaderd).
 - **Knooppuntplaatjes openen het knooppunt.** Tik op een plaatje met een stip (waarlangs het kwam, gateways van internet, venster met berichtstatus) om de details van dat knooppunt te openen.
 - In een browser werkt verbinden via Wi-Fi anders dan in de app. Mogelijk is nieuwere firmware op het apparaat nodig, of je toestemming in de browser voor toegang tot het lokale netwerk. Lukt verbinden niet: werk het apparaat bij, sta de toegang toe of probeer een andere browser (Chrome, Edge).
 - **Windows: meldingen rechtstreeks uit de app.** De app toont meldingen zelf onder de naam MT_SW_APP, zonder andere programma’s te starten; een klik opent het gesprek.

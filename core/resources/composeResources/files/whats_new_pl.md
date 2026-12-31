@@ -1,5 +1,6 @@
 # 7 | Wersja v7 (2.8.7)
 ## new | Nowe funkcje
+- **Urządzenia w podsumowaniu sieci.** U góry podsumowania wybierasz okres od doby do „Wszystko”. Dla niego widać ruch, ile urządzeń przybyło i ubyło, stałych bywalców, tych, którzy wpadają tylko na chwilę, jak długo zwykle są i na jak długo znikają oraz kiedy jest ich najwięcej (w przybliżeniu; także w raportach).
 - Możesz wybrać, czy obrazki urządzeń pokazują urządzenie w obudowie, czy samą płytkę (ustawienia wyglądu).
 - **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
 - **Hasło do Multiplexera TCP/BT (domyślnie wyłączone).** Funkcje MT_SW → Centrum połączeń → Multiplexer TCP/BT → „Hasło dostępu”. Aplikacje MT_SW, oficjalne aplikacje i oficjalna strona WWW same o nie zapytają; inne programy mogą tego nie umieć i wtedy się nie połączą.
@@ -9,6 +10,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- **Ruch w Zdrowiu sieci.** Zamiast rosnących liczników widać tempo: pakiety na minutę, godzinę albo dobę (do wyboru), a obok liczby z ostatniej godziny, z dzisiaj i z 24 godzin. Na długich zakresach i w podsumowaniu sieci pokazują się tendencje według pory dnia, dni tygodnia i godzin (średnie, w przybliżeniu).
 - **Plakietki węzłów otwierają węzeł.** Dotknięcie plakietki z kropką (przez co przyszło, bramki z internetu, okno stanu wiadomości) otwiera szczegóły tego węzła.
 - **Przeglądarka: informacja o Wi-Fi.** Na liście urządzeń sieciowych jest teraz napisane, dlaczego połączenie może nie działać i co zrobić.
 - **Windows: powiadomienia prosto z aplikacji.** Dymki pokazuje sama aplikacja pod nazwą MT_SW_APP, bez uruchamiania innych programów; kliknięcie otwiera rozmowę.

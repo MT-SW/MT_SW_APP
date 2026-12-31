@@ -70,6 +70,10 @@ enum class NetworkHealthSortField {
     LAST_HEARD,
 }
 
+private fun NodeHealthInfo.hasDataOn(metric: NetworkHealthMetric): Boolean = valueFor(metric) != null ||
+    metricHistory.isNotEmpty() ||
+    (metric == NetworkHealthMetric.TRAFFIC && trafficCounter != null)
+
 private fun List<org.meshtastic.core.model.NodeMetricsHistoryEntry>.latestSnr(): Float? = filter {
     it.snr != null
 }
@@ -128,6 +132,10 @@ data class NodeHealthInfo(
     val noiseFloor: Float? = null,
     /** Tabs without good / bad limits (environment, resources, traffic) on which this node reported anything. */
     val dataTabs: Set<NetworkHealthMetric> = emptySet(),
+    /** Average packets received per minute over the last 24 hours; null when the readings are too far apart. */
+    val trafficPerMinute: Float? = null,
+    /** The newest counter of received packets (since the node's radio was started). */
+    val trafficCounter: Int? = null,
 ) {
     /** Returns this row's value for [metric], or null if that metric has never been reported. */
     fun valueFor(metric: NetworkHealthMetric): Float? = when (metric) {
@@ -144,8 +152,8 @@ data class NodeHealthInfo(
         // chart.
         NetworkHealthMetric.ENVIRONMENT -> temperature
 
-        // Traffic tab sorts/displays by packets received; the rest are extra series in the detail chart.
-        NetworkHealthMetric.TRAFFIC -> metricHistory.lastOrNull()
+        // Traffic tab sorts/displays by the rate of received packets; its sparkline is the rate over time.
+        NetworkHealthMetric.TRAFFIC -> trafficPerMinute
 
         NetworkHealthMetric.NEIGHBORS -> neighborCount?.toFloat()
 
@@ -292,6 +300,8 @@ class NetworkHealthViewModel(
                             level
                         }
                     }
+                val readings = nodeHistory.mapNotNull { it.toTrafficReading() }
+                val intervals = trafficIntervals(readings)
                 NodeHealthInfo(
                     num = node.num,
                     shortName = node.user.short_name,
@@ -310,7 +320,14 @@ class NetworkHealthViewModel(
                     temperature = node.environmentMetrics.temperature,
                     relativeHumidity = node.environmentMetrics.relative_humidity,
                     barometricPressure = node.environmentMetrics.barometric_pressure,
-                    metricHistory = nodeHistory.sortedBy { it.timestamp }.mapNotNull { metric.historyValue(it) },
+                    metricHistory =
+                    if (metric == NetworkHealthMetric.TRAFFIC) {
+                        intervals.ratePoints { it.rx }.map { it.value }
+                    } else {
+                        nodeHistory.sortedBy { it.timestamp }.mapNotNull { metric.historyValue(it) }
+                    },
+                    trafficPerMinute = intervals.averagePerMinute(),
+                    trafficCounter = readings.maxByOrNull { it.timeMillis }?.rx,
                     neighborCount = neighborCountByNode[node.num],
                     noiseFloor = nodeHistory.latestNoiseFloor(),
                     dataTabs =
@@ -344,7 +361,7 @@ class NetworkHealthViewModel(
 
             val dataFiltered =
                 if (hideWithoutData) {
-                    healthInfos.filter { it.valueFor(metric) != null || it.metricHistory.isNotEmpty() }
+                    healthInfos.filter { it.hasDataOn(metric) }
                 } else {
                     healthInfos
                 }
@@ -389,7 +406,7 @@ class NetworkHealthViewModel(
                 onlineCount = healthInfos.count { it.isOnline },
                 totalCount = healthInfos.size,
                 withDataCount =
-                healthInfos.count { it.valueFor(metric) != null || it.metricHistory.isNotEmpty() },
+                healthInfos.count { it.hasDataOn(metric) },
                 levelCounts = levelCounts,
                 worstLevelByMetric = worstByMetric,
                 isLoaded = true,
@@ -451,6 +468,11 @@ class NetworkHealthViewModel(
     }
 
     val heroLocked: StateFlow<Boolean> = uiPrefs.healthHeroLocked
+
+    /** The unit of the traffic rate, kept in the look options. */
+    fun setTrafficUnit(unit: Int) {
+        uiPrefs.setUiOption(org.meshtastic.core.model.UiOptions.TRAFFIC_UNIT, unit)
+    }
 
     fun setHeroLocked(locked: Boolean) {
         uiPrefs.setHealthHeroLocked(locked)

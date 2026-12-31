@@ -75,6 +75,30 @@ private fun List<MetricPoint>.thinned(): List<MetricPoint> {
     }
 }
 
+/** The tiles "today" and "last 24 hours" of the traffic tab need at least this much history. */
+private const val TRAFFIC_TILES_MILLIS = 25 * 60 * 60 * 1000L
+
+/** One traffic counter as a series of rates (packets per minute). */
+private fun rateSeries(label: String, intervals: List<TrafficInterval>): MetricSeries {
+    val points =
+        intervals.ratePoints {
+            when (label) {
+                "TX" -> it.tx
+                "RX" -> it.rx
+                "Duplikaty" -> it.dupe
+                "Przekazane" -> it.relay
+                else -> it.bad
+            }
+        }
+    return MetricSeries(
+        label = label,
+        points = points.thinned(),
+        minValue = points.minOfOrNull { it.value },
+        maxValue = points.maxOfOrNull { it.value },
+        latestValue = points.lastOrNull()?.value,
+    )
+}
+
 /** A single plotted point: milliseconds-since-epoch timestamp paired with the metric's value at that time. */
 data class MetricPoint(val timestampMillis: Long, val value: Float)
 
@@ -96,6 +120,8 @@ data class NodeMetricDetailUiState(
     val isLoaded: Boolean = false,
     /** True from the moment another range is picked until its numbers are ready; the chips stay usable. */
     val isRefreshing: Boolean = false,
+    /** MT_SW: the numbers of the traffic tab; the series there are rates in packets per minute. */
+    val traffic: TrafficStats? = null,
 )
 
 @AssistedInject
@@ -124,7 +150,11 @@ class NodeMetricDetailViewModel(
     init {
         combine(rangeFlow, metricFlow) { range, metric -> range to metric }
             .flatMapLatest { (range, metric) ->
-                val since = range.since(nowMillis)
+                val rangeSince = range.since(nowMillis)
+                val isTraffic = metric == NetworkHealthMetric.TRAFFIC
+                // "Today" and "last 24 hours" are shown also on a shorter range, so the traffic tab reads that much.
+                val since =
+                    if (isTraffic) minOf(rangeSince, nowMillis - TRAFFIC_TILES_MILLIS).coerceAtLeast(0L) else rangeSince
                 // Only this node's own logs are read (never every node's telemetry): over 30 days the network-wide
                 // query held far too much in memory and could crash the app.
                 combine(
@@ -185,8 +215,21 @@ class NodeMetricDetailViewModel(
                     val hasDirectSignal = series.any {
                         (it.label == "SNR" || it.label == "RSSI") && it.points.isNotEmpty()
                     }
+                    val readings = if (isTraffic) telemetryHistory.mapNotNull { it.toTrafficReading() } else emptyList()
+                    val traffic = if (isTraffic) trafficStats(readings, nowMillis, rangeSince) else null
+                    if (isTraffic) {
+                        Logger.d { "Network health traffic: ${readings.size} readings, range ${range.name}" }
+                    }
+                    val trafficSeries =
+                        if (isTraffic) {
+                            val intervals = trafficIntervals(readings).filter { it.endMillis >= rangeSince }
+                            metric.seriesLabels().map { label -> rateSeries(label, intervals) }
+                        } else {
+                            null
+                        }
+
                     val finalSeries =
-                        if (metric == NetworkHealthMetric.SIGNAL && !hasDirectSignal) {
+                        trafficSeries ?: if (metric == NetworkHealthMetric.SIGNAL && !hasDirectSignal) {
                             val hopPoints = nodeLogs.mapNotNull { log ->
                                 val packet = log.meshPacket ?: return@mapNotNull null
                                 if (packet.hop_start == 0 || packet.hop_limit > packet.hop_start) {
@@ -222,6 +265,7 @@ class NodeMetricDetailViewModel(
                         range = range,
                         series = finalSeries,
                         isLoaded = true,
+                        traffic = traffic,
                     )
                 }
             }
@@ -230,6 +274,10 @@ class NodeMetricDetailViewModel(
             // A result for a range that is no longer selected must not end the loading of the newly picked one.
             .onEach { if (it.range == rangeFlow.value) _uiState.value = it }
             .launchIn(viewModelScope)
+    }
+
+    fun setTrafficUnit(unit: Int) {
+        uiPrefs.setUiOption(org.meshtastic.core.model.UiOptions.TRAFFIC_UNIT, unit)
     }
 
     fun setRange(range: NodeMetricRange) {

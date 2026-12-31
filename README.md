@@ -307,6 +307,8 @@ Ocena węzłów, wykresy, raporty.
 - ocena węzłów z filtrem „Tylko problemy”, sortowaniem, przypinaniem i wyszukiwarką,
 - kategorie: zasilanie, sygnał, obciążenie pasma, środowisko, zasoby węzła (CPU, pamięć), ruch i sąsiedzi,
 - wykresy od 1 godziny do całej historii oraz rankingi „Podsumowanie”,
+- ruch jako tempo (na minutę, godzinę lub dobę) z liczbami z godziny, dnia i 24 godzin oraz tendencjami według pory dnia, dni tygodnia i godzin,
+- podsumowanie za wybrany okres (od doby do wszystkiego): urządzenia nowe i te, które zniknęły, stali bywalcy, krótkie wizyty, czasy obecności i nieobecności,
 - raporty do PDF, HTML, Markdown, tekstu i CSV,
 - odwrócenie znaku prądu i wskazania zasilania dla czujników podłączonych odwrotnie.
 
@@ -846,6 +848,8 @@ Node ratings, charts, reports.
 - node ratings with a "Problems only" filter, sorting, pinning and search,
 - categories: power, signal, air utilization, environment, node resources (CPU, memory), traffic and neighbours,
 - charts from 1 hour to the whole history and "Summary" rankings,
+- traffic as a rate (per minute, hour or day) with counts of the last hour, today and 24 hours, and trends by time of day, day of the week and hour,
+- a summary of a chosen period (from a day to everything): new and gone devices, regulars, short visits, times of presence and absence,
 - reports to PDF, HTML, Markdown, text and CSV,
 - reversing the current sign and the powered indication for sensors wired backwards.
 

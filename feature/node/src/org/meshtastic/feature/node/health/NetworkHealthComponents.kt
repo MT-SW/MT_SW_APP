@@ -544,14 +544,32 @@ internal fun NodeHealthRow(
                             modifier = Modifier.size(width = 72.dp, height = 28.dp),
                         )
                         Column(horizontalAlignment = Alignment.End) {
+                            val unit = rememberTrafficUnit()
+                            // Readings too far apart for a rate: the counter itself, said to be since the start.
+                            val sinceStart =
+                                node.trafficCounter.takeIf {
+                                    metric == NetworkHealthMetric.TRAFFIC && shownValue == null
+                                }
                             Text(
-                                text = formatMetricValue(metric, shownValue),
+                                text =
+                                when {
+                                    sinceStart != null -> "$sinceStart"
+                                    metric == NetworkHealthMetric.TRAFFIC ->
+                                        shownValue?.let { formatRate(it, unit) } ?: "—"
+                                    else -> formatMetricValue(metric, shownValue)
+                                },
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = valueColor,
                             )
                             Text(
-                                text = level.labelFor(metric),
+                                text =
+                                when {
+                                    sinceStart != null -> tr("od startu")
+                                    metric == NetworkHealthMetric.TRAFFIC && shownValue != null ->
+                                        tr("średnio z 24 h")
+                                    else -> level.labelFor(metric)
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = accent,
                             )

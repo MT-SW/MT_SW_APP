@@ -1,5 +1,6 @@
 # 7 | Verzió v7 (2.8.7)
 ## new | Új funkciók
+- **Eszközök a hálózati összefoglalóban.** Az összefoglaló tetején egy naptól „Összes”-ig választhat időszakot. Ehhez látja a forgalmat, hány eszköz érkezett és távozott, a visszatérőket, a rövid látogatókat, hogy általában mennyit maradnak és hiányoznak, és mikor van belőlük a legtöbb (közelítő; a jelentésekben is).
 - Kiválaszthatod, hogy a képek dobozban vagy csak lapként mutassák az eszközt (megjelenés beállításai).
 - **Saját eszközképek.** Az alkalmazásba beépítettük a saját eszközrajzainkat, és már nem tölt le képeket az internetről. Az eszköz képére koppintva a csomópont részleteiben az teljes képernyőn jelenik meg (egyes eszközöknél elöl és hátul is).
 - **Jelszó a Multiplexer TCP/BT-hez (alapértelmezés szerint ki).** MT_SW funkciók → Kapcsolatközpont → Multiplexer TCP/BT → „Hozzáférési jelszó“. Az MT_SW alkalmazások, a hivatalos alkalmazások és a hivatalos weboldal maguktól kérik; más programok ezt esetleg nem tudják, és akkor nem csatlakoznak.
@@ -9,6 +10,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- **Forgalom a Hálózati állapot részben.** A folyamatosan nőtő számlálók helyett a sebességet látod: csomag percenként, óránként vagy naponta (ahogy szeretnéd), az utolsó óra, a mai nap és az utolsó 24 óra számai mellett. Hosszú tartományokban és a hálózati összefoglalóban megjelennek a napszak, a hét napja és az óra szerinti tendenciák (átlagok, közelítőleg).
 - **A csomópontcímkék megnyitják a csomópontot.** Koppints egy ponttal jelölt címkére (min keresztül érkezett, átjárók az internetről, üzenetállapot ablak) a csomópont részleteinek megnyitásához.
 - Böngészőben a Wi-Fi-kapcsolat másképp működik, mint az alkalmazásban. Újabb firmware-re lehet szükség az eszközön, vagy a böngészőben engedélyezni kell a helyi hálózat elérését. Ha nem csatlakozik: frissítsd az eszközt, engedélyezd a hozzáférést, vagy próbálj másik böngészőt (Chrome, Edge).
 - **Windows: értesítések közvetlenül az alkalmazásból.** Az alkalmazás maga jeleníti meg az értesítéseket MT_SW_APP néven, más programok indítása nélkül; kattintásra megnyílik a beszélgetés.

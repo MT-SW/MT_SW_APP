@@ -18,6 +18,7 @@ package org.meshtastic.core.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import org.meshtastic.core.model.HeardHour
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.proto.MeshPacket
 import org.meshtastic.proto.MyNodeInfo
@@ -60,6 +61,21 @@ interface MeshLogRepository {
      * simply not needed by callers that only look at each node's latest report).
      */
     fun getLatestLogsByPortNumPerSender(portNum: Int): Flow<List<MeshLog>> = getLogsByPortNumSince(portNum, 0L)
+
+    /** MT_SW: which nodes were heard in which hour since [sinceTimestamp], from the kept mesh packets. */
+    suspend fun getHeardHours(sinceTimestamp: Long): List<HeardHour> = emptyList()
+
+    /**
+     * MT_SW: one page of a node's logs of [portNum], newest first, older than the last row of the page before (null for
+     * the first page). For reading a long history without holding all of it.
+     */
+    suspend fun getLogsPage(
+        nodeNum: Int,
+        portNum: Int,
+        beforeReceivedDate: Long?,
+        beforeUuid: String?,
+        pageSize: Int,
+    ): List<MeshLog> = emptyList()
 
     /** Like [getAllLogsSince], but entries carry no text copy of the packet (`raw_message` is empty). */
     fun getAllLogsSinceSlim(sinceTimestamp: Long): Flow<List<MeshLog>> = getAllLogsSince(sinceTimestamp)

@@ -141,6 +141,12 @@ fun NodeMetricDetailScreen(
             ) {
                 NodeMetricHero(uiState = uiState)
                 Spacer(modifier = Modifier.height(12.dp))
+                uiState.traffic?.let {
+                    TrafficUnitChips(onSelect = viewModel::setTrafficUnit, modifier = Modifier.fillMaxWidth())
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TrafficTotalsCard(stats = it)
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -214,6 +220,11 @@ fun NodeMetricDetailScreen(
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                         }
+                        uiState.traffic?.let {
+                            TrafficCountersCard(stats = it)
+                            Spacer(modifier = Modifier.height(12.dp))
+                            TrafficTendenciesCard(tendencies = it.tendencies)
+                        }
                     }
                 }
             }
@@ -241,6 +252,12 @@ private fun headlineLabelFor(uiState: NodeMetricDetailUiState): String {
 private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, scale: LevelScale?) {
     val palette = levelPalette()
     var touched by remember { mutableStateOf<MetricPoint?>(null) }
+    // The traffic series are rates per minute, shown in the chosen unit.
+    val isRate = series.label in TRAFFIC_LABELS
+    val unit = rememberTrafficUnit()
+    val formatter: (Float) -> String = { v ->
+        if (isRate) formatRate(v, unit) else formatSeriesValue(series.label, v)
+    }
     val shownValue = touched?.value ?: series.latestValue
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -258,7 +275,7 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
                 )
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = shownValue?.let { formatSeriesValue(series.label, it) } ?: "—",
+                        text = shownValue?.let(formatter) ?: "—",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = color,
@@ -273,12 +290,16 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
                 }
             }
             if (scale != null) TimeInStateStrip(points = series.points, scale = scale, palette = palette)
-            val format = { v: Float -> formatSeriesValue(series.label, v) }
-            val chartModifier = Modifier.fillMaxWidth().height(CHART_HEIGHT_DP.dp)
+            // The axis is narrow, so a rate is written there without its unit.
+            val format: (Float) -> String = { v ->
+                if (isRate) formatRateNumber(v, unit) else formatSeriesValue(series.label, v)
+            }
+            val chartHeight = if (isRate) TRAFFIC_CHART_HEIGHT_DP else CHART_HEIGHT_DP
+            val chartModifier = Modifier.fillMaxWidth().height(chartHeight.dp)
             val enoughPoints = series.points.size >= 2
             when {
                 DetailViewModeState.value == DetailViewMode.GAUGE ->
-                    GaugeView(series = series, color = color, scale = scale, palette = palette, format = format)
+                    GaugeView(series = series, color = color, scale = scale, palette = palette, format = formatter)
 
                 !enoughPoints ->
                     Text(
@@ -316,18 +337,21 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
                         modifier = chartModifier,
                         scale = scale,
                         palette = palette,
+                        breakGaps = isRate,
                     )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), modifier = Modifier.fillMaxWidth()) {
-                StatLabel("min", series.minValue, series.label, color, rx?.minValue)
-                StatLabel("max", series.maxValue, series.label, color, rx?.maxValue)
-                StatLabel(tr("ostatnia"), series.latestValue, series.label, color, rx?.latestValue)
+                StatLabel("min", series.minValue, formatter, color, rx?.minValue)
+                StatLabel("max", series.maxValue, formatter, color, rx?.maxValue)
+                StatLabel(tr("ostatnia"), series.latestValue, formatter, color, rx?.latestValue)
             }
         }
     }
 }
 
 private const val CHART_HEIGHT_DP = 170
+private const val TRAFFIC_CHART_HEIGHT_DP = 230
+private val TRAFFIC_LABELS = setOf("TX", "RX", "Duplikaty", "Przekazane", "Uszkodzone")
 
 /** While another range is worked out the old charts dim, but only after a short wait, so quick switches stay calm. */
 private const val DIMMED_ALPHA = 0.4f
@@ -364,7 +388,7 @@ private fun rxSharePart(value: Float, rxTotal: Float?): String = if (rxTotal != 
 private fun StatLabel(
     label: String,
     value: Float?,
-    seriesLabel: String,
+    format: (Float) -> String,
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     rxTotal: Float? = null,
 ) {
@@ -375,7 +399,7 @@ private fun StatLabel(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = value?.let { formatSeriesValue(seriesLabel, it) + rxSharePart(it, rxTotal) } ?: "—",
+            text = value?.let { format(it) + rxSharePart(it, rxTotal) } ?: "—",
             style = MaterialTheme.typography.titleMedium,
             color = color,
         )
@@ -513,7 +537,12 @@ private fun NodeMetricHero(uiState: NodeMetricDetailUiState) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = if (headline != null && latest != null) formatSeriesValue(headline.label, latest) else "—",
+                    text =
+                    when {
+                        headline == null || latest == null -> "—"
+                        headline.label in TRAFFIC_LABELS -> formatRate(latest, rememberTrafficUnit())
+                        else -> formatSeriesValue(headline.label, latest)
+                    },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = accent,

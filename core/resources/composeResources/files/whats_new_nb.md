@@ -1,5 +1,6 @@
 # 7 | Versjon v7 (2.8.7)
 ## new | Nye funksjoner
+- **Enheter i nettverksoppsummeringen.** Øverst i oppsummeringen velger du en periode fra én dag til «Alle». For den ser du trafikken, hvor mange enheter som kom og gikk, de faste besøkende, de korte besøkene, hvor lenge de vanligvis er der og borte, og når det er flest (omtrentlig; også i rapporter).
 - Du kan velge om enhetsbildene viser enheten i kabinett eller bare kretskortet (utseendeinnstillinger).
 - **Egne enhetsbilder.** Appen har våre tegninger av enhetene innebygd og laster ikke lenger ned bilder fra internett. Et trykk på bildet i nodedetaljene viser det på hele skjermen (for noen enheter med forside og bakside).
 - **Passord for Multiplexer TCP/BT (av som standard).** MT_SW-funksjoner → Tilkoblingssenter → Multiplexer TCP/BT → «Tilgangspassord». MT_SW-appene, de offisielle appene og den offisielle nettsiden ber om det selv; andre programmer klarer kanskje ikke det, og da kobler de seg ikke til.
@@ -9,6 +10,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- **Trafikk i Nettverkstilstand.** I stedet for stadig økende tellere ser du farten: pakker per minutt, time eller døgn (du velger), ved siden av antallet for siste time, i dag og 24 timer. På lange perioder og i nettverksoppsummeringen vises trender etter tid på døgnet, ukedag og time (gjennomsnitt, omtrentlig).
 - **Nodemerker åpner noden.** Trykk på et merke med prikk (hva den kom gjennom, gatewayer fra internett, vinduet for meldingsstatus) for å åpne detaljene for noden.
 - I en nettleser virker tilkobling over Wi-Fi annerledes enn i appen. Det kan kreve nyere fastvare på enheten eller din tillatelse i nettleseren til å nå lokalnettet. Hvis den ikke kobler til: oppdater enheten, tillat tilgangen eller prøv en annen nettleser (Chrome, Edge).
 - **Windows: varsler rett fra appen.** Appen viser varslene selv under navnet MT_SW_APP, uten å starte andre programmer; et klikk åpner samtalen.

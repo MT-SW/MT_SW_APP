@@ -28,6 +28,9 @@ import org.meshtastic.core.database.entity.MeshLogRow
 import org.meshtastic.core.database.entity.RxSessionEntity
 import org.meshtastic.proto.FromRadio
 
+/** A row of [MeshLogDao.getHeardHours]. */
+data class HeardHourRow(val nodeNum: Int, val hour: Long)
+
 /** See [MeshLogDao.observeExtent]. */
 data class LogExtent(val count: Int, val newest: Long?)
 
@@ -116,6 +119,16 @@ interface MeshLogDao {
             "WHERE from_num = :nodeNum AND received_date >= :sinceTimestamp ORDER BY received_date ASC",
     )
     fun getLogsFromNodeSinceSlim(nodeNum: Int, sinceTimestamp: Long): Flow<List<MeshLog>>
+
+    /**
+     * MT_SW: who was heard in which hour, from the mesh packets only. One row per node and hour, so even weeks of logs
+     * stay small; no content is read.
+     */
+    @Query(
+        "SELECT from_num AS nodeNum, received_date / 3600000 AS hour FROM log " +
+            "WHERE type = 'Packet' AND received_date >= :sinceTimestamp GROUP BY from_num, received_date / 3600000",
+    )
+    suspend fun getHeardHours(sinceTimestamp: Long): List<HeardHourRow>
 
     /** Only the receive times (epoch ms) of the packets from [nodeNum] since [sinceTimestamp], oldest first. */
     @Query(

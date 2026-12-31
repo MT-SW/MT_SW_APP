@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Neue Funktionen
+- **Geräte in der Netzübersicht.** Oben in der Übersicht wählen Sie einen Zeitraum von einem Tag bis „Alle“. Dafür sehen Sie den Verkehr, wie viele Geräte gekommen und gegangen sind, die Stammgäste, die kurzen Besucher, wie lange sie meist bleiben und wegbleiben und wann es am meisten gibt (ungefähr; auch in Berichten).
 - Du kannst wählen, ob Gerätebilder das Gerät im Gehäuse oder nur die Platine zeigen (Einstellungen zum Aussehen).
 - **Eigene Gerätebilder.** Die App enthält unsere Zeichnungen der Geräte und lädt keine Bilder mehr aus dem Internet. Ein Tippen auf das Bild in den Knotendetails zeigt es auf dem ganzen Bildschirm (bei einigen Geräten mit Vorder- und Rückseite).
 - **Passwort für Multiplexer TCP/BT (standardmäßig aus).** MT_SW-Funktionen → Verbindungszentrale → Multiplexer TCP/BT → „Zugangspasswort“. Die Apps von MT_SW, die offiziellen Apps und die offizielle Webseite fragen selbst danach; andere Programme können das vielleicht nicht, dann verbinden sie sich nicht.
@@ -9,6 +10,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- **Verkehr im Netzzustand.** Statt immer größer werdender Zähler sehen Sie die Rate: Pakete pro Minute, Stunde oder Tag (Sie wählen), neben den Zählwerten der letzten Stunde, von heute und der letzten 24 Stunden. Bei langen Zeiträumen und in der Netzübersicht erscheinen Trends nach Tageszeit, Wochentag und Stunde (Durchschnitte, ungefähr).
 - **Knotenschilder öffnen den Knoten.** Tippe auf ein Schild mit Punkt (worüber es kam, Gateways aus dem Internet, Fenster zum Nachrichtenstatus), um die Details des Knotens zu öffnen.
 - Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (Chrome, Edge).
 - **Windows: Benachrichtigungen direkt aus der App.** Die App zeigt Benachrichtigungen selbst unter dem Namen MT_SW_APP an, ohne andere Programme zu starten; ein Klick öffnet die Unterhaltung.

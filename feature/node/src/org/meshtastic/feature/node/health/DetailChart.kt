@@ -98,6 +98,8 @@ internal fun LineAreaChart(
     modifier: Modifier = Modifier,
     scale: LevelScale? = null,
     palette: Map<HealthLevel, Color> = emptyMap(),
+    // The line stops at a hole in the readings instead of running across it.
+    breakGaps: Boolean = false,
 ) {
     val skipBadTimes by remember {
         graphAccessor<FeatureNodeCommonMainMtswAccessors>().uiPrefs
@@ -180,6 +182,7 @@ internal fun LineAreaChart(
                     scale = scale,
                     palette = palette,
                     style = chartStyle,
+                    breakGaps = breakGaps,
                 )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -189,6 +192,13 @@ internal fun LineAreaChart(
             }
         }
     }
+}
+
+/** Silence that counts as a hole: well over the usual spacing of the points, and at least an hour. */
+private fun chartGapMillis(points: List<MetricPoint>): Long {
+    val steps = points.zipWithNext { a, b -> b.timestampMillis - a.timestampMillis }.sorted()
+    val usual = steps.getOrElse(steps.size / 2) { 0L }
+    return maxOf(TRAFFIC_MAX_GAP_MILLIS + usual, usual * 3)
 }
 
 @Suppress("LongParameterList", "LongMethod")
@@ -208,6 +218,7 @@ private fun DrawScope.drawChart(
     scale: LevelScale?,
     palette: Map<HealthLevel, Color>,
     style: Int,
+    breakGaps: Boolean,
 ) {
     val w = size.width
     val h = size.height
@@ -235,23 +246,34 @@ private fun DrawScope.drawChart(
 
     val stride = (sorted.size / MAX_DRAWN_POINTS).coerceAtLeast(1)
     val drawn = sorted.filterIndexed { index, _ -> index % stride == 0 || index == sorted.lastIndex }
+    val gap = if (breakGaps) chartGapMillis(drawn) else Long.MAX_VALUE
     val line = Path()
+    val area = Path()
+    var segmentStart = 0
     drawn.forEachIndexed { index, p ->
-        if (index == 0) {
+        if (index == segmentStart) {
             line.moveTo(x(p), y(p))
         } else {
             val prev = drawn[index - 1]
             val midX = (x(prev) + x(p)) / 2
             line.cubicTo(midX, y(prev), midX, y(p), x(p), y(p))
         }
-    }
-    val area =
-        Path().apply {
-            addPath(line)
-            lineTo(x(drawn.last()), h)
-            lineTo(x(drawn.first()), h)
-            close()
+        val ends = index == drawn.lastIndex || drawn[index + 1].timestampMillis - p.timestampMillis > gap
+        if (ends) {
+            val segment = drawn.subList(segmentStart, index + 1)
+            area.moveTo(x(segment.first()), h)
+            area.lineTo(x(segment.first()), y(segment.first()))
+            segment.zipWithNext { from, to ->
+                val midX = (x(from) + x(to)) / 2
+                area.cubicTo(midX, y(from), midX, y(to), x(to), y(to))
+            }
+            area.lineTo(x(p), h)
+            area.close()
+            // A lone reading between two holes has no line, so it gets a dot.
+            if (segment.size == 1) drawCircle(color, radius = 3f, center = Offset(x(p), y(p)))
+            segmentStart = index + 1
         }
+    }
     clipChartReveal(revealStyle, reveal) { drawLineChartBody(style, color, line, area, h) }
 
     val outline = style == UiOptions.CHART_STYLE_OUTLINE

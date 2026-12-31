@@ -1,5 +1,6 @@
 # 7 | Verzia v7 (2.8.7)
 ## new | Nové funkcie
+- **Zariadenia v súhrne siete.** Hore v súhrne si vyberiete obdobie od jedného dňa po „Všetko“. Pre ne vidíte prevádzku, koľko zariadení prišlo a odišlo, stálice, krátke návštevy, ako dlho zvyčajne zostávajú a kedy ich je najviac (približne; aj v správach).
 - Môžete si vybrať, či obrázky ukazujú zariadenie v krabičke, alebo len dosku (nastavenia vzhľadu).
 - **Vlastné obrázky zariadení.** Aplikácia má zabudované naše kresby zariadení a už nesťahuje obrázky z internetu. Klepnutie na obrázok v podrobnostiach uzla ho zobrazí na celú obrazovku (pri niektorých zariadeniach predná a zadná strana).
 - **Heslo pre Multiplexer TCP/BT (predvolene vypnuté).** Funkcie MT_SW → Centrum pripojení → Multiplexer TCP/BT → „Prístupové heslo“. Aplikácie MT_SW, oficiálne aplikácie a oficiálna webová stránka si ho vyžiadajú sami; iné programy to nemusia vedieť a potom sa nepripoja.
@@ -9,6 +10,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+**Prevádzka v Zdraví siete.** Namiesto stále rastúcich počítadiel vidíte rýchlosť: pakety za minútu, hodinu alebo deň (podľa vášho výberu), vedľa počtov za poslednú hodinu, dnes a 24 hodín. Pri dlhých rozsahoch a v súhrne siete sa zobrazia trendy podľa dennej doby, dňa v týždni a hodiny (priemery, orientačne).
 - **Štítky uzlov otvárajú uzol.** Ťuknutím na štítok s bodkou (cez čo prišlo, brány z internetu, okno stavu správy) otvoríte podrobnosti uzla.
 - V prehliadači funguje pripojenie cez Wi-Fi inak ako v aplikácii. Môže vyžadovať novší firmvér v zariadení alebo váš súhlas v prehliadači s prístupom do miestnej siete. Keď sa nepripojí: aktualizujte zariadenie, povoľte prístup alebo skúste iný prehliadač (Chrome, Edge).
 - **Windows: oznámenia priamo z aplikácie.** Oznámenia zobrazuje samotná aplikácia pod názvom MT_SW_APP, bez spúšťania iných programov; kliknutie otvorí konverzáciu.

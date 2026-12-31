@@ -50,6 +50,7 @@ import org.meshtastic.core.database.entity.asExternalModel
 import org.meshtastic.core.database.indexNames
 import org.meshtastic.core.database.isCorruptIndexException
 import org.meshtastic.core.di.CoroutineDispatchers
+import org.meshtastic.core.model.HeardHour
 import org.meshtastic.core.model.MeshLog
 import org.meshtastic.core.model.ReceiveSession
 import org.meshtastic.core.model.util.TELEMETRY_CHANNEL_COUNT
@@ -170,6 +171,28 @@ open class MeshLogRepositoryImpl(
         .flatMapLatest { it.meshLogDao().getLogsFromNodeSince(nodeNum, sinceTimestamp) }
         .map { list -> list.map { it.asExternalModel() } }
         .flowOn(dispatchers.io)
+
+    override suspend fun getHeardHours(sinceTimestamp: Long): List<HeardHour> = withContext(dispatchers.io) {
+        dbManager
+            .withDb { db -> db.meshLogDao().getHeardHours(sinceTimestamp).map { HeardHour(it.nodeNum, it.hour) } }
+            .orEmpty()
+    }
+
+    override suspend fun getLogsPage(
+        nodeNum: Int,
+        portNum: Int,
+        beforeReceivedDate: Long?,
+        beforeUuid: String?,
+        pageSize: Int,
+    ): List<MeshLog> = withContext(dispatchers.io) {
+        dbManager
+            .withDb { db ->
+                db.meshLogDao()
+                    .getLogsSnapshotPage(nodeNum, portNum, beforeReceivedDate, beforeUuid, pageSize)
+                    .map { it.asExternalModel() }
+            }
+            .orEmpty()
+    }
 
     override fun getAllLogsSinceSlim(sinceTimestamp: Long): Flow<List<MeshLog>> = dbManager.currentDb
         .flatMapLatest { it.meshLogDao().getAllLogsSinceSlim(sinceTimestamp).pacedByLogWrites() }

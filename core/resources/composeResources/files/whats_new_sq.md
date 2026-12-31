@@ -1,5 +1,6 @@
 # 7 | Versioni v7 (2.8.7)
 ## new | Veçori të reja
+- **Pajisjet në përmbledhjen e rrjetit.** Në krye të përmbledhjes zgjidhni një periudhë, nga një ditë deri te "Të gjitha". Për të shihni trafikun, sa pajisje kanë ardhur dhe kanë ikur, pajisjet e rregullta, vizitat e shkurtra, sa kohë zakonisht qëndrojnë dhe mungojnë dhe kur janë më shumë (përafërsisht; edhe në raporte).
 - Mund të zgjidhni nëse figurat tregojnë pajisjen me kuti apo vetëm pllakën (cilësimet e pamjes).
 - **Imazhet tona të pajisjeve.** Aplikacioni i ka të integruara vizatimet tona të pajisjeve dhe nuk shkarkon më imazhe nga interneti. Prekja e imazhit te hollësitë e nyjës e shfaq në ekran të plotë (për disa pajisje, përpara dhe prapa).
 - **Fjalëkalim për Multiplexer TCP/BT (çaktivizuar si parazgjedhje).** Veçoritë MT_SW → Qendra e lidhjeve → Multiplexer TCP/BT → „Fjalëkalim qasjeje”. Aplikacionet MT_SW, aplikacionet zyrtare dhe faqja zyrtare në internet e kërkojnë vetë; programet e tjera mund të mos e bëjnë dot këtë, dhe atëherë nuk do të lidhen.
@@ -9,6 +10,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+**Trafiku në Shëndeti i rrjetit.** Në vend të numëruesve që rriten vazhdimisht, shihni shpejtësinë: paketa për minutë, orë ose ditë (sipas zgjedhjes suaj), pranë numrave të orës së fundit, sot dhe 24 orëve. Në intervale të gjata dhe në përmbledhjen e rrjetit shfaqen tendencat sipas pjesës së ditës, ditës së javës dhe orës (mesatare, përafërsisht).
 - **Etiketat e nyjeve hapin nyjen.** Prekni një etiketë me pikë (përmes çfarë erdhi, portat nga interneti, dritarja e gjendjes së mesazhit) për të hapur hollësitë e nyjes.
 - Në shfletues, lidhja me Wi-Fi funksionon ndryshe nga aplikacioni. Mund të kërkojë firmware më të ri në pajisje ose lejen tuaj në shfletues për qasje në rrjetin lokal. Nëse nuk lidhet: përditësoni pajisjen, lejoni qasjen ose provoni një shfletues tjetër (Chrome, Edge).
 - **Windows: njoftime drejt nga aplikacioni.** Aplikacioni i shfaq vetë njoftimet me emrin MT_SW_APP, pa nisur programe të tjera; një klikim hap bisedën.

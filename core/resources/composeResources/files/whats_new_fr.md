@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Nouvelles fonctionnalités
+- **Appareils dans le résumé du réseau.** En haut du résumé, vous choisissez une période allant d’un jour à « Tout ». Pour elle, vous voyez le trafic, combien d’appareils sont arrivés et sont partis, les habitués, les visiteurs de passage, combien de temps ils restent et s’absentent en général, et quand ils sont les plus nombreux (approximatif ; aussi dans les rapports).
 - Vous pouvez choisir si les images montrent l’appareil dans son boîtier ou la carte seule (réglages d’apparence).
 - **Nos propres images d’appareils.** L’application intègre nos dessins des appareils et ne télécharge plus d’images depuis internet. Un appui sur l’image dans les détails du nœud l’affiche en plein écran (pour certains appareils, avant et arrière).
 - **Mot de passe pour Multiplexer TCP/BT (désactivé par défaut).** Fonctionnalités MT_SW → Centre de connexions → Multiplexer TCP/BT → « Mot de passe d’accès ». Les applications MT_SW, les applications officielles et la page web officielle le demandent d’elles-mêmes ; d’autres programmes ne le peuvent peut-être pas et alors ne se connecteront pas.
@@ -9,6 +10,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- **Trafic dans l’état du réseau.** Au lieu de compteurs qui ne cessent de grandir, vous voyez le débit : paquets par minute, par heure ou par jour (au choix), à côté des totaux de la dernière heure, d’aujourd’hui et des 24 heures. Sur les longues plages et dans le résumé du réseau, apparaissent les tendances par moment de la journée, jour de la semaine et heure (moyennes, approximatives).
 - **Les badges des nœuds ouvrent le nœud.** Touchez un badge avec un point (par où c'est arrivé, passerelles d'internet, fenêtre d'état du message) pour ouvrir les détails du nœud.
 - Dans un navigateur, la connexion en Wi-Fi fonctionne autrement que dans l’application. Elle peut nécessiter un micrologiciel plus récent sur l’appareil ou votre autorisation dans le navigateur pour accéder au réseau local. Si la connexion échoue : mettez l’appareil à jour, autorisez l’accès ou essayez un autre navigateur (Chrome, Edge).
 - **Windows : notifications directement depuis l’application.** L’application affiche elle-même les notifications sous le nom MT_SW_APP, sans lancer d’autres programmes ; un clic ouvre la conversation.

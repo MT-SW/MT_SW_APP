@@ -1,5 +1,6 @@
 # 7 | v7 versija (2.8.7)
 ## new | Naujos funkcijos
+- **Įrenginiai tinklo santraukoje.** Santraukos viršuje pasirinkite laikotarpį – nuo vienos dienos iki „Visi“. Jam matote srautą, kiek įrenginių atkeliavo ir išėjo, nuolatinius, trumpus apsilankymus, kiek laiko jie paprastai būna ir nebūna, bei kada jų būna daugiausia (apytiksliai; taip pat ataskaitose).
 - Galite pasirinkti, ar paveikslėliuose rodomas įrenginys korpuse, ar tik plokštė (išvaizdos nustatymai).
 - **Savi įrenginių vaizdai.** Programėlėje įdėti mūsų įrenginių piešiniai, ir ji nebeatsisiunčia vaizdų iš interneto. Palietus vaizdą mazgo informacijoje, jis rodomas visame ekrane (kai kuriems įrenginiams – priekis ir galas).
 - **Slaptažodis Multiplexer TCP/BT (pagal numatytuosius išjungtas).** MT_SW funkcijos → Jungčių centras → Multiplexer TCP/BT → „Prieigos slaptažodis“. MT_SW programėlės, oficialios programėlės ir oficiali tinklalapis jo prašo patys; kitos programos to gali nemokėti ir tada neprisijungs.
@@ -9,6 +10,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- **Srautas Tinklo būklėje.** Vietoj vis augančių skaitiklių matote greitį: paketus per minutę, valandą ar parą (pasirinkite patys), šalia paskutinės valandos, šiandienos ir 24 valandų skaičių. Ilguose intervaluose ir tinklo santraukoje rodomos tendencijos pagal paros laiką, savaitės dieną ir valandą (vidurkiai, apytiksliai).
 - **Mazgų ženkleliai atveria mazgą.** Palieskite ženklelį su tašku (per ką atėjo, šliuzai iš interneto, žinutės būsenos langas), kad atvertumėte mazgo informaciją.
 - Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (Chrome, Edge).
 - **Windows: pranešimai tiesiai iš programėlės.** Programėlė pati rodo pranešimus MT_SW_APP vardu, nepaleisdama kitų programų; spustelėjus atsidaro pokalbis.

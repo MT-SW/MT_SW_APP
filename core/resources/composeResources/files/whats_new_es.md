@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.7)
 ## new | Nuevas funciones
+- **Dispositivos en el resumen de la red.** En la parte superior del resumen eliges un periodo desde un día hasta «Todos». Para él ves el tráfico, cuántos dispositivos llegaron y se fueron, los habituales, los visitantes breves, cuánto suelen quedarse y estar ausentes, y cuándo hay más (aproximado; también en los informes).
 - Puedes elegir si las imágenes muestran el dispositivo con su caja o solo la placa (ajustes de apariencia).
 - **Imágenes propias de los dispositivos.** La aplicación lleva incorporados nuestros dibujos de los dispositivos y ya no descarga imágenes de internet. Tocar la imagen en los detalles del nodo la muestra a pantalla completa (en algunos dispositivos, delante y detrás).
 - **Contraseña para Multiplexer TCP/BT (desactivada por defecto).** Funciones MT_SW → Centro de conexiones → Multiplexer TCP/BT → «Contraseña de acceso». Las aplicaciones de MT_SW, las oficiales y la página web oficial la piden por sí mismas; otros programas quizá no puedan y entonces no se conectarán.
@@ -9,6 +10,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- **Tráfico en «Estado de la red».** En lugar de contadores que no dejan de crecer, ves la tasa: paquetes por minuto, hora o día (tú eliges), junto a los recuentos de la última hora, de hoy y de las últimas 24 horas. En rangos largos y en el resumen de la red aparecen tendencias por franja horaria, día de la semana y hora (medias, aproximadas).
 - **Las placas de nodo abren el nodo.** Toca una placa con un punto (por dónde llegó, pasarelas de internet, ventana de estado del mensaje) para abrir los detalles de ese nodo.
 - En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (Chrome, Edge).
 - **Windows: notificaciones directamente desde la aplicación.** La propia aplicación muestra las notificaciones con el nombre MT_SW_APP, sin ejecutar otros programas; un clic abre la conversación.

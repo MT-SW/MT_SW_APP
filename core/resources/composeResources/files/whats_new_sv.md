@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Nya funktioner
+- **Enheter i nätöversikten.** Högst upp i översikten väljer du en period från en dag till "Alla". För den ser du trafiken, hur många enheter som kom och gick, stamgästerna, de korta besöken, hur länge de brukar vara där och borta och när det är flest (ungefärligt; även i rapporter).
 - Du kan välja om enhetsbilderna visar enheten i hölje eller bara kretskortet (utseendeinställningar).
 - **Egna enhetsbilder.** Appen har våra teckningar av enheterna inbyggda och laddar inte längre ned bilder från internet. Ett tryck på bilden i noddetaljerna visar den på hela skärmen (för vissa enheter framsida och baksida).
 - **Lösenord för Multiplexer TCP/BT (av som standard).** MT_SW-funktioner → Anslutningscenter → Multiplexer TCP/BT → ”Åtkomstlösenord”. MT_SW-apparna, de officiella apparna och den officiella webbsidan frågar själva efter det; andra program kanske inte kan det, och då ansluter de inte.
@@ -9,6 +10,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+**Trafik i Nätets hälsa.** I stället för ständigt växande räknare ser du takten: paket per minut, timme eller dygn (ditt val), bredvid antalet för senaste timmen, idag och 24 timmar. Vid långa intervall och i nätöversikten visas trender efter tid på dygnet, veckodag och timme (medelvärden, ungefärliga).
 - **Nodbrickor öppnar noden.** Tryck på en bricka med en punkt (vad det kom genom, gatewayer från internet, fönstret för meddelandestatus) för att öppna nodens detaljer.
 - I en webbläsare fungerar anslutning via Wi-Fi annorlunda än i appen. Det kan krävas nyare fast programvara på enheten eller ditt tillstånd i webbläsaren att nå det lokala nätverket. Om den inte ansluter: uppdatera enheten, tillåt åtkomsten eller prova en annan webbläsare (Chrome, Edge).
 - **Windows: aviseringar direkt från appen.** Appen visar aviseringarna själv under namnet MT_SW_APP utan att starta andra program; ett klick öppnar konversationen.

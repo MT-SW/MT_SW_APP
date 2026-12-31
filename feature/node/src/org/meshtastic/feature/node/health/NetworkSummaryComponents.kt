@@ -92,6 +92,7 @@ internal fun SummarySection(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     accent: Color = MaterialTheme.colorScheme.StatusOnline,
+    action: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     Card(
@@ -108,7 +109,13 @@ internal fun SummarySection(
                 ) {
                     Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
                 }
-                Text(text = title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+                action?.invoke()
             }
             content()
         }
@@ -211,7 +218,13 @@ private fun levelWord(level: HealthLevel): String = when (level) {
 
 /** Horizontal bars, one per entry; the longest entry fills the width. */
 @Composable
-internal fun BarList(bars: List<ReportBar>, color: Color, modifier: Modifier = Modifier) {
+internal fun BarList(
+    bars: List<ReportBar>,
+    color: Color,
+    modifier: Modifier = Modifier,
+    // Places are marked only in rankings; days and hours stay in their own order.
+    ranked: Boolean = true,
+) {
     val max = bars.maxOfOrNull { it.value } ?: 0f
     val grow = rememberGrow()
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -219,7 +232,7 @@ internal fun BarList(bars: List<ReportBar>, color: Color, modifier: Modifier = M
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
-                        text = "${medal(index)}${bar.label}",
+                        text = if (ranked) "${medal(index)}${bar.label}" else bar.label,
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

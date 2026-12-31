@@ -1,5 +1,6 @@
 # 7 | Versió v7 (2.8.7)
 ## new | Funcions noves
+- **Dispositius al resum de la xarxa.** A dalt del resum trieu un període, des d’un dia fins a «Tots». Per a aquest període veieu el trànsit, quants dispositius han arribat i han marxat, els habituals, els visitants breus, quant solen quedar-se i estar absents, i quan n’hi ha més (aproximat; també als informes).
 - Pots triar si les imatges mostren el dispositiu amb la caixa o només la placa (configuració d’aparença).
 - **Imatges pròpies dels dispositius.** L’aplicació inclou els nostres dibuixos dels dispositius i ja no baixa imatges d’internet. Tocar la imatge als detalls del node la mostra a pantalla completa (en alguns dispositius, davant i darrere).
 - **Contrasenya per a Multiplexer TCP/BT (desactivada per defecte).** Funcions MT_SW → Centre de connexions → Multiplexer TCP/BT → «Contrasenya d’accés». Les aplicacions MT_SW, les aplicacions oficials i la pàgina web oficial la demanen per si mateixes; altres programes potser no ho poden fer i aleshores no es connectaran.
@@ -9,6 +10,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- **Trànsit a «Estat de la xarxa».** En lloc de comptadors que sempre pugen, veieu el ritme: paquets per minut, hora o dia (a triar), al costat dels recomptes de la darrera hora, del dia actual i de les últimes 24 hores. En rangs llargs i al resum de la xarxa apareixen tendències per hora del dia, dia de la setmana i hora (mitjanes, aproximades).
 - **Les insígnies dels nodes obren el node.** Toca una insígnia amb un punt (per on ha arribat, passarel·les d'internet, finestra d'estat del missatge) per obrir els detalls del node.
 - Al navegador, la connexió per Wi-Fi funciona diferent que a l’aplicació. Pot requerir un microprogramari més nou al dispositiu o el vostre permís al navegador per accedir a la xarxa local. Si no es connecta: actualitzeu el dispositiu, permeteu l’accés o proveu un altre navegador (Chrome, Edge).
 - **Windows: notificacions directament des de l’aplicació.** L’aplicació mostra ella mateixa les notificacions amb el nom MT_SW_APP, sense executar altres programes; un clic obre la conversa.

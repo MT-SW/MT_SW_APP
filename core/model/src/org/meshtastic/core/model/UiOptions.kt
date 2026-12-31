@@ -474,6 +474,9 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
          * How long an "active" status holds without hearing the node: an index into
          * `NodePresence.EXPIRY_STEPS_MINUTES`.
          */
+        /** MT_SW: the unit of the traffic rate in Network Health: 0 per minute, 1 per hour, 2 per day. */
+        const val TRAFFIC_UNIT = "health.traffic.unit"
+
         const val PRESENCE_EXPIRY = "presence.expiry"
 
         /** Colour of the active icon: green (0) or the colour of the theme / grey (1). */
@@ -568,6 +571,7 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
             put(CHART_STYLE, CHART_STYLE_RIBBON)
             put(CHART_STYLE_HEALTH, CHART_STYLE_RIBBON)
             put(CHART_STYLE_NODE, CHART_STYLE_RIBBON)
+            put(TRAFFIC_UNIT, 1)
             put(NODE_CHIP_STYLE, NODE_CHIP_STANDARD)
             put(VIEW_STYLE, VIEW_STYLE_GLASS)
             for (group in ALL_GROUPS) {

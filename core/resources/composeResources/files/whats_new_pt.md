@@ -1,5 +1,6 @@
 # 7 | Versão v7 (2.8.7)
 ## new | Novas funcionalidades
+- **Dispositivos no resumo da rede.** No topo do resumo escolhe um período, de um dia até "Tudo". Para ele vê o tráfego, quantos dispositivos chegaram e saíram, os habituais, as visitas curtas, quanto tempo costumam estar e estar ausentes, e quando há mais (aproximado; também nos relatórios).
 - Pode escolher se as imagens mostram o dispositivo na caixa ou só a placa (definições de aspeto).
 - **Imagens próprias dos dispositivos.** A aplicação tem os nossos desenhos dos dispositivos incorporados e já não transfere imagens da Internet. Um toque na imagem nos detalhes do nó mostra-a em ecrã inteiro (em alguns dispositivos, frente e verso).
 - **Palavra-passe para Multiplexer TCP/BT (desligada por predefinição).** Funcionalidades MT_SW → Centro de ligações → Multiplexer TCP/BT → «Palavra-passe de acesso». As apps MT_SW, as apps oficiais e a página oficial na web pedem-na por si mesmas; outros programas podem não o conseguir e, então, não se ligarão.
@@ -9,6 +10,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- **Tráfego em Estado da rede.** Em vez de contadores que não param de subir, vê o ritmo: pacotes por minuto, hora ou dia (à sua escolha), ao lado das contagens da última hora, de hoje e de 24 horas. Em intervalos longos e no resumo da rede aparecem tendências por período do dia, dia da semana e hora (médias, aproximadas).
 - **As etiquetas de nó abrem o nó.** Toque numa etiqueta com um ponto (por onde chegou, gateways da internet, janela de estado da mensagem) para abrir os detalhes do nó.
 - No navegador, a ligação por Wi-Fi funciona de forma diferente da aplicação. Pode exigir um firmware mais recente no dispositivo ou a sua permissão no navegador para aceder à rede local. Se não ligar: atualize o dispositivo, permita o acesso ou experimente outro navegador (Chrome, Edge).
 - **Windows: notificações diretamente da aplicação.** É a própria aplicação que mostra as notificações com o nome MT_SW_APP, sem abrir outros programas; um clique abre a conversa.

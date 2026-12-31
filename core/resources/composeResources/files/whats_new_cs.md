@@ -1,5 +1,6 @@
 # 7 | Verze v7 (2.8.7)
 ## new | Nové funkce
+- **Zařízení v přehledu sítě.** Nahoře v přehledu zvolíte období od jednoho dne až po „Vše“. Pro něj vidíte provoz, kolik zařízení přišlo a odešlo, stálé návštěvníky, krátké návštěvy, jak dlouho obvykle zůstávají a chybí a kdy jich je nejvíc (přibližně; také v přehledech).
 - Můžete si vybrat, zda obrázky ukazují zařízení v krabičce, nebo jen desku (nastavení vzhledu).
 - **Vlastní obrázky zařízení.** Aplikace má zabudované naše kresby zařízení a už nestahuje obrázky z internetu. Klepnutí na obrázek v podrobnostech uzlu ho zobrazí na celou obrazovku (u některých zařízení přední a zadní strana).
 - **Heslo pro Multiplexer TCP/BT (ve výchozím nastavení vypnuto).** Funkce MT_SW → Centrum připojení → Multiplexer TCP/BT → „Přístupové heslo“. Aplikace MT_SW, oficiální aplikace a oficiální webová stránka si ho vyžádají samy; jiné programy to nemusí umět a pak se nepřipojí.
@@ -9,6 +10,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- **Provoz v „Stavu sítě“.** Místo stále rostoucích počítadel vidíte rychlost: pakety za minutu, hodinu nebo den (podle vaší volby), vedle počtů za poslední hodinu, dnes a za 24 hodin. U dlouhých rozsahů a v přehledu sítě se objevují trendy podle denní doby, dne v týdnu a hodiny (průměry, přibližně).
 - **Štítky uzlů otevírají uzel.** Klepnutím na štítek s tečkou (přes co přišlo, brány z internetu, okno stavu zprávy) otevřete podrobnosti uzlu.
 - V prohlížeči funguje připojení přes Wi-Fi jinak než v aplikaci. Může vyžadovat novější firmware v zařízení nebo váš souhlas v prohlížeči s přístupem do místní sítě. Když se nepřipojí: aktualizujte zařízení, povolte přístup nebo zkuste jiný prohlížeč (Chrome, Edge).
 - **Windows: oznámení přímo z aplikace.** Oznámení zobrazuje sama aplikace pod názvem MT_SW_APP, bez spouštění jiných programů; klepnutí otevře konverzaci.

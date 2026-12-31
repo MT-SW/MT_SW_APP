@@ -35,6 +35,7 @@ import org.meshtastic.core.resources.network_health_level_critical
 import org.meshtastic.core.resources.network_health_level_good
 import org.meshtastic.core.resources.network_health_level_medium
 import org.meshtastic.core.resources.network_health_level_unknown
+import org.meshtastic.core.resources.traffic_info_body
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.determineSignalQuality
 import org.meshtastic.core.ui.theme.StatusColors.StatusConnecting
@@ -210,6 +211,7 @@ internal val NetworkHealthMetric.infoRes: StringResource
 
             NetworkHealthMetric.ENVIRONMENT,
             NetworkHealthMetric.RESOURCES,
-            NetworkHealthMetric.TRAFFIC,
             -> Res.string.network_health_info_none
+
+            NetworkHealthMetric.TRAFFIC -> Res.string.traffic_info_body
         }

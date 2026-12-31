@@ -1,5 +1,6 @@
 # 7 | Različica v7 (2.8.7)
 ## new | Nove funkcije
+- **Naprave v povzetku omrežja.** Na vrhu povzetka izberete obdobje od enega dne do »Vse«. Zanj vidite promet, koliko naprav je prišlo in odšlo, stalne obiskovalce, kratke obiske, kako dolgo običajno ostanejo in so odsotne ter kdaj jih je največ (približno; tudi v poročilih).
 - Izberete lahko, ali slike prikazujejo napravo v ohišju ali samo ploščico (nastavitve videza).
 - **Lastne slike naprav.** Aplikacija ima vgrajene naše risbe naprav in ne prenaša več slik iz interneta. Dotik slike v podrobnostih vozlišča jo prikaže čez cel zaslon (pri nekaterih napravah sprednja in zadnja stran).
 - **Geslo za Multiplexer TCP/BT (privzeto izklopljeno).** Funkcije MT_SW → Središče povezav → Multiplexer TCP/BT → „Geslo za dostop“. Aplikacije MT_SW, uradne aplikacije in uradna spletna stran ga zahtevajo same; drugi programi tega morda ne znajo, potem se ne povežejo.
@@ -9,6 +10,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+**Promet v Zdravju omrežja.** Namesto vedno naraščajočih števcev vidite hitrost: paketi na minuto, uro ali dan (po vaši izbiri), poleg števila za zadnjo uro, danes in 24 ur. Pri dolgih obdobjih in v povzetku omrežja se prikažejo trendi po delu dneva, dnevu v tednu in uri (povprečja, približno).
 - **Ploščice vozlišč odprejo vozlišče.** Dotaknite se ploščice s piko (prek česa je prišlo, prehodi iz interneta, okno stanja sporočila), da odprete podrobnosti vozlišča.
 - V brskalniku povezava prek Wi-Fi deluje drugače kot v aplikaciji. Morda potrebuje novejšo strojno programsko opremo na napravi ali vaše dovoljenje v brskalniku za dostop do krajevnega omrežja. Če se ne poveže: posodobite napravo, dovolite dostop ali poskusite drug brskalnik (Chrome, Edge).
 - **Windows: obvestila neposredno iz aplikacije.** Aplikacija sama prikazuje obvestila pod imenom MT_SW_APP, brez zagona drugih programov; klik odpre pogovor.

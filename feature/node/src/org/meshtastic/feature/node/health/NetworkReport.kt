@@ -118,6 +118,9 @@ internal fun NetworkSummaryUiState.toReport(generated: String): NetworkReport {
                 ),
             ),
         )
+        add(ReportSection(title = tr("Okres"), lines = listOf(ReportLine(tr("Okres"), tr(period.label)))))
+        traffic?.let { addTraffic(it) }
+        presence?.let { addPresence(it, presenceNames) }
         if (presenceActiveCount + presenceAwayCount > 0) {
             add(
                 ReportSection(
@@ -300,6 +303,67 @@ private const val TENTHS = 10f
 private const val METERS_PER_KM = 1000
 private const val SECONDS_PER_HOUR = 3600
 private const val HOURS_PER_DAY = 24
+
+/** MT_SW: who was around in the chosen period. */
+private fun MutableList<ReportSection>.addPresence(stats: PresenceStats, names: Map<Int, String>) {
+    if (stats.listenedHours == 0) return
+    add(
+        ReportSection(
+            title = tr("Urządzenia w okresie"),
+            lines =
+            listOfNotNull(
+                stats.firstHourMillis?.let {
+                    ReportLine(tr("Odczyty od"), trafficDate(it))
+                },
+                ReportLine(tr("Słyszane urządzenia"), "${stats.heard}"),
+                ReportLine(tr("Nowe"), stats.arrived?.toString() ?: UNKNOWN),
+                ReportLine(tr("Zniknęły"), stats.gone?.toString() ?: UNKNOWN),
+                ReportLine(tr("Stali bywalcy"), "${stats.regularCount}"),
+                ReportLine(tr("Co jakiś czas"), "${stats.occasionalCount}"),
+                ReportLine(tr("Tylko na chwilę"), "${stats.visitorCount}"),
+                stats.averagePerDay?.let { ReportLine(tr("Średnio dziennie"), formatCount(it)) },
+            ) +
+                (stats.regulars + stats.visitors).map {
+                    ReportLine(names[it.nodeNum] ?: "?", habitText(it, stats))
+                },
+        ),
+    )
+    addRanking(
+        tr("Urządzenia według dnia tygodnia"),
+        stats.byWeekday.mapIndexedNotNull { index, count ->
+            count?.let { ReportBar(weekdayNames()[index], it, formatCount(it)) }
+        },
+    )
+    addRanking(
+        tr("Urządzenia według godziny"),
+        stats.byHour.mapIndexedNotNull { hour, count -> count?.let { ReportBar("$hour:00", it, formatCount(it)) } },
+    )
+}
+
+/** MT_SW: the traffic trends, in packets per hour. */
+private fun MutableList<ReportSection>.addTraffic(stats: TrafficStats) {
+    val average = stats.averagePerMinute ?: return
+    val tendencies = stats.tendencies
+    fun perHour(rate: Float) = formatRate(rate, TrafficUnit.HOUR)
+    fun bars(labels: List<String>, rates: List<Float?>) = rates.mapIndexedNotNull { index, rate ->
+        rate?.let { ReportBar(labels[index], it, perHour(it)) }
+    }
+    add(
+        ReportSection(
+            title = tr("Tendencje ruchu"),
+            lines =
+            listOfNotNull(
+                ReportLine(tr("Średnio"), perHour(average)),
+                stats.today?.let { ReportLine(tr("Dzisiaj"), "$it") },
+                stats.lastDay?.let { ReportLine(tr("Ostatnie 24 godziny"), "$it") },
+                stats.firstReadingMillis?.let { ReportLine(tr("Odczyty od"), trafficDate(it)) },
+            ) + tendencySentences(tendencies).map { ReportLine(tr("Tendencja"), it) },
+        ),
+    )
+    addRanking(tr("Ruch według pory dnia"), bars(partOfDayNames(), tendencies.byPartOfDay))
+    addRanking(tr("Ruch według dnia tygodnia"), bars(weekdayNames(), tendencies.byWeekday))
+    addRanking(tr("Ruch według godziny"), bars(List(tendencies.byHour.size) { "$it:00" }, tendencies.byHour))
+}
 
 private fun MutableList<ReportSection>.addRanking(title: String, bars: List<ReportBar>) {
     if (bars.isNotEmpty()) add(ReportSection(title, bars = bars))

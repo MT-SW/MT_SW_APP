@@ -1,5 +1,6 @@
 # 7 | Versio v7 (2.8.7)
 ## new | Uudet toiminnot
+- **Laitteet verkon yhteenvedossa.** Yhteenvedon yläosassa valitset ajanjakson yhdestä päivästä aina ”Kaikki”-vaihtoehtoon asti. Sen mukaan näet liikenteen, montako laitetta tuli ja lähti, säännölliset, lyhyet vierailijat, kuinka kauan ne yleensä pysyvät ja ovat poissa, ja milloin niitä on eniten (arvio; myös raporteissa).
 - Voit valita, näyttävätkö laitekuvat laitteen kotelossa vai pelkän piirilevyn (ulkoasun asetukset).
 - **Omat laitekuvat.** Sovellukseen on sisäänrakennettu omat laitepiirroksemme, eikä se enää lataa kuvia internetistä. Kuvan napauttaminen solmun tiedoissa näyttää sen koko näytön kokoisena (joillakin laitteilla etu- ja takapuoli).
 - **Salasana Multiplexer TCP/BT:lle (oletuksena pois).** MT_SW-toiminnot → Yhteyskeskus → Multiplexer TCP/BT → „Käyttösalasana“. MT_SW-sovellukset, viralliset sovellukset ja virallinen verkkosivu pyytävät sitä itse; muut ohjelmat eivät ehkä osaa tätä, jolloin ne eivät yhdistä.
@@ -9,6 +10,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- **Liikenne Verkon kunto -kortissa.** Kasvavien laskurien sijaan näet nopeuden: paketit minuutissa, tunnissa tai päivässä (valitset itse), viimeisen tunnin, tämän päivän ja 24 tunnin lukujen rinnalla. Pitkillä aikaväleillä ja verkon yhteenvedossa näkyvät suuntaukset vuorokaudenajan, viikonpäivän ja tunnin mukaan (keskiarvot, likimääräiset).
 - **Solmujen kyltit avaavat solmun.** Napauta pisteellä merkittyä kylttiä (minkä kautta tuli, yhdyskäytävät internetistä, viestin tilaikkuna) avataksesi solmun tiedot.
 - Selaimessa Wi-Fi-yhteys toimii eri tavalla kuin sovelluksessa. Se voi vaatia laitteeseen uudemman laiteohjelmiston tai luvan selaimessa paikallisverkon käyttöön. Jos yhteys ei synny: päivitä laite, salli käyttö tai kokeile toista selainta (Chrome, Edge).
 - **Windows: ilmoitukset suoraan sovelluksesta.** Sovellus näyttää ilmoitukset itse nimellä MT_SW_APP käynnistämättä muita ohjelmia; napsautus avaa keskustelun.

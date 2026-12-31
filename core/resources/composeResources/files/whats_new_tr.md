@@ -1,5 +1,6 @@
 # 7 | v7 sürümü (2.8.7)
 ## new | Yeni özellikler
+- **Ağ özetindeki cihazlar.** Özetin üstünde bir dönem seçersiniz: bir günden "Tümü"ne kadar. Bu dönem için trafiği, kaç cihazın geldiğini ve gittiğini, düzenli olanları, kısa ziyaretleri, genellikle ne kadar kaldıklarını ve uzak kaldıklarını ve en çok ne zaman olduklarını görürsünüz (yaklaşık; raporlarda da).
 - Cihaz resimlerinin cihazı kutusunda mı yoksa yalnızca kartı mı göstereceğini seçebilirsiniz (görünüm ayarları).
 - **Kendi cihaz görsellerimiz.** Uygulamaya cihazların kendi çizimlerimiz yerleşik geliyor ve artık internetten görsel indirmiyor. Düğüm ayrıntılarında görsele dokunmak onu tam ekranda gösterir (bazı cihazlarda ön ve arka yüz).
 - **Multiplexer TCP/BT için parola (varsayılan olarak kapalı).** MT_SW özellikleri → Bağlantı merkezi → Multiplexer TCP/BT → „Erişim parolası“. MT_SW uygulamaları, resmi uygulamalar ve resmi web sayfası parolayı kendiliğinden ister; diğer programlar bunu yapamayabilir ve o durumda bağlanamazlar.
@@ -9,6 +10,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+**Ağ sağlığında trafik.** Sürekli büyüyen sayaçlar yerine hızı görürsünüz: dakika, saat veya gün başına paket (seçiminize göre), son bir saat, bugün ve 24 saat sayılarının yanında. Uzun aralıklarda ve ağ özetinde gün içindeki zamana, haftanın gününe ve saate göre eğilimler görünür (ortalamalar, yaklaşık).
 - **Düğüm etiketleri düğümü açar.** Noktalı bir etikete (nereden geldiği, internetteki ağ geçitleri, mesaj durumu penceresi) dokunarak o düğümün ayrıntılarını açın.
 - Tarayıcıda Wi-Fi bağlantısı uygulamadakinden farklı çalışır. Cihazda daha yeni bir yazılım veya tarayıcıda yerel ağa erişim izniniz gerekebilir. Bağlanmıyorsa: cihazı güncelleyin, erişime izin verin veya başka bir tarayıcı (Chrome, Edge) deneyin.
 - **Windows: bildirimler doğrudan uygulamadan.** Uygulama bildirimleri başka program başlatmadan MT_SW_APP adıyla kendisi gösterir; tıklamak konuşmayı açar.

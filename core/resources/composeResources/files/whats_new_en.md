@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | New features
+- **Devices in the network summary.** At the top of the summary you choose a period from a day to "All". For it you see the traffic, how many devices arrived and left, the regulars, the short visitors, how long they usually stay and stay away, and when there are most of them (approximate; also in reports).
 - You can choose whether device pictures show the device in its case or the bare board (Look settings).
 - **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
 - **Password for Multiplexer TCP/BT (off by default).** MT_SW features → Connection center → Multiplexer TCP/BT → “Access password”. MT_SW apps, the official apps and the official web page ask for it by themselves; other programs may not be able to and then will not connect.
@@ -9,6 +10,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- **Traffic in Network health.** Instead of ever-growing counters you see the rate: packets per minute, hour or day (your choice), next to the counts of the last hour, today and 24 hours. On long ranges and in the network summary, trends by time of day, day of the week and hour appear (averages, approximate).
 - **Node plates open the node.** Tap a plate with a dot (what it came through, gateways from the internet, the message status window) to open the details of that node.
 - **Browser: a note about Wi-Fi.** The network devices pane now says why a connection may fail and what to do.
 - **Windows: notifications straight from the app.** The app shows notifications itself under the name MT_SW_APP, without starting other programs; a tap opens the conversation.

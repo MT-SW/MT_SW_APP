@@ -1,5 +1,6 @@
 # 7 | Versione v7 (2.8.7)
 ## new | Nuove funzioni
+- **Dispositivi nel riepilogo della rete.** In alto nel riepilogo scegli un periodo da un giorno fino a «Tutti». Per esso vedi il traffico, quanti dispositivi sono arrivati e se ne sono andati, gli abituali, i visitatori brevi, quanto di solito restano e sono assenti, e quando sono di più (approssimativo; anche nei report).
 - Puoi scegliere se le immagini mostrano il dispositivo nel contenitore o solo la scheda (impostazioni aspetto).
 - **Immagini proprie dei dispositivi.** L’app contiene i nostri disegni dei dispositivi e non scarica più immagini da internet. Toccando l’immagine nei dettagli del nodo la si mostra a schermo intero (per alcuni dispositivi, fronte e retro).
 - **Password per Multiplexer TCP/BT (disattivata per impostazione predefinita).** Funzioni MT_SW → Centro connessioni → Multiplexer TCP/BT → «Password di accesso». Le app MT_SW, le app ufficiali e la pagina web ufficiale la chiedono da sole; altri programmi potrebbero non riuscirci e allora non si collegheranno.
@@ -9,6 +10,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- **Traffico in Condizione della rete.** Invece di contatori che crescono sempre vedi la velocità: pacchetti al minuto, all’ora o al giorno (a tua scelta), accanto ai conteggi dell’ultima ora, di oggi e delle ultime 24 ore. Sugli intervalli lunghi e nel riepilogo della rete compaiono le tendenze per momento della giornata, giorno della settimana e ora (medie, approssimative).
 - **Le targhette dei nodi aprono il nodo.** Tocca una targhetta con un punto (da dove è arrivato, gateway da internet, finestra di stato del messaggio) per aprire i dettagli del nodo.
 - Nel browser la connessione tramite Wi-Fi funziona diversamente che nell’app. Può richiedere un firmware più recente sul dispositivo o il tuo permesso nel browser per accedere alla rete locale. Se non si connette: aggiorna il dispositivo, consenti l’accesso o prova un altro browser (Chrome, Edge).
 - **Windows: notifiche direttamente dall’app.** È l’app stessa a mostrare le notifiche con il nome MT_SW_APP, senza avviare altri programmi; un clic apre la conversazione.

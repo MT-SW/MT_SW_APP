@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.7)
 ## new | Novas funcións
+- **Dispositivos no resumo da rede.** Na parte superior do resumo elixes un período dun día ata «Todos». Para el ves o tráfico, cantos dispositivos chegaron e marcharon, os habituais, os visitantes breves, canto adoitan quedar e estar ausentes, e cando hai máis (aproximado; tamén nos informes).
 - Podes escoller se as imaxes amosan o dispositivo na caixa ou só a placa (axustes de aparencia).
 - **Imaxes propias dos dispositivos.** A aplicación inclúe os nosos debuxos dos dispositivos e xa non descarga imaxes da internet. Tocar a imaxe nos detalles do nodo móstrana en pantalla completa (en algúns dispositivos, dianteira e traseira).
 - **Contrasinal para Multiplexer TCP/BT (desactivado por defecto).** Funcións MT_SW → Centro de conexións → Multiplexer TCP/BT → «Contrasinal de acceso». As aplicacións MT_SW, as aplicacións oficiais e a páxina web oficial pídenno por si mesmas; outros programas poden non conseguilo e, entón, non se conectarán.
@@ -9,6 +10,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- **Tráfico en Estado da rede.** En lugar de contadores que non paran de crecer, ves a taxa: paquetes por minuto, hora ou día (como prefiras), xunto aos totais da última hora, de hoxe e das 24 horas. En intervalos longos e no resumo da rede aparecen tendencias por hora do día, día da semana e hora (medias, aproximadas).
 - **As placas dos nodos abren o nodo.** Toca unha placa cun punto (por onde chegou, pasarelas de internet, xanela de estado da mensaxe) para abrir os detalles do nodo.
 - No navegador, a conexión por Wi-Fi funciona doutro xeito que na aplicación. Pode requirir un firmware máis novo no dispositivo ou o teu permiso no navegador para acceder á rede local. Se non conecta: actualiza o dispositivo, permite o acceso ou proba outro navegador (Chrome, Edge).
 - **Windows: notificacións directamente desde a aplicación.** A propia aplicación mostra as notificacións co nome MT_SW_APP, sen executar outros programas; un clic abre a conversa.

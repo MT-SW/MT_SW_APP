@@ -15,6 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 @file:Suppress("MagicNumber", "InjectDispatcher", "UnusedPrivateProperty")
+@file:OptIn(ExperimentalCoroutinesApi::class)
 
 package org.meshtastic.feature.node.health
 
@@ -25,6 +26,8 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
@@ -32,9 +35,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.model.HeardHour
 import org.meshtastic.core.model.NodePresence
 import org.meshtastic.core.model.NodePresenceLogs
 import org.meshtastic.core.model.NodePresenceState
@@ -59,6 +64,7 @@ import org.meshtastic.feature.node.metrics.buildNetworkCoverageKml
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
+import kotlin.time.TimeSource
 
 /** A node that needs attention; [template] and [args] are turned into the sentence only when it is shown. */
 data class AttentionItem(val nodeName: String, val template: String, val args: List<String> = emptyList()) {
@@ -145,6 +151,14 @@ data class NetworkSummaryUiState(
     val nodeRows: List<NodeRow> = emptyList(),
     /** Nodes with a valid position, for the exported position sketch. */
     val mapPoints: List<MapPoint> = emptyList(),
+    /** MT_SW: the chosen period of the traffic and devices cards. */
+    val period: NodeMetricRange = NodeMetricRange.MONTH,
+    /** MT_SW: the traffic our radio heard in the period; null while the history is being read. */
+    val traffic: TrafficStats? = null,
+    /** MT_SW: who was around in the period; null while the history is being read. */
+    val presence: PresenceStats? = null,
+    /** Names of the nodes listed in [presence]. */
+    val presenceNames: Map<Int, String> = emptyMap(),
     /** False until the first calculation has finished; the screen shows a loading indicator meanwhile. */
     val isLoaded: Boolean = false,
 )
@@ -155,6 +169,11 @@ private const val MILLIS_PER_MINUTE = 60_000L
 
 private const val MAX_REPORT_NODES = 300
 private const val MAX_REPORT_POINTS = 500
+
+/** What the summary reads from the log once. */
+private class SummaryHistory(val ownNum: Int?, val readings: List<TrafficReading>, val heard: List<HeardHour>)
+
+private class PeriodData(val period: NodeMetricRange, val traffic: TrafficStats?, val presence: PresenceStats?)
 
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
@@ -193,6 +212,46 @@ class NetworkSummaryViewModel(
         }
     }
 
+    private val periodFlow = MutableStateFlow(NodeMetricRange.MONTH)
+
+    // Read once for the radio that is connected: weeks of logs are too much to read again with every new packet.
+    private val historyFlow =
+        meshLogRepository
+            .getMyNodeInfo()
+            .map { it?.my_node_num }
+            .distinctUntilChanged()
+            .transformLatest<Int?, SummaryHistory?> { ownNum ->
+                emit(null)
+                val began = TimeSource.Monotonic.markNow()
+                val history =
+                    SummaryHistory(ownNum, meshLogRepository.ownTrafficHistory(), meshLogRepository.getHeardHours(0L))
+                emit(history)
+                Logger.i {
+                    "Network summary: ${history.readings.size} traffic readings, ${history.heard.size} heard hours " +
+                        "read in ${began.elapsedNow().inWholeMilliseconds} ms"
+                }
+            }
+            .catch {
+                Logger.w(it) { "Summary history could not be read" }
+                emit(null)
+            }
+
+    private val periodDataFlow =
+        combine(historyFlow, periodFlow) { history, period ->
+            val now = nowMillis
+            val since = period.since(now)
+            PeriodData(
+                period = period,
+                traffic = history?.let { trafficStats(it.readings, now, since) },
+                presence = history?.let { presenceStats(it.heard, it.ownNum, since, now) },
+            )
+        }
+            .flowOn(Dispatchers.Default)
+
+    fun setPeriod(period: NodeMetricRange) {
+        periodFlow.value = period
+    }
+
     val uiState: StateFlow<NetworkSummaryUiState> =
         combine(
             nodeRepository.getNodes(),
@@ -211,6 +270,7 @@ class NetworkSummaryViewModel(
                 .calmed()
                 .map { NodePresenceLogs.history(it) },
             modemPreset.distinctUntilChanged(),
+            periodDataFlow,
         ) { values ->
             @Suppress("UNCHECKED_CAST")
             val nodes = values[0] as List<org.meshtastic.core.model.Node>
@@ -235,6 +295,7 @@ class NetworkSummaryViewModel(
             @Suppress("UNCHECKED_CAST")
             val presenceChanges = values[6] as List<PresenceChange>
             val preset = values[7] as ModemPreset?
+            val periodData = values[8] as PeriodData
             val presenceNow = nowMillis
             val presenceStates = nodes.mapNotNull { node ->
                 presence[node.num]?.effective(presenceNow, node.lastHeard, presenceExpiryMillis)
@@ -476,6 +537,14 @@ class NetworkSummaryViewModel(
 
             NetworkSummaryUiState(
                 isLoaded = true,
+                period = periodData.period,
+                traffic = periodData.traffic,
+                presence = periodData.presence,
+                presenceNames =
+                periodData.presence
+                    ?.let { it.regulars + it.visitors }
+                    ?.associate { it.nodeNum to (nameByNum[it.nodeNum] ?: "!${it.nodeNum.toUInt().toString(16)}") }
+                    .orEmpty(),
                 presenceActiveCount = presenceStates.count { it == NodePresenceState.ONLINE },
                 presenceAwayCount = presenceStates.count { it == NodePresenceState.OFFLINE },
                 presenceHistory =
@@ -528,6 +597,10 @@ class NetworkSummaryViewModel(
             .flowOn(Dispatchers.Default)
             .catch { Logger.e(it) { "Network summary failed" } }
             .stateInWhileSubscribed(initialValue = NetworkSummaryUiState())
+
+    fun setTrafficUnit(unit: Int) {
+        uiPrefs.setUiOption(UiOptions.TRAFFIC_UNIT, unit)
+    }
 
     /** Counts values per verdict: at or above [good], [medium], [bad], or below all three. */
     private fun bucketize(values: List<Float>, good: Float, medium: Float, bad: Float): List<Int> = listOf(

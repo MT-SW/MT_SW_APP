@@ -142,6 +142,78 @@ import org.meshtastic.core.resources.hl_120
 import org.meshtastic.core.resources.hl_121
 import org.meshtastic.core.resources.hl_122
 import org.meshtastic.core.resources.network_health
+import org.meshtastic.core.resources.traffic_01
+import org.meshtastic.core.resources.traffic_02
+import org.meshtastic.core.resources.traffic_03
+import org.meshtastic.core.resources.traffic_04
+import org.meshtastic.core.resources.traffic_05
+import org.meshtastic.core.resources.traffic_06
+import org.meshtastic.core.resources.traffic_07
+import org.meshtastic.core.resources.traffic_08
+import org.meshtastic.core.resources.traffic_09
+import org.meshtastic.core.resources.traffic_10
+import org.meshtastic.core.resources.traffic_11
+import org.meshtastic.core.resources.traffic_12
+import org.meshtastic.core.resources.traffic_13
+import org.meshtastic.core.resources.traffic_14
+import org.meshtastic.core.resources.traffic_15
+import org.meshtastic.core.resources.traffic_16
+import org.meshtastic.core.resources.traffic_17
+import org.meshtastic.core.resources.traffic_18
+import org.meshtastic.core.resources.traffic_19
+import org.meshtastic.core.resources.traffic_20
+import org.meshtastic.core.resources.traffic_21
+import org.meshtastic.core.resources.traffic_22
+import org.meshtastic.core.resources.traffic_23
+import org.meshtastic.core.resources.traffic_24
+import org.meshtastic.core.resources.traffic_25
+import org.meshtastic.core.resources.traffic_26
+import org.meshtastic.core.resources.traffic_27
+import org.meshtastic.core.resources.traffic_28
+import org.meshtastic.core.resources.traffic_29
+import org.meshtastic.core.resources.traffic_30
+import org.meshtastic.core.resources.traffic_31
+import org.meshtastic.core.resources.traffic_32
+import org.meshtastic.core.resources.traffic_33
+import org.meshtastic.core.resources.traffic_34
+import org.meshtastic.core.resources.traffic_35
+import org.meshtastic.core.resources.traffic_36
+import org.meshtastic.core.resources.traffic_37
+import org.meshtastic.core.resources.traffic_38
+import org.meshtastic.core.resources.traffic_39
+import org.meshtastic.core.resources.traffic_40
+import org.meshtastic.core.resources.traffic_41
+import org.meshtastic.core.resources.traffic_42
+import org.meshtastic.core.resources.traffic_43
+import org.meshtastic.core.resources.traffic_44
+import org.meshtastic.core.resources.traffic_45
+import org.meshtastic.core.resources.traffic_46
+import org.meshtastic.core.resources.traffic_47
+import org.meshtastic.core.resources.traffic_48
+import org.meshtastic.core.resources.traffic_49
+import org.meshtastic.core.resources.traffic_50
+import org.meshtastic.core.resources.traffic_51
+import org.meshtastic.core.resources.traffic_52
+import org.meshtastic.core.resources.traffic_53
+import org.meshtastic.core.resources.traffic_54
+import org.meshtastic.core.resources.traffic_55
+import org.meshtastic.core.resources.traffic_56
+import org.meshtastic.core.resources.traffic_57
+import org.meshtastic.core.resources.traffic_58
+import org.meshtastic.core.resources.traffic_59
+import org.meshtastic.core.resources.traffic_60
+import org.meshtastic.core.resources.traffic_61
+import org.meshtastic.core.resources.traffic_62
+import org.meshtastic.core.resources.traffic_63
+import org.meshtastic.core.resources.traffic_64
+import org.meshtastic.core.resources.traffic_65
+import org.meshtastic.core.resources.traffic_66
+import org.meshtastic.core.resources.traffic_67
+import org.meshtastic.core.resources.traffic_68
+import org.meshtastic.core.resources.traffic_69
+import org.meshtastic.core.resources.traffic_70
+import org.meshtastic.core.resources.traffic_71
+import org.meshtastic.core.resources.traffic_72
 import org.meshtastic.core.ui.util.ProvidePlTexts
 
 /** Texts of the network health screens, found by their Polish wording (see [org.meshtastic.core.ui.util.tr]). */
@@ -270,6 +342,78 @@ private val healthTexts: Map<String, StringResource> =
         "Offline" to Res.string.hl_121,
         "Blokuj ukrywanie kondycji sieci przy przesuwaniu listy" to Res.string.hl_122,
         "Zdrowie sieci" to Res.string.network_health,
+        "Na minutę" to Res.string.traffic_01,
+        "Na godzinę" to Res.string.traffic_02,
+        "Na dobę" to Res.string.traffic_03,
+        "%1\$s/min" to Res.string.traffic_04,
+        "%1\$s/godz." to Res.string.traffic_05,
+        "%1\$s/dobę" to Res.string.traffic_06,
+        "Odebrane pakiety" to Res.string.traffic_07,
+        "Teraz" to Res.string.traffic_08,
+        "Średnio" to Res.string.traffic_09,
+        "Ostatnia godzina" to Res.string.traffic_10,
+        "Dzisiaj" to Res.string.traffic_11,
+        "Ostatnie 24 godziny" to Res.string.traffic_12,
+        "W wybranym zakresie" to Res.string.traffic_13,
+        "Liczniki od uruchomienia radia" to Res.string.traffic_14,
+        "Tendencje ruchu" to Res.string.traffic_15,
+        "Według godziny" to Res.string.traffic_16,
+        "Według pory dnia" to Res.string.traffic_17,
+        "Według dnia tygodnia" to Res.string.traffic_18,
+        "Noc (0–6)" to Res.string.traffic_19,
+        "Rano (6–12)" to Res.string.traffic_20,
+        "Po południu (12–18)" to Res.string.traffic_21,
+        "Wieczór (18–24)" to Res.string.traffic_22,
+        "pon." to Res.string.traffic_23,
+        "wt." to Res.string.traffic_24,
+        "śr." to Res.string.traffic_25,
+        "czw." to Res.string.traffic_26,
+        "pt." to Res.string.traffic_27,
+        "sob." to Res.string.traffic_28,
+        "niedz." to Res.string.traffic_29,
+        "Najwięcej ruchu: %1\$s" to Res.string.traffic_30,
+        "Najmniej ruchu: %1\$s" to Res.string.traffic_31,
+        "W weekend ruch większy o %1\$s" to Res.string.traffic_32,
+        "W weekend ruch mniejszy o %1\$s" to Res.string.traffic_33,
+        "W weekend ruch podobny jak w tygodniu" to Res.string.traffic_34,
+        "Ostatnio ruch rośnie o %1\$s" to Res.string.traffic_35,
+        "Ostatnio ruch maleje o %1\$s" to Res.string.traffic_36,
+        "Ostatnio ruch bez większych zmian" to Res.string.traffic_37,
+        "Tendencje pokażą się po odczytach z co najmniej dwóch dni." to Res.string.traffic_38,
+        "Dni tygodnia pokażą się po tygodniu odczytów." to Res.string.traffic_39,
+        "Średnie z dostępnych odczytów, w przybliżeniu." to Res.string.traffic_40,
+        "Odczyty od" to Res.string.traffic_41,
+        "Za rzadkie odczyty, żeby policzyć tempo." to Res.string.traffic_42,
+        "od startu" to Res.string.traffic_43,
+        "średnio z 24 h" to Res.string.traffic_44,
+        "Tendencja" to Res.string.traffic_45,
+        "Ruch według pory dnia" to Res.string.traffic_46,
+        "Ruch według dnia tygodnia" to Res.string.traffic_47,
+        "Ruch według godziny" to Res.string.traffic_48,
+        "Okres" to Res.string.traffic_49,
+        "Urządzenia w okresie" to Res.string.traffic_50,
+        "Słyszane urządzenia" to Res.string.traffic_51,
+        "Nowe" to Res.string.traffic_52,
+        "Zniknęły" to Res.string.traffic_53,
+        "Stali bywalcy" to Res.string.traffic_54,
+        "Co jakiś czas" to Res.string.traffic_55,
+        "Tylko na chwilę" to Res.string.traffic_56,
+        "Średnio dziennie" to Res.string.traffic_57,
+        "Najwięcej urządzeń: %1\$s (%2\$s)" to Res.string.traffic_58,
+        "Zwykle są przez ok. %1\$s" to Res.string.traffic_59,
+        "Zwykle znikają na ok. %1\$s" to Res.string.traffic_60,
+        "Urządzenia według godziny" to Res.string.traffic_61,
+        "Urządzenia według dnia tygodnia" to Res.string.traffic_62,
+        "%1\$s godz." to Res.string.traffic_63,
+        "%1\$s z %2\$s dni" to Res.string.traffic_64,
+        "%1\$s z %2\$s godzin" to Res.string.traffic_65,
+        "zwykle: %1\$s" to Res.string.traffic_66,
+        "jest ok. %1\$s" to Res.string.traffic_67,
+        "znika na ok. %1\$s" to Res.string.traffic_68,
+        "Nasłuch: %1\$s godz., od %2\$s" to Res.string.traffic_69,
+        "Za mało danych z tego okresu." to Res.string.traffic_70,
+        "Za krótka historia, żeby wskazać nowe i te, które zniknęły." to Res.string.traffic_71,
+        "Okres dotyczy ruchu i urządzeń poniżej; reszta kart pokazuje stan obecny." to Res.string.traffic_72,
     )
 
 /** Fills the table of texts for the health screens in the language of the app. */

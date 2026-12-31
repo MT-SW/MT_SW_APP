@@ -1,5 +1,6 @@
 # 7 | Versioon v7 (2.8.7)
 ## new | Uued funktsioonid
+- **Seadmed võrgu kokkuvõttes.** Kokkuvõtte ülaosas valid perioodi ühest päevast kuni „Kõik“. Selle järgi näed liiklust, mitu seadet on saabunud ja lahkunud, püsikasutajaid, lühikesi külastajaid, kui kaua nad tavaliselt viibivad ja eemal on ning millal neid on kõige rohkem (ligikaudu; ka aruannetes).
 - Saad valida, kas piltidel on seade korpuses või ainult plaat (välimuse seaded).
 - **Meie enda seadmepildid.** Rakendusse on sisse ehitatud meie seadmejoonised ning see ei laadi enam pilte internetist. Pildi puudutamine sõlme üksikasjades näitab seda kogu ekraanil (mõnel seadmel esi- ja tagakülg).
 - **Parool Multiplexer TCP/BT jaoks (vaikimisi väljas).** MT_SW features → Ühenduste keskus → Multiplexer TCP/BT → „Juurdepääsuparool“. MT_SW rakendused, ametlikud rakendused ja ametlik veebileht küsivad seda ise; teised programmid ei pruugi seda osata ja siis nad ei ühendu.
@@ -9,6 +10,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- **Liiklus kaardil „Network condition“.** Kasvavate loendurite asemel näed kiirust: paketid minutis, tunnis või päevas (vali ise), kõrvuti viimase tunni, tänase ja 24 tunni arvuga. Pikkade vahemike puhul ja võrgu kokkuvõttes ilmuvad suundumused päevaaja, nädalapäeva ja tunni järgi (keskmised, ligikaudsed).
 - **Sõlmesildid avavad sõlme.** Puuduta täpiga silti (mille kaudu tuli, lüüsid internetist, sõnumi oleku aken), et avada selle sõlme üksikasjad.
 - Brauseris töötab Wi-Fi ühendus teisiti kui rakenduses. See võib vajada seadmes uuemat püsivara või brauseris teie luba kohtvõrgule juurdepääsuks. Kui ei ühendu: uuendage seadet, lubage juurdepääs või proovige teist brauserit (Chrome, Edge).
 - **Windows: teavitused otse rakendusest.** Rakendus kuvab teavitused ise nime MT_SW_APP all, teisi programme käivitamata; klõps avab vestluse.

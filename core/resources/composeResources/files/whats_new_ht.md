@@ -1,5 +1,6 @@
 # 7 | Vèsyon v7 (2.8.7)
 ## new | Nouvo fonksyon
+- **Aparèy nan rezime rezo a.** Anlè rezime a, ou chwazi yon peryòd, depi yon jou rive nan « Tout ». Pou li, ou wè trafik la, konbyen aparèy ki vini ak ki ale, rejilye yo, vizitè kout yo, konbyen tan yo abityèlman rete ak absan, epi ki lè gen pi plis yo (apeprè; tou nan rapò yo).
 - Ou ka chwazi si foto yo montre aparèy la nan bwat li oswa sèlman kat la (anviwònman aparans).
 - **Pwòp imaj aparèy nou yo.** Aplikasyon an gen desen aparèy nou yo ladan l epi li pa telechaje imaj sou entènèt ankò. Yon tap sou imaj la nan detay nœud la montre l sou tout ekran an (pou kèk aparèy, devan ak dèyè).
 - **Modpas pou Multiplexer TCP/BT (etenn pa defo).** Fonksyon MT_SW → Sant koneksyon → Multiplexer TCP/BT → „Modpas aksè”. Aplikasyon MT_SW yo, aplikasyon ofisyèl yo ak paj entènèt ofisyèl la mande li pou tèt yo; lòt pwogram ka pa kapab fè sa, epi konsa yo p ap konekte.
@@ -9,6 +10,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- **Trafik nan Eta rezo a.** Olye de kontè ki toujou ap grandi, ou wè to a: pakè pa minit, pa lè oswa pa jou (chwa ou), akote kantite dènye lè a, jodi a ak 24 èdtan yo. Nan peryòd long ak nan rezime rezo a, tandans pa moman nan jounen an, pa jou nan semèn nan ak pa lè parèt (mwayèn, apwoksimatif).
 - **Etikèt nœud yo louvri nœud la.** Touche yon etikèt ki gen yon pwen (kote l pase, pasrèl sou entènèt, fenèt eta mesaj la) pou louvri detay nœud sa a.
 - Nan yon navigatè, koneksyon Wi-Fi a mache yon lòt jan pase nan aplikasyon an. Li ka mande yon lojisyèl ki pi nouvo sou aparèy la oswa pèmisyon ou nan navigatè a pou antre nan rezo lokal la. Si li pa konekte: mete aparèy la ajou, bay pèmisyon an oswa eseye yon lòt navigatè (Chrome, Edge).
 - **Windows: notifikasyon dirèkteman nan aplikasyon an.** Aplikasyon an montre notifikasyon yo li menm sou non MT_SW_APP, san li pa lanse lòt pwogram; yon klik louvri konvèsasyon an.

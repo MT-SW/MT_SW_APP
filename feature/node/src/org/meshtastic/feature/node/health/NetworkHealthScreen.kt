@@ -263,6 +263,13 @@ fun NetworkHealthScreen(
                 modifier = foldDrag.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             )
 
+            if (uiState.activeMetric == NetworkHealthMetric.TRAFFIC) {
+                TrafficUnitChips(
+                    onSelect = viewModel::setTrafficUnit,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+
             // MT_SW: the same search field as in the node list, above the list it filters.
             MeshtasticSearchBar(
                 query = searchText,

@@ -1,5 +1,6 @@
 # 7 | Leagan v7 (2.8.7)
 ## new | Gnéithe nua
+- **Gléasanna i achoimre an lín.** Ag barr na hachoimre roghnaíonn tú tréimhse ó lá amháin go “Gach ceann”. Dó sin feiceann tú an trácht, cé mhéad gléas a tháinig agus a d’imigh, na rialta, na cuairteoirí gearra, cé chomh fada is a fhanann siad agus a bhíonn siad as láthair de ghnáth, agus cathain a bhíonn an líon is mó acu (thart ar; sna tuairiscí freisin).
 - Is féidir leat a roghnú an dtaispeánann na pictiúir an gléas ina chás nó an clár amháin (socruithe cuma).
 - **Pictiúirí dár ngléasanna féin.** Tá ár líníochtaí de na gléasanna ionsuite san aip agus ní íoslódálann sí pictiúirí ón idirlíon a thuilleadh. Má bhrúitear ar an bpictiúr i sonraí an nóid, taispeánfar é ar an scáileán iomlán (do roinnt gléasanna, tosaigh agus cúl).
 - **Pasfhocal do Multiplexer TCP/BT (as ar dtús).** Gnéithe MT_SW → Lárionad nasc → Multiplexer TCP/BT → „Pasfhocal rochtana”. Iarrann aipeanna MT_SW, na haipeanna oifigiúla agus an leathanach gréasáin oifigiúil an pasfhocal leo féin; is féidir nach mbeidh clár eile in ann é sin a dhéanamh, agus ansin ní nascfar é.
@@ -9,6 +10,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Trácht sa Staid an líonra.** In ionad comhaireamháin a fhásann i gcónaí feiceann tú an ráta: paicéid in aghaidh an nóiméid, na huaire nó an lae (de do rogha), in aice le líon na huaire deiridh, an lae inniu agus an 24 uair. Ar raonta fada agus sa achoimre ar an líonra, tagann treochtaí de réir am an lae, lae na seachtaine agus uaire chun solais (meáin, measta).
 - **Osclaíonn suaitheantais na nód an nód.** Tapáil suaitheantas le ponc (cad tríd a tháinig sé, geataí ón idirlíon, fuinneog stádas na teachtaireachta) chun sonraí an nóid a oscailt.
 - I mbrabhsálaí oibríonn an nasc Wi-Fi ar bhealach difriúil ón aip. D’fhéadfadh dochtearraí níos nuaí ar an ngléas a bheith de dhíth, nó do chead sa bhrabhsálaí rochtain a fháil ar an líonra áitiúil. Mura nascann sé: nuashonraigh an gléas, ceadaigh an rochtain nó bain triail as brabhsálaí eile (Chrome, Edge).
 - **Windows: fógraí díreach ón aip.** Taispeánann an aip féin na fógraí faoin ainm MT_SW_APP, gan cláir eile a thosú; osclaíonn cliceáil an comhrá.

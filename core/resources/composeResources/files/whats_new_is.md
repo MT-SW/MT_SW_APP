@@ -1,5 +1,6 @@
 # 7 | Útgáfa v7 (2.8.7)
 ## new | Nýir eiginleikar
+- **Tæki í samantekt netsins.** Efst í samantektinni velurðu tímabil frá einum degi upp í „Allt“. Fyrir það sérðu umferðina, hversu mörg tæki komu og fóru, fastagestina, stuttu gestina, hversu lengi þau yfirleitt dvelja og eru fjarverandi, og hvenær þau eru flest (áætlað; einnig í skýrslum).
 - Þú getur valið hvort myndirnar sýni tækið í hulstri eða aðeins prentplötuna (útlitsstillingar).
 - **Eigin myndir af tækjum.** Forritið hefur innbyggðar okkar teikningar af tækjunum og sækir ekki lengur myndir af netinu. Ef ýtt er á myndina í upplýsingum hnúts birtist hún á öllum skjánum (fyrir sum tæki, framhlið og bakhlið).
 - **Lykilorð fyrir Multiplexer TCP/BT (slökkt sjálfgefið).** MT_SW eiginleikar → Tengimiðstöð → Multiplexer TCP/BT → „Aðgangslykilorð“. MT_SW-forritin, opinberu forritin og opinbera vefsíðan biðja sjálf um það; önnur forrit geta kannski ekki þetta og tengjast þá ekki.
@@ -9,6 +10,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- **Umferð í Ástandi netsins.** Í stað teljara sem sífellt hækka sérðu hraðann: pakka á mínútu, klukkustund eða dag (að þínu vali), ásamt fjölda síðustu klukkustundar, dagsins í dag og 24 klukkustunda. Á löngum tímabilum og í samantekt netsins birtast þróun eftir tíma dags, vikudegi og klukkustund (meðaltöl, áætluð).
 - **Hnútamerki opna hnútinn.** Ýttu á merki með punkti (hvaða leið það kom, gáttir af netinu, stöðugluggi skilaboða) til að opna upplýsingar um hnútinn.
 - Í vafra virkar Wi-Fi tenging öðruvísi en í forritinu. Hún getur krafist nýrri fastbúnaðar á tækinu eða leyfis þíns í vafranum til að ná í staðarnetið. Ef ekki tengist: uppfærðu tækið, leyfðu aðganginn eða prófaðu annan vafra (Chrome, Edge).
 - **Windows: tilkynningar beint úr forritinu.** Forritið birtir tilkynningarnar sjálft undir nafninu MT_SW_APP án þess að ræsa önnur forrit; smellur opnar samtalið.

@@ -263,6 +263,10 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                 }
             }
 
+            item { PeriodChips(selected = uiState.period, onSelect = viewModel::setPeriod) }
+            item { TrafficSummarySection(stats = uiState.traffic, onUnit = viewModel::setTrafficUnit) }
+            item { PresenceSection(stats = uiState.presence, names = uiState.presenceNames) }
+
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -1,5 +1,6 @@
 # 7 | Versiunea v7 (2.8.7)
 ## new | Funcții noi
+- **Dispozitive în sumarul rețelei.** În partea de sus a sumarului alegi o perioadă, de la o zi până la „Toate”. Pentru ea vezi traficul, câte dispozitive au venit și au plecat, pe cele obișnuite, vizitele scurte, cât timp stau de obicei și cât lipsesc și când sunt cele mai multe (aproximativ; și în rapoarte).
 - Poți alege dacă imaginile arată dispozitivul în carcasă sau doar placa (setări de aspect).
 - **Imagini proprii ale dispozitivelor.** Aplicația are încorporate desenele noastre ale dispozitivelor și nu mai descarcă imagini de pe internet. Atingerea imaginii din detaliile nodului o afișează pe tot ecranul (la unele dispozitive, față și spate).
 - **Parolă pentru Multiplexer TCP/BT (dezactivată implicit).** Funcții MT_SW → Centrul de conexiuni → Multiplexer TCP/BT → „Parolă de acces”. Aplicațiile MT_SW, aplicațiile oficiale și pagina web oficială o cer singure; alte programe s-ar putea să nu poată și atunci nu se vor conecta.
@@ -9,6 +10,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Trafic în Starea rețelei.** În loc de contoare care tot cresc, vezi ritmul: pachete pe minut, oră sau zi (alegi tu), lângă numărul din ultima oră, de azi și din ultimele 24 de ore. La intervale lungi și în sumarul rețelei apar tendințele pe moment al zilei, zi a săptămânii și oră (medii, aproximative).
 - **Plăcuțele nodurilor deschid nodul.** Atinge o plăcuță cu punct (prin ce a venit, gateway-uri de pe internet, fereastra stării mesajului) pentru a deschide detaliile nodului.
 - În browser, conectarea prin Wi-Fi funcționează altfel decât în aplicație. Poate necesita un firmware mai nou pe dispozitiv sau permisiunea dumneavoastră în browser pentru acces la rețeaua locală. Dacă nu se conectează: actualizați dispozitivul, permiteți accesul sau încercați alt browser (Chrome, Edge).
 - **Windows: notificări direct din aplicație.** Aplicația afișează singură notificările sub numele MT_SW_APP, fără să pornească alte programe; un clic deschide conversația.
