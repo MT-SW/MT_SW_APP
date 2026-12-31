@@ -55,9 +55,9 @@ internal data class TrafficInterval(
 
 /** The unit the rate is shown in; rates are kept per minute and multiplied by [minutes]. */
 internal enum class TrafficUnit(val label: String, val format: String, val minutes: Int) {
-    MINUTE("Na minutę", "%1$s/min", 1),
-    HOUR("Na godzinę", "%1$s/godz.", 60),
-    DAY("Na dobę", "%1$s/dobę", 24 * 60),
+    MINUTE("Na minutę", "%1\$s/min", 1),
+    HOUR("Na godzinę", "%1\$s/godz.", 60),
+    DAY("Na dobę", "%1\$s/dobę", 24 * 60),
     ;
 
     companion object {
