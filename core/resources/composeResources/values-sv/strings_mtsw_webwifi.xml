@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">I en webbläsare fungerar anslutning via Wi-Fi annorlunda än i appen. Det kan krävas nyare fast programvara på enheten eller ditt tillstånd i webbläsaren att nå det lokala nätverket. Om den inte ansluter: uppdatera enheten, tillåt åtkomsten eller prova en annan webbläsare (till exempel en som bygger på Chromium-motoren).</string>
+    <string name="web_wifi_note">I en webbläsare fungerar anslutning via Wi-Fi annorlunda än i appen. Det kan krävas nyare fast programvara på enheten eller ditt tillstånd i webbläsaren att nå det lokala nätverket. Det första steget i anslutningen kan ta omkring 40 sekunder, så vänta en stund. Om den inte ansluter: uppdatera enheten, tillåt åtkomsten eller prova en annan webbläsare (till exempel en som bygger på Chromium-motoren).</string>
 </resources>

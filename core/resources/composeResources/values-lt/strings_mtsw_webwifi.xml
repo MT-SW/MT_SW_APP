@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (pvz., pagrįstą „Chromium“ varikliu).</string>
+    <string name="web_wifi_note">Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Pirmasis jungimosi etapas gali trukti apie 40 sekundžių, todėl šiek tiek palaukite. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (pvz., pagrįstą „Chromium“ varikliu).</string>
 </resources>

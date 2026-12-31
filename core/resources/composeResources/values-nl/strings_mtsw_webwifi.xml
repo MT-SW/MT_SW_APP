@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">In een browser werkt verbinden via Wi-Fi anders dan in de app. Mogelijk is nieuwere firmware op het apparaat nodig, of je toestemming in de browser voor toegang tot het lokale netwerk. Lukt verbinden niet: werk het apparaat bij, sta de toegang toe of probeer een andere browser (bijvoorbeeld een op de Chromium-engine).</string>
+    <string name="web_wifi_note">In een browser werkt verbinden via Wi-Fi anders dan in de app. Mogelijk is nieuwere firmware op het apparaat nodig, of je toestemming in de browser voor toegang tot het lokale netwerk. De eerste fase van het verbinden kan ongeveer 40 seconden duren, dus wacht even. Lukt verbinden niet: werk het apparaat bij, sta de toegang toe of probeer een andere browser (bijvoorbeeld een op de Chromium-engine).</string>
 </resources>

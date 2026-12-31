@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Al navegador, la connexió per Wi-Fi funciona diferent que a l’aplicació. Pot requerir un microprogramari més nou al dispositiu o el vostre permís al navegador per accedir a la xarxa local. Si no es connecta: actualitzeu el dispositiu, permeteu l’accés o proveu un altre navegador (per exemple un de basat en el motor Chromium).</string>
+    <string name="web_wifi_note">Al navegador, la connexió per Wi-Fi funciona diferent que a l’aplicació. Pot requerir un microprogramari més nou al dispositiu o el vostre permís al navegador per accedir a la xarxa local. La primera fase de la connexió pot durar uns 40 segons, així que espereu un moment. Si no es connecta: actualitzeu el dispositiu, permeteu l’accés o proveu un altre navegador (per exemple un de basat en el motor Chromium).</string>
 </resources>

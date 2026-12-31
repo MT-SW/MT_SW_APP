@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Brauseris töötab Wi-Fi ühendus teisiti kui rakenduses. See võib vajada seadmes uuemat püsivara või brauseris teie luba kohtvõrgule juurdepääsuks. Kui ei ühendu: uuendage seadet, lubage juurdepääs või proovige teist brauserit (nt Chromiumi mootoril põhinevat).</string>
+    <string name="web_wifi_note">Brauseris töötab Wi-Fi ühendus teisiti kui rakenduses. See võib vajada seadmes uuemat püsivara või brauseris teie luba kohtvõrgule juurdepääsuks. Ühendamise esimene etapp võib kesta umbes 40 sekundit, seega oodake veidi. Kui ei ühendu: uuendage seadet, lubage juurdepääs või proovige teist brauserit (nt Chromiumi mootoril põhinevat).</string>
 </resources>

@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">Nel browser la connessione tramite Wi-Fi funziona diversamente che nell’app. Può richiedere un firmware più recente sul dispositivo o il tuo permesso nel browser per accedere alla rete locale. Se non si connette: aggiorna il dispositivo, consenti l’accesso o prova un altro browser (per esempio basato sul motore Chromium).</string>
+    <string name="web_wifi_note">Nel browser la connessione tramite Wi-Fi funziona diversamente che nell’app. Può richiedere un firmware più recente sul dispositivo o il tuo permesso nel browser per accedere alla rete locale. La prima fase della connessione può durare circa 40 secondi, quindi attendi un momento. Se non si connette: aggiorna il dispositivo, consenti l’accesso o prova un altro browser (per esempio basato sul motore Chromium).</string>
 </resources>

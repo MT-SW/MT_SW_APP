@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">I mbrabhsálaí oibríonn an nasc Wi-Fi ar bhealach difriúil ón aip. D’fhéadfadh dochtearraí níos nuaí ar an ngléas a bheith de dhíth, nó do chead sa bhrabhsálaí rochtain a fháil ar an líonra áitiúil. Mura nascann sé: nuashonraigh an gléas, ceadaigh an rochtain nó bain triail as brabhsálaí eile (mar shampla ceann atá bunaithe ar inneall Chromium).</string>
+    <string name="web_wifi_note">I mbrabhsálaí oibríonn an nasc Wi-Fi ar bhealach difriúil ón aip. D’fhéadfadh dochtearraí níos nuaí ar an ngléas a bheith de dhíth, nó do chead sa bhrabhsálaí rochtain a fháil ar an líonra áitiúil. D’fhéadfadh an chéad chéim den nascadh thart ar 40 soicind a thógáil, mar sin fan nóiméad. Mura nascann sé: nuashonraigh an gléas, ceadaigh an rochtain nó bain triail as brabhsálaí eile (mar shampla ceann atá bunaithe ar inneall Chromium).</string>
 </resources>

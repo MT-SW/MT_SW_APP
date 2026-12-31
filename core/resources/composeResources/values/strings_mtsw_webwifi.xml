@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">In a browser, connecting over Wi-Fi works differently than in the app. It may need newer firmware on the device, or your permission in the browser to reach the local network. If it does not connect: update the device, allow the access, or try another browser (for example one based on the Chromium engine).</string>
+    <string name="web_wifi_note">In a browser, connecting over Wi-Fi works differently than in the app. It may need newer firmware on the device, or your permission in the browser to reach the local network. The first stage of connecting can take about 40 seconds, so give it a moment. If it does not connect: update the device, allow the access, or try another browser (for example one based on the Chromium engine).</string>
 </resources>

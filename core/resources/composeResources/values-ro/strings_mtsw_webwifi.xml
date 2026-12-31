@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">În browser, conectarea prin Wi-Fi funcționează altfel decât în aplicație. Poate necesita un firmware mai nou pe dispozitiv sau permisiunea dumneavoastră în browser pentru acces la rețeaua locală. Dacă nu se conectează: actualizați dispozitivul, permiteți accesul sau încercați alt browser (de exemplu unul bazat pe motorul Chromium).</string>
+    <string name="web_wifi_note">În browser, conectarea prin Wi-Fi funcționează altfel decât în aplicație. Poate necesita un firmware mai nou pe dispozitiv sau permisiunea dumneavoastră în browser pentru acces la rețeaua locală. Prima etapă a conectării poate dura aproximativ 40 de secunde, așa că așteptați puțin. Dacă nu se conectează: actualizați dispozitivul, permiteți accesul sau încercați alt browser (de exemplu unul bazat pe motorul Chromium).</string>
 </resources>

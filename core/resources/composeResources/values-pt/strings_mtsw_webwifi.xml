@@ -16,5 +16,5 @@
   -->
 
 <resources>
-    <string name="web_wifi_note">No navegador, a ligação por Wi-Fi funciona de forma diferente da aplicação. Pode exigir um firmware mais recente no dispositivo ou a sua permissão no navegador para aceder à rede local. Se não ligar: atualize o dispositivo, permita o acesso ou experimente outro navegador (por exemplo, um baseado no motor Chromium).</string>
+    <string name="web_wifi_note">No navegador, a ligação por Wi-Fi funciona de forma diferente da aplicação. Pode exigir um firmware mais recente no dispositivo ou a sua permissão no navegador para aceder à rede local. A primeira fase da ligação pode demorar cerca de 40 segundos, por isso aguarde um momento. Se não ligar: atualize o dispositivo, permita o acesso ou experimente outro navegador (por exemplo, um baseado no motor Chromium).</string>
 </resources>
