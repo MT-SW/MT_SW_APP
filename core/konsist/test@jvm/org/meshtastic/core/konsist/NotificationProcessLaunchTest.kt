@@ -41,7 +41,10 @@ class NotificationProcessLaunchTest {
     @Test
     fun `the scan reaches the desktop notification sources`() {
         val paths = notificationFiles.map { it.scanPath }
-        for (file in listOf("DesktopNotificationManager.kt", "MacOSNotificationSender.kt", "WindowsNotificationSender.kt")) {
+        for (
+        file in
+        listOf("DesktopNotificationManager.kt", "MacOSNotificationSender.kt", "WindowsNotificationSender.kt")
+        ) {
             assertTrue(paths.any { it.endsWith("/$file") }, "expected $file in scope; got $paths")
         }
     }

@@ -19,8 +19,8 @@ package org.meshtastic.desktop.notification
 import org.meshtastic.core.repository.Notification
 
 /**
- * Sends a native OS notification. Implementations that run a system tool pass argument lists (never shell interpolation)
- * to invoke platform-specific notification tools.
+ * Sends a native OS notification. Implementations that run a system tool pass argument lists (never shell
+ * interpolation) to invoke platform-specific notification tools.
  *
  * Returns `true` if the notification was delivered (process exited 0), `false` otherwise.
  */

@@ -148,8 +148,8 @@ internal fun chosenDeviceDrawing(name: String, boardOnly: Boolean): String {
  * MT_SW: what the picture loader is given for our picture [name]: the bytes bundled in the app, so nothing is fetched
  * from the internet, the same way on every platform. Null without a name and while the file is being read.
  * [sharpWhenZoomed] draws it large ([SHARP_PIXELS]) instead of at the size shown, so that it stays sharp when the
- * viewer enlarges it. It stays a bitmap: drawn as lines, Android places the picture relative to the whole screen and
- * it runs off the bottom right corner.
+ * viewer enlarges it. It stays a bitmap: drawn as lines, Android places the picture relative to the whole screen and it
+ * runs off the bottom right corner.
  */
 @Composable
 fun rememberDeviceImageModel(name: String?, sharpWhenZoomed: Boolean = false): ImageRequest? {
