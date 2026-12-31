@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Kein Hinweisbalken mehr über eine Unterbrechung ohne Radio.** In den Kanälen wird nicht mehr „Kein Radio seit ca. X Std.“ angezeigt. „Aus dem Internet ergänzen“ steht weiterhin unter dem Wolken-Button neben der Suche.
 - **Gerätebild vergrößern.** Auf dem ganzen Bildschirm vergrößern Sie das Bild mit den Tasten + und −, mit zwei Fingern oder dem Mausrad und verschieben es durch Ziehen; die Zeichnung bleibt scharf.
 - **Beschriftungen in der Großansicht.** Der ganze Bildschirm zeigt nur das Gerät, die Listentaste blendet die beschrifteten Pins und Bauteile ein (bei Geräten, die sie haben).

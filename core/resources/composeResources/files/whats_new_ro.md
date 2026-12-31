@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Descrieri ale pinilor și componentelor în vizualizarea mărită: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Nu mai există bara despre o pauză fără radio.** Canalele nu mai afișează „Fără radio de cca X h“. „Completează din internet“ rămâne sub butonul cu nor, lângă căutare.
 - **Mărirea imaginii dispozitivului.** Pe tot ecranul, măriți imaginea cu butoanele + și −, cu două degete sau cu rotița mouse-ului, și trageți-o; desenul rămâne clar.
 - **Descrieri în imaginea mărită.** Pe tot ecranul se vede doar dispozitivul, iar butonul cu listă afișează descrierile pinilor și componentelor (la dispozitivele care le au).

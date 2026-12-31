@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Beskrivelser av pinner og deler i forstørret visning: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Ikke mer linje om avbrudd uten radio.** Kanaler viser ikke lenger «Ingen radio i ca. X t». «Fyll inn fra internett» står fortsatt under skyknappen ved siden av søket.
 - **Forstørre enhetsbildet.** På hele skjermen forstørrer du bildet med knappene + og −, med to fingre eller musehjulet, og drar det dit du vil; tegningen forblir skarp.
 - **Beskrivelser i forstørret bilde.** På hele skjermen vises bare enheten, og listeknappen henter frem beskrivelser av pinner og deler (for enheter som har dem).

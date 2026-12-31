@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kontaktų ir dalių aprašymai padidintame rodinyje: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Nebėra juostos apie pertrauką be radijo.** Kanaluose neberodoma „Nėra radijo apie X val.“. „Papildyti iš interneto“ vis dar yra po debesies mygtuku šalia paieškos.
 - **Įrenginio paveikslėlio didinimas.** Visame ekrane paveikslėlį didinkite mygtukais + ir −, dviem pirštais arba pelės ratuku ir tempkite; brėžinys išlieka aiškus.
 - **Aprašai padidintame vaizde.** Visame ekrane matomas tik įrenginys, o sąrašo mygtukas parodo kontaktų ir dalių aprašus (įrenginiams, kurie juos turi).

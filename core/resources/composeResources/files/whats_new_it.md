@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Descrizione di pin e componenti nella vista ingrandita: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Niente più barra sulle interruzioni senza radio.** Nei canali non compare più «Nessuna radio da circa X h». «Completa da internet» è ancora sotto il pulsante a forma di nuvola, accanto alla ricerca.
 - **Ingrandimento dell’immagine del dispositivo.** A schermo intero ingrandisci l’immagine con i pulsanti + e −, con due dita o con la rotellina del mouse, e trascinala; il disegno resta nitido.
 - **Descrizioni nell’immagine ingrandita.** A schermo intero si vede solo il dispositivo e il pulsante elenco mostra pin e componenti descritti (per i dispositivi che li hanno).

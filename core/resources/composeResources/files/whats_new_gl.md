@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Descricións dos pins e das pezas na vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Xa non hai barra sobre unha pausa sen radio.** Nos canais xa non se amosa «Sen radio desde hai uns X h». «Completar desde internet» segue baixo o botón da nube, xunto á busca.
 - **Ampliación da imaxe do dispositivo.** En pantalla completa, amplíe a imaxe cos botóns + e −, con dous dedos ou coa roda do rato, e arrástreaa; o debuxo mantén a nitidez.
 - **Descricións na imaxe ampliada.** A pantalla completa vese só o dispositivo, e o botón de lista amosa os pins e as partes descritos (nos dispositivos que os teñen).

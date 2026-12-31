@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Pin and part descriptions in the enlarged view: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **No more bar about a break without the radio.** Channels no longer show “No radio for about X h”. “Fill in from the internet” is still under the cloud button next to search.
 - **Enlarging the device picture.** On the whole screen, enlarge the picture with the + and − buttons, two fingers or the mouse wheel, and drag it around; the drawing stays sharp.
 - **Descriptions in the enlarged picture.** The whole screen shows the device alone, and the list button brings up the pins and parts described (for devices that have them).

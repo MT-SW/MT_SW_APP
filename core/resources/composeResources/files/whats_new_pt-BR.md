@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- Descrições dos pinos e das peças na visualização ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Chega de barra sobre uma pausa sem rádio.** Os canais não mostram mais “Sem rádio há cerca de X h”. “Completar da internet” continua embaixo do botão de nuvem, ao lado da busca.
 - **Ampliar a imagem do dispositivo.** Em tela cheia, amplie a imagem com os botões + e −, com dois dedos ou com a roda do mouse, e arraste-a; o desenho continua nítido.
 - **Legendas na imagem ampliada.** Em tela cheia aparece só o dispositivo, e o botão de lista mostra os pinos e as peças legendados (nos dispositivos que os têm).

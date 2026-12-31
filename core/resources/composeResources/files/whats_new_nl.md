@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Geen balk meer over een onderbreking zonder radio.** In de kanalen staat niet langer „Geen radio sinds ca. X u“. „Aanvullen van internet“ staat nog onder de wolkknop naast zoeken.
 - **Apparaatfoto vergroten.** Vergroot de foto op het volledige scherm met de knoppen + en −, met twee vingers of het muiswiel, en sleep hem; de tekening blijft scherp.
 - **Labels in de vergrote afbeelding.** Op het hele scherm zie je alleen het apparaat; de lijstknop toont de pinnen en onderdelen met labels (bij apparaten die ze hebben).

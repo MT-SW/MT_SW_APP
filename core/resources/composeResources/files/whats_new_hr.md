@@ -9,6 +9,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Opisi pinova i dijelova u uvećanom prikazu: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Više nema trake o prekidu bez radija.** Kanali više ne prikazuju „Nema radija već oko X h“. „Dopuni s interneta“ i dalje je ispod gumba oblaka pokraj pretraživanja.
 - **Povećavanje slike uređaja.** Na cijelom zaslonu povećajte sliku gumbima + i −, dvama prstima ili kotačićem miša te je povucite; crtež ostaje oštar.
 - **Opisi u povećanom prikazu.** Na cijelom zaslonu vidi se samo uređaj, a gumb s popisom prikazuje opise pinova i dijelova (za uređaje koji ih imaju).

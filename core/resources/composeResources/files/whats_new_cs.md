@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Popisy pinů a součástí ve zvětšeném zobrazení: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Žádný pruh o přestávce bez rádia.** V kanálech se již nezobrazuje „Bez rádia přibližně X h“. „Doplnit z internetu“ je stále pod tlačítkem cloudu vedle hledání.
 - **Zvětšení obrázku zařízení.** Na celou obrazovku zvětšíte obrázek tlačítky + a −, dvěma prsty nebo kolečkem myši a posunete jej; kresba zůstane ostrá.
 - **Popisky ve zvětšení.** Na celé obrazovce je vidět jen zařízení a tlačítko se seznamem zobrazí popisky pinů a součástí (u zařízení, která je mají).

@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Büyütülmüş görünümde pin ve parça açıklamaları: Raspberry Pi Pico, Pico W, XIAO nRF52840.
 - **Radyosuz kesinti hakkında artık çubuk yok.** Kanallarda artık „Yaklaşık X saattir radyo yok“ gösterilmiyor. „İnternetten tamamla“ hâlâ arama yanındaki bulut düğmesinin altında.
 - **Cihaz resmini büyütme.** Tam ekranda + ve − düğmeleriyle, iki parmakla ya da fare tekerleğiyle resmi büyütün ve sürükleyin; çizim keskin kalır.
 - **Büyütülmüş resimde açıklamalar.** Tam ekranda yalnızca cihaz görünür; liste düğmesi pinlerin ve parçaların açıklamalarını gösterir (açıklaması olan cihazlarda).
