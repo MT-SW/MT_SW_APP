@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-@file:Suppress("MagicNumber")
+@file:Suppress("MagicNumber", "TooManyFunctions")
 
 package org.meshtastic.feature.node.health
 
@@ -240,74 +240,78 @@ internal fun TrafficCountersCard(stats: TrafficStats) {
 @Composable
 private fun HourBars(rates: List<Float?>, format: (Float) -> String) {
     val busiest = rates.indices.maxByOrNull { rates[it] ?: -1f } ?: return
-    var touched by remember { mutableStateOf<Int?>(null) }
-    val shown = touched ?: busiest
-    val max = rates.maxOf { it ?: 0f }
-    val color = MaterialTheme.colorScheme.primary
-    val style = rememberChartStyle(UiOptions.CHART_STYLE_HEALTH)
-    Text(
-        text = "$shown:00 — ${rates[shown]?.let(format) ?: "—"}",
-        style = MaterialTheme.typography.bodyMedium,
-        fontWeight = FontWeight.Bold,
-        color = color,
-    )
-    Canvas(
-        modifier =
-        Modifier.fillMaxWidth().height(HOUR_BARS_HEIGHT_DP.dp).pointerInput(rates.size) {
-            detectTapGestures { position ->
-                touched = (position.x / size.width * rates.size).toInt().coerceIn(0, rates.lastIndex)
-            }
-        },
-    ) {
-        val slot = size.width / rates.size
-        rates.forEachIndexed { hour, rate ->
-            if (rate != null) {
-                val height = if (max > 0f) (rate / max * size.height).coerceAtLeast(2f) else 2f
-                drawChartBar(
-                    style,
-                    color.copy(alpha = if (hour == shown) 1f else 0.55f),
-                    Offset(hour * slot + slot * 0.1f, size.height - height),
-                    Size(slot * 0.8f, height),
-                    4f,
-                )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        var touched by remember { mutableStateOf<Int?>(null) }
+        val shown = touched ?: busiest
+        val max = rates.maxOf { it ?: 0f }
+        val color = MaterialTheme.colorScheme.primary
+        val style = rememberChartStyle(UiOptions.CHART_STYLE_HEALTH)
+        Text(
+            text = "$shown:00 — ${rates[shown]?.let(format) ?: "—"}",
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Bold,
+            color = color,
+        )
+        Canvas(
+            modifier =
+            Modifier.fillMaxWidth().height(HOUR_BARS_HEIGHT_DP.dp).pointerInput(rates.size) {
+                detectTapGestures { position ->
+                    touched = (position.x / size.width * rates.size).toInt().coerceIn(0, rates.lastIndex)
+                }
+            },
+        ) {
+            val slot = size.width / rates.size
+            rates.forEachIndexed { hour, rate ->
+                if (rate != null) {
+                    val height = if (max > 0f) (rate / max * size.height).coerceAtLeast(2f) else 2f
+                    drawChartBar(
+                        style,
+                        color.copy(alpha = if (hour == shown) 1f else 0.55f),
+                        Offset(hour * slot + slot * 0.1f, size.height - height),
+                        Size(slot * 0.8f, height),
+                        4f,
+                    )
+                }
             }
         }
-    }
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        listOf("0", "6", "12", "18", "24").forEach { Note(it) }
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            listOf("0", "6", "12", "18", "24").forEach { Note(it) }
+        }
     }
 }
 
 /** When there is the most traffic: words first, then the bars by time of day, weekday and hour. */
 @Composable
 private fun TendencyContent(tendencies: TrafficTendencies) {
-    val unit = rememberTrafficUnit()
-    if (tendencies.byPartOfDay.isEmpty()) {
-        Note(tr("Tendencje pokażą się po odczytach z co najmniej dwóch dni."))
-        return
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val unit = rememberTrafficUnit()
+        if (tendencies.byPartOfDay.isEmpty()) {
+            Note(tr("Tendencje pokażą się po odczytach z co najmniej dwóch dni."))
+            return@Column
+        }
+        tendencySentences(tendencies).forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
+        if (tendencies.byPartOfDay.all { it == null }) {
+            Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
+            return@Column
+        }
+        fun bars(names: List<String>, rates: List<Float?>) = rates.mapIndexedNotNull { index, rate ->
+            rate?.let { ReportBar(names[index], it, formatRate(it, unit)) }
+        }
+        val color = MaterialTheme.colorScheme.primary
+        Text(tr("Według pory dnia"), style = MaterialTheme.typography.labelLarge)
+        BarList(bars = bars(partOfDayNames(), tendencies.byPartOfDay), color = color, ranked = false)
+        Text(tr("Według dnia tygodnia"), style = MaterialTheme.typography.labelLarge)
+        if (tendencies.byWeekday.isEmpty()) {
+            Note(tr("Dni tygodnia pokażą się po tygodniu odczytów."))
+        } else if (tendencies.byWeekday.all { it == null }) {
+            Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
+        } else {
+            BarList(bars = bars(weekdayNames(), tendencies.byWeekday), color = color, ranked = false)
+        }
+        Text(tr("Według godziny"), style = MaterialTheme.typography.labelLarge)
+        HourBars(tendencies.byHour) { formatRate(it, unit) }
+        Note(tr("Średnie z dostępnych odczytów, w przybliżeniu."))
     }
-    tendencySentences(tendencies).forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
-    if (tendencies.byPartOfDay.all { it == null }) {
-        Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
-        return
-    }
-    fun bars(names: List<String>, rates: List<Float?>) = rates.mapIndexedNotNull { index, rate ->
-        rate?.let { ReportBar(names[index], it, formatRate(it, unit)) }
-    }
-    val color = MaterialTheme.colorScheme.primary
-    Text(tr("Według pory dnia"), style = MaterialTheme.typography.labelLarge)
-    BarList(bars = bars(partOfDayNames(), tendencies.byPartOfDay), color = color, ranked = false)
-    Text(tr("Według dnia tygodnia"), style = MaterialTheme.typography.labelLarge)
-    if (tendencies.byWeekday.isEmpty()) {
-        Note(tr("Dni tygodnia pokażą się po tygodniu odczytów."))
-    } else if (tendencies.byWeekday.all { it == null }) {
-        Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
-    } else {
-        BarList(bars = bars(weekdayNames(), tendencies.byWeekday), color = color, ranked = false)
-    }
-    Text(tr("Według godziny"), style = MaterialTheme.typography.labelLarge)
-    HourBars(tendencies.byHour) { formatRate(it, unit) }
-    Note(tr("Średnie z dostępnych odczytów, w przybliżeniu."))
 }
 
 @Composable
@@ -370,12 +374,7 @@ internal fun habitText(habit: NodePresenceHabit, stats: PresenceStats): String =
     .joinToString(" · ")
 
 @Composable
-private fun HabitList(
-    title: String,
-    habits: List<NodePresenceHabit>,
-    stats: PresenceStats,
-    names: Map<Int, String>,
-) {
+private fun HabitList(title: String, habits: List<NodePresenceHabit>, stats: PresenceStats, names: Map<Int, String>) {
     if (habits.isEmpty()) return
     Text(title, style = MaterialTheme.typography.labelLarge)
     habits.forEach { habit ->

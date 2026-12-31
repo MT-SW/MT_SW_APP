@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("MatchingDeclarationName")
+
 package org.meshtastic.core.ui.util
 
 import androidx.compose.runtime.compositionLocalOf
@@ -26,4 +28,5 @@ class NodeLinks(
     val open: (Int) -> Unit,
 )
 
+@Suppress("CompositionLocalAllowlist")
 val LocalNodeLinks = compositionLocalOf<NodeLinks?> { null }

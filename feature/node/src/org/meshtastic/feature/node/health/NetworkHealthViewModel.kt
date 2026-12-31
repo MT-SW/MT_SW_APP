@@ -405,8 +405,7 @@ class NetworkHealthViewModel(
                 levelFilter = levelFilter,
                 onlineCount = healthInfos.count { it.isOnline },
                 totalCount = healthInfos.size,
-                withDataCount =
-                healthInfos.count { it.hasDataOn(metric) },
+                withDataCount = healthInfos.count { it.hasDataOn(metric) },
                 levelCounts = levelCounts,
                 worstLevelByMetric = worstByMetric,
                 isLoaded = true,

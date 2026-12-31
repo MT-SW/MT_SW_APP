@@ -57,12 +57,18 @@ internal suspend fun watchThread(watched: CoroutineDispatcher, report: (String) 
 }
 
 /**
- * Keeps [watchThread] running while the app is composed. In a browser there is only one thread, so it stays silent there.
+ * Keeps [watchThread] running while the app is composed. In a browser there is only one thread, so it stays silent
+ * there.
  */
 @Composable
 internal fun MainThreadWatch() {
     LaunchedEffect(Unit) {
         val log = Logger.withTag("Hang")
-        withContext(Dispatchers.Default) { watchThread(Dispatchers.Main) { log.w { it } } }
+        // A test, or a place without a main thread, has nothing to watch: say so and stop instead of failing.
+        try {
+            withContext(Dispatchers.Default) { watchThread(Dispatchers.Main) { log.w { it } } }
+        } catch (e: IllegalStateException) {
+            log.d(e) { "Czujnik zawieszeń: brak wątku głównego, wyłączony" }
+        }
     }
 }

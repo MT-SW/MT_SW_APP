@@ -89,10 +89,14 @@ fun DeliveryInfo(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     relayNodes.forEach { node ->
-                        LinkedNodeChip(node = node, fromRelayByte = true, onLeave = {
-                            onDismiss()
-                            onLeave()
-                        })
+                        LinkedNodeChip(
+                            node = node,
+                            fromRelayByte = true,
+                            onLeave = {
+                                onDismiss()
+                                onLeave()
+                            },
+                        )
                     }
                 }
             }

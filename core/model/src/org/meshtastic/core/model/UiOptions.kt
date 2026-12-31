@@ -470,13 +470,13 @@ class UiOptions(private val stored: Map<String, Int> = emptyMap()) {
         const val PRESENCE_REPLACE_MUTED = 2
         const val PRESENCE_REPLACE_UNMESSAGEABLE = 3
 
+        /** MT_SW: the unit of the traffic rate in Network Health: 0 per minute, 1 per hour, 2 per day. */
+        const val TRAFFIC_UNIT = "health.traffic.unit"
+
         /**
          * How long an "active" status holds without hearing the node: an index into
          * `NodePresence.EXPIRY_STEPS_MINUTES`.
          */
-        /** MT_SW: the unit of the traffic rate in Network Health: 0 per minute, 1 per hour, 2 per day. */
-        const val TRAFFIC_UNIT = "health.traffic.unit"
-
         const val PRESENCE_EXPIRY = "presence.expiry"
 
         /** Colour of the active icon: green (0) or the colour of the theme / grey (1). */

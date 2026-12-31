@@ -80,16 +80,15 @@ private const val TRAFFIC_TILES_MILLIS = 25 * 60 * 60 * 1000L
 
 /** One traffic counter as a series of rates (packets per minute). */
 private fun rateSeries(label: String, intervals: List<TrafficInterval>): MetricSeries {
-    val points =
-        intervals.ratePoints {
-            when (label) {
-                "TX" -> it.tx
-                "RX" -> it.rx
-                "Duplikaty" -> it.dupe
-                "Przekazane" -> it.relay
-                else -> it.bad
-            }
+    val points = intervals.ratePoints {
+        when (label) {
+            "TX" -> it.tx
+            "RX" -> it.rx
+            "Duplikaty" -> it.dupe
+            "Przekazane" -> it.relay
+            else -> it.bad
         }
+    }
     return MetricSeries(
         label = label,
         points = points.thinned(),
@@ -235,35 +234,36 @@ class NodeMetricDetailViewModel(
                         }
 
                     val finalSeries =
-                        trafficSeries ?: if (metric == NetworkHealthMetric.SIGNAL && !hasDirectSignal) {
-                            val hopPoints = nodeLogs.mapNotNull { log ->
-                                val packet = log.meshPacket ?: return@mapNotNull null
-                                if (packet.hop_start == 0 || packet.hop_limit > packet.hop_start) {
-                                    return@mapNotNull null
+                        trafficSeries
+                            ?: if (metric == NetworkHealthMetric.SIGNAL && !hasDirectSignal) {
+                                val hopPoints = nodeLogs.mapNotNull { log ->
+                                    val packet = log.meshPacket ?: return@mapNotNull null
+                                    if (packet.hop_start == 0 || packet.hop_limit > packet.hop_start) {
+                                        return@mapNotNull null
+                                    }
+                                    MetricPoint(log.received_date, (packet.hop_start - packet.hop_limit).toFloat())
                                 }
-                                MetricPoint(log.received_date, (packet.hop_start - packet.hop_limit).toFloat())
+                                val hopsSeries =
+                                    MetricSeries(
+                                        label = "Przeskoki",
+                                        points = hopPoints.thinned(),
+                                        minValue = hopPoints.minOfOrNull { it.value },
+                                        maxValue = hopPoints.maxOfOrNull { it.value },
+                                        latestValue = hopPoints.lastOrNull()?.value,
+                                    )
+                                val noiseFloorSeries = series.find { it.label == "Szum tła" && it.points.isNotEmpty() }
+                                // The WiFi series are the device's own report too, so they stay as well.
+                                val wifiSeries = series.filter {
+                                    (
+                                        it.label == "RSSI Wi-Fi" ||
+                                            it.label == "Zerwania WiFi" ||
+                                            it.label == "RSSI Bluetooth"
+                                        ) && it.points.isNotEmpty()
+                                }
+                                listOfNotNull(hopsSeries, noiseFloorSeries) + wifiSeries
+                            } else {
+                                series
                             }
-                            val hopsSeries =
-                                MetricSeries(
-                                    label = "Przeskoki",
-                                    points = hopPoints.thinned(),
-                                    minValue = hopPoints.minOfOrNull { it.value },
-                                    maxValue = hopPoints.maxOfOrNull { it.value },
-                                    latestValue = hopPoints.lastOrNull()?.value,
-                                )
-                            val noiseFloorSeries = series.find { it.label == "Szum tła" && it.points.isNotEmpty() }
-                            // The WiFi series are the device's own report too, so they stay as well.
-                            val wifiSeries = series.filter {
-                                (
-                                    it.label == "RSSI Wi-Fi" ||
-                                        it.label == "Zerwania WiFi" ||
-                                        it.label == "RSSI Bluetooth"
-                                    ) && it.points.isNotEmpty()
-                            }
-                            listOfNotNull(hopsSeries, noiseFloorSeries) + wifiSeries
-                        } else {
-                            series
-                        }
 
                     NodeMetricDetailUiState(
                         nodeName = node?.user?.long_name?.ifBlank { node.user.short_name } ?: "",

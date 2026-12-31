@@ -554,8 +554,10 @@ internal fun NodeHealthRow(
                                 text =
                                 when {
                                     sinceStart != null -> "$sinceStart"
+
                                     metric == NetworkHealthMetric.TRAFFIC ->
                                         shownValue?.let { formatRate(it, unit) } ?: "—"
+
                                     else -> formatMetricValue(metric, shownValue)
                                 },
                                 style = MaterialTheme.typography.titleMedium,
@@ -566,8 +568,10 @@ internal fun NodeHealthRow(
                                 text =
                                 when {
                                     sinceStart != null -> tr("od startu")
+
                                     metric == NetworkHealthMetric.TRAFFIC && shownValue != null ->
                                         tr("średnio z 24 h")
+
                                     else -> level.labelFor(metric)
                                 },
                                 style = MaterialTheme.typography.labelSmall,

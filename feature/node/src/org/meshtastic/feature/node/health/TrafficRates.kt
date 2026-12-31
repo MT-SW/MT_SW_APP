@@ -14,6 +14,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress("TooManyFunctions")
+
 package org.meshtastic.feature.node.health
 
 import kotlinx.datetime.LocalDateTime
@@ -53,11 +55,14 @@ internal data class TrafficInterval(
         get() = endMillis - startMillis
 }
 
+private const val MINUTES_PER_HOUR = 60
+private const val MINUTES_PER_DAY = 24 * MINUTES_PER_HOUR
+
 /** The unit the rate is shown in; rates are kept per minute and multiplied by [minutes]. */
 internal enum class TrafficUnit(val label: String, val format: String, val minutes: Int) {
     MINUTE("Na minutę", "%1\$s/min", 1),
-    HOUR("Na godzinę", "%1\$s/godz.", 60),
-    DAY("Na dobę", "%1\$s/dobę", 24 * 60),
+    HOUR("Na godzinę", "%1\$s/godz.", MINUTES_PER_HOUR),
+    DAY("Na dobę", "%1\$s/dobę", MINUTES_PER_DAY),
     ;
 
     companion object {
@@ -91,6 +96,7 @@ private const val LAST_HOUR_MIN_COVERED_MILLIS = 45 * 60 * 1000L
 private const val MIN_INTERVAL_MILLIS = 30_000L
 
 private const val MILLIS_PER_SEC = 1000L
+private const val NANOS_PER_MILLI = 1_000_000
 internal const val MILLIS_PER_TRAFFIC_MINUTE = 60_000L
 private const val MILLIS_PER_TRAFFIC_HOUR = 60 * MILLIS_PER_TRAFFIC_MINUTE
 private const val MILLIS_PER_TRAFFIC_DAY = 24 * MILLIS_PER_TRAFFIC_HOUR
@@ -120,50 +126,65 @@ internal fun trafficIntervals(readings: List<TrafficReading>): List<TrafficInter
     var previous: TrafficReading? = null
     for (next in readings.sortedBy { it.timeMillis }) {
         val last = previous
-        if (last == null) {
-            previous = next
-            continue
-        }
-        val elapsed = next.timeMillis - last.timeMillis
-        val before = last.uptimeSeconds
-        val after = next.uptimeSeconds
-        // The counters or the running time went back, or the radio has run for less than the time since the last
-        // report.
-        val restarted =
-            next.rx < last.rx ||
-                next.tx < last.tx ||
-                (after != null && before != null && after < before) ||
-                (after != null && after * MILLIS_PER_SEC < elapsed - RESTART_LEEWAY_MILLIS)
-        val duration =
-            if (before != null && after != null) (after - before) * MILLIS_PER_SEC else elapsed
-        if (!restarted && duration < MIN_INTERVAL_MILLIS) continue
+        if (last != null && isSameReading(last, next)) continue
         previous = next
-        if (restarted) {
-            sinceRestart(last, next)?.let { result += it }
-        } else if (elapsed <= TRAFFIC_MAX_GAP_MILLIS && duration <= TRAFFIC_MAX_GAP_MILLIS) {
-            result +=
-                TrafficInterval(
-                    startMillis = next.timeMillis - duration,
-                    endMillis = next.timeMillis,
-                    rx = next.rx - last.rx,
-                    tx = next.tx - last.tx,
-                    dupe = (next.dupe - last.dupe).coerceAtLeast(0),
-                    relay = (next.relay - last.relay).coerceAtLeast(0),
-                    bad = (next.bad - last.bad).coerceAtLeast(0),
-                )
-        }
+        if (last != null) intervalBetween(last, next)?.let { result += it }
     }
     return result
 }
 
-/** What came between the restart of the radio and [next], or null when its running time does not tell. */
-private fun sinceRestart(last: TrafficReading, next: TrafficReading): TrafficInterval? {
-    val running = (next.uptimeSeconds ?: return null) * MILLIS_PER_SEC
-    val start = maxOf(next.timeMillis - running, last.timeMillis)
-    val fits = running <= next.timeMillis - last.timeMillis + RESTART_LEEWAY_MILLIS
-    if (!fits || running > TRAFFIC_MAX_GAP_MILLIS || next.timeMillis - start < MIN_INTERVAL_MILLIS) return null
-    return TrafficInterval(start, next.timeMillis, next.rx, next.tx, next.dupe, next.relay, next.bad)
+/** The counters or the running time went back, or the radio has run for less than the time since the last report. */
+private fun restartedBetween(last: TrafficReading, next: TrafficReading): Boolean {
+    val elapsed = next.timeMillis - last.timeMillis
+    val before = last.uptimeSeconds
+    val after = next.uptimeSeconds
+    val wentBack = next.rx < last.rx || next.tx < last.tx || (after != null && before != null && after < before)
+    return wentBack || (after != null && after * MILLIS_PER_SEC < elapsed - RESTART_LEEWAY_MILLIS)
 }
+
+/** The time between two readings, by the radio's own running time where both tell it. */
+private fun measuredMillis(last: TrafficReading, next: TrafficReading): Long {
+    val before = last.uptimeSeconds
+    val after = next.uptimeSeconds
+    return if (before != null && after != null) {
+        (after - before) * MILLIS_PER_SEC
+    } else {
+        next.timeMillis - last.timeMillis
+    }
+}
+
+private fun isSameReading(last: TrafficReading, next: TrafficReading): Boolean =
+    !restartedBetween(last, next) && measuredMillis(last, next) < MIN_INTERVAL_MILLIS
+
+/** What happened from [last] to [next], or null when the hole between them is too long to say. */
+private fun intervalBetween(last: TrafficReading, next: TrafficReading): TrafficInterval? {
+    val duration = measuredMillis(last, next)
+    return when {
+        restartedBetween(last, next) -> sinceRestart(last, next)
+        maxOf(next.timeMillis - last.timeMillis, duration) > TRAFFIC_MAX_GAP_MILLIS -> null
+        else ->
+            TrafficInterval(
+                startMillis = next.timeMillis - duration,
+                endMillis = next.timeMillis,
+                rx = next.rx - last.rx,
+                tx = next.tx - last.tx,
+                dupe = (next.dupe - last.dupe).coerceAtLeast(0),
+                relay = (next.relay - last.relay).coerceAtLeast(0),
+                bad = (next.bad - last.bad).coerceAtLeast(0),
+            )
+    }
+}
+
+/** What came between the restart of the radio and [next], or null when its running time does not tell. */
+private fun sinceRestart(last: TrafficReading, next: TrafficReading): TrafficInterval? =
+    next.uptimeSeconds?.let { seconds ->
+        val running = seconds * MILLIS_PER_SEC
+        val start = maxOf(next.timeMillis - running, last.timeMillis)
+        val fits = running <= next.timeMillis - last.timeMillis + RESTART_LEEWAY_MILLIS
+        val usable = fits && running <= TRAFFIC_MAX_GAP_MILLIS && next.timeMillis - start >= MIN_INTERVAL_MILLIS
+        TrafficInterval(start, next.timeMillis, next.rx, next.tx, next.dupe, next.relay, next.bad)
+            .takeIf { usable }
+    }
 
 /** Packets counted over [millis] of measured time. */
 private class Bucket {
@@ -274,8 +295,7 @@ internal fun trafficTendencies(
         while (from < interval.endMillis) {
             val local = localTime(from)
             val intoHour =
-                local.minute * MILLIS_PER_TRAFFIC_MINUTE + local.second * MILLIS_PER_SEC +
-                    local.nanosecond / 1_000_000
+                local.minute * MILLIS_PER_TRAFFIC_MINUTE + local.second * MILLIS_PER_SEC + local.nanosecond / NANOS_PER_MILLI
             val to = minOf(interval.endMillis, from + MILLIS_PER_TRAFFIC_HOUR - intoHour)
             val duration = to - from
             val packets = interval.rx.toDouble() * duration / interval.durationMillis
@@ -328,8 +348,7 @@ data class TrafficStats(
 private fun startOfDay(nowMillis: Long): Long {
     val local = systemLocalTime(nowMillis)
     val sinceMidnight =
-        local.hour * MILLIS_PER_TRAFFIC_HOUR + local.minute * MILLIS_PER_TRAFFIC_MINUTE +
-            local.second * MILLIS_PER_SEC
+        local.hour * MILLIS_PER_TRAFFIC_HOUR + local.minute * MILLIS_PER_TRAFFIC_MINUTE + local.second * MILLIS_PER_SEC
     return nowMillis - sinceMidnight
 }
 

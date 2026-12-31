@@ -222,7 +222,8 @@ class NodeListViewModel(
                             if ((decoded[num] ?: 0) >= MAX_PACKETS_PER_NODE || result[num]?.isComplete == true) {
                                 continue
                             }
-                            val decodedPacket = runCatching { log.fromRadio.packet?.decoded }.getOrNull() ?: continue
+                            val decodedPacket =
+                                runCatching { log.fromRadio.packet?.decoded }.getOrNull() ?: continue
                             // Our own request for stats is logged too: it is empty and would read as all zeros.
                             if (decodedPacket.want_response == true) continue
                             val payload = decodedPacket.payload

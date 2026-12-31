@@ -16,35 +16,48 @@
  */
 package org.meshtastic.core.ui.component
 
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+private class StuckThread : CoroutineDispatcher() {
+    private val queued = mutableListOf<Runnable>()
+
+    override fun dispatch(context: CoroutineContext, block: Runnable) {
+        queued += block
+    }
+
+    fun answer() {
+        while (queued.isNotEmpty()) queued.removeAt(0).run()
+    }
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainThreadWatchTest {
     @Test
-    fun `a thread that stops answering is reported once, and again when it is back`() = runTest {
-        // Its own clock: what is queued there runs only when the test says so.
-        val stuck = TestCoroutineScheduler()
+    fun `a thread that stops answering is reported once and again when it is back`() = runTest {
+        // What is queued there runs only when the test says so.
+        val stuck = StuckThread()
         val lines = mutableListOf<String>()
-        val watch = launch { watchThread(StandardTestDispatcher(stuck)) { lines += it } }
+        val watch = launch { watchThread(stuck) { lines += it } }
 
         advanceTimeBy(5_000)
         assertEquals(1, lines.size)
 
-        stuck.runCurrent()
+        stuck.answer()
         advanceTimeBy(300)
         runCurrent()
         assertEquals(2, lines.size)
         assertTrue("znów odpowiada" in lines.last())
         watch.cancel()
-        stuck.runCurrent()
+        stuck.answer()
     }
 }

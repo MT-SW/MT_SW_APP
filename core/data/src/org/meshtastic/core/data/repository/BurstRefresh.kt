@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.withIndex
 
 /**
- * MT_SW: the first value passes at once; after it at most one every [everyMillis], always the newest. [onMerged] is told
- * how many were passed over. For a list that is read again after every write: a radio that hands over a backlog of
+ * MT_SW: the first value passes at once; after it at most one every [everyMillis], always the newest. [onMerged] is
+ * told how many were passed over. For a list that is read again after every write: a radio that hands over a backlog of
  * messages would otherwise make it reload for each of them, and the screen stutters.
  */
 internal fun <T> Flow<T>.atMostEvery(everyMillis: Long, onMerged: (Int) -> Unit = {}): Flow<T> {

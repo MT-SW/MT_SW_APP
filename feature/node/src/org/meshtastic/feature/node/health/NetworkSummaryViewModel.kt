@@ -543,7 +543,9 @@ class NetworkSummaryViewModel(
                 presenceNames =
                 periodData.presence
                     ?.let { it.regulars + it.visitors }
-                    ?.associate { it.nodeNum to (nameByNum[it.nodeNum] ?: "!${it.nodeNum.toUInt().toString(16)}") }
+                    ?.associate {
+                        it.nodeNum to (nameByNum[it.nodeNum] ?: "!${it.nodeNum.toUInt().toString(16)}")
+                    }
                     .orEmpty(),
                 presenceActiveCount = presenceStates.count { it == NodePresenceState.ONLINE },
                 presenceAwayCount = presenceStates.count { it == NodePresenceState.OFFLINE },

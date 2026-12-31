@@ -126,6 +126,27 @@ private fun runsOf(listened: List<Long>, heard: Set<Long>): Runs {
 
 private fun List<Int>.averageOrNull(): Float? = if (isEmpty()) null else average().toFloat()
 
+/** How each device of the period shows up, from the hours it was heard in. */
+private fun habitsOf(
+    heardHours: Map<Int, List<Long>>,
+    listened: List<Long>,
+    times: Map<Long, LocalDateTime>,
+    dayOfHour: Map<Long, String>,
+): List<NodePresenceHabit> = heardHours.map { (num, hours) ->
+    val heard = hours.toSet()
+    val runs = runsOf(listened, heard)
+    val parts = IntArray(PARTS_OF_DAY)
+    heard.forEach { hour -> times[hour]?.let { parts[it.hour / (HOURS_OF_DAY / PARTS_OF_DAY)]++ } }
+    NodePresenceHabit(
+        nodeNum = num,
+        daysHeard = heard.mapNotNull { dayOfHour[it] }.distinct().size,
+        hoursHeard = heard.size,
+        usualPart = parts.indices.maxBy { parts[it] },
+        stayHours = runs.stays.averageOrNull(),
+        awayHours = runs.aways.averageOrNull(),
+    )
+}
+
 /**
  * The statistics of the period that starts at [sinceMillis] (0 = all kept history). [ownNum] is our own node, which is
  * not counted as a device heard.
@@ -149,21 +170,7 @@ internal fun presenceStats(
     val others = rows.filter { it.nodeNum != 0 && it.nodeNum != ownNum }
     val inPeriod = others.filter { it.hour >= sinceHour }.groupBy({ it.nodeNum }, { it.hour })
 
-    val habits =
-        inPeriod.map { (num, hours) ->
-            val heard = hours.toSet()
-            val runs = runsOf(listened, heard)
-            val parts = IntArray(PARTS_OF_DAY)
-            heard.forEach { hour -> times[hour]?.let { parts[it.hour / (HOURS_OF_DAY / PARTS_OF_DAY)]++ } }
-            NodePresenceHabit(
-                nodeNum = num,
-                daysHeard = heard.mapNotNull { dayOfHour[it] }.distinct().size,
-                hoursHeard = heard.size,
-                usualPart = parts.indices.maxBy { parts[it] },
-                stayHours = runs.stays.averageOrNull(),
-                awayHours = runs.aways.averageOrNull(),
-            )
-        }
+    val habits = habitsOf(inPeriod, listened, times, dayOfHour)
 
     fun share(habit: NodePresenceHabit) =
         if (byDays) habit.daysHeard.toFloat() / listenedDays.size else habit.hoursHeard.toFloat() / listened.size

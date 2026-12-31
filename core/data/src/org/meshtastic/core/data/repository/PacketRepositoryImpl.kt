@@ -16,12 +16,12 @@
  */
 package org.meshtastic.core.data.repository
 
-import co.touchlab.kermit.Logger
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.map
+import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
@@ -282,7 +282,8 @@ class PacketRepositoryImpl(private val dbManager: DatabaseProvider, private val 
             )
                 .flow
         }
-        // MT_SW: a backlog handed over by the radio reloads the open conversation in a few steps, not once a message.
+        // MT_SW: a backlog handed over by the radio reloads the open conversation in a few steps, not once a
+        // message.
         .atMostEvery(MESSAGES_REFRESH_EVERY_MS) { merged ->
             Logger.d { "Messages: $merged quick refreshes of the conversation merged into one" }
         }

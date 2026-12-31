@@ -46,10 +46,10 @@ import org.meshtastic.core.resources.node_link_pick_title
 import org.meshtastic.core.ui.util.LocalNodeLinks
 
 /**
- * MT_SW: a node plate that opens the details of its node. A tap counts only on the plate itself
- * (no 48 dp touch box), so tapping next to it still does what the card or message does. A plate of a node that is not
- * known is left as it was. With [fromRelayByte] the node is only a guess from the last byte of its number: when more
- * known nodes end in that byte, the person chooses. [onLeave] closes the window the plate is in.
+ * MT_SW: a node plate that opens the details of its node. A tap counts only on the plate itself (no 48 dp touch box),
+ * so tapping next to it still does what the card or message does. A plate of a node that is not known is left as it
+ * was. With [fromRelayByte] the node is only a guess from the last byte of its number: when more known nodes end in
+ * that byte, the person chooses. [onLeave] closes the window the plate is in.
  */
 @Composable
 fun LinkedNodeChip(

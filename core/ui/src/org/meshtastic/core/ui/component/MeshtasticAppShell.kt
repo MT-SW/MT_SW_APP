@@ -45,11 +45,11 @@ import org.meshtastic.core.ui.util.LnaCorrection
 import org.meshtastic.core.ui.util.LocalLnaCorrection
 import org.meshtastic.core.ui.util.LocalMeasurementSystem
 import org.meshtastic.core.ui.util.LocalMeshActivity
-import org.meshtastic.core.ui.util.LocalNodeLinks
-import org.meshtastic.core.ui.util.NodeLinks
 import org.meshtastic.core.ui.util.LocalModemPreset
+import org.meshtastic.core.ui.util.LocalNodeLinks
 import org.meshtastic.core.ui.util.LocalNodePresence
 import org.meshtastic.core.ui.util.LocalNoiseFloor
+import org.meshtastic.core.ui.util.NodeLinks
 import org.meshtastic.core.ui.viewmodel.RadioChooserViewModel
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 import org.meshtastic.sdk.ConnectionState
