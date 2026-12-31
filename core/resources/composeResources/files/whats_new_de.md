@@ -11,7 +11,7 @@
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
 - **Verkehr im Netzzustand.** Statt immer größer werdender Zähler sehen Sie die Rate: Pakete pro Minute, Stunde oder Tag (Sie wählen), neben den Zählwerten der letzten Stunde, von heute und der letzten 24 Stunden. Bei langen Zeiträumen und in der Netzübersicht erscheinen Trends nach Tageszeit, Wochentag und Stunde (Durchschnitte, ungefähr).
-- **Knotenschilder öffnen den Knoten.** Tippe auf ein Schild mit Punkt (worüber es kam, Gateways aus dem Internet, Fenster zum Nachrichtenstatus), um die Details des Knotens zu öffnen.
+- **Knotenschilder öffnen den Knoten.** Tippe auf ein Schild (worüber es kam, Gateways aus dem Internet, Fenster zum Nachrichtenstatus), um die Details des Knotens zu öffnen.
 - Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (Chrome, Edge).
 - **Windows: Benachrichtigungen direkt aus der App.** Die App zeigt Benachrichtigungen selbst unter dem Namen MT_SW_APP an, ohne andere Programme zu starten; ein Klick öffnet die Unterhaltung.
 - **Nicht gehörte Knoten.** Das Banner und der Entfernen-Dialog sagen jetzt, dass die Knoten aus der App und vom Radio gelöscht werden. Über die UDP-Brücke gehörte Knoten werden nicht mehr als nicht gehört markiert.

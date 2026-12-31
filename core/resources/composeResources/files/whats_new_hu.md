@@ -11,7 +11,7 @@
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
 - **Forgalom a Hálózati állapot részben.** A folyamatosan nőtő számlálók helyett a sebességet látod: csomag percenként, óránként vagy naponta (ahogy szeretnéd), az utolsó óra, a mai nap és az utolsó 24 óra számai mellett. Hosszú tartományokban és a hálózati összefoglalóban megjelennek a napszak, a hét napja és az óra szerinti tendenciák (átlagok, közelítőleg).
-- **A csomópontcímkék megnyitják a csomópontot.** Koppints egy ponttal jelölt címkére (min keresztül érkezett, átjárók az internetről, üzenetállapot ablak) a csomópont részleteinek megnyitásához.
+- **A csomópontcímkék megnyitják a csomópontot.** Koppints egy címkére (min keresztül érkezett, átjárók az internetről, üzenetállapot ablak) a csomópont részleteinek megnyitásához.
 - Böngészőben a Wi-Fi-kapcsolat másképp működik, mint az alkalmazásban. Újabb firmware-re lehet szükség az eszközön, vagy a böngészőben engedélyezni kell a helyi hálózat elérését. Ha nem csatlakozik: frissítsd az eszközt, engedélyezd a hozzáférést, vagy próbálj másik böngészőt (Chrome, Edge).
 - **Windows: értesítések közvetlenül az alkalmazásból.** Az alkalmazás maga jeleníti meg az értesítéseket MT_SW_APP néven, más programok indítása nélkül; kattintásra megnyílik a beszélgetés.
 - **Nem hallott csomópontok.** A szalag és az eltávolító párbeszédablak most jelzi, hogy a csomópontok törlődnek az alkalmazásból és a rádiódról. Az UDP-hídon hallott csomópontok már nincsenek nem hallottként megjelölve.

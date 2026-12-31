@@ -11,7 +11,7 @@
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
 **Trafiku në Shëndeti i rrjetit.** Në vend të numëruesve që rriten vazhdimisht, shihni shpejtësinë: paketa për minutë, orë ose ditë (sipas zgjedhjes suaj), pranë numrave të orës së fundit, sot dhe 24 orëve. Në intervale të gjata dhe në përmbledhjen e rrjetit shfaqen tendencat sipas pjesës së ditës, ditës së javës dhe orës (mesatare, përafërsisht).
-- **Etiketat e nyjeve hapin nyjen.** Prekni një etiketë me pikë (përmes çfarë erdhi, portat nga interneti, dritarja e gjendjes së mesazhit) për të hapur hollësitë e nyjes.
+- **Etiketat e nyjeve hapin nyjen.** Prekni një etiketë (përmes çfarë erdhi, portat nga interneti, dritarja e gjendjes së mesazhit) për të hapur hollësitë e nyjes.
 - Në shfletues, lidhja me Wi-Fi funksionon ndryshe nga aplikacioni. Mund të kërkojë firmware më të ri në pajisje ose lejen tuaj në shfletues për qasje në rrjetin lokal. Nëse nuk lidhet: përditësoni pajisjen, lejoni qasjen ose provoni një shfletues tjetër (Chrome, Edge).
 - **Windows: njoftime drejt nga aplikacioni.** Aplikacioni i shfaq vetë njoftimet me emrin MT_SW_APP, pa nisur programe të tjera; një klikim hap bisedën.
 - **Nyje të pa dëgjuara.** Banderola dhe dialogu i heqjes tani thonë se nyjet fshihen nga aplikacioni dhe nga radio juaj. Nyjet e dëgjuara përmes urës UDP nuk shënohen më si të pa dëgjuara.

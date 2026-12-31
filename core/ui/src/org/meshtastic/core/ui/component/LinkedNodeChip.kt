@@ -46,7 +46,7 @@ import org.meshtastic.core.resources.node_link_pick_title
 import org.meshtastic.core.ui.util.LocalNodeLinks
 
 /**
- * MT_SW: a node plate that opens the details of its node, marked with a small dot. A tap counts only on the plate itself
+ * MT_SW: a node plate that opens the details of its node. A tap counts only on the plate itself
  * (no 48 dp touch box), so tapping next to it still does what the card or message does. A plate of a node that is not
  * known is left as it was. With [fromRelayByte] the node is only a guess from the last byte of its number: when more
  * known nodes end in that byte, the person chooses. [onLeave] closes the window the plate is in.
@@ -82,7 +82,6 @@ fun LinkedNodeChip(
             node = node,
             modifier = modifier,
             compact = compact,
-            linkMark = true,
             onClick = {
                 val matches = if (fromRelayByte) links.sameRelayByte(node.num) else emptyList()
                 Logger.i { "Node plate tapped: relayGuess=$fromRelayByte matches=${matches.size}" }
@@ -109,7 +108,7 @@ private fun NodePickWindow(choices: List<Node>, onPick: (Node) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                choices.forEach { choice -> NodeChip(node = choice, onClick = onPick, linkMark = true) }
+                choices.forEach { choice -> NodeChip(node = choice, onClick = onPick) }
             }
         }
     }

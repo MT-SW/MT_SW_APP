@@ -11,7 +11,7 @@
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
 **Prevádzka v Zdraví siete.** Namiesto stále rastúcich počítadiel vidíte rýchlosť: pakety za minútu, hodinu alebo deň (podľa vášho výberu), vedľa počtov za poslednú hodinu, dnes a 24 hodín. Pri dlhých rozsahoch a v súhrne siete sa zobrazia trendy podľa dennej doby, dňa v týždni a hodiny (priemery, orientačne).
-- **Štítky uzlov otvárajú uzol.** Ťuknutím na štítok s bodkou (cez čo prišlo, brány z internetu, okno stavu správy) otvoríte podrobnosti uzla.
+- **Štítky uzlov otvárajú uzol.** Ťuknutím na štítok (cez čo prišlo, brány z internetu, okno stavu správy) otvoríte podrobnosti uzla.
 - V prehliadači funguje pripojenie cez Wi-Fi inak ako v aplikácii. Môže vyžadovať novší firmvér v zariadení alebo váš súhlas v prehliadači s prístupom do miestnej siete. Keď sa nepripojí: aktualizujte zariadenie, povoľte prístup alebo skúste iný prehliadač (Chrome, Edge).
 - **Windows: oznámenia priamo z aplikácie.** Oznámenia zobrazuje samotná aplikácia pod názvom MT_SW_APP, bez spúšťania iných programov; kliknutie otvorí konverzáciu.
 - **Nepočuté uzly.** Banner a okno odstránenia teraz hovoria, že uzly sa vymažú z aplikácie a z vášho uzla. Uzly počuté cez most UDP už nie sú označené ako nepočuté.

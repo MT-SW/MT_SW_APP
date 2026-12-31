@@ -11,7 +11,7 @@
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
 - **Traffic in Network health.** Instead of ever-growing counters you see the rate: packets per minute, hour or day (your choice), next to the counts of the last hour, today and 24 hours. On long ranges and in the network summary, trends by time of day, day of the week and hour appear (averages, approximate).
-- **Node plates open the node.** Tap a plate with a dot (what it came through, gateways from the internet, the message status window) to open the details of that node.
+- **Node plates open the node.** Tap a node plate (what it came through, gateways from the internet, the message status window) to open the details of that node.
 - **Browser: a note about Wi-Fi.** The network devices pane now says why a connection may fail and what to do.
 - **Windows: notifications straight from the app.** The app shows notifications itself under the name MT_SW_APP, without starting other programs; a tap opens the conversation.
 - **Unheard nodes.** The banner and the removal dialog now say the nodes are deleted from the app and your radio. Nodes heard over the UDP bridge are no longer marked as unheard.

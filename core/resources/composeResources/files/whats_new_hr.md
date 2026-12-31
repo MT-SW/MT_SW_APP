@@ -11,7 +11,7 @@
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
 - **Promet u Stanju mreže.** Umjesto brojila koja samo rastu vidite brzinu: paketi po minuti, satu ili danu (po izboru), uz brojke za zadnji sat, danas i 24 sata. Na dugim rasponima i u sažetku mreže pojavljuju se trendovi po dobu dana, danu u tjednu i satu (prosjeci, približno).
-- **Pločice čvorova otvaraju čvor.** Dodirnite pločicu s točkom (preko čega je stiglo, pristupnici s interneta, prozor stanja poruke) za otvaranje pojedinosti čvora.
+- **Pločice čvorova otvaraju čvor.** Dodirnite pločicu (preko čega je stiglo, pristupnici s interneta, prozor stanja poruke) za otvaranje pojedinosti čvora.
 - U pregledniku veza putem Wi-Fi radi drukčije nego u aplikaciji. Može zahtijevati noviji firmver na uređaju ili vaše dopuštenje u pregledniku za pristup lokalnoj mreži. Ako se ne spaja: ažurirajte uređaj, dopustite pristup ili isprobajte drugi preglednik (Chrome, Edge).
 - **Windows: obavijesti izravno iz aplikacije.** Aplikacija sama prikazuje obavijesti pod nazivom MT_SW_APP, bez pokretanja drugih programa; klik otvara razgovor.
 - **Nečuti čvorovi.** Natpis i prozor za uklanjanje sada kažu da se čvorovi brišu iz aplikacije i s Vašeg radija. Čvorovi čuti preko UDP mosta više nisu označeni kao nečuti.

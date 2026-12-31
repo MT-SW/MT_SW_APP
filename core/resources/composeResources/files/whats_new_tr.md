@@ -11,7 +11,7 @@
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
 **Ağ sağlığında trafik.** Sürekli büyüyen sayaçlar yerine hızı görürsünüz: dakika, saat veya gün başına paket (seçiminize göre), son bir saat, bugün ve 24 saat sayılarının yanında. Uzun aralıklarda ve ağ özetinde gün içindeki zamana, haftanın gününe ve saate göre eğilimler görünür (ortalamalar, yaklaşık).
-- **Düğüm etiketleri düğümü açar.** Noktalı bir etikete (nereden geldiği, internetteki ağ geçitleri, mesaj durumu penceresi) dokunarak o düğümün ayrıntılarını açın.
+- **Düğüm etiketleri düğümü açar.** Bir etikete (nereden geldiği, internetteki ağ geçitleri, mesaj durumu penceresi) dokunarak o düğümün ayrıntılarını açın.
 - Tarayıcıda Wi-Fi bağlantısı uygulamadakinden farklı çalışır. Cihazda daha yeni bir yazılım veya tarayıcıda yerel ağa erişim izniniz gerekebilir. Bağlanmıyorsa: cihazı güncelleyin, erişime izin verin veya başka bir tarayıcı (Chrome, Edge) deneyin.
 - **Windows: bildirimler doğrudan uygulamadan.** Uygulama bildirimleri başka program başlatmadan MT_SW_APP adıyla kendisi gösterir; tıklamak konuşmayı açar.
 - **Duyulmamış düğümler.** Şerit ve kaldırma penceresi artık düğümlerin uygulamadan ve radyonuzdan silineceğini belirtiyor. UDP köprüsü üzerinden duyulan düğümler artık duyulmamış olarak işaretlenmiyor.

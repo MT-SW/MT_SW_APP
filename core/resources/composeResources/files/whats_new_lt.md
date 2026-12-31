@@ -11,7 +11,7 @@
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
 - **Srautas Tinklo būklėje.** Vietoj vis augančių skaitiklių matote greitį: paketus per minutę, valandą ar parą (pasirinkite patys), šalia paskutinės valandos, šiandienos ir 24 valandų skaičių. Ilguose intervaluose ir tinklo santraukoje rodomos tendencijos pagal paros laiką, savaitės dieną ir valandą (vidurkiai, apytiksliai).
-- **Mazgų ženkleliai atveria mazgą.** Palieskite ženklelį su tašku (per ką atėjo, šliuzai iš interneto, žinutės būsenos langas), kad atvertumėte mazgo informaciją.
+- **Mazgų ženkleliai atveria mazgą.** Palieskite ženklelį (per ką atėjo, šliuzai iš interneto, žinutės būsenos langas), kad atvertumėte mazgo informaciją.
 - Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (Chrome, Edge).
 - **Windows: pranešimai tiesiai iš programėlės.** Programėlė pati rodo pranešimus MT_SW_APP vardu, nepaleisdama kitų programų; spustelėjus atsidaro pokalbis.
 - **Negirdėti mazgai.** Juosta ir pašalinimo langas dabar nurodo, kad mazgai bus ištrinti iš programėlės ir jūsų radijo. Mazgai, girdėti per UDP tiltą, nebepažymimi kaip negirdėti.

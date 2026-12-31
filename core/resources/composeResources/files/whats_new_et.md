@@ -11,7 +11,7 @@
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
 - **Liiklus kaardil „Network condition“.** Kasvavate loendurite asemel näed kiirust: paketid minutis, tunnis või päevas (vali ise), kõrvuti viimase tunni, tänase ja 24 tunni arvuga. Pikkade vahemike puhul ja võrgu kokkuvõttes ilmuvad suundumused päevaaja, nädalapäeva ja tunni järgi (keskmised, ligikaudsed).
-- **Sõlmesildid avavad sõlme.** Puuduta täpiga silti (mille kaudu tuli, lüüsid internetist, sõnumi oleku aken), et avada selle sõlme üksikasjad.
+- **Sõlmesildid avavad sõlme.** Puuduta silti (mille kaudu tuli, lüüsid internetist, sõnumi oleku aken), et avada selle sõlme üksikasjad.
 - Brauseris töötab Wi-Fi ühendus teisiti kui rakenduses. See võib vajada seadmes uuemat püsivara või brauseris teie luba kohtvõrgule juurdepääsuks. Kui ei ühendu: uuendage seadet, lubage juurdepääs või proovige teist brauserit (Chrome, Edge).
 - **Windows: teavitused otse rakendusest.** Rakendus kuvab teavitused ise nime MT_SW_APP all, teisi programme käivitamata; klõps avab vestluse.
 - **Kuulmata sõlmed.** Riba ja eemaldamise aken ütlevad nüüd, et sõlmed kustutatakse rakendusest ja sinu raadiolt. UDP silla kaudu kuulnud sõlmi ei märgita enam kuulmata sõlmedeks.

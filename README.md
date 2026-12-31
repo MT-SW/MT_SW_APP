@@ -255,7 +255,7 @@ Lista, strażnik węzła, czyszczenie, etykiety.
 <summary><b>Szczegóły</b></summary>
 
 - Wyszukiwarka filtrująca listę na bieżąco, nazwa węzła pośredniczącego („przez…”) i liczba skoków na liście. Skoki pokazuje też rząd kresek, tak samo przy odebranych wiadomościach. „Same ikony” zdejmują podpisy skoków i kanału, a gdy brakuje miejsca, znikają one same.
-- **Klikalne plakietki węzłów.** Plakietka z małą kropką prowadzi do szczegółów węzła: „przez…” na liście węzłów i przy wiadomościach, przekaźniki w oknie stanu wiadomości, bramki z „Sprawdź w sieci”, plakietka nad polem odpowiedzi i w historii odebranych z internetu. Gdy do końcówki numeru pasuje kilka węzłów, aplikacja pyta, który otworzyć.
+- **Klikalne plakietki węzłów.** Dotknięcie plakietki węzła prowadzi do szczegółów węzła: „przez…” na liście węzłów i przy wiadomościach, przekaźniki w oknie stanu wiadomości, bramki z „Sprawdź w sieci”, plakietka nad polem odpowiedzi i w historii odebranych z internetu. Gdy do końcówki numeru pasuje kilka węzłów, aplikacja pyta, który otworzyć.
 - **Status aktywności:** czy ktoś jest połączony z danym węzłem.
 - **Strażnik węzła** (powiadomienie, gdy węzeł zamilknie), historia dostępności, **raport tygodniowy sieci** (domyślnie wyłączony).
 - **Czyszczenie bazy węzłów:** ręczne (także z radia) i automatyczne po wybranym czasie ciszy; ulubione i ignorowane zostają.
@@ -796,7 +796,7 @@ List, node watch, cleanup, labels.
 <summary><b>Details</b></summary>
 
 - A search that filters the list as you type, the relay node's name ("via…") and the hop count on the list. Hops are also drawn as a row of dashes, on received messages too. "Icons only" removes the hops and channel labels, and they drop by themselves when space runs out.
-- **Tappable node plates.** A plate with a small dot leads to the node's details: "via…" on the node list and in messages, the relays in the message status window, the gateways from "Check on the internet", the plate above the reply field and in the history received from the internet. When several nodes match the end of the number, the app asks which one to open.
+- **Tappable node plates.** A tap on a node plate leads to the node's details: "via…" on the node list and in messages, the relays in the message status window, the gateways from "Check on the internet", the plate above the reply field and in the history received from the internet. When several nodes match the end of the number, the app asks which one to open.
 - **Activity status:** whether someone is connected to a node.
 - **Node watch** (a notification when a node goes silent), availability history, **weekly network report** (off by default).
 - **Node database cleanup:** manual (also on the radio) and automatic after a chosen time of silence; favourites and ignored stay.

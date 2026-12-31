@@ -11,7 +11,7 @@
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
 - **Traffico in Condizione della rete.** Invece di contatori che crescono sempre vedi la velocità: pacchetti al minuto, all’ora o al giorno (a tua scelta), accanto ai conteggi dell’ultima ora, di oggi e delle ultime 24 ore. Sugli intervalli lunghi e nel riepilogo della rete compaiono le tendenze per momento della giornata, giorno della settimana e ora (medie, approssimative).
-- **Le targhette dei nodi aprono il nodo.** Tocca una targhetta con un punto (da dove è arrivato, gateway da internet, finestra di stato del messaggio) per aprire i dettagli del nodo.
+- **Le targhette dei nodi aprono il nodo.** Tocca una targhetta (da dove è arrivato, gateway da internet, finestra di stato del messaggio) per aprire i dettagli del nodo.
 - Nel browser la connessione tramite Wi-Fi funziona diversamente che nell’app. Può richiedere un firmware più recente sul dispositivo o il tuo permesso nel browser per accedere alla rete locale. Se non si connette: aggiorna il dispositivo, consenti l’accesso o prova un altro browser (Chrome, Edge).
 - **Windows: notifiche direttamente dall’app.** È l’app stessa a mostrare le notifiche con il nome MT_SW_APP, senza avviare altri programmi; un clic apre la conversazione.
 - **Nodi non sentiti.** Il banner e la finestra di eliminazione ora indicano che i nodi vengono cancellati dall’app e dalla tua radio. I nodi sentiti tramite il ponte UDP non sono più contrassegnati come non sentiti.

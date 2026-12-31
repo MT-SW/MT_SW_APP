@@ -11,7 +11,7 @@
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
 - **Trafic dans l’état du réseau.** Au lieu de compteurs qui ne cessent de grandir, vous voyez le débit : paquets par minute, par heure ou par jour (au choix), à côté des totaux de la dernière heure, d’aujourd’hui et des 24 heures. Sur les longues plages et dans le résumé du réseau, apparaissent les tendances par moment de la journée, jour de la semaine et heure (moyennes, approximatives).
-- **Les badges des nœuds ouvrent le nœud.** Touchez un badge avec un point (par où c'est arrivé, passerelles d'internet, fenêtre d'état du message) pour ouvrir les détails du nœud.
+- **Les badges des nœuds ouvrent le nœud.** Touchez un badge (par où c'est arrivé, passerelles d'internet, fenêtre d'état du message) pour ouvrir les détails du nœud.
 - Dans un navigateur, la connexion en Wi-Fi fonctionne autrement que dans l’application. Elle peut nécessiter un micrologiciel plus récent sur l’appareil ou votre autorisation dans le navigateur pour accéder au réseau local. Si la connexion échoue : mettez l’appareil à jour, autorisez l’accès ou essayez un autre navigateur (Chrome, Edge).
 - **Windows : notifications directement depuis l’application.** L’application affiche elle-même les notifications sous le nom MT_SW_APP, sans lancer d’autres programmes ; un clic ouvre la conversation.
 - **Nœuds non entendus.** La bannière et la fenêtre de suppression indiquent maintenant que les nœuds sont effacés de l’application et de votre radio. Les nœuds entendus par le pont UDP ne sont plus marqués comme non entendus.

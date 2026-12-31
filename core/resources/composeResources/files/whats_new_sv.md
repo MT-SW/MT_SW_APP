@@ -11,7 +11,7 @@
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
 **Trafik i Nätets hälsa.** I stället för ständigt växande räknare ser du takten: paket per minut, timme eller dygn (ditt val), bredvid antalet för senaste timmen, idag och 24 timmar. Vid långa intervall och i nätöversikten visas trender efter tid på dygnet, veckodag och timme (medelvärden, ungefärliga).
-- **Nodbrickor öppnar noden.** Tryck på en bricka med en punkt (vad det kom genom, gatewayer från internet, fönstret för meddelandestatus) för att öppna nodens detaljer.
+- **Nodbrickor öppnar noden.** Tryck på en bricka (vad det kom genom, gatewayer från internet, fönstret för meddelandestatus) för att öppna nodens detaljer.
 - I en webbläsare fungerar anslutning via Wi-Fi annorlunda än i appen. Det kan krävas nyare fast programvara på enheten eller ditt tillstånd i webbläsaren att nå det lokala nätverket. Om den inte ansluter: uppdatera enheten, tillåt åtkomsten eller prova en annan webbläsare (Chrome, Edge).
 - **Windows: aviseringar direkt från appen.** Appen visar aviseringarna själv under namnet MT_SW_APP utan att starta andra program; ett klick öppnar konversationen.
 - **Ohörda noder.** Banderollen och dialogrutan för borttagning säger nu att noderna raderas från appen och din radio. Noder som hörts via UDP-bryggan markeras inte längre som ohörda.

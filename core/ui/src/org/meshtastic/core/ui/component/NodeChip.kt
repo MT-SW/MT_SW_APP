@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -84,8 +83,6 @@ fun NodeChip(
     blinkWithActivity: Boolean = false,
     /** MT_SW: a small plate (for lines of text, e.g. "Relayed by"): lower, narrower, smaller letters. */
     compact: Boolean = false,
-    /** MT_SW: a small dot in the corner: this plate leads to its node (see [LinkedNodeChip]). */
-    linkMark: Boolean = false,
 ) {
     val (textColor, nodeColor) = node.colors
     // MT_SW: the small plate keeps the same rounded corners as the big chip, scaled to its height (a full radius would
@@ -140,25 +137,13 @@ fun NodeChip(
     // whole area (big squares); so the card is not clickable itself and the click is added after the glass.
     val clickable = if (onClick == null) Modifier else Modifier.clip(shape).clickable { onClick(node) }
     val blink = if (blinkWithActivity) Modifier.activityBlink(shape) else Modifier
-    val mark = if (linkMark) Modifier.linkDot(labelColor, compact) else Modifier
     Card(
-        modifier = modifier.then(blink).then(glass).then(clickable).then(mark),
+        modifier = modifier.then(blink).then(glass).then(clickable),
         shape = shape,
         colors = colors,
     ) {
         content()
     }
-}
-
-/** MT_SW: the small dot in the corner of a plate that can be tapped; drawn inside it, so its size does not change. */
-private fun Modifier.linkDot(color: Color, compact: Boolean): Modifier = drawWithContent {
-    drawContent()
-    val inset = (if (compact) COMPACT_MARK_INSET_DP else MARK_INSET_DP).dp.toPx()
-    drawCircle(
-        color = color,
-        radius = (if (compact) COMPACT_MARK_RADIUS_DP else MARK_RADIUS_DP).dp.toPx(),
-        center = Offset(size.width - inset, inset),
-    )
 }
 
 private const val COMPACT_CORNER_DP = 6
@@ -168,10 +153,6 @@ private const val COMPACT_FONT_SP = 9
 
 /** The shadow of the mini plate is this part of the shadow of the full chip. */
 private const val COMPACT_SHADOW_SHARE = 0.35f
-private const val COMPACT_MARK_RADIUS_DP = 1.75f
-private const val COMPACT_MARK_INSET_DP = 4f
-private const val MARK_RADIUS_DP = 2.5f
-private const val MARK_INSET_DP = 6f
 private const val BLINK_MILLIS = 1000
 private const val BLINK_LAYERS = 6
 private const val BLINK_REACH_DP = 12f

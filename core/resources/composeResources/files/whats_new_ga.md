@@ -11,7 +11,7 @@
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
 - **Trácht sa Staid an líonra.** In ionad comhaireamháin a fhásann i gcónaí feiceann tú an ráta: paicéid in aghaidh an nóiméid, na huaire nó an lae (de do rogha), in aice le líon na huaire deiridh, an lae inniu agus an 24 uair. Ar raonta fada agus sa achoimre ar an líonra, tagann treochtaí de réir am an lae, lae na seachtaine agus uaire chun solais (meáin, measta).
-- **Osclaíonn suaitheantais na nód an nód.** Tapáil suaitheantas le ponc (cad tríd a tháinig sé, geataí ón idirlíon, fuinneog stádas na teachtaireachta) chun sonraí an nóid a oscailt.
+- **Osclaíonn suaitheantais na nód an nód.** Tapáil suaitheantas (cad tríd a tháinig sé, geataí ón idirlíon, fuinneog stádas na teachtaireachta) chun sonraí an nóid a oscailt.
 - I mbrabhsálaí oibríonn an nasc Wi-Fi ar bhealach difriúil ón aip. D’fhéadfadh dochtearraí níos nuaí ar an ngléas a bheith de dhíth, nó do chead sa bhrabhsálaí rochtain a fháil ar an líonra áitiúil. Mura nascann sé: nuashonraigh an gléas, ceadaigh an rochtain nó bain triail as brabhsálaí eile (Chrome, Edge).
 - **Windows: fógraí díreach ón aip.** Taispeánann an aip féin na fógraí faoin ainm MT_SW_APP, gan cláir eile a thosú; osclaíonn cliceáil an comhrá.
 - **Nóid nár cloisteadh.** Anois insíonn an banna agus an dialóg baint go scriosfar na nóid as an aip agus as do raidió. Níl nóid a cloiseadh trí dhroichead UDP marcáilte mar nár cloisteadh a thuilleadh.

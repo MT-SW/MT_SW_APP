@@ -11,7 +11,7 @@
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
 - **Ruch w Zdrowiu sieci.** Zamiast rosnących liczników widać tempo: pakiety na minutę, godzinę albo dobę (do wyboru), a obok liczby z ostatniej godziny, z dzisiaj i z 24 godzin. Na długich zakresach i w podsumowaniu sieci pokazują się tendencje według pory dnia, dni tygodnia i godzin (średnie, w przybliżeniu).
-- **Plakietki węzłów otwierają węzeł.** Dotknięcie plakietki z kropką (przez co przyszło, bramki z internetu, okno stanu wiadomości) otwiera szczegóły tego węzła.
+- **Plakietki węzłów otwierają węzeł.** Dotknięcie plakietki (przez co przyszło, bramki z internetu, okno stanu wiadomości) otwiera szczegóły tego węzła.
 - **Przeglądarka: informacja o Wi-Fi.** Na liście urządzeń sieciowych jest teraz napisane, dlaczego połączenie może nie działać i co zrobić.
 - **Windows: powiadomienia prosto z aplikacji.** Dymki pokazuje sama aplikacja pod nazwą MT_SW_APP, bez uruchamiania innych programów; kliknięcie otwiera rozmowę.
 - **Niesłyszane węzły.** Baner i okno usuwania mówią wprost, że węzły znikną z aplikacji i z radia. Węzły słyszane przez most UDP nie są już oznaczane jako niesłyszane.

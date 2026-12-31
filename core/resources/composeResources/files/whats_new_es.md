@@ -11,7 +11,7 @@
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
 - **Tráfico en «Estado de la red».** En lugar de contadores que no dejan de crecer, ves la tasa: paquetes por minuto, hora o día (tú eliges), junto a los recuentos de la última hora, de hoy y de las últimas 24 horas. En rangos largos y en el resumen de la red aparecen tendencias por franja horaria, día de la semana y hora (medias, aproximadas).
-- **Las placas de nodo abren el nodo.** Toca una placa con un punto (por dónde llegó, pasarelas de internet, ventana de estado del mensaje) para abrir los detalles de ese nodo.
+- **Las placas de nodo abren el nodo.** Toca una placa (por dónde llegó, pasarelas de internet, ventana de estado del mensaje) para abrir los detalles de ese nodo.
 - En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (Chrome, Edge).
 - **Windows: notificaciones directamente desde la aplicación.** La propia aplicación muestra las notificaciones con el nombre MT_SW_APP, sin ejecutar otros programas; un clic abre la conversación.
 - **Nodos no oídos.** El banner y la ventana de eliminación ahora indican que los nodos se borran de la aplicación y del radio. Los nodos oídos por el puente UDP ya no se marcan como no oídos.
