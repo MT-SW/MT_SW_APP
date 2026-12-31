@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- **Windows: notifiche direttamente dall’app.** È l’app stessa a mostrare le notifiche con il nome MT_SW_APP, senza avviare altri programmi; un clic apre la conversazione.
 - **Nodi non sentiti.** Il banner e la finestra di eliminazione ora indicano che i nodi vengono cancellati dall’app e dalla tua radio. I nodi sentiti tramite il ponte UDP non sono più contrassegnati come non sentiti.
 - Descrizione di pin e componenti nella vista ingrandita: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Descrizione di pin e componenti nella vista ingrandita: CDEBYTE EoRa-S3, Wio Tracker WM1110.

@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- **Windows: tilkynningar beint úr forritinu.** Forritið birtir tilkynningarnar sjálft undir nafninu MT_SW_APP án þess að ræsa önnur forrit; smellur opnar samtalið.
 - **Hnútar sem ekki hafa heyrst.** Borðinn og glugginn til að fjarlægja segja nú að hnútarnir séu eyddir úr forritinu og útvarpinu þínu. Hnútar sem heyrðust um UDP-brúna eru ekki lengur merktir sem ekki heyrðir.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: CDEBYTE EoRa-S3, Wio Tracker WM1110.

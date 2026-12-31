@@ -146,6 +146,7 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Enter robi nową linię, Ctrl+Enter wysyła.
 - Mapę, węzeł i czat można otworzyć w osobnym oknie.
 - Paski przewijania jak w Windows, trzecia kolumna widoku węzła idzie za wybranym węzłem.
+- Na Windows powiadomienia pokazuje sama aplikacja (pod nazwą MT_SW_APP), a kliknięcie otwiera rozmowę.
 - Zapis i wczytywanie konfiguracji urządzenia do pliku.
 - Jedna kopia programu, ikona w zasobniku, folder na dane do wyboru.
 
@@ -682,6 +683,7 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Enter makes a new line, Ctrl+Enter sends.
 - The map, a node and a chat can be opened in a separate window.
 - Windows-like scrollbars; the third column of the node view follows the selected node.
+- On Windows the app shows notifications itself (under the name MT_SW_APP); a tap opens the conversation.
 - Saving and loading the device configuration to a file.
 - One copy of the program, a tray icon, a data folder of your choice.
 

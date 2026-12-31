@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- **Windows: notifications straight from the app.** The app shows notifications itself under the name MT_SW_APP, without starting other programs; a tap opens the conversation.
 - **Unheard nodes.** The banner and the removal dialog now say the nodes are deleted from the app and your radio. Nodes heard over the UDP bridge are no longer marked as unheard.
 - Pin and part descriptions in the enlarged view: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Pin and part descriptions in the enlarged view: CDEBYTE EoRa-S3, Wio Tracker WM1110.

@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- **Windows: bildirimler doğrudan uygulamadan.** Uygulama bildirimleri başka program başlatmadan MT_SW_APP adıyla kendisi gösterir; tıklamak konuşmayı açar.
 - **Duyulmamış düğümler.** Şerit ve kaldırma penceresi artık düğümlerin uygulamadan ve radyonuzdan silineceğini belirtiyor. UDP köprüsü üzerinden duyulan düğümler artık duyulmamış olarak işaretlenmiyor.
 - Büyütülmüş görünümde pin ve parça açıklamaları: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Büyütülmüş görünümde pin ve parça açıklamaları: CDEBYTE EoRa-S3, Wio Tracker WM1110.

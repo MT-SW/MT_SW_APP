@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- **Windows: teavitused otse rakendusest.** Rakendus kuvab teavitused ise nime MT_SW_APP all, teisi programme käivitamata; klõps avab vestluse.
 - **Kuulmata sõlmed.** Riba ja eemaldamise aken ütlevad nüüd, et sõlmed kustutatakse rakendusest ja sinu raadiolt. UDP silla kaudu kuulnud sõlmi ei märgita enam kuulmata sõlmedeks.
 - Viikude ja osade kirjeldused suurendatud vaates: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Viikude ja osade kirjeldused suurendatud vaates: CDEBYTE EoRa-S3, Wio Tracker WM1110.

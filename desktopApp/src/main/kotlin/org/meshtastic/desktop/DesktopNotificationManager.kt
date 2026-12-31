@@ -40,7 +40,7 @@ import androidx.compose.ui.window.Notification as ComposeNotification
  * Desktop notification manager that dispatches domain [Notification] objects to native OS notifications.
  *
  * Uses platform-specific [NativeNotificationSender] implementations (libnotify on Linux, `UNUserNotificationCenter` on
- * macOS, PowerShell toast on Windows) for proper native look-and-feel. Falls back to Compose Desktop tray notifications
+ * macOS, an in-process WinRT toast on Windows) for proper native look-and-feel. Falls back to Compose Desktop tray notifications
  * (via [fallbackNotifications]) when the native sender is unavailable or fails.
  *
  * Native sends run on [Dispatchers.IO] within the suspending [dispatch] call, so the returned Boolean reflects the

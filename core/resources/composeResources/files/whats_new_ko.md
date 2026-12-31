@@ -9,6 +9,7 @@
 - **컴퓨터:** 실행할 때마다 startup.log 파일에 기록됩니다. 오류로 앱이 멈추면 원인과 해당 파일을 알려주는 메시지가 나옵니다.
 - **TV:** FOSS 버전의 지도를 리모컨으로 조작할 수 있습니다.
 ## better | 개선
+- **Windows: 앱에서 바로 알림.** 다른 프로그램을 실행하지 않고 앱이 직접 MT_SW_APP 이름으로 알림을 표시합니다. 클릭하면 대화가 열립니다.
 - **듣지 못한 노드.** 배너와 제거 확인 창에 이제 노드가 앱과 내 노드에서 삭제된다고 표시됩니다. UDP 다리로 들은 노드는 더 이상 듣지 못한 노드로 표시되지 않습니다.
 - 확대 화면에 핀과 부품 설명 추가: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - 확대 화면에 핀과 부품 설명 추가: CDEBYTE EoRa-S3, Wio Tracker WM1110.

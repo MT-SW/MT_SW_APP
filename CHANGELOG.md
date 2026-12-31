@@ -60,6 +60,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Windows: powiadomienia prosto z aplikacji.** Dymki o wiadomościach i zdarzeniach pokazuje teraz sama aplikacja, bez uruchamiania PowerShella ani innych programów. W Windowsie widnieją pod nazwą MT_SW_APP (aplikacja sama się rejestruje), kliknięcie otwiera rozmowę, a ciche są bez dźwięku. Gdy Windows nie przyjmie dymka, zostaje powiadomienie z ikony obok zegara. Niesprawdzone na Windowsie.
 * **Niesłyszane węzły.** Baner i okno usuwania mówią wprost, że węzły znikną z aplikacji i z radia. Węzły słyszane przez most UDP nie są już oznaczane jako niesłyszane.
 * **Bez paska o przerwie bez radia.** W kanałach nie pokazuje się już „Brak radia przez ok. X godz.”. „Uzupełnij z sieci” nadal jest pod chmurką obok lupy.
 * **Powiększanie obrazka urządzenia.** Na całym ekranie obrazek powiększysz przyciskami + i −, dwoma palcami albo kółkiem myszy i przesuniesz palcem lub myszą; rysunek zostaje ostry.
@@ -1478,6 +1479,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Windows: notifications straight from the app.** Toasts for messages and events are now shown by the app itself, without starting PowerShell or any other program. Windows lists them under the name MT_SW_APP (the app registers itself), a tap opens the conversation and silent ones make no sound. When Windows does not take a toast, the notification from the icon by the clock is used. Not tested on Windows.
 * **Unheard nodes.** The banner and the removal dialog now say the nodes are deleted from the app and your radio. Nodes heard over the UDP bridge are no longer marked as unheard.
 * **No more bar about a break without the radio.** Channels no longer show “No radio for about X h”. “Fill in from the internet” is still under the cloud button next to search.
 * **Enlarging the device picture.** On the whole screen, enlarge the picture with the + and − buttons, two fingers or the mouse wheel, and drag it around; the drawing stays sharp.

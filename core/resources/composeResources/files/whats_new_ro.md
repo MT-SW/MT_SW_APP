@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Windows: notificări direct din aplicație.** Aplicația afișează singură notificările sub numele MT_SW_APP, fără să pornească alte programe; un clic deschide conversația.
 - **Noduri nemaiauzite.** Bannerul și fereastra de eliminare spun acum că nodurile sunt șterse din aplicație și de pe nodul dvs. Nodurile auzite prin puntea UDP nu mai sunt marcate ca nemaiauzite.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: CDEBYTE EoRa-S3, Wio Tracker WM1110.

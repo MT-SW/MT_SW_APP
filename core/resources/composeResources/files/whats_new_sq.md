@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- **Windows: njoftime drejt nga aplikacioni.** Aplikacioni i shfaq vetë njoftimet me emrin MT_SW_APP, pa nisur programe të tjera; një klikim hap bisedën.
 - **Nyje të pa dëgjuara.** Banderola dhe dialogu i heqjes tani thonë se nyjet fshihen nga aplikacioni dhe nga radio juaj. Nyjet e dëgjuara përmes urës UDP nuk shënohen më si të pa dëgjuara.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: CDEBYTE EoRa-S3, Wio Tracker WM1110.

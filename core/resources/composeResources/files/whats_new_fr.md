@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- **Windows : notifications directement depuis l’application.** L’application affiche elle-même les notifications sous le nom MT_SW_APP, sans lancer d’autres programmes ; un clic ouvre la conversation.
 - **Nœuds non entendus.** La bannière et la fenêtre de suppression indiquent maintenant que les nœuds sont effacés de l’application et de votre radio. Les nœuds entendus par le pont UDP ne sont plus marqués comme non entendus.
 - Description des broches et des composants dans la vue agrandie: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Description des broches et des composants dans la vue agrandie: CDEBYTE EoRa-S3, Wio Tracker WM1110.

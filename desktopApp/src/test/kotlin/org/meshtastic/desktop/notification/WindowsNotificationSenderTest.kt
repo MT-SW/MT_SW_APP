@@ -16,79 +16,66 @@
  */
 package org.meshtastic.desktop.notification
 
+import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.Notification
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class WindowsNotificationSenderTest {
 
-    private val sender = WindowsNotificationSender(appName = "TestApp")
+    private val shown = mutableListOf<String>()
+    private var accepted = true
+    private val sender = WindowsNotificationSender(WindowsToastBridge { shown.add(it) && accepted })
 
     @Test
-    fun `command starts with powershell`() {
-        val notification = Notification(title = "Hi", message = "There")
-        val cmd = sender.buildCommand(notification)
-        assertEquals("powershell.exe", cmd[0])
-        assertTrue(cmd.contains("-NoProfile"))
-        assertTrue(cmd.contains("-NonInteractive"))
+    fun `the toast carries the title, the message and the default sound`() {
+        assertTrue(sender.send(Notification(title = "Loud", message = "Hey")))
+
+        val xml = shown.single()
+        assertTrue("<text>Loud</text><text>Hey</text>" in xml, xml)
+        assertTrue("ms-winsoundevent:Notification.Default" in xml, xml)
+        assertFalse("launch=" in xml, xml)
     }
 
     @Test
-    fun `silent notification sets audio silent`() {
-        val notification = Notification(title = "Quiet", message = "Shhh", isSilent = true)
-        val cmd = sender.buildCommand(notification)
-        val script = cmd[cmd.indexOf("-Command") + 1]
-        assertTrue(script.contains("silent=''true''"), "Expected silent audio in: $script")
+    fun `a silent notification has a silent toast`() {
+        val xml = sender.toastXml(Notification(title = "Quiet", message = "Shhh", isSilent = true))
+
+        assertTrue("<audio silent=\"true\"/>" in xml, xml)
     }
 
     @Test
-    fun `non-silent notification uses default sound`() {
-        val notification = Notification(title = "Loud", message = "Hey", isSilent = false)
-        val cmd = sender.buildCommand(notification)
-        val script = cmd[cmd.indexOf("-Command") + 1]
-        assertTrue(script.contains("Notification.Default"), "Expected default sound in: $script")
+    fun `the link travels in the launch text`() {
+        val link = NotificationDeepLinks.conversation("0!abcd1234")
+
+        val xml = sender.toastXml(Notification(title = "Hi", message = "There", deepLink = link))
+
+        assertTrue("launch=\"${NotificationDeepLinks.toUri(link)}\"" in xml, xml)
     }
 
     @Test
-    fun `title and message are passed in the environment`() {
-        val notification = Notification(title = "My Title", message = "My Message")
-        val environment = sender.environmentOf(notification)
-        assertEquals(setOf("My Title", "My Message"), environment.values.toSet())
+    fun `text is escaped for XML and characters XML cannot hold are dropped`() {
+        val xml = sender.toastXml(Notification(title = "<a & \"b\">", message = "x\u0000y\u0007z\uD800 ok 😀 'q'"))
+
+        assertTrue("<text>&lt;a &amp; &quot;b&quot;&gt;</text>" in xml, xml)
+        assertTrue("<text>xyz ok 😀 &apos;q&apos;</text>" in xml, xml)
     }
 
     @Test
-    fun `user content never reaches the command line`() {
-        val notification = Notification(title = "'; Drop-Database", message = "<script>alert(1)</script>")
-        val cmd = sender.buildCommand(notification)
-        // The script is the last argument: whatever followed it would be run as code.
-        assertEquals(cmd.indexOf("-Command") + 1, cmd.lastIndex)
-        assertFalse(cmd.any { "Drop-Database" in it }, "User title on the command line: $cmd")
-        assertFalse(cmd.any { "<script>" in it }, "User message on the command line: $cmd")
+    fun `send reports a toast Windows did not take`() {
+        accepted = false
+
+        assertFalse(sender.send(Notification(title = "Hi", message = "There")))
+        assertEquals(1, shown.size)
     }
 
     @Test
-    fun `script has no double quotes for Windows to drop`() {
-        val cmd = sender.buildCommand(Notification(title = "Test", message = "Test"), waitForClick = true)
-        assertFalse(cmd.last().contains('"'), "Double quote in: ${cmd.last()}")
-    }
+    fun `a GUID is laid out as Windows reads it`() {
+        val expected = byteArrayOf(4, 3, 2, 1, 6, 5, 8, 7, 9, 10, 11, 12, 13, 14, 15, 16)
 
-    @Test
-    fun `script uses SecurityElement Escape for XML safety`() {
-        val notification = Notification(title = "Test", message = "Test")
-        val cmd = sender.buildCommand(notification)
-        val script = cmd[cmd.indexOf("-Command") + 1]
-        assertTrue(script.contains("[System.Security.SecurityElement]::Escape"), "Expected XML escaping in: $script")
-    }
-
-    @Test
-    fun `appName with single quotes is escaped in script`() {
-        val evilSender = WindowsNotificationSender(appName = "Mesh'Evil")
-        val notification = Notification(title = "Test", message = "Test")
-        val cmd = evilSender.buildCommand(notification)
-        val script = cmd[cmd.indexOf("-Command") + 1]
-        // Single quotes should be doubled in PowerShell single-quoted strings
-        assertTrue(script.contains("Mesh''Evil"), "Expected doubled quote in: $script")
+        assertContentEquals(expected, guidBytes("01020304-0506-0708-090a-0b0c0d0e0f10"))
     }
 }

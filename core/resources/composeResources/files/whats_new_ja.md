@@ -9,6 +9,7 @@
 - **パソコン:** 起動のたびに startup.log ファイルに記録されます。エラーでアプリが停止すると、原因とそのファイルを示すメッセージが表示されます。
 - **テレビ:** FOSS 版の地図がリモコンで操作できます。
 ## better | 改善
+- **Windows: アプリから直接通知。** 他のプログラムを起動せず、アプリ自身が MT_SW_APP の名前で通知を表示します。クリックすると会話が開きます。
 - **未受信のノード。** バナーと削除の確認画面に、ノードはアプリと自分のノードから削除されると表示されるようになりました。UDP ブリッジ経由で受信したノードは、未受信としてマークされなくなりました。
 - 拡大表示にピンと部品の説明を追加: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - 拡大表示にピンと部品の説明を追加: CDEBYTE EoRa-S3, Wio Tracker WM1110.

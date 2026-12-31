@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- **Windows: notificacions directament des de l’aplicació.** L’aplicació mostra ella mateixa les notificacions amb el nom MT_SW_APP, sense executar altres programes; un clic obre la conversa.
 - **Nodes no escoltats.** El bàner i la finestra d’eliminació ara diuen que els nodes s’esborren de l’aplicació i del radi. Els nodes escoltats pel pont UDP ja no es marquen com a no escoltats.
 - Descripcions dels pins i les parts a la vista ampliada: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Descripcions dels pins i les parts a la vista ampliada: CDEBYTE EoRa-S3, Wio Tracker WM1110.

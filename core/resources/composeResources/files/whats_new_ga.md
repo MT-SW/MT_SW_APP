@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Windows: fógraí díreach ón aip.** Taispeánann an aip féin na fógraí faoin ainm MT_SW_APP, gan cláir eile a thosú; osclaíonn cliceáil an comhrá.
 - **Nóid nár cloisteadh.** Anois insíonn an banna agus an dialóg baint go scriosfar na nóid as an aip agus as do raidió. Níl nóid a cloiseadh trí dhroichead UDP marcáilte mar nár cloisteadh a thuilleadh.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: CDEBYTE EoRa-S3, Wio Tracker WM1110.

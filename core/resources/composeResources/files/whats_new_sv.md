@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- **Windows: aviseringar direkt från appen.** Appen visar aviseringarna själv under namnet MT_SW_APP utan att starta andra program; ett klick öppnar konversationen.
 - **Ohörda noder.** Banderollen och dialogrutan för borttagning säger nu att noderna raderas från appen och din radio. Noder som hörts via UDP-bryggan markeras inte längre som ohörda.
 - Beskrivningar av stift och delar i förstorad vy: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Beskrivningar av stift och delar i förstorad vy: CDEBYTE EoRa-S3, Wio Tracker WM1110.

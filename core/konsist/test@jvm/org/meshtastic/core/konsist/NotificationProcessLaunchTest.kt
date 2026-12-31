@@ -22,14 +22,13 @@ import kotlin.test.assertTrue
 /**
  * Desktop notification code calls the OS in process and never launches another program.
  *
- * MT_SW_APP exceptions: the Windows sender runs PowerShell (system toasts that open the conversation on a tap) and the
- * Linux sender uses its command line tool; both pass user content safely.
+ * MT_SW_APP exception: the Linux sender uses its command line tool and passes user content safely.
  */
 class NotificationProcessLaunchTest {
 
     private val processLaunch = Regex("""\bProcessBuilder\b|\bgetRuntime\(\)|\.exec\(""")
 
-    private val allowed = listOf("/WindowsNotificationSender.kt", "/LinuxNotificationSender.kt")
+    private val allowed = listOf("/LinuxNotificationSender.kt")
 
     private val notificationFiles =
         repoFiles()
@@ -42,7 +41,7 @@ class NotificationProcessLaunchTest {
     @Test
     fun `the scan reaches the desktop notification sources`() {
         val paths = notificationFiles.map { it.scanPath }
-        for (file in listOf("DesktopNotificationManager.kt", "MacOSNotificationSender.kt")) {
+        for (file in listOf("DesktopNotificationManager.kt", "MacOSNotificationSender.kt", "WindowsNotificationSender.kt")) {
             assertTrue(paths.any { it.endsWith("/$file") }, "expected $file in scope; got $paths")
         }
     }

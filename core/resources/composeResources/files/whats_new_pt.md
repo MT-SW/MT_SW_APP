@@ -9,6 +9,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- **Windows: notificações diretamente da aplicação.** É a própria aplicação que mostra as notificações com o nome MT_SW_APP, sem abrir outros programas; um clique abre a conversa.
 - **Nós não ouvidos.** O aviso e a janela de remoção indicam agora que os nós são eliminados da aplicação e do seu nó. Os nós ouvidos pela ponte UDP deixam de ser marcados como não ouvidos.
 - Descrições dos pinos e componentes na vista ampliada: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Descrições dos pinos e componentes na vista ampliada: CDEBYTE EoRa-S3, Wio Tracker WM1110.
