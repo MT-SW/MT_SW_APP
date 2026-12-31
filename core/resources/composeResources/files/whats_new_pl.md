@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Opisy pinów i części w powiększeniu: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Opisy pinów i części w powiększeniu: ESP32 DevKit (DIY), Feather nRF52840.
 - Opisy pinów i części w powiększeniu: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Opisy pinów i części w powiększeniu: ProMicro (nRF52840), LILYGO T-Beam V0.7.

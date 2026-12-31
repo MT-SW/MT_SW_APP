@@ -44,6 +44,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Opisy ProMicro i T-Beam V0.7.** ProMicro (nRF52840) i LILYGO T-Beam V0.7 mają w powiększeniu opisy pinów i części.
 * **Opisy Heltec V4 R8 i nowszych T-Beam.** Heltec V4 R8, T-Beam S3 Core, T-Beam 1W i T-Beam BPF mają w powiększeniu opisy pinów i części.
 * **Opisy płytek do samodzielnej budowy.** ESP32 DevKit (DIY) i Feather nRF52840 mają w powiększeniu opisy pinów i części.
+* **Opisy EoRa-S3 i Wio Tracker WM1110.** CDEBYTE EoRa-S3 i Wio Tracker WM1110 mają w powiększeniu opisy pinów i części.
 * **Uwaga pod opisami rysunków.** Pod rysunkiem z opisami pinów i części jest informacja, że niektóre elementy mogą się różnić i mogą się zdarzyć błędy.
 * **Raspberry Pi i Linux.** Węzły działające na Linuksie mają zamiast znaku zapytania rysunek Raspberry Pi 5 z nakładką LoRa; w szczegółach węzła powiększa się do widoku z płytkami, złączami i pinami.
 * **Aktualizacja oprogramowania dla kolejnych urządzeń.** Plik pobiera się sam (z naszych i oryginalnych wydań) także dla: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator i ThinkNode G3 aplikacja rozpoznaje tylko przy podłączonym radiu.
@@ -1459,6 +1460,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **ProMicro and T-Beam V0.7 described.** ProMicro (nRF52840) and LILYGO T-Beam V0.7 show pin and part descriptions in the enlarged view.
 * **Heltec V4 R8 and newer T-Beams described.** Heltec V4 R8, T-Beam S3 Core, T-Beam 1W and T-Beam BPF show pin and part descriptions in the enlarged view.
 * **DIY boards described.** ESP32 DevKit (DIY) and Feather nRF52840 show pin and part descriptions in the enlarged view.
+* **EoRa-S3 and Wio Tracker WM1110 described.** CDEBYTE EoRa-S3 and Wio Tracker WM1110 show pin and part descriptions in the enlarged view.
 * **A note under the described drawings.** A drawing with pin and part descriptions now says that some details may differ and there may be mistakes.
 * **Raspberry Pi and Linux.** Nodes running on Linux show a drawing of a Raspberry Pi 5 with a LoRa HAT instead of a question mark; in the node details it enlarges to a view with the boards, connectors and pins.
 * **Firmware update for more devices.** The file is downloaded for you (from our and the original releases) also for: CircuitMess Chatter 2, Heltec HRU-3601, Capsule Sensor V3, Sensor Hub, M5Stack CoreS3, LILYGO T-ETH Elite, Hackaday Communicator, ThinkNode G3. Hackaday Communicator and ThinkNode G3 are recognised only on the connected radio.

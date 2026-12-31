@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Opisi priključkov in delov v povečanem pogledu: ESP32 DevKit (DIY), Feather nRF52840.
 - Opisi priključkov in delov v povečanem pogledu: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Opisi priključkov in delov v povečanem pogledu: ProMicro (nRF52840), LILYGO T-Beam V0.7.

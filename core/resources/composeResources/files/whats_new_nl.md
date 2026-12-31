@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Beschrijvingen van pinnen en onderdelen in de vergrote weergave: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: ESP32 DevKit (DIY), Feather nRF52840.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: ProMicro (nRF52840), LILYGO T-Beam V0.7.

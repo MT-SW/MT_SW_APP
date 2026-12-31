@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Lábkiosztás és alkatrészek leírása a nagyított nézetben: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: ESP32 DevKit (DIY), Feather nRF52840.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: ProMicro (nRF52840), LILYGO T-Beam V0.7.

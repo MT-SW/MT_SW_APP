@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Nastojen ja osien kuvaukset suurennetussa näkymässä: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: ESP32 DevKit (DIY), Feather nRF52840.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: ProMicro (nRF52840), LILYGO T-Beam V0.7.

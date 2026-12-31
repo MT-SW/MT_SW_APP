@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Descripcions dels pins i les parts a la vista ampliada: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Descripcions dels pins i les parts a la vista ampliada: ESP32 DevKit (DIY), Feather nRF52840.
 - Descripcions dels pins i les parts a la vista ampliada: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Descripcions dels pins i les parts a la vista ampliada: ProMicro (nRF52840), LILYGO T-Beam V0.7.

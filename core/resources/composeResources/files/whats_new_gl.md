@@ -9,6 +9,7 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- Descricións dos pins e das pezas na vista ampliada: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Descricións dos pins e das pezas na vista ampliada: ESP32 DevKit (DIY), Feather nRF52840.
 - Descricións dos pins e das pezas na vista ampliada: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Descricións dos pins e das pezas na vista ampliada: ProMicro (nRF52840), LILYGO T-Beam V0.7.

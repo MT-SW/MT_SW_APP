@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Beskrivelser av pinner og deler i forstørret visning: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Beskrivelser av pinner og deler i forstørret visning: ESP32 DevKit (DIY), Feather nRF52840.
 - Beskrivelser av pinner og deler i forstørret visning: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Beskrivelser av pinner og deler i forstørret visning: ProMicro (nRF52840), LILYGO T-Beam V0.7.

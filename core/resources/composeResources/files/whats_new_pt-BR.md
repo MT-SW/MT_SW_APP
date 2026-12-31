@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- Descrições dos pinos e das peças na visualização ampliada: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Descrições dos pinos e das peças na visualização ampliada: ESP32 DevKit (DIY), Feather nRF52840.
 - Descrições dos pinos e das peças na visualização ampliada: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Descrições dos pinos e das peças na visualização ampliada: ProMicro (nRF52840), LILYGO T-Beam V0.7.

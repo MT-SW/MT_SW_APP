@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Lýsingar á pinnum og hlutum í stækkaðri sýn: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: ESP32 DevKit (DIY), Feather nRF52840.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: ProMicro (nRF52840), LILYGO T-Beam V0.7.

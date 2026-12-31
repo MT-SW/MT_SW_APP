@@ -21,6 +21,7 @@ package org.meshtastic.core.ui.component
 /** MT_SW: names of our device pictures bundled in `files/devices/`, without `.svg`. */
 internal val DEVICE_IMAGE_NAMES: Set<String> =
     setOf(
+        "CDEBYTE_EoRa-S3-duzy",
         "CDEBYTE_EoRa-S3",
         "axiometa-genesis-mini",
         "canaryone",
@@ -208,6 +209,7 @@ internal val DEVICE_IMAGE_NAMES: Set<String> =
         "unphone",
         "wio-e5-duzy",
         "wio-e5",
+        "wio-tracker-wm1110-duzy",
         "wio-tracker-wm1110",
         "wio_tracker_l1_case",
         "wio_tracker_l1_eink",
