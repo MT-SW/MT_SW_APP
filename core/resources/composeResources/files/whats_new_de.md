@@ -9,6 +9,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (Chrome, Edge).
 - **Windows: Benachrichtigungen direkt aus der App.** Die App zeigt Benachrichtigungen selbst unter dem Namen MT_SW_APP an, ohne andere Programme zu starten; ein Klick öffnet die Unterhaltung.
 - **Nicht gehörte Knoten.** Das Banner und der Entfernen-Dialog sagen jetzt, dass die Knoten aus der App und vom Radio gelöscht werden. Über die UDP-Brücke gehörte Knoten werden nicht mehr als nicht gehört markiert.
 - Beschreibungen der Pins und Bauteile in der vergrößerten Ansicht: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

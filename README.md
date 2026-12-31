@@ -161,6 +161,7 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS; nasza ma własną.
 - Dziennik: panel debugowania albo adres strony z dopiskiem `?log` (działa też, gdy aplikacja się nie uruchamia).
 - Własny serwer: [server/web/README.md](server/web/README.md) (planer i panorama pobierają teren przez ten serwer).
 - Także w przeglądarce: syrena SOS, zdjęcia z kamerki, drukowanie etykiet, aktualizacja radia; warstwy mapy zostają po odświeżeniu.
+- W przeglądarce przy urządzeniach sieciowych jest podpowiedź, co zrobić, gdy połączenie przez Wi-Fi nie działa.
 - Także: kilka zdjęć naraz, odsłuch dzwonka, widok z kamery z nakładką sieci (telefon i tablet), synchronizacja statystyk między radiami.
 - „Zgłoś błąd lub pomysł” pobiera plik z opisem i dziennikiem do dołączenia w grupie.
 
@@ -698,6 +699,7 @@ The original Meshtastic-Android app has no iOS version; ours does. It works in p
 - Log: the debug panel, or the page address with `?log` (works even when the app does not start).
 - Your own server: [server/web/README.md](server/web/README.md) (the planner and the panorama fetch terrain through it).
 - Also in the browser: the SOS siren, webcam photos, label printing, radio update; map layers stay after a reload.
+- In the browser, the network devices pane says what to do when a Wi-Fi connection does not work.
 - Also: several photos at once, ringtone preview, camera view with the mesh overlay (phone and tablet), statistics sync between radios.
 - "Report a bug or idea" downloads one file with the note and the log to attach in the group.
 

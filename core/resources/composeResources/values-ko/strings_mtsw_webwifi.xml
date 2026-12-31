@@ -1,0 +1,20 @@
+<!--
+  ~ Copyright (c) 2026 Meshtastic LLC
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources>
+    <string name="web_wifi_note">브라우저에서는 Wi-Fi 연결이 앱과 다르게 작동합니다. 기기에 더 새로운 펌웨어가 필요하거나 브라우저에서 로컬 네트워크 접근을 허용해야 할 수 있습니다. 연결되지 않으면 기기를 업데이트하거나 접근을 허용하거나 다른 브라우저(Chrome, Edge)를 사용해 보세요.</string>
+</resources>

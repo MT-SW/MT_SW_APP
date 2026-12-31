@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- V prehliadači funguje pripojenie cez Wi-Fi inak ako v aplikácii. Môže vyžadovať novší firmvér v zariadení alebo váš súhlas v prehliadači s prístupom do miestnej siete. Keď sa nepripojí: aktualizujte zariadenie, povoľte prístup alebo skúste iný prehliadač (Chrome, Edge).
 - **Windows: oznámenia priamo z aplikácie.** Oznámenia zobrazuje samotná aplikácia pod názvom MT_SW_APP, bez spúšťania iných programov; kliknutie otvorí konverzáciu.
 - **Nepočuté uzly.** Banner a okno odstránenia teraz hovoria, že uzly sa vymažú z aplikácie a z vášho uzla. Uzly počuté cez most UDP už nie sú označené ako nepočuté.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

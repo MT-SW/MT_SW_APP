@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Nan yon navigatè, koneksyon Wi-Fi a mache yon lòt jan pase nan aplikasyon an. Li ka mande yon lojisyèl ki pi nouvo sou aparèy la oswa pèmisyon ou nan navigatè a pou antre nan rezo lokal la. Si li pa konekte: mete aparèy la ajou, bay pèmisyon an oswa eseye yon lòt navigatè (Chrome, Edge).
 - **Windows: notifikasyon dirèkteman nan aplikasyon an.** Aplikasyon an montre notifikasyon yo li menm sou non MT_SW_APP, san li pa lanse lòt pwogram; yon klik louvri konvèsasyon an.
 - **Node ki pa tande.** Banyè a ak fenèt retire a di kounye a ke node yo efase nan aplikasyon an ak nan radyo ou a. Node ke yo tande pa pon UDP a pa make kòm pa tande ankò.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

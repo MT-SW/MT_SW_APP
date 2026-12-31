@@ -9,6 +9,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- **Przeglądarka: informacja o Wi-Fi.** Na liście urządzeń sieciowych jest teraz napisane, dlaczego połączenie może nie działać i co zrobić.
 - **Windows: powiadomienia prosto z aplikacji.** Dymki pokazuje sama aplikacja pod nazwą MT_SW_APP, bez uruchamiania innych programów; kliknięcie otwiera rozmowę.
 - **Niesłyszane węzły.** Baner i okno usuwania mówią wprost, że węzły znikną z aplikacji i z radia. Węzły słyszane przez most UDP nie są już oznaczane jako niesłyszane.
 - Opisy pinów i części w powiększeniu: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

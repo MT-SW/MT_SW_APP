@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- V brskalniku povezava prek Wi-Fi deluje drugače kot v aplikaciji. Morda potrebuje novejšo strojno programsko opremo na napravi ali vaše dovoljenje v brskalniku za dostop do krajevnega omrežja. Če se ne poveže: posodobite napravo, dovolite dostop ali poskusite drug brskalnik (Chrome, Edge).
 - **Windows: obvestila neposredno iz aplikacije.** Aplikacija sama prikazuje obvestila pod imenom MT_SW_APP, brez zagona drugih programov; klik odpre pogovor.
 - **Neslišana vozlišča.** Obvestilo in pogovor za odstranitev zdaj pravita, da se vozlišča izbrišejo iz aplikacije in vašega radia. Vozlišča, slišana prek UDP mosta, niso več označena kot neslišana.
 - Opisi priključkov in delov v povečanem pogledu: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

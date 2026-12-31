@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Böngészőben a Wi-Fi-kapcsolat másképp működik, mint az alkalmazásban. Újabb firmware-re lehet szükség az eszközön, vagy a böngészőben engedélyezni kell a helyi hálózat elérését. Ha nem csatlakozik: frissítsd az eszközt, engedélyezd a hozzáférést, vagy próbálj másik böngészőt (Chrome, Edge).
 - **Windows: értesítések közvetlenül az alkalmazásból.** Az alkalmazás maga jeleníti meg az értesítéseket MT_SW_APP néven, más programok indítása nélkül; kattintásra megnyílik a beszélgetés.
 - **Nem hallott csomópontok.** A szalag és az eltávolító párbeszédablak most jelzi, hogy a csomópontok törlődnek az alkalmazásból és a rádiódról. Az UDP-hídon hallott csomópontok már nincsenek nem hallottként megjelölve.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

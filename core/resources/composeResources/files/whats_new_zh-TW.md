@@ -9,6 +9,7 @@
 - **電腦版：** startup.log 檔案會記錄每次啟動；若錯誤導致應用程式停止，訊息會說明原因並指出該檔案。
 - **電視版：** FOSS 版本的地圖可以使用遙控器操作。
 ## better | 改進
+- 在瀏覽器中，Wi-Fi 連線的方式與應用程式不同。可能需要更新裝置韌體，或在瀏覽器中允許存取區域網路。如果無法連線：請更新裝置、允許存取，或改用其他瀏覽器（Chrome、Edge）。
 - **Windows：通知直接來自應用程式。** 應用程式以 MT_SW_APP 名稱自行顯示通知，不再啟動其他程式；點一下即可開啟對話。
 - **未聽到的節點。** 橫幅與移除對話框現在會說明節點將從 App 與您的裝置中刪除。透過 UDP 橋接聽到的節點不再被標示為未聽到。
 - 放大檢視中的接腳與零件說明: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

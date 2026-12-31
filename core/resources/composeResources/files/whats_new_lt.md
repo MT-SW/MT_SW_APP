@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (Chrome, Edge).
 - **Windows: pranešimai tiesiai iš programėlės.** Programėlė pati rodo pranešimus MT_SW_APP vardu, nepaleisdama kitų programų; spustelėjus atsidaro pokalbis.
 - **Negirdėti mazgai.** Juosta ir pašalinimo langas dabar nurodo, kad mazgai bus ištrinti iš programėlės ir jūsų radijo. Mazgai, girdėti per UDP tiltą, nebepažymimi kaip negirdėti.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.

@@ -19,6 +19,7 @@ package org.meshtastic.feature.connections.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,6 +72,7 @@ import org.meshtastic.core.resources.show_all_serial_ports
 import org.meshtastic.core.resources.usb
 import org.meshtastic.core.resources.usb_blocked_hint
 import org.meshtastic.core.resources.usb_blocked_title
+import org.meshtastic.core.resources.web_wifi_note
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.TextButton
@@ -81,6 +83,7 @@ import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.Usb
@@ -388,6 +391,11 @@ private fun LazyListScope.networkSection(
         onRemoveRecentAddress = onRemoveRecentAddress,
     )
 
+    // Only in a browser, which reaches a radio over the network in its own way.
+    if (bareHostWebSocketScheme() != null) {
+        item(key = "note:web-wifi", contentType = "note") { WebWifiNote() }
+    }
+
     item(key = "action:add-network", contentType = "action") {
         ConnectionActionButton(
             onClick = onAddManually,
@@ -424,6 +432,20 @@ private fun LazyListScope.recentNetworkSection(
             onSelect = onSelectDevice,
             onDelete = onRemoveRecentAddress,
         )
+    }
+}
+
+/** MT_SW: why a connection over Wi-Fi may fail in a browser, and what to do about it. */
+@Composable
+private fun WebWifiNote() {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+    ) {
+        Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(stringResource(Res.string.web_wifi_note), style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 
