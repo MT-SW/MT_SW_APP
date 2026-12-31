@@ -9,6 +9,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: ESP32 DevKit (DIY), Feather nRF52840.
 - Cur síos ar na pionnaí agus na páirteanna san amharc méadaithe: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

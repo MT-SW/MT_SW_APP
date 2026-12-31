@@ -9,6 +9,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- Popisy pinov a súčiastok vo zväčšenom zobrazení: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: ESP32 DevKit (DIY), Feather nRF52840.
 - Popisy pinov a súčiastok vo zväčšenom zobrazení: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

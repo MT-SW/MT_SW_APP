@@ -9,6 +9,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: ESP32 DevKit (DIY), Feather nRF52840.
 - Beschrijvingen van pinnen en onderdelen in de vergrote weergave: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

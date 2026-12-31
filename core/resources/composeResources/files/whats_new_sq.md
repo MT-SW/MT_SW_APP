@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: ESP32 DevKit (DIY), Feather nRF52840.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Opisi priključkov in delov v povečanem pogledu: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Opisi priključkov in delov v povečanem pogledu: ESP32 DevKit (DIY), Feather nRF52840.
 - Opisi priključkov in delov v povečanem pogledu: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

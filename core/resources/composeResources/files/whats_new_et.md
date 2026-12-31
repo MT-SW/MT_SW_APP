@@ -9,6 +9,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Viikude ja osade kirjeldused suurendatud vaates: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Viikude ja osade kirjeldused suurendatud vaates: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Viikude ja osade kirjeldused suurendatud vaates: ESP32 DevKit (DIY), Feather nRF52840.
 - Viikude ja osade kirjeldused suurendatud vaates: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

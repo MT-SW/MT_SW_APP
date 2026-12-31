@@ -9,6 +9,7 @@
 - **Комп’ютер:** файл startup.log записує кожен запуск; якщо помилка зупиняє застосунок, повідомлення називає причину і цей файл.
 - **ТВ:** карта у версії FOSS працює з пультом.
 ## better | Покращення
+- Описи виводів і деталей у збільшеному вигляді: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Описи виводів і деталей у збільшеному вигляді: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Описи виводів і деталей у збільшеному вигляді: ESP32 DevKit (DIY), Feather nRF52840.
 - Описи виводів і деталей у збільшеному вигляді: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.

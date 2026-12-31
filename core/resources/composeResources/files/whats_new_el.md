@@ -9,6 +9,7 @@
 - **Υπολογιστής:** το αρχείο startup.log καταγράφει κάθε εκκίνηση· αν ένα σφάλμα σταματήσει την εφαρμογή, ένα μήνυμα αναφέρει την αιτία και αυτό το αρχείο.
 - **TV:** ο χάρτης στην έκδοση FOSS λειτουργεί με το τηλεχειριστήριο.
 ## better | Βελτιώσεις
+- Περιγραφές ακίδων και εξαρτημάτων στη μεγεθυμένη προβολή: Meshnology W10, W12, Wio Tracker L1 E-Ink, Heltec Mesh Solar, HT62, Axiometa Genesis Mini, DR-DEV, RAK11200, RAK3401, RAK3312, RAK6421, RAK11310, Station G3, muzi Base, Hydra, T-LoRa V2, XIAO S3.
 - Περιγραφές ακίδων και εξαρτημάτων στη μεγεθυμένη προβολή: CDEBYTE EoRa-S3, Wio Tracker WM1110.
 - Περιγραφές ακίδων και εξαρτημάτων στη μεγεθυμένη προβολή: ESP32 DevKit (DIY), Feather nRF52840.
 - Περιγραφές ακίδων και εξαρτημάτων στη μεγεθυμένη προβολή: Heltec V4 R8, LILYGO T-Beam S3 Core, T-Beam 1W, T-Beam BPF.
