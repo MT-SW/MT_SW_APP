@@ -9,6 +9,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Descripcions dels pins i les parts a la vista ampliada: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descripcions dels pins i les parts a la vista ampliada: T-Beam, T-LoRa V2.1-1.6.
 - Descripcions dels pins i les parts a la vista ampliada: RAK4631, Heltec V3.
 - Descripcions dels pins i les parts a la vista ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.

@@ -9,6 +9,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- Lábkiosztás és alkatrészek leírása a nagyított nézetben: Heltec V4, Heltec Wireless Stick Lite V3.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: T-Beam, T-LoRa V2.1-1.6.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: RAK4631, Heltec V3.
 - Lábkiosztás és alkatrészek leírása a nagyított nézetben: Raspberry Pi Pico, Pico W, XIAO nRF52840.

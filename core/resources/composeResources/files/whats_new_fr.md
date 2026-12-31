@@ -9,6 +9,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Description des broches et des composants dans la vue agrandie: Heltec V4, Heltec Wireless Stick Lite V3.
 - Description des broches et des composants dans la vue agrandie: T-Beam, T-LoRa V2.1-1.6.
 - Description des broches et des composants dans la vue agrandie: RAK4631, Heltec V3.
 - Description des broches et des composants dans la vue agrandie: Raspberry Pi Pico, Pico W, XIAO nRF52840.

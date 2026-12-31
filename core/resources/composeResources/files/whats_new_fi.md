@@ -9,6 +9,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Nastojen ja osien kuvaukset suurennetussa näkymässä: Heltec V4, Heltec Wireless Stick Lite V3.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: T-Beam, T-LoRa V2.1-1.6.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: RAK4631, Heltec V3.
 - Nastojen ja osien kuvaukset suurennetussa näkymässä: Raspberry Pi Pico, Pico W, XIAO nRF52840.

@@ -9,6 +9,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- Descrições dos pinos e das peças na visualização ampliada: Heltec V4, Heltec Wireless Stick Lite V3.
 - Descrições dos pinos e das peças na visualização ampliada: T-Beam, T-LoRa V2.1-1.6.
 - Descrições dos pinos e das peças na visualização ampliada: RAK4631, Heltec V3.
 - Descrições dos pinos e das peças na visualização ampliada: Raspberry Pi Pico, Pico W, XIAO nRF52840.

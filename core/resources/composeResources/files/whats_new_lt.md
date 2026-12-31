@@ -9,6 +9,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kontaktų ir dalių aprašymai padidintame rodinyje: Heltec V4, Heltec Wireless Stick Lite V3.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: T-Beam, T-LoRa V2.1-1.6.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: RAK4631, Heltec V3.
 - Kontaktų ir dalių aprašymai padidintame rodinyje: Raspberry Pi Pico, Pico W, XIAO nRF52840.

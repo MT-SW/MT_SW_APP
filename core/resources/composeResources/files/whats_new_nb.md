@@ -9,6 +9,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- Beskrivelser av pinner og deler i forstørret visning: Heltec V4, Heltec Wireless Stick Lite V3.
 - Beskrivelser av pinner og deler i forstørret visning: T-Beam, T-LoRa V2.1-1.6.
 - Beskrivelser av pinner og deler i forstørret visning: RAK4631, Heltec V3.
 - Beskrivelser av pinner og deler i forstørret visning: Raspberry Pi Pico, Pico W, XIAO nRF52840.

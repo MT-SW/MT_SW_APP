@@ -9,6 +9,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- Opisi priključkov in delov v povečanem pogledu: Heltec V4, Heltec Wireless Stick Lite V3.
 - Opisi priključkov in delov v povečanem pogledu: T-Beam, T-LoRa V2.1-1.6.
 - Opisi priključkov in delov v povečanem pogledu: RAK4631, Heltec V3.
 - Opisi priključkov in delov v povečanem pogledu: Raspberry Pi Pico, Pico W, XIAO nRF52840.

@@ -9,6 +9,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Beskrivningar av stift och delar i förstorad vy: Heltec V4, Heltec Wireless Stick Lite V3.
 - Beskrivningar av stift och delar i förstorad vy: T-Beam, T-LoRa V2.1-1.6.
 - Beskrivningar av stift och delar i förstorad vy: RAK4631, Heltec V3.
 - Beskrivningar av stift och delar i förstorad vy: Raspberry Pi Pico, Pico W, XIAO nRF52840.

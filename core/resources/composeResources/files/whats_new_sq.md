@@ -9,6 +9,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Heltec V4, Heltec Wireless Stick Lite V3.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: T-Beam, T-LoRa V2.1-1.6.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: RAK4631, Heltec V3.
 - Përshkrime të pineve dhe pjesëve në pamjen e zmadhuar: Raspberry Pi Pico, Pico W, XIAO nRF52840.
