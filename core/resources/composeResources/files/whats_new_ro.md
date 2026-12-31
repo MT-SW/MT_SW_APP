@@ -9,6 +9,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Descrieri ale pinilor și componentelor în vizualizarea mărită: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: RP2040-LoRa, LILYGO T-LoRa C6.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită — Descrieri orientative: ar trebui să fie corecte, dar unele elemente pot diferi și pot exista greșeli.
 - Descrieri ale pinilor și componentelor în vizualizarea mărită: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

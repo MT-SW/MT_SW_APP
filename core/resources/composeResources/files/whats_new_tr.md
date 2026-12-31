@@ -9,6 +9,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Büyütülmüş görünümde pin ve parça açıklamaları: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Büyütülmüş görünümde pin ve parça açıklamaları: RP2040-LoRa, LILYGO T-LoRa C6.
 - Büyütülmüş görünümde pin ve parça açıklamaları — Açıklamalar bilgi amaçlıdır: doğru olmaları gerekir, ancak bazı öğeler farklı olabilir ve hatalar bulunabilir.
 - Büyütülmüş görünümde pin ve parça açıklamaları: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

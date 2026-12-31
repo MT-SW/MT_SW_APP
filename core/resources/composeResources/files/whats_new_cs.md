@@ -9,6 +9,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Popisy pinů a součástí ve zvětšeném zobrazení: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Popisy pinů a součástí ve zvětšeném zobrazení: RP2040-LoRa, LILYGO T-LoRa C6.
 - Popisy pinů a součástí ve zvětšeném zobrazení — Popisky jsou orientační: měly by souhlasit, ale některé prvky se mohou lišit a mohou se vyskytnout chyby.
 - Popisy pinů a součástí ve zvětšeném zobrazení: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

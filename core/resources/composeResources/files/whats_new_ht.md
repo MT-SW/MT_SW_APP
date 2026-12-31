@@ -9,6 +9,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- Deskripsyon pin ak pyès yo nan gwo afichaj la: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: RP2040-LoRa, LILYGO T-LoRa C6.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la — Deskripsyon yo se pou gide w sèlman: yo ta dwe kòrèk, men kèk eleman ka diferan epi ka gen erè.
 - Deskripsyon pin ak pyès yo nan gwo afichaj la: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

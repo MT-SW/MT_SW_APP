@@ -9,6 +9,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Descrizione di pin e componenti nella vista ingrandita: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Descrizione di pin e componenti nella vista ingrandita: RP2040-LoRa, LILYGO T-LoRa C6.
 - Descrizione di pin e componenti nella vista ingrandita — Descrizioni indicative: dovrebbero essere corrette, ma alcuni elementi possono differire e sono possibili errori.
 - Descrizione di pin e componenti nella vista ingrandita: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

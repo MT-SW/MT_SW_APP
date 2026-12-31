@@ -9,6 +9,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: RP2040-LoRa, LILYGO T-LoRa C6.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn — Lýsingarnar eru til viðmiðunar: þær eiga að vera réttar, en sum atriði geta verið frábrugðin og villur geta leynst.
 - Lýsingar á pinnum og hlutum í stækkaðri sýn: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.

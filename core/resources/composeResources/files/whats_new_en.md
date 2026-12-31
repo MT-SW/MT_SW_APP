@@ -9,6 +9,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- Pin and part descriptions in the enlarged view: Heltec Wireless Tracker V2, LILYGO T-LoRa V1.0.
 - Pin and part descriptions in the enlarged view: RP2040-LoRa, LILYGO T-LoRa C6.
 - Pin and part descriptions in the enlarged view — For guidance only: the descriptions should be right, but some details may differ and there may be mistakes.
 - Pin and part descriptions in the enlarged view: Heltec V2.0, Heltec V2.1, LILYGO T-LoRa V2.1-1.8.
