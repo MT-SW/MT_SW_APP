@@ -169,6 +169,13 @@ private fun Note(text: String) {
     )
 }
 
+private const val MINUTES_PER_HOUR = 60
+
+private fun spanText(millis: Long): String {
+    val minutes = millis / MILLIS_PER_TRAFFIC_MINUTE
+    return if (minutes < MINUTES_PER_HOUR) "$minutes min" else formatHours(minutes.toFloat() / MINUTES_PER_HOUR)
+}
+
 /** The rates and the packet counts of the last hour, today and the last 24 hours. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -180,10 +187,22 @@ private fun TrafficFigures(stats: TrafficStats, showRange: Boolean) {
     ) {
         Figure(tr("Teraz"), stats.latestPerMinute?.let { formatRate(it, unit) } ?: "—")
         Figure(tr("Średnio"), stats.averagePerMinute?.let { formatRate(it, unit) } ?: "—")
-        Figure(tr("Ostatnia godzina"), stats.lastHour?.toString() ?: "—")
+        Figure(
+            tr("Ostatnia godzina"),
+            stats.lastHour?.let { if (stats.lastHourEstimated) "≈ $it" else "$it" } ?: "—",
+        )
         Figure(tr("Dzisiaj"), stats.today?.toString() ?: "—")
         Figure(tr("Ostatnie 24 godziny"), stats.lastDay?.toString() ?: "—")
         if (showRange) Figure(tr("W wybranym zakresie"), stats.inRange?.toString() ?: "—")
+    }
+    val span = stats.latestSpanMillis
+    val end = stats.latestEndMillis
+    if (span != null && end != null) {
+        Note(tr("„Teraz” to średnia z %1\$s, do %2\$s.", spanText(span), chartTimeLabel(end, withDay = false)))
+    }
+    if (stats.lastHourEstimated) Note(tr("Ostatnia godzina (≈) to szacunek z tej średniej."))
+    if (stats.hasLongIntervals) {
+        Note(tr("Przy rzadkich odczytach wykres pokazuje równą linię: to średnia z całego czasu między nimi."))
     }
     if (stats.averagePerMinute == null && stats.counters != null) {
         Note(tr("Za rzadkie odczyty, żeby policzyć tempo."))
@@ -268,6 +287,10 @@ private fun TendencyContent(tendencies: TrafficTendencies) {
         return
     }
     tendencySentences(tendencies).forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
+    if (tendencies.byPartOfDay.all { it == null }) {
+        Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
+        return
+    }
     fun bars(names: List<String>, rates: List<Float?>) = rates.mapIndexedNotNull { index, rate ->
         rate?.let { ReportBar(names[index], it, formatRate(it, unit)) }
     }
@@ -277,6 +300,8 @@ private fun TendencyContent(tendencies: TrafficTendencies) {
     Text(tr("Według dnia tygodnia"), style = MaterialTheme.typography.labelLarge)
     if (tendencies.byWeekday.isEmpty()) {
         Note(tr("Dni tygodnia pokażą się po tygodniu odczytów."))
+    } else if (tendencies.byWeekday.all { it == null }) {
+        Note(tr("Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia."))
     } else {
         BarList(bars = bars(weekdayNames(), tendencies.byWeekday), color = color, ranked = false)
     }

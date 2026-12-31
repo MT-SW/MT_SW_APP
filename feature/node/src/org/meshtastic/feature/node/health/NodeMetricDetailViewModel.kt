@@ -153,8 +153,14 @@ class NodeMetricDetailViewModel(
                 val rangeSince = range.since(nowMillis)
                 val isTraffic = metric == NetworkHealthMetric.TRAFFIC
                 // "Today" and "last 24 hours" are shown also on a shorter range, so the traffic tab reads that much.
+                // The first interval of the range also needs the reading before it.
                 val since =
-                    if (isTraffic) minOf(rangeSince, nowMillis - TRAFFIC_TILES_MILLIS).coerceAtLeast(0L) else rangeSince
+                    if (isTraffic) {
+                        val shown = minOf(rangeSince, nowMillis - TRAFFIC_TILES_MILLIS)
+                        (shown - TRAFFIC_MAX_GAP_MILLIS).coerceAtLeast(0L)
+                    } else {
+                        rangeSince
+                    }
                 // Only this node's own logs are read (never every node's telemetry): over 30 days the network-wide
                 // query held far too much in memory and could crash the app.
                 combine(

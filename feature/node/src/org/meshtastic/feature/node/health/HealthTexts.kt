@@ -214,6 +214,10 @@ import org.meshtastic.core.resources.traffic_69
 import org.meshtastic.core.resources.traffic_70
 import org.meshtastic.core.resources.traffic_71
 import org.meshtastic.core.resources.traffic_72
+import org.meshtastic.core.resources.traffic_73
+import org.meshtastic.core.resources.traffic_74
+import org.meshtastic.core.resources.traffic_75
+import org.meshtastic.core.resources.traffic_76
 import org.meshtastic.core.ui.util.ProvidePlTexts
 
 /** Texts of the network health screens, found by their Polish wording (see [org.meshtastic.core.ui.util.tr]). */
@@ -414,6 +418,11 @@ private val healthTexts: Map<String, StringResource> =
         "Za mało danych z tego okresu." to Res.string.traffic_70,
         "Za krótka historia, żeby wskazać nowe i te, które zniknęły." to Res.string.traffic_71,
         "Okres dotyczy ruchu i urządzeń poniżej; reszta kart pokazuje stan obecny." to Res.string.traffic_72,
+        "„Teraz” to średnia z %1\$s, do %2\$s." to Res.string.traffic_73,
+        "Ostatnia godzina (≈) to szacunek z tej średniej." to Res.string.traffic_74,
+        "Przy rzadkich odczytach wykres pokazuje równą linię: to średnia z całego czasu między nimi." to
+            Res.string.traffic_75,
+        "Odczyty są za rzadkie, by dzielić je na pory dnia i dni tygodnia." to Res.string.traffic_76,
     )
 
 /** Fills the table of texts for the health screens in the language of the app. */

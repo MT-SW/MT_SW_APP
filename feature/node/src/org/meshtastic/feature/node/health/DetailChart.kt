@@ -194,11 +194,16 @@ internal fun LineAreaChart(
     }
 }
 
-/** Silence that counts as a hole: well over the usual spacing of the points, and at least an hour. */
+private const val CHART_MIN_GAP_MILLIS = 100 * 60 * 1000L
+
+/**
+ * Silence that counts as a hole. The traffic points are at most an hour apart where there is data, so anything well
+ * over that (or over the usual spacing of thinned points) is missing data.
+ */
 private fun chartGapMillis(points: List<MetricPoint>): Long {
     val steps = points.zipWithNext { a, b -> b.timestampMillis - a.timestampMillis }.sorted()
     val usual = steps.getOrElse(steps.size / 2) { 0L }
-    return maxOf(TRAFFIC_MAX_GAP_MILLIS + usual, usual * 3)
+    return maxOf(CHART_MIN_GAP_MILLIS, usual * 3)
 }
 
 @Suppress("LongParameterList", "LongMethod")

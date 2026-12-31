@@ -45,11 +45,63 @@ class TrafficRatesTest {
     }
 
     @Test
-    fun restartAndHoleGiveNoInterval() {
-        val restart = listOf(reading(0, 500, uptime = 9000), reading(15 * MINUTE, 20, uptime = 300))
-        assertTrue(trafficIntervals(restart).isEmpty())
-        val hole = listOf(reading(0, 100), reading(5 * HOUR, 900), reading(5 * HOUR + 15 * MINUTE, 915))
+    fun holeGivesNoInterval() {
+        val hole = listOf(reading(0, 100), reading(30 * HOUR, 900), reading(30 * HOUR + 15 * MINUTE, 915))
         assertEquals(listOf(15), trafficIntervals(hole).map { it.rx })
+    }
+
+    @Test
+    fun fewReadingsADayStillGiveAnAverage() {
+        val readings = listOf(reading(0, 0), reading(10 * HOUR, 600), reading(24 * HOUR, 1440))
+        assertEquals(1f, trafficIntervals(readings).averagePerMinute())
+    }
+
+    @Test
+    fun restartCountsFromTheRunningTime() {
+        // 20 packets in the 5 minutes since the restart; what came before it is left out.
+        val readings = listOf(reading(0, 500, uptime = 9000), reading(15 * MINUTE, 20, uptime = 300))
+        val interval = trafficIntervals(readings).single()
+        assertEquals(20, interval.rx)
+        assertEquals(5 * MINUTE, interval.durationMillis)
+    }
+
+    @Test
+    fun restartDoesNotClearTheAverage() {
+        val readings =
+            listOf(
+                reading(0, 100, uptime = 3600),
+                reading(HOUR, 160, uptime = 7200),
+                reading(3 * HOUR, 60, uptime = 3600),
+                reading(4 * HOUR, 120, uptime = 7200),
+            )
+        assertEquals(listOf(60, 60, 60), trafficIntervals(readings).map { it.rx })
+        assertEquals(1f, trafficIntervals(readings).averagePerMinute())
+    }
+
+    @Test
+    fun restartWithoutRunningTimeIsSkipped() {
+        val readings = listOf(reading(0, 500), reading(HOUR, 20), reading(2 * HOUR, 80))
+        assertEquals(listOf(60), trafficIntervals(readings).map { it.rx })
+    }
+
+    @Test
+    fun restartBetweenTwoHourlyReportsIsNoticed() {
+        // Counters and running time are higher than before, but the radio has run only 20 minutes.
+        val readings = listOf(reading(0, 10, uptime = 600), reading(2 * HOUR, 50, uptime = 1200))
+        assertEquals(50, trafficIntervals(readings).single().rx)
+    }
+
+    @Test
+    fun reportsEveryTwoHoursGiveARate() {
+        val readings = listOf(reading(0, 0), reading(2 * HOUR, 240), reading(6 * HOUR, 720))
+        assertEquals(listOf(240, 480), trafficIntervals(readings).map { it.rx })
+        val stats = trafficStats(readings, nowMillis = 7 * HOUR + 30 * MINUTE)
+        assertEquals(2f, stats.latestPerMinute)
+        assertEquals(4 * HOUR, stats.latestSpanMillis)
+        assertEquals(120, stats.lastHour)
+        assertTrue(stats.lastHourEstimated)
+        // Every hour of the covered time gets a point, so the chart has no false holes.
+        assertEquals(6, trafficIntervals(readings).ratePoints { it.rx }.size)
     }
 
     @Test
