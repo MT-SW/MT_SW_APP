@@ -171,7 +171,7 @@ Na **Nastavitve → Konfiguracija naprave → Položaj**. Te nastavitve določaj
 | Nastavitev | Opis | Privzeto |
 |---------|-------------|---------|
 | Interval oddajanja | Najdaljši čas, ko vozlišče ne oddaja svojega položaja: **Nedoločeno** ali od 1 minute do 72 ur | 1 ura |
-| Fiksni položaj | Oddaja ročno vneseno **zemljepisno širino**, **dolžino** in **nadmorsko višino** namesto sprotnega GPS fiksa. **Nastavi z lokacije te naprave** jih izpolni iz telefona ali brskalnika, na katerem teče aplikacija. V Androidu, kadar aplikacija nima dostopa do natančne lokacije, najprej zaprosi zanj, vi pa izberete natančno ali približno | Izključeno |
+| Fiksni položaj | Oddaja ročno vneseno **zemljepisno širino**, **dolžino** in **nadmorsko višino** namesto sprotnega GPS fiksa. **Nastavi z lokacije te naprave** jih izpolni iz telefona ali brskalnika, na katerem teče aplikacija. V Androidu, kadar aplikacija nima dostopa do natančne lokacije, najprej zaprosi zanj, vi pa izberete natančno ali približno. Gumb za nastavitev stalnega položaja z vaše lokacije zdaj deluje tudi v računalniku. | Izključeno |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Napredno: zatiči, na katere je povezan dodatni GPS modul. Skriti na ploščah, katerih proizvajalec je GPS že povezal, razen če zatič že ima vrednost | 0 |
 | Način GPS | **Omogočeno**, **Onemogočeno** ali **Ni prisoten**. Skrito, medtem ko je **Fiksni položaj** vklopljen | Odvisno od strojne opreme |
 | Najmanjša razdalja | V metrih. Ob vklopljenem **Pametnem položaju** je to, kako daleč se morate premakniti, preden se oddaja šteje | 100 m |

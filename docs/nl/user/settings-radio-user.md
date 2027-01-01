@@ -187,7 +187,7 @@ Op **Instellingen → Apparaatconfiguratie → Positie**. Deze instellingen bepa
 | Instelling | Beschrijving | Standaard |
 |---------|-------------|---------|
 | Uitzendinterval | De langste tijd dat de node zonder positie-uitzending blijft: **Niet ingesteld**, of 1 minuut tot 72 uur | 1 uur |
-| Vaste positie | Zend een handmatig ingevoerde **Breedtegraad**, **Lengtegraad** en **Hoogte** uit in plaats van een live GPS-fix. **Vullen met de locatie van dit apparaat** vult ze in vanaf de telefoon of browser waarop de app draait. Op Android vraagt de app, als ze geen toegang tot de precieze locatie heeft, er eerst om, en u kiest precies of bij benadering | Uit |
+| Vaste positie | Zend een handmatig ingevoerde **Breedtegraad**, **Lengtegraad** en **Hoogte** uit in plaats van een live GPS-fix. **Vullen met de locatie van dit apparaat** vult ze in vanaf de telefoon of browser waarop de app draait. Op Android vraagt de app, als ze geen toegang tot de precieze locatie heeft, er eerst om, en u kiest precies of bij benadering. De knop die de vaste positie uit uw locatie overneemt, werkt nu ook op de computer. | Uit |
 | GPS-inschakel-GPIO / GPS-ontvang-GPIO / GPS-zend-GPIO | Geavanceerd: de pinnen waarop een extra GPS-module is aangesloten. Verborgen op borden waarvan de fabrikant de GPS al heeft bedraad, tenzij een pin al een waarde heeft | 0 |
 | GPS-modus | **Ingeschakeld**, **Uitgeschakeld** of **Niet aanwezig**. Verborgen zolang **Vaste positie** aan staat | Hangt af van de hardware |
 | Minimale afstand | In meters. Met **Slimme positie** aan: hoe ver je moet bewegen voordat een uitzending overweging krijgt | 100 m |

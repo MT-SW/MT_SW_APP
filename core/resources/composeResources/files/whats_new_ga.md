@@ -11,6 +11,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Suíomh ón ríomhaire.** Oibríonn an cnaipe a shocraíonn an suíomh seasta ó do shuíomh ar ríomhairí anois freisin.
 - **Suíomh seasta ón bhfón.** Ar Android, nuair nach bhfuil rochtain bheacht ar shuíomh ag an aip, iarrann sí é ar dtús, agus roghnaíonn tú beacht nó neasach.
 - **Trácht sa Staid an líonra.** In ionad comhaireamháin a fhásann i gcónaí feiceann tú an ráta: paicéid in aghaidh an nóiméid, na huaire nó an lae (de do rogha), in aice le líon na huaire deiridh, an lae inniu agus an 24 uair. Ar raonta fada agus sa achoimre ar an líonra, tagann treochtaí de réir am an lae, lae na seachtaine agus uaire chun solais (meáin, measta).
 - **Osclaíonn suaitheantais na nód an nód.** Tapáil suaitheantas (cad tríd a tháinig sé, geataí ón idirlíon, fuinneog stádas na teachtaireachta) chun sonraí an nóid a oscailt.

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">O ordenador non deu ningunha localización. Comprobe que os servizos de localización estean activados.</string>
+</resources>

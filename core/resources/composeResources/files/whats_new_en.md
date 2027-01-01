@@ -11,6 +11,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- **Position from the computer.** The button that sets the fixed position from your location now works on computers too.
 - **Fixed position from the phone.** On Android, when the app has no precise location access, it first asks for it, and you choose precise or approximate.
 - **Traffic in Network health.** Instead of ever-growing counters you see the rate: packets per minute, hour or day (your choice), next to the counts of the last hour, today and 24 hours. On long ranges and in the network summary, trends by time of day, day of the week and hour appear (averages, approximate).
 - **Node plates open the node.** Tap a node plate (what it came through, gateways from the internet, the message status window) to open the details of that node.

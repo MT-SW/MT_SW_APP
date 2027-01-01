@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">המחשב לא מסר מיקום. בדקו ששירותי המיקום מופעלים.</string>
+</resources>

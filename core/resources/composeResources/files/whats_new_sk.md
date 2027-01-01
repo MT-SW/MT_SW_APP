@@ -11,6 +11,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- **Poloha z počítača.** Tlačidlo na nastavenie pevnej polohy podľa vašej polohy už funguje aj na počítači.
 - **Pevná poloha z telefónu.** V Androide, keď aplikácia nemá prístup k presnej polohe, najprv oň požiada a vy vyberiete presnú alebo približnú.
 **Prevádzka v Zdraví siete.** Namiesto stále rastúcich počítadiel vidíte rýchlosť: pakety za minútu, hodinu alebo deň (podľa vášho výberu), vedľa počtov za poslednú hodinu, dnes a 24 hodín. Pri dlhých rozsahoch a v súhrne siete sa zobrazia trendy podľa dennej doby, dňa v týždni a hodiny (priemery, orientačne).
 - **Štítky uzlov otvárajú uzol.** Ťuknutím na štítok (cez čo prišlo, brány z internetu, okno stavu správy) otvoríte podrobnosti uzla.

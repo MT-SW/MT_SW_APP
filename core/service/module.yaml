@@ -35,6 +35,9 @@ dependencies:
   - //core/domain
   - $libs.ktor.network
 
+dependencies@jvm:
+  - $libs.jna
+
 dependencies@android:
   - $libs.androidx.core.ktx
   - $libs.androidx.work.runtime.ktx

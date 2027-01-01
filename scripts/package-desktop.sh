@@ -292,6 +292,7 @@ build_dmg() {
   # The texts of the system permission windows: Polish in the plist itself (the app's main language, like on the
   # iPhone) and per language in InfoPlist.strings below.
   "$pb" -c "Add :NSBluetoothAlwaysUsageDescription string MT_SW łączy się przez Bluetooth z radiem LoRa (mesh)." "$plist"
+  "$pb" -c "Add :NSLocationUsageDescription string MT_SW wpisuje położenie tego komputera jako stałą pozycję radia, gdy o to poprosisz." "$plist"
   "$pb" -c "Add :NSLocalNetworkUsageDescription string MT_SW łączy się z radiem LoRa (mesh) przez Wi-Fi w sieci lokalnej." "$plist"
   # jpackage may already write this key: set it, and add it only when missing.
   mic="MT_SW używa mikrofonu do dyktowania wiadomości."

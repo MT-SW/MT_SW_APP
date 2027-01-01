@@ -187,7 +187,7 @@ In **Impostazioni → Configurazione dispositivo → Posizione**. Queste imposta
 | Impostazione | Descrizione | Predefinito |
 |---------|-------------|---------|
 | Intervallo di trasmissione | Il tempo massimo che il nodo passa senza trasmettere la sua posizione: **Non impostato**, oppure da 1 minuto a 72 ore | 1 ora |
-| Posizione fissa | Trasmette una **Latitudine**, una **Longitudine** e una **Altitudine** inserite a mano invece di un fix GPS in tempo reale. **Imposta dalla posizione di questo dispositivo** le compila dal telefono o dal browser che esegue l'app. Su Android, quando l’app non ha accesso alla posizione precisa, prima lo chiede e tu scegli precisa o approssimativa | Disattivato |
+| Posizione fissa | Trasmette una **Latitudine**, una **Longitudine** e una **Altitudine** inserite a mano invece di un fix GPS in tempo reale. **Imposta dalla posizione di questo dispositivo** le compila dal telefono o dal browser che esegue l'app. Su Android, quando l’app non ha accesso alla posizione precisa, prima lo chiede e tu scegli precisa o approssimativa. Il pulsante che imposta la posizione fissa dalla tua posizione ora funziona anche sul computer. | Disattivato |
 | GPIO abilitazione GPS / GPIO ricezione GPS / GPIO trasmissione GPS | Avanzato: i pin a cui è collegato un modulo GPS aggiuntivo. Nascosti sulle schede il cui produttore ha già collegato il GPS, a meno che un pin non contenga già un valore | 0 |
 | Modalità GPS | **Abilitato**, **Disabilitato** oppure **Non presente**. Nascosta mentre **Posizione fissa** è attiva | Dipende dall'hardware |
 | Distanza minima | In metri. Con **Posizione intelligente** attiva, quanto devi spostarti prima che venga considerata una trasmissione | 100 m |

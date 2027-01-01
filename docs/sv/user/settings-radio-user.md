@@ -187,7 +187,7 @@ Under **Inställningar → Enhetskonfiguration → Position**. Dessa inställnin
 | Inställning | Beskrivning | Standard |
 |---------|-------------|---------|
 | Sändningsintervall | Längsta tiden noden går utan att sända sin position: **Ej satt**, eller 1 minut till 72 timmar | 1 timme |
-| Fast position | Sänd en manuellt angiven **Latitud**, **Longitud** och **Höjd** i stället för en live-GPS-position. **Ange från den här enhetens plats** fyller i dem från telefonen eller webbläsaren som kör appen. På Android, när appen inte har åtkomst till exakt plats, ber den först om det, och du väljer exakt eller ungefärlig | Av |
+| Fast position | Sänd en manuellt angiven **Latitud**, **Longitud** och **Höjd** i stället för en live-GPS-position. **Ange från den här enhetens plats** fyller i dem från telefonen eller webbläsaren som kör appen. På Android, när appen inte har åtkomst till exakt plats, ber den först om det, och du väljer exakt eller ungefärlig. Knappen som ställer in fast position från din plats fungerar nu även på datorn. | Av |
 | GPS-aktiverings-GPIO / GPS-mottagnings-GPIO / GPS-sändnings-GPIO | Avancerat: de stift som en tilläggs-GPS-modul är kopplad till. Dolda på kort vars tillverkare kopplade GPS:en, om inte ett stift redan har ett värde | 0 |
 | GPS-läge | **Aktiverat**, **Inaktiverat** eller **Finns inte**. Dolt medan **Fast position** är på | Beror på hårdvaran |
 | Minsta avstånd | I meter. Med **Smart position** på, hur långt du måste röra dig innan en sändning övervägs | 100 m |

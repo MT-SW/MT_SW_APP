@@ -11,6 +11,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- **Position från datorn.** Knappen som ställer in fast position från din plats fungerar nu även på datorn.
 - **Fast position från telefonen.** På Android, när appen inte har åtkomst till exakt plats, ber den först om det, och du väljer exakt eller ungefärlig.
 **Trafik i Nätets hälsa.** I stället för ständigt växande räknare ser du takten: paket per minut, timme eller dygn (ditt val), bredvid antalet för senaste timmen, idag och 24 timmar. Vid långa intervall och i nätöversikten visas trender efter tid på dygnet, veckodag och timme (medelvärden, ungefärliga).
 - **Nodbrickor öppnar noden.** Tryck på en bricka (vad det kom genom, gatewayer från internet, fönstret för meddelandestatus) för att öppna nodens detaljer.

@@ -171,7 +171,7 @@ A **Beállítások → Eszközkonfiguráció → Pozíció** menüben. Ezek dön
 | Beállítás | Leírás | Alapérték |
 |---------|-------------|---------|
 | Sugárzási időköz | A leghosszabb idő, amíg a csomópont nem sugározza a pozícióját: **Nincs beállítva**, vagy 1 perctől 72 óráig | 1 óra |
-| Rögzített pozíció | Kézzel megadott **szélesség**, **hosszúság** és **magasság** sugárzása élő GPS-pozíció helyett. A **Beállítás ennek az eszköznek a helyzetéből** a futtató telefonról vagy böngészőből tölti ki őket. Androidon, ha az alkalmazásnak nincs hozzáférése a pontos helyhez, először engedélyt kér, és Ön választja a pontos vagy a hozzávetőleges helyet | Ki |
+| Rögzített pozíció | Kézzel megadott **szélesség**, **hosszúság** és **magasság** sugárzása élő GPS-pozíció helyett. A **Beállítás ennek az eszköznek a helyzetéből** a futtató telefonról vagy böngészőből tölti ki őket. Androidon, ha az alkalmazásnak nincs hozzáférése a pontos helyhez, először engedélyt kér, és Ön választja a pontos vagy a hozzávetőleges helyet. A rögzített pozíciót a helyzetéből beállító gomb mostantól számítógépen is működik. | Ki |
 | GPS-engedélyező GPIO / GPS-vevő GPIO / GPS-adó GPIO | Haladó: a lábak, amelyekre egy bővítő GPS-modul van kötve. A gyártó által bekötött GPS-es kártyákon rejtve van, hacsak egy láb már nem kapott értéket | 0 |
 | GPS-mód | **Engedélyezett**, **Letiltott** vagy **Nincs jelen**. Rejtve, amíg a **Rögzített pozíció** be van kapcsolva | A hardvertől függ |
 | Minimális távolság | Méterben. Az **Okos pozíció** bekapcsolva azt mutatja, mennyit kell elmozdulnod, mielőtt a sugárzás számít | 100 m |

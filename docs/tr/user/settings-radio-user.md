@@ -187,7 +187,7 @@ Aynı kanaldaki tüm düğümler aynı modem önayarını kullanmalıdır. Uyums
 | Ayar | Açıklama | Varsayılan |
 |---------|-------------|---------|
 | Yayın aralığı | Düğümün konumunu yayınlamadan gidebileceği en uzun süre: **Ayarlanmadı** ya da 1 dakika ile 72 saat arası | 1 saat |
-| Sabit konum | Canlı GPS konumu yerine elle girilen **Enlem**, **Boylam** ve **Yükseklik** değerlerini yayınlar. **Bu cihazın konumundan ayarla** alanları, uygulamayı çalıştıran telefon ya da tarayıcıdan doldurur. Android’de uygulamanın kesin konum erişimi yoksa önce izin ister; kesin veya yaklaşık konumu siz seçersiniz | Kapalı |
+| Sabit konum | Canlı GPS konumu yerine elle girilen **Enlem**, **Boylam** ve **Yükseklik** değerlerini yayınlar. **Bu cihazın konumundan ayarla** alanları, uygulamayı çalıştıran telefon ya da tarayıcıdan doldurur. Android’de uygulamanın kesin konum erişimi yoksa önce izin ister; kesin veya yaklaşık konumu siz seçersiniz. Sabit konumu bulunduğunuz yerden ayarlayan düğme artık bilgisayarda da çalışıyor. | Kapalı |
 | GPS etkinleştirme GPIO / GPS alım GPIO / GPS iletim GPIO | Gelişmiş: eklenti bir GPS modülünün bağlı olduğu pinler. Kartın üreticisi GPS'i bağladığında gizlenir; bir pin zaten bir değer taşımıyorsa | 0 |
 | GPS modu | **Etkin**, **Devre dışı** ya da **Mevcut değil**. **Sabit konum** açıkken gizlenir | Donanıma bağlı |
 | Minimum mesafe | Metre cinsinden. **Akıllı konum** açıkken, bir yayının dikkate alınması için ne kadar hareket etmeniz gerektiği | 100 m |

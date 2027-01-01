@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Ο υπολογιστής δεν έδωσε τοποθεσία. Ελέγξτε αν είναι ενεργές οι υπηρεσίες τοποθεσίας.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">L’ordinador no ha donat cap ubicació. Comproveu que els serveis d’ubicació estiguin activats.</string>
+</resources>

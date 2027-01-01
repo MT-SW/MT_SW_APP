@@ -34,6 +34,7 @@ import org.meshtastic.core.model.Position
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.position_location_blocked
 import org.meshtastic.core.resources.position_location_unavailable
+import org.meshtastic.core.resources.position_location_unavailable_computer
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
@@ -48,7 +49,7 @@ import org.meshtastic.feature.settings.settingsPlatform
 @Suppress("ModifierMissing") // fixed signature shared with the call site; no modifier to take
 fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLocationReceived: (Position) -> Unit) {
     val coroutineScope = rememberCoroutineScope()
-    val hint = settingsPlatform.browserPermissions
+    val hint = settingsPlatform.browserPermissions || settingsPlatform.locationFailureHint
     var noFix by remember { mutableStateOf(false) }
 
     Column {
@@ -80,6 +81,8 @@ fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLo
                     stringResource(
                         if (blocked) {
                             Res.string.position_location_blocked
+                        } else if (settingsPlatform.locationFailureHint) {
+                            Res.string.position_location_unavailable_computer
                         } else {
                             Res.string.position_location_unavailable
                         },

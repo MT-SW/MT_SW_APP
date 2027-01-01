@@ -19,14 +19,16 @@ package org.meshtastic.core.service
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.meshtastic.core.repository.Location
 import org.meshtastic.core.repository.LocationService
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class JvmLocationService : LocationService {
-    override suspend fun getCurrentLocation(): Location? {
-        // Location services on JVM/Desktop are currently stubbed
-        return null
-    }
+    /** Nothing asks the computer for its place by itself. */
+    override suspend fun getCurrentLocation(): Location? = null
+
+    override suspend fun requestCurrentLocation(): Location? = withContext(Dispatchers.IO) { readComputerLocation() }
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Комп’ютер не надав місцезнаходження. Перевірте, чи ввімкнено служби геолокації.</string>
+</resources>

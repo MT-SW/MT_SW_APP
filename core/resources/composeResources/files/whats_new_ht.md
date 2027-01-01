@@ -11,6 +11,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
+- **Pozisyon soti nan òdinatè a.** Bouton ki mete pozisyon fiks la apati kote ou ye a mache kounye a sou òdinatè tou.
 - **Pozisyon fiks soti nan telefòn nan.** Sou Android, lè aplikasyon an pa gen aksè a kote egzak la, li mande l anvan, epi ou chwazi egzak oswa apwoksimatif.
 - **Trafik nan Eta rezo a.** Olye de kontè ki toujou ap grandi, ou wè to a: pakè pa minit, pa lè oswa pa jou (chwa ou), akote kantite dènye lè a, jodi a ak 24 èdtan yo. Nan peryòd long ak nan rezime rezo a, tandans pa moman nan jounen an, pa jou nan semèn nan ak pa lè parèt (mwayèn, apwoksimatif).
 - **Etikèt nœud yo louvri nœud la.** Touche yon etikèt (kote l pase, pasrèl sou entènèt, fenèt eta mesaj la) pou louvri detay nœud sa a.

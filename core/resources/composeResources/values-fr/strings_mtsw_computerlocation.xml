@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">L’ordinateur n’a fourni aucune position. Vérifiez que les services de localisation sont activés.</string>
+</resources>

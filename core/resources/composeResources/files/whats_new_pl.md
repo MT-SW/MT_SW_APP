@@ -11,6 +11,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- **Pozycja z komputera.** Przycisk ustawiania stałej pozycji z lokalizacji działa teraz także na komputerze.
 - **Stała pozycja z lokalizacji telefonu.** Na Androidzie, gdy aplikacja nie ma dostępu do dokładnej lokalizacji, najpierw o nią pyta, a Ty wybierasz dokładną albo przybliżoną.
 - **Ruch w Zdrowiu sieci.** Zamiast rosnących liczników widać tempo: pakiety na minutę, godzinę albo dobę (do wyboru), a obok liczby z ostatniej godziny, z dzisiaj i z 24 godzin. Na długich zakresach i w podsumowaniu sieci pokazują się tendencje według pory dnia, dni tygodnia i godzin (średnie, w przybliżeniu).
 - **Plakietki węzłów otwierają węzeł.** Dotknięcie plakietki (przez co przyszło, bramki z internetu, okno stanu wiadomości) otwiera szczegóły tego węzła.

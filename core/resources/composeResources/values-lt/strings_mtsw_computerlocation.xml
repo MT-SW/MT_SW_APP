@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Kompiuteris nepateikė vietos. Patikrinkite, ar įjungtos vietos paslaugos.</string>
+</resources>

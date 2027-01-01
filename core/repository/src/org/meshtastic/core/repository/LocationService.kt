@@ -26,4 +26,10 @@ interface LocationService {
      * are not granted.
      */
     suspend fun getCurrentLocation(): Location?
+
+    /**
+     * A location the person asked for with a button. The same as [getCurrentLocation] except on a computer, where only
+     * this one may open the system's permission question: the checks the app makes by itself never do.
+     */
+    suspend fun requestCurrentLocation(): Location? = getCurrentLocation()
 }

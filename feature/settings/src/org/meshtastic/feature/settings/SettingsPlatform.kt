@@ -33,6 +33,7 @@ import org.meshtastic.core.navigation.WifiProvisionRoute
  * @property tak the TAK module screen and the local TAK server exist; a page cannot run a server.
  * @property databasePerDevice each radio keeps its own app database; false where one database holds every radio.
  * @property deviceLocation this device can supply a location for "set fixed position from phone".
+ * @property locationFailureHint a missing location is explained under the button (a computer often has none).
  * @property keyBackup the app keeps secrets on this device: the backup of the radio's own keys and the remembered
  *   lockdown passphrases. False on web, whose storage any script on the origin can read; the screens say so there.
  * @property appIntro the shell shows the app introduction, so Settings can replay it.
@@ -58,6 +59,7 @@ class SettingsPlatform(
     val browserPermissions: Boolean,
     val discoveryLink: Boolean,
     val reloadApp: (() -> Unit)?,
+    val locationFailureHint: Boolean = false,
 ) {
     /** False for a [route] whose destination this shell does not register. */
     fun supports(route: Route): Boolean = when (route) {

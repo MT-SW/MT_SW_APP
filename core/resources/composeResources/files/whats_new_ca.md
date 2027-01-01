@@ -11,6 +11,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- **Posició des de l’ordinador.** El botó per definir la posició fixa des de la ubicació ara també funciona a l’ordinador.
 - **Posició fixa des del telèfon.** A Android, quan l’aplicació no té accés a la ubicació precisa, primer el demana i trieu precisa o aproximada.
 - **Trànsit a «Estat de la xarxa».** En lloc de comptadors que sempre pugen, veieu el ritme: paquets per minut, hora o dia (a triar), al costat dels recomptes de la darrera hora, del dia actual i de les últimes 24 hores. En rangs llargs i al resum de la xarxa apareixen tendències per hora del dia, dia de la setmana i hora (mitjanes, aproximades).
 - **Les insígnies dels nodes obren el node.** Toca una insígnia (per on ha arribat, passarel·les d'internet, finestra d'estat del missatge) per obrir els detalls del node.

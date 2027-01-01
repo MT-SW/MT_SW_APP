@@ -11,6 +11,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- **Position depuis l’ordinateur.** Le bouton qui définit la position fixe à partir de votre position fonctionne désormais aussi sur ordinateur.
 - **Position fixe depuis le téléphone.** Sur Android, quand l’application n’a pas accès à la position précise, elle le demande d’abord et vous choisissez précise ou approximative.
 - **Trafic dans l’état du réseau.** Au lieu de compteurs qui ne cessent de grandir, vous voyez le débit : paquets par minute, par heure ou par jour (au choix), à côté des totaux de la dernière heure, d’aujourd’hui et des 24 heures. Sur les longues plages et dans le résumé du réseau, apparaissent les tendances par moment de la journée, jour de la semaine et heure (moyennes, approximatives).
 - **Les badges des nœuds ouvrent le nœud.** Touchez un badge (par où c'est arrivé, passerelles d'internet, fenêtre d'état du message) pour ouvrir les détails du nœud.

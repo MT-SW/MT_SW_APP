@@ -462,7 +462,7 @@ open class RadioConfigViewModel(
         get() = _currentDeviceProfile.value
 
     open suspend fun getCurrentLocation(): org.meshtastic.core.repository.Location? =
-        locationService.getCurrentLocation()
+        locationService.requestCurrentLocation()
 
     init {
         combine(nodeRepository.nodeDBbyNum, activeDestNum) { nodes, dest ->

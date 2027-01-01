@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Рачунар није дао локацију. Проверите да ли су услуге локације укључене.</string>
+</resources>

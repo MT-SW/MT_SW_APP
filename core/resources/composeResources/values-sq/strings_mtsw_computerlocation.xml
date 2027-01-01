@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Kompjuteri nuk dha vendndodhje. Kontrolloni që shërbimet e vendndodhjes të jenë aktive.</string>
+</resources>

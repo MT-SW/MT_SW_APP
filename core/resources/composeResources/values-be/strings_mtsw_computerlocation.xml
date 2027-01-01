@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Камп’ютар не падаў месцазнаходжанне. Праверце, ці ўключаны службы геалакацыі.</string>
+</resources>

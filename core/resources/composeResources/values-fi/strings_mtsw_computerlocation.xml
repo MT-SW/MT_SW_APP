@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_location_unavailable_computer">Tietokone ei antanut sijaintia. Tarkista, että sijaintipalvelut ovat päällä.</string>
+</resources>
