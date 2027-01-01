@@ -60,6 +60,8 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Un seul aspect.** La carte de préréglage radio des canaux, les champs du message SOS, les indicateurs de chargement et quelques petits éléments ont notre style.
+- **Boutons sous les réglages.** « Envoyer » et « Annuler » (par exemple pour les canaux) ont notre apparence.
 - **Appareils sur la période.** Sur 24 heures, on ne voit plus 25 heures sur 25, et sur 7 jours plus 8 jours. Le compteur de trafic exclut les paquets reçus avant la période.
 - **Santé du réseau, Résumé.** La page s'ouvre plus vite (7 jours par défaut), conserve ses données après être sortie et avoir fait défiler, et un indicateur de chargement montre qu'elle lit encore. Les icônes de partage et de téléchargement sont grises.
 - **Connexions et notifications.** La carte affiche une connexion en attente de reprise; réduire la fenêtre ne ferme plus le programme; les noms Bluetooth restent stables; la notification groupée ouvre Messages; ATAK conserve toutes les routes.

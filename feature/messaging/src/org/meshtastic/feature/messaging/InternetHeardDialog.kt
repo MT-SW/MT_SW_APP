@@ -16,13 +16,13 @@
  */
 package org.meshtastic.feature.messaging
 
+import org.meshtastic.core.ui.component.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -153,7 +153,7 @@ private fun ColumnScope.Gateways(packetId: Int, asks: Int, onLeave: () -> Unit) 
                 )
         }
     when {
-        found == null -> CircularProgressIndicator()
+        found == null -> ProgressSpinner()
 
         found.isEmpty() ->
             Text(

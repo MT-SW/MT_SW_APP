@@ -60,6 +60,8 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Un sol aspecte.** La targeta de preconfiguració de la ràdio als canals, els camps del missatge SOS, els indicadors de càrrega i alguns elements més petits tenen el nostre estil.
+- **Botons sota la configuració.** «Envia» i «Cancel·la» (per exemple als canals) tenen el nostre aspecte.
 - **Dispositius en el període.** 24 hores ja no mostra 25 de 25 hores, i 7 dies ja no mostra 8 dies. El recompte de trànsit no inclou els paquets anteriors al període.
 - **Salut de la xarxa, Resum.** La pàgina s'obre més ràpidament (7 dies per defecte), manté les seves dades en sortir-ne i en desplaçar-se, i un indicador de càrrega mostra que encara està llegint. Les icones de compartir i de descarregar són grises.
 - **Connexions i notificacions.** La targeta mostra que una connexió espera per reprendre; reduir la finestra ja no fa tancar el programa; els noms de Bluetooth es mantenen estables; la notificació agrupada obre Missatges; ATAK conserva totes les rutes.

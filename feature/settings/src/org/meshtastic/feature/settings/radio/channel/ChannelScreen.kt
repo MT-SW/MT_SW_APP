@@ -16,7 +16,7 @@
  */
 package org.meshtastic.feature.settings.radio.channel
 
-import androidx.compose.foundation.BorderStroke
+import org.meshtastic.core.ui.component.Card
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,9 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -49,7 +47,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -409,14 +406,12 @@ private fun ChannelListView(
 @Composable
 private fun ModemPresetInfo(modemPresetName: String, onClick: () -> Unit) {
     val navigateLabel = stringResource(Res.string.navigate_into_label)
-    OutlinedCard(
+    Card(
         onClick = onClick,
         modifier =
         Modifier.padding(top = 12.dp).fillMaxWidth().semantics {
             this.onClick(label = navigateLabel, action = null)
         },
-        colors = CardDefaults.outlinedCardColors(containerColor = Color.Transparent),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f).padding(16.dp)) {

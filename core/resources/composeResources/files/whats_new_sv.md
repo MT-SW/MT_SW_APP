@@ -60,6 +60,8 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **Ett utseende.** Kortet för radioförinställningen på kanalerna, fälten för SOS-meddelandet, väntningscirklar och några mindre delar har vår stil.
+- **Knappar under inställningarna.** ”Skicka” och ”Avbryt” (till exempel på kanaler) har vårt utseende.
 - **Enheter under perioden.** 24 timmar visar inte längre 25 av 25 timmar, och 7 dagar visar inte längre 8 dagar. Trafikräknaren tar inte med paket från före perioden.
 - **Nätverkshälsa, Sammanfattning.** Sidan öppnas snabbare (som standard 7 dagar), behåller sina data när du lämnat och scrollat, och en laddningsindikator visar att den fortfarande läser. Ikonerna för delning och nedladdning är grå.
 - **Anslutningar och aviseringar.** Kortet visar att en anslutning väntar på att återupptas; att göra fönstret smalare stänger inte längre appen; Bluetooth-namnen är stabila; den grupperade aviseringen öppnar Meddelanden; ATAK behåller alla rutter.

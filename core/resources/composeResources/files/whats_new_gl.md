@@ -60,6 +60,8 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Un só aspecto.** A tarxeta de predefinición da radio nos canais, os campos da mensaxe SOS, os indicadores de espera e algúns elementos máis pequenos teñen o noso estilo.
+- **Botóns baixo os axustes.** «Enviar» e «Cancelar» (por exemplo nos canles) teñen o noso aspecto.
 - **Dispositivos no período.** 24 horas xa non amosa 25 de 25 horas, e 7 días xa non amosa 8 días. O contador de tráfico non inclúe os paquetes anteriores ao período.
 - **Saúde da rede, Resumo.** A páxina ábrese máis rápido (7 días por defecto), conserva os seus datos ao saír e ao desprazarse, e un indicador de carga mostra que aínda está lendo. As iconas de compartir e descargar son grises.
 - **Conexións e notificacións.** A tarxeta mostra que unha conexión agarda para reanudarse; reducir a xanela xa non pecha a aplicación; os nomes de Bluetooth permanecen estables; a notificación agrupada abre Mensaxes; ATAK conserva todas as rutas.

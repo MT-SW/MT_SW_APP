@@ -19,6 +19,8 @@
 
 package org.meshtastic.feature.settings.mtsw
 
+import org.meshtastic.core.model.UiOptions
+import org.meshtastic.core.ui.component.elementLook
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -427,10 +429,14 @@ fun SosScreen(onBack: () -> Unit) {
                         text = it
                         prefs.setConfig(config.copy(message = it))
                     },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    modifier =
+                    Modifier.fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
                     label = { Text(stringResource(Res.string.sos_message_label)) },
                     minLines = 2,
-                    shape = MaterialTheme.shapes.large,
+                    shape = InputFieldShape,
+                    colors = inputFieldColors(),
                 )
                 val targets =
                     config.channels.map { index ->
@@ -455,9 +461,13 @@ fun SosScreen(onBack: () -> Unit) {
                             own = it
                             prefs.setConfig(config.copy(targetMessages = config.targetMessages + (key to it)))
                         },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        modifier =
+                        Modifier.fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .elementLook(UiOptions.GROUP_INPUT, InputFieldShape),
                         label = { Text(stringResource(Res.string.sos_message_for, label)) },
-                        shape = MaterialTheme.shapes.large,
+                        shape = InputFieldShape,
+                        colors = inputFieldColors(),
                     )
                 }
                 SwitchListItem(

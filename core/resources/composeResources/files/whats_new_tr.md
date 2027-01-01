@@ -60,6 +60,8 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Tek görünüm.** Kanallardaki radyo ön ayar kartı, SOS mesajı alanları, bekleme göstergeleri ve birkaç küçük öğe bizim stilimizde.
+- **Ayarların altındaki düğmeler.** “Gönder” ve “İptal” (örneğin kanallarda) bizim görünümümüzde.
 - **Dönemdeki cihazlar.** 24 saat artık 25/25 saat göstermiyor, 7 gün de artık 8 gün göstermiyor. Trafik sayacı, dönemden önce gelen paketleri saymaz.
 - **Ağ sağlığı, Özet.** Sayfa daha hızlı açılır (varsayılan 7 gün), çıkıp kaydırdıktan sonra verilerini korur ve bir yükleme simgesi hâlâ okunduğunu gösterir. Paylaş ve indir simgeleri gridir.
 - **Bağlantılar ve bildirimler.** Kart, bir bağlantının devam etmeyi beklediğini gösterir; pencereyi daraltmak artık uygulamayı kapatmaz; Bluetooth adları sabit kalır; gruplanmış bildirim Mesajları açar; ATAK tüm rotaları korur.

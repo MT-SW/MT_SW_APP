@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.docs.ui
 
+import org.meshtastic.core.ui.component.AssistChip
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -49,8 +50,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
@@ -394,15 +393,9 @@ private fun AssistantBubble(message: ChirpyMessage, onNavigateToPage: (String) -
                 modifier = Modifier.padding(top = 4.dp, start = 8.dp),
             ) {
                 message.sources.forEach { source ->
-                    SuggestionChip(
+                    AssistChip(
                         onClick = { onNavigateToPage(source.id) },
                         label = { Text(text = source.title, style = MaterialTheme.typography.labelSmall) },
-                        colors =
-                        SuggestionChipDefaults.suggestionChipColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        ),
-                        border = BorderStroke(BUBBLE_BORDER_WIDTH, MaterialTheme.colorScheme.outline),
                     )
                 }
             }

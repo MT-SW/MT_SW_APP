@@ -60,6 +60,8 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Um só aspeto.** O cartão de predefinição do rádio nos canais, os campos da mensagem SOS, os indicadores de espera e alguns elementos menores têm o nosso estilo.
+- **Botões por baixo das definições.** “Enviar” e “Cancelar” (por exemplo, nos canais) têm o nosso aspeto.
 - **Dispositivos no período.** 24 horas já não mostra 25 de 25 horas, e 7 dias já não mostra 8 dias. A contagem de tráfego deixa de fora os pacotes anteriores ao período.
 - **Estado da rede, Resumo.** A página abre mais depressa (7 dias por predefinição), mantém os dados ao sair e ao deslocar, e um indicador de carregamento mostra que ainda está a ler. Os ícones de partilha e transferência são cinzentos.
 - **Ligações e notificações.** O cartão mostra que uma ligação está à espera de retomar; reduzir a janela já não fecha a aplicação; os nomes do Bluetooth ficam estáveis; a notificação agrupada abre Mensagens; o ATAK mantém todas as rotas.

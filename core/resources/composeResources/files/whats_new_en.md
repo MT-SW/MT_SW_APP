@@ -60,6 +60,8 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **One look.** The radio preset card on channels, the SOS message fields, waiting spinners and a few smaller elements have our style.
+- **Buttons under the settings.** "Send" and "Cancel" (for example on channels) have our look.
 - **Devices in the period.** 24 hours no longer shows 25 of 25 hours, and 7 days no longer shows 8 days; the traffic count leaves out packets from before the period.
 - **Network health, Summary.** The page opens faster (7 days by default), keeps its data after leaving and scrolling, and a spinner shows that it is still reading. The share and download icons are grey.
 - **Connections and notifications.** The card shows that a connection is waiting to resume; narrowing the window no longer closes the app; Bluetooth names stay steady; the grouped notification opens Messages; ATAK keeps every route.

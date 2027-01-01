@@ -18,12 +18,12 @@
 
 package org.meshtastic.feature.firmware.esp32usb
 
+import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -119,7 +119,7 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: St
                 if (state.progress > 0f) {
                     ProgressLine(progress = state.progress, modifier = Modifier.fillMaxWidth())
                 } else {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
                 }
             }
             if (state.failed) {

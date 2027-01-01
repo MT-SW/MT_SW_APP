@@ -60,6 +60,8 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Yon sèl aparans.** Kat preset radyo a sou chanèl yo, chan mesaj SOS la, sèk ap tann yo ak kèk ti eleman yo gen style nou an.
+- **Bouton anba paramèt yo.** "Voye" ak "Anile" (pa egzanp sou kanal yo) gen aparans nou an.
 - **Aparèy nan peryòd la.** 24 èdtan pa montre 25 sou 25 èdtan ankò, e 7 jou pa montre 8 jou ankò. Kont trafik la pa konte pake ki te resevwa anvan peryòd la.
 - **Sante rezo a, Rezime.** Paj la louvri pi vit (7 jou pa defo), li kenbe done li yo apre ou fin sòti e ou fin defile, epi yon ikòn chajman montre li toujou ap li. Ikòn pataje ak telechaje yo gri.
 - **Koneksyon ak notifikasyon.** Kat la montre yon koneksyon ki ap tann pou rekòmanse; redwi fenèt la pa fèmen aplikasyon an ankò; non Bluetooth yo rete estab; notifikasyon gwoupe a louvri Mesaj yo; ATAK kenbe tout wout yo.

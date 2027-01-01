@@ -60,6 +60,8 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Einheitliches Aussehen.** Die Karte der Funk-Voreinstellung bei Kanälen, die Felder der SOS-Nachricht, Wartekreise und einige kleinere Elemente haben unser Aussehen.
+- **Schaltflächen unter den Einstellungen.** „Senden“ und „Abbrechen“ (zum Beispiel bei Kanälen) haben unser Aussehen.
 - **Geräte im Zeitraum.** 24 Stunden zeigen nicht mehr 25 von 25 Stunden, und 7 Tage zeigen nicht mehr 8 Tage. Der Verkehrszähler lässt Pakete von vor dem Zeitraum aus.
 - **Netzwerkzustand, Zusammenfassung.** Die Seite öffnet sich schneller (standardmäßig 7 Tage), behält ihre Daten nach dem Verlassen und Scrollen bei, und ein Ladekreis zeigt, dass sie noch liest. Die Symbole zum Teilen und Herunterladen sind grau.
 - **Verbindungen und Benachrichtigungen.** Die Karte zeigt, dass eine Verbindung auf die Wiederaufnahme wartet; das Verkleinern des Fensters schließt die App nicht mehr; Bluetooth-Namen bleiben stabil; die gruppierte Benachrichtigung öffnet Nachrichten; ATAK behält alle Routen bei.

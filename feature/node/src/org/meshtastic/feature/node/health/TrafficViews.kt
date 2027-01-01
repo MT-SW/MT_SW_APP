@@ -18,8 +18,8 @@
 
 package org.meshtastic.feature.node.health
 
+import org.meshtastic.core.ui.component.ProgressSpinner
 import androidx.compose.ui.Alignment
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -341,7 +341,7 @@ internal fun TrafficSummarySection(stats: TrafficStats?, onUnit: (Int) -> Unit) 
 /** The spinner of a section whose data is still being read. */
 @Composable
 private fun SectionLoading() {
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { ProgressSpinner() }
 }
 
 /** The periods of the network summary: the same ranges as on the charts, from a day up. */

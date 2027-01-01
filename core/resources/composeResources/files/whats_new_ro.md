@@ -60,6 +60,8 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Un singur aspect.** Cardul de presetare radio de pe canale, câmpurile mesajului SOS, indicatoarele de așteptare și câteva elemente mai mici au stilul nostru.
+- **Butoane sub setări.** „Trimite” și „Anulează” (de exemplu, la canale) au aspectul nostru.
 - **Dispozitive în perioadă.** 24 de ore nu mai arată 25 din 25 de ore, iar 7 zile nu mai arată 8 zile. Numărătoarea traficului nu include pachetele de dinaintea perioadei.
 - **Starea rețelei, Rezumat.** Pagina se deschide mai repede (7 zile implicit), își păstrează datele după ieșire și derulare, iar un indicator de încărcare arată că încă citește. Pictogramele de partajare și descărcare sunt gri.
 - **Conexiuni și notificări.** Cardul arată că o conexiune așteaptă să fie reluată; micșorarea ferestrei nu mai închide aplicația; numele Bluetooth rămân stabile; notificarea grupată deschide Mesaje; ATAK păstrează toate rutele.

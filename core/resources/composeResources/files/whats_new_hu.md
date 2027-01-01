@@ -60,6 +60,8 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Egységes megjelenés.** A csatornák rádió-előbeállítás kártyája, az SOS-üzenet mezői, a várakozást jelző körök és néhány kisebb elem a mi stílusunkat kapta.
+- **Gombok a beállítások alatt.** „Küldés” és „Mégse” (például a csatornáknál) a mi megjelenésünket kapták.
 - **Eszközök az időszakban.** A 24 óra már nem mutat 25-ből 25 órát, a 7 nap pedig nem mutat 8 napot. A forgalomszámlálóba nem számítanak bele az időszak előtti csomagok.
 - **Hálózati állapot, Összefoglaló.** Az oldal gyorsabban nyílik meg (alapértelmezetten 7 nap), megőrzi az adatait kilépés és görgetés után, a betöltésjelző pedig mutatja, hogy még olvas. A megosztás és a letöltés ikonja szürke.
 - **Kapcsolatok és értesítések.** A kártya jelzi, hogy a kapcsolat a folytatásra vár; az ablak összezsugorítása már nem zárja be az alkalmazást; a Bluetooth-nevek stabilak maradnak; a csoportosított értesítés megnyitja az Üzeneteket; az ATAK megtart minden útvonalat.

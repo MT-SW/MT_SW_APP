@@ -60,6 +60,8 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Jednotný vzhľad.** Karta predvoľby rádia pri kanáloch, polia správy SOS, čakacie krúžky a niekoľko menších prvkov majú náš štýl.
+- **Tlačidlá pod nastaveniami.** „Odoslať“ a „Zrušiť“ (napríklad pri kanáloch) majú náš vzhľad.
 - **Zariadenia v období.** 24 hodín už neukazuje 25 z 25 hodín a 7 dní už neukazuje 8 dní. Počítadlo prevádzky nezahŕňa pakety z času pred obdobím.
 - **Stav siete, Súhrn.** Stránka sa otvorí rýchlejšie (predvolene 7 dní), po odchode a posúvaní si ponechá údaje a točiaci sa indikátor ukazuje, že ešte číta. Ikony zdieľania a sťahovania sú sivé.
 - **Pripojenia a upozornenia.** Karta ukazuje, že pripojenie čaká na obnovenie; zúženie okna už nezavrie aplikáciu; názvy Bluetooth zostávajú stále; zoskupené upozornenie otvorí Správy; ATAK zachová všetky trasy.

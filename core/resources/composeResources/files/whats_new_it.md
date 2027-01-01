@@ -60,6 +60,8 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Un solo aspetto.** La scheda di preimpostazione radio sui canali, i campi del messaggio SOS, gli indicatori di attesa e alcuni elementi più piccoli hanno il nostro stile.
+- **Pulsanti sotto le impostazioni.** «Invia» e «Annulla» (per esempio sui canali) hanno il nostro aspetto.
 - **Dispositivi nel periodo.** 24 ore non mostra più 25 su 25 ore, e 7 giorni non mostra più 8 giorni. Il conteggio del traffico esclude i pacchetti precedenti al periodo.
 - **Stato della rete, Riepilogo.** La pagina si apre più velocemente (7 giorni per impostazione predefinita), conserva i dati dopo l'uscita e lo scorrimento, e un indicatore di caricamento mostra che sta ancora leggendo. Le icone di condivisione e download sono grigie.
 - **Connessioni e notifiche.** La scheda mostra che una connessione è in attesa di riprendere; restringere la finestra non chiude più il programma; i nomi Bluetooth restano stabili; la notifica raggruppata apre Messaggi; ATAK mantiene tutti i percorsi.
