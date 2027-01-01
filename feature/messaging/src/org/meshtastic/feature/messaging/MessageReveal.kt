@@ -119,6 +119,23 @@ class MessageRevealState {
 
     fun held(messages: LazyPagingItems<Message>): List<Message> = messages.itemSnapshotList.items.filter { holds(it) }
 
+    /**
+     * What was read already never slides in again: read from a notification while the app was in the background, it is
+     * simply there, with everything older. True when that moved the start of the queue.
+     */
+    internal fun skipRead(items: List<Message>): Boolean {
+        val from = cutoff ?: return false
+        val read = items.filter { it.read && !it.fromLocal && !it.filtered }.maxOfOrNull { it.receivedTime }
+        if (read == null || read <= from) return false
+        // One's own answers that are in the conversation already do not rise either.
+        val own = items.filter { it.fromLocal }.maxOfOrNull { it.receivedTime } ?: read
+        val skipped = items.count { holds(it) && it.receivedTime <= read }
+        cutoff = read
+        startedAt = max(startedAt ?: read, max(read, own))
+        Logger.i { "Wiadomości: $skipped już przeczytanych nie wsuwa się ponownie" }
+        return true
+    }
+
     /** Goes back to the last message shown; from there the waiting ones slide in one by one. */
     suspend fun resume(listState: LazyListState, messages: LazyPagingItems<Message>) {
         scrollingItself = true
@@ -187,6 +204,7 @@ private suspend fun revealOneByOne(
 ) {
     while (true) {
         val waiting = snapshotFlow { state.held(messages).takeIf { it.isNotEmpty() } }.filterNotNull().first()
+        if (state.skipRead(messages.itemSnapshotList.items)) continue
         val oldestFirst = waiting.sortedBy { it.receivedTime }
         val next = oldestFirst[max(0, oldestFirst.size - MAX_ONE_BY_ONE)]
         val step = (QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS)
@@ -266,6 +284,12 @@ internal fun rememberMessageReveal(
             state.showAll(listState, messages)
         }
         lastNewest = newest.uuid
+    }
+
+    // Also while nothing is let in (the person reads older ones), so the waiting count does not hold read messages.
+    LaunchedEffect(state, enabled) {
+        if (!enabled) return@LaunchedEffect
+        snapshotFlow { messages.itemSnapshotList.items }.collect { state.skipRead(it) }
     }
 
     LaunchedEffect(state, enabled, listReady) {

@@ -60,6 +60,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Az elolvasott üzenetek nem csúsznak be újra.** Az alkalmazásba visszatérve az elolvasott üzenetek egyszerűen ott vannak.
 - **A megválaszolt üzenetre.** A idézetre koppintva most simán odagörget, mint a keresésnél, ahelyett hogy ugrana.
 - **Egységes megjelenés.** A csatornák rádió-előbeállítás kártyája, az SOS-üzenet mezői, a várakozást jelző körök és néhány kisebb elem a mi stílusunkat kapta.
 - **Gombok a beállítások alatt.** „Küldés” és „Mégse” (például a csatornáknál) a mi megjelenésünket kapták.

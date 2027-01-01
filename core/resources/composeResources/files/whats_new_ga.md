@@ -60,6 +60,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Ní shleamhnaíonn teachtaireachtaí léite isteach arís.** Nuair a thagann tú ar ais san aip, tá teachtaireachtaí léite ann go simplí.
 - **Chuig an teachtaireacht freagartha.** Nuair a thagann tú ar luachan, scrollaíonn sé go réidh ansin anois, mar a dhéantar sa chuardach, in ionad léim.
 - **Cuma amháin.** Cárta réamhshocraithe an raidió ar na cainéil, réimsí na teachtaireachta SOS, lúbthaí fanachta agus roinnt eilimintí níos lú tá ár stíl acu.
 - **Cnaipí faoi na socruithe.** Tá an dearadh s'againne ar "Seol" agus "Cealaigh" (mar shampla ar chainéil).

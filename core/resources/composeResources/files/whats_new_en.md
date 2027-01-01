@@ -60,6 +60,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Read messages do not slide in again.** Back in the app, messages you have read are simply there.
 - **To the answered message.** Tapping a quote now scrolls there smoothly, like in search, instead of jumping.
 - **One look.** The radio preset card on channels, the SOS message fields, waiting spinners and a few smaller elements have our style.
 - **Buttons under the settings.** "Send" and "Cancel" (for example on channels) have our look.

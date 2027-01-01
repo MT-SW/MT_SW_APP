@@ -60,6 +60,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Prebrana sporočila se ne pojavijo znova z drsenjem.** Ko se vrnete v aplikacijo, so prebrana sporočila preprosto tam.
 - **Na sporočilo, na katero se odgovarja.** Dotik citata se zdaj gladko pomakne tja, kot pri iskanju, namesto da skoči.
 - **En videz.** Kartica prednastavitve radia na kanalih, polja sporočila SOS, krogi čakanja in nekaj manjših elementov imajo naš slog.
 - **Gumbi pod nastavitvami.** »Pošlji« in »Prekliči« (na primer pri kanalih) imata naš videz.

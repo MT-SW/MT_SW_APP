@@ -60,6 +60,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Lesin skilaboð renna ekki aftur inn.** Þegar komið er aftur í forritið eru lesin skilaboð einfaldlega þarna.
 - **Í svarað skilaboð.** Ef smellt er á tilvitnun, flettist nú mjúklega þangað, eins og í leit, í stað þess að hoppa.
 - **Eitt útlit.** Forstillingarspjald útvarpsins á rásum, reitir SOS-skilaboða, biðsnúningar og nokkrir minni þættir hafa okkar stíl.
 - **Hnappar undir stillingum.** „Senda“ og „Hætta við“ (til dæmis á rásum) hafa okkar útlit.

@@ -60,6 +60,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Loetud sõnumid ei libise enam uuesti sisse.** Rakendusse naastes on loetud sõnumid lihtsalt seal.
 - **Vastatud sõnumini.** Tsitaadi puudutamine kerib nüüd sinna sujuvalt, nagu otsingus, selle asemel et hüpata.
 - **Ühtne välimus.** Kanalite raadio eelseadistuse kaart, SOS-sõnumi väljad, ootamise ringid ja mõned väiksemad elemendid on meie stiilis.
 - **Seadete all olevad nupud.** «Saada» ja «Tühista» (näiteks kanalites) on meie välimusega.

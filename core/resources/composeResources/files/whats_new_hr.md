@@ -60,6 +60,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Pročitane poruke ponovno ne klize.** Kad se vratite u aplikaciju, pročitane poruke jednostavno su tu.
 - **Do poruke na koju se odgovara.** Dodir na citat sada glatko pomiče do nje, kao kod pretrage, umjesto da skoči.
 - **Jedan izgled.** Kartica unaprijed postavljenog radija na kanalima, polja SOS poruke, kružići čekanja i nekoliko manjih elemenata imaju naš stil.
 - **Gumbi ispod postavki.** „Pošalji“ i „Odustani“ (na primjer kod kanala) imaju naš izgled.

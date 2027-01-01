@@ -60,6 +60,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Perskaitytos žinutės nebeslysta vėl.** Grįžus į programėlę perskaitytos žinutės tiesiog yra savo vietoje.
 - **Į atsakytą žinutę.** Palietus citatą dabar sklandžiai slenkama į ją, kaip paieškoje, o ne peršokama.
 - **Vienas stilius.** Kanalų radijo išankstinio nustatymo kortelė, SOS žinutės laukai, laukimo ratai ir keli smulkesni elementai turi mūsų stilių.
 - **Mygtukai po nustatymais.** „Siųsti“ ir „Atšaukti“ (pavyzdžiui, kanaluose) turi mūsų išvaizdą.

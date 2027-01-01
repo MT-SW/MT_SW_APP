@@ -60,6 +60,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Mesaj ki li te li yo pa rantre ankò nan glisad.** Lè w tounen nan aplikasyon an, mesaj ki li te yo jis la.
 - **Nan mesaj yo reponn lan.** Lè w tape yon sitasyon, li ap defile dousman jis la kounye a, tankou nan rechèch, olye li sote.
 - **Yon sèl aparans.** Kat preset radyo a sou chanèl yo, chan mesaj SOS la, sèk ap tann yo ak kèk ti eleman yo gen style nou an.
 - **Bouton anba paramèt yo.** "Voye" ak "Anile" (pa egzanp sou kanal yo) gen aparans nou an.

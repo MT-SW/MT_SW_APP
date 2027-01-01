@@ -60,6 +60,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Přečtené zprávy znovu nevjíždějí.** Po návratu do aplikace jsou přečtené zprávy prostě tam.
 - **Na odpovězenou zprávu.** Klepnutí na citaci nyní plynule přejde k ní, jako při hledání, místo přeskočení.
 - **Jednotný vzhled.** Karta předvolby rádia u kanálů, pole zprávy SOS, čekací kolečka a několik menších prvků mají náš styl.
 - **Tlačítka pod nastavením.** „Odeslat“ a „Zrušit“ (například u kanálů) mají náš vzhled.

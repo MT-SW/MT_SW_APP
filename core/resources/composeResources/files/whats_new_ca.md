@@ -60,6 +60,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Els missatges llegits ja no hi entren lliscant.** En tornar a la app, els missatges llegits hi són simplement.
 - **Fins al missatge respost.** En tocar una cita, ara es desplaça fins allà de manera fluida, com en la cerca, en lloc de saltar.
 - **Un sol aspecte.** La targeta de preconfiguració de la ràdio als canals, els camps del missatge SOS, els indicadors de càrrega i alguns elements més petits tenen el nostre estil.
 - **Botons sota la configuració.** «Envia» i «Cancel·la» (per exemple als canals) tenen el nostre aspecte.

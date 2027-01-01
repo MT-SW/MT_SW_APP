@@ -60,6 +60,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Mesazhet e lexuara nuk rrëshqasin më.** Kur kthehesh te aplikacioni, mesazhet e lexuara thjesht janë aty.
 - **Te mesazhi i përgjigjur.** Prekja e një citimi tani lëviz butësisht deri atje, si në kërkim, në vend se të kërcejë.
 - **Një pamje.** Karta e paracaktimit të radios te kanalet, fushat e mesazhit SOS, rrethat e pritjes dhe disa elemente më të vogla kanë stilin tonë.
 - **Butonat nën cilësimet.** «Dërgo» dhe «Anulo» (për shembull te kanalet) kanë pamjen tonë.
