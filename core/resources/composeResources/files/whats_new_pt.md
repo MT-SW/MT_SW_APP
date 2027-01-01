@@ -11,6 +11,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- **Posição fixa a partir do telemóvel.** No Android, quando a aplicação não tem acesso à localização precisa, mostra uma janela com o botão de localização do sistema, que partilha a localização até a aplicação ser fechada.
 - **Tráfego em Estado da rede.** Em vez de contadores que não param de subir, vê o ritmo: pacotes por minuto, hora ou dia (à sua escolha), ao lado das contagens da última hora, de hoje e de 24 horas. Em intervalos longos e no resumo da rede aparecem tendências por período do dia, dia da semana e hora (médias, aproximadas).
 - **As etiquetas de nó abrem o nó.** Toque numa etiqueta (por onde chegou, gateways da internet, janela de estado da mensagem) para abrir os detalhes do nó.
 - No navegador, a ligação por Wi-Fi funciona de forma diferente da aplicação. Pode exigir um firmware mais recente no dispositivo ou a sua permissão no navegador para aceder à rede local. Se não ligar: atualize o dispositivo, permita o acesso ou experimente outro navegador (Chrome, Edge).

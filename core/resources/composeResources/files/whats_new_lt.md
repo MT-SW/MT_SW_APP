@@ -11,6 +11,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- **Fiksuota pozicija iš telefono.** „Android“ sistemoje, kai programėlė neturi tikslios vietos prieigos, ji rodo langą su sistemos vietos mygtuku, kuris bendrina vietą, kol programėlė uždaroma.
 - **Srautas Tinklo būklėje.** Vietoj vis augančių skaitiklių matote greitį: paketus per minutę, valandą ar parą (pasirinkite patys), šalia paskutinės valandos, šiandienos ir 24 valandų skaičių. Ilguose intervaluose ir tinklo santraukoje rodomos tendencijos pagal paros laiką, savaitės dieną ir valandą (vidurkiai, apytiksliai).
 - **Mazgų ženkleliai atveria mazgą.** Palieskite ženklelį (per ką atėjo, šliuzai iš interneto, žinutės būsenos langas), kad atvertumėte mazgo informaciją.
 - Naršyklėje ryšys per Wi-Fi veikia kitaip nei programėlėje. Gali reikėti naujesnės įrenginio programinės įrangos arba jūsų leidimo naršyklėje pasiekti vietinį tinklą. Jei neprisijungia: atnaujinkite įrenginį, leiskite prieigą arba išbandykite kitą naršyklę (Chrome, Edge).

@@ -32,11 +32,9 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Position
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.position_config_set_fixed_from_device
 import org.meshtastic.core.resources.position_location_blocked
 import org.meshtastic.core.resources.position_location_unavailable
 import org.meshtastic.core.ui.component.ButtonRow
-import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
@@ -55,7 +53,7 @@ fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLo
 
     Column {
         ButtonRow {
-            TextButton(
+            LocationRequestButton(
                 enabled = enabled,
                 onClick = {
                     coroutineScope.launch {
@@ -72,9 +70,7 @@ fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLo
                         }
                     }
                 },
-            ) {
-                Text(text = stringResource(Res.string.position_config_set_fixed_from_device))
-            }
+            )
         }
         if (hint) {
             val blocked = rememberLocationPermissionState().status == PermissionStatus.PERMANENTLY_DENIED

@@ -11,6 +11,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- **Pevná poloha z telefonu.** Na Androidu, když aplikace nemá přesný přístup k poloze, zobrazí okno se systémovým tlačítkem polohy, které sdílí polohu až do zavření aplikace.
 - **Provoz v „Stavu sítě“.** Místo stále rostoucích počítadel vidíte rychlost: pakety za minutu, hodinu nebo den (podle vaší volby), vedle počtů za poslední hodinu, dnes a za 24 hodin. U dlouhých rozsahů a v přehledu sítě se objevují trendy podle denní doby, dne v týdnu a hodiny (průměry, přibližně).
 - **Štítky uzlů otevírají uzel.** Klepnutím na štítek (přes co přišlo, brány z internetu, okno stavu zprávy) otevřete podrobnosti uzlu.
 - V prohlížeči funguje připojení přes Wi-Fi jinak než v aplikaci. Může vyžadovat novější firmware v zařízení nebo váš souhlas v prohlížeči s přístupem do místní sítě. Když se nepřipojí: aktualizujte zařízení, povolte přístup nebo zkuste jiný prohlížeč (Chrome, Edge).

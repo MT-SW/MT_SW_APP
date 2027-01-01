@@ -11,6 +11,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- **Fast position från telefonen.** På Android, när appen inte har åtkomst till exakt plats, visar den ett fönster med systemets platsknapp, som delar platsen tills appen stängs.
 **Trafik i Nätets hälsa.** I stället för ständigt växande räknare ser du takten: paket per minut, timme eller dygn (ditt val), bredvid antalet för senaste timmen, idag och 24 timmar. Vid långa intervall och i nätöversikten visas trender efter tid på dygnet, veckodag och timme (medelvärden, ungefärliga).
 - **Nodbrickor öppnar noden.** Tryck på en bricka (vad det kom genom, gatewayer från internet, fönstret för meddelandestatus) för att öppna nodens detaljer.
 - I en webbläsare fungerar anslutning via Wi-Fi annorlunda än i appen. Det kan krävas nyare fast programvara på enheten eller ditt tillstånd i webbläsaren att nå det lokala nätverket. Om den inte ansluter: uppdatera enheten, tillåt åtkomsten eller prova en annan webbläsare (Chrome, Edge).

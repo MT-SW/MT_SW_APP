@@ -11,6 +11,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- **Rögzített pozíció a telefonról.** Androidon, ha az alkalmazásnak nincs pontos helyhozzáférése, a rendszer helygombjával ellátott ablakot jelenít meg, amely a helyet az alkalmazás bezárásáig megosztja.
 - **Forgalom a Hálózati állapot részben.** A folyamatosan nőtő számlálók helyett a sebességet látod: csomag percenként, óránként vagy naponta (ahogy szeretnéd), az utolsó óra, a mai nap és az utolsó 24 óra számai mellett. Hosszú tartományokban és a hálózati összefoglalóban megjelennek a napszak, a hét napja és az óra szerinti tendenciák (átlagok, közelítőleg).
 - **A csomópontcímkék megnyitják a csomópontot.** Koppints egy címkére (min keresztül érkezett, átjárók az internetről, üzenetállapot ablak) a csomópont részleteinek megnyitásához.
 - Böngészőben a Wi-Fi-kapcsolat másképp működik, mint az alkalmazásban. Újabb firmware-re lehet szükség az eszközön, vagy a böngészőben engedélyezni kell a helyi hálózat elérését. Ha nem csatlakozik: frissítsd az eszközt, engedélyezd a hozzáférést, vagy próbálj másik böngészőt (Chrome, Edge).

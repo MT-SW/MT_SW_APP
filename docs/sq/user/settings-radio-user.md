@@ -171,7 +171,7 @@ Te **Cilësimet → Konfigurimi i pajisjes → Pozicioni**. Këto cilësime cakt
 | Cilësimi | Përshkrimi | Parazgjedhja |
 |---------|-------------|---------|
 | Intervali i transmetimit | Koha më e gjatë që nyja kalon pa e transmetuar pozicionin e vet: **Pa caktuar**, ose 1 minutë deri në 72 orë | 1 orë |
-| Pozicion i fiksuar | Transmeton një **Gjerësi**, **Gjatësi** dhe **Lartësi** të futura me dorë, në vend të një pozicioni GPS të drejtpërdrejtë. **Cakto nga vendndodhja e kësaj pajisjeje** i plotëson nga telefoni ose shfletuesi ku po punon aplikacioni | Të fikur |
+| Pozicion i fiksuar | Transmeton një **Gjerësi**, **Gjatësi** dhe **Lartësi** të futura me dorë, në vend të një pozicioni GPS të drejtpërdrejtë. **Cakto nga vendndodhja e kësaj pajisjeje** i plotëson nga telefoni ose shfletuesi ku po punon aplikacioni Në Android, kur aplikacioni nuk ka qasje në vendndodhjen e saktë, fillimisht shfaq butonin e vendndodhjes të Android-it, që ndan vendndodhjen deri në mbylljen e aplikacionit | Të fikur |
 | GPIO-ja e aktivizimit të GPS / GPIO-ja e marrjes së GPS / GPIO-ja e dërgimit të GPS | Të avancuara: pin-et me të cilat është i lidhur një modul GPS shtesë. Fshihen në pllakat me GPS të lidhur nga prodhuesi, përveç nëse një pin ka tashmë vlerë | 0 |
 | Modaliteti i GPS | **Aktiv**, **Joaktiv**, ose **Nuk është i pranishëm**. Fshihet ndërsa **Pozicioni i fiksuar** është i ndezur | Varet nga harduer |
 | Distanca minimale | Në metra. Me **Pozicionin e zgjuar** të ndezur, sa duhet të lëvizni që një transmetim të konsiderohet | 100 m |

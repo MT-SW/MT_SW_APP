@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_config_set_fixed_from_device_summary">Remplit la latitude, la longitude et l’altitude à partir de la position actuelle de cet appareil.</string>
+</resources>

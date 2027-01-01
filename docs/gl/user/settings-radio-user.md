@@ -187,7 +187,7 @@ En **Axustes → Configuración do dispositivo → Posición**. Estes axustes de
 | Axuste | Descrición | Predeterminado |
 |---------|-------------|---------|
 | Intervalo de emisión | O maior tempo que o nodo pasa sen emitir a súa posición: **Sen definir**, ou de 1 minuto a 72 horas | 1 hora |
-| Posición fixa | Emite unha **Latitude**, **Lonxitude** e **Altitude** introducidas a man en vez dunha fixación GPS en directo. **Definir desde a localización deste dispositivo** énchas desde o teléfono ou o navegador que executa a aplicación | Desactivado |
+| Posición fixa | Emite unha **Latitude**, **Lonxitude** e **Altitude** introducidas a man en vez dunha fixación GPS en directo. **Definir desde a localización deste dispositivo** énchas desde o teléfono ou o navegador que executa a aplicación En Android, cando a aplicación non ten acceso á localización precisa, primeiro mostra o botón de localización do propio Android, que comparte a localización ata que se pecha a aplicación | Desactivado |
 | GPIO de activación do GPS / GPIO de recepción do GPS / GPIO de transmisión do GPS | Avanzado: os pines aos que está conectado un módulo GPS engadido. Ocúltanse nas placas cuxo fabricante conectou o GPS, salvo que un pin xa teña un valor | 0 |
 | Modo GPS | **Activado**, **Desactivado** ou **Non presente**. Oculto mentres está activa a **Posición fixa** | Depende do hardware |
 | Distancia mínima | En metros. Con **Posición intelixente** activa, canto hai que moverse antes de que se considere unha emisión | 100 m |

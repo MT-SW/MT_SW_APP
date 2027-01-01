@@ -171,7 +171,7 @@ W **Ustawienia → Konfiguracja urządzenia → Pozycjonowanie**. Te ustawienia 
 | Ustawienie | Opis | Domyślnie |
 |---------|-------------|---------|
 | Interwał transmisji | Najdłuższy czas, przez jaki węzeł nie nadaje swojej pozycji: **Nieustawiony** albo od 1 minuty do 72 godzin | 1 godzina |
-| Położenie stałe | Nadaje ręcznie wpisaną **Szerokość geograficzną**, **Długość geograficzną** i **Wysokość** zamiast pozycji z GPS na żywo. Przycisk **Ustaw z bieżącej lokalizacji telefonu** wypełnia je | Wyłączone |
+| Położenie stałe | Nadaje ręcznie wpisaną **Szerokość geograficzną**, **Długość geograficzną** i **Wysokość** zamiast pozycji z GPS na żywo. Przycisk **Ustaw z bieżącej lokalizacji telefonu** wypełnia je. Na Androidzie, gdy aplikacja nie ma dostępu do dokładnej lokalizacji, najpierw pokazuje systemowy przycisk lokalizacji, który udostępnia ją do zamknięcia aplikacji | Wyłączone |
 | GPS EN GPIO / GPS Rx GPIO / GPS Tx GPIO | Zaawansowane: piny, do których podłączony jest dodatkowy moduł GPS. Ukryte na płytkach, w których producent sam podłączył GPS, chyba że pin ma już wartość | 0 |
 | Tryb GPS (sprzęt fizyczny) | **Włączony**, **wyłączony** lub **nieobecny**. Ukryty, gdy włączone jest **Położenie stałe** | Zależy od sprzętu |
 | Inteligentny dystans | W metrach. Przy włączonym **Inteligentnym Pozycjonowaniu** — jak daleko musisz się przemieścić, zanim nadanie będzie brane pod uwagę | 100 m |

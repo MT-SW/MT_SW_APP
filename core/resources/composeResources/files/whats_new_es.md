@@ -11,6 +11,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- **Posición fija desde el teléfono.** En Android, cuando la app no tiene acceso a la ubicación precisa, muestra una ventana con el botón de ubicación del sistema, que comparte la ubicación hasta que se cierra la app.
 - **Tráfico en «Estado de la red».** En lugar de contadores que no dejan de crecer, ves la tasa: paquetes por minuto, hora o día (tú eliges), junto a los recuentos de la última hora, de hoy y de las últimas 24 horas. En rangos largos y en el resumen de la red aparecen tendencias por franja horaria, día de la semana y hora (medias, aproximadas).
 - **Las placas de nodo abren el nodo.** Toca una placa (por dónde llegó, pasarelas de internet, ventana de estado del mensaje) para abrir los detalles de ese nodo.
 - En el navegador, la conexión por Wi-Fi funciona de otra forma que en la aplicación. Puede requerir un firmware más nuevo en el dispositivo o tu permiso en el navegador para acceder a la red local. Si no conecta: actualiza el dispositivo, permite el acceso o prueba otro navegador (Chrome, Edge).

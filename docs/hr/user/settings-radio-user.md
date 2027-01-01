@@ -171,7 +171,7 @@ Na **Postavke → Konfiguracija uređaja → Položaj**. Ove postavke određuju 
 | Postavka | Opis | Zadano |
 |---------|-------------|---------|
 | Interval emitiranja | Najduže vrijeme bez emitiranja položaja čvora: **Nepostavljeno** ili 1 minuta do 72 sata | 1 sat |
-| Fiksni položaj | Emitiraj ručno upisanu **geografsku širinu**, **geografsku dužinu** i **nadmorsku visinu** umjesto uživo GPS očitanja. **Postavi prema lokaciji ovog uređaja** ih popunjava iz telefona ili preglednika na kojem radi aplikacija | Isključeno |
+| Fiksni položaj | Emitiraj ručno upisanu **geografsku širinu**, **geografsku dužinu** i **nadmorsku visinu** umjesto uživo GPS očitanja. **Postavi prema lokaciji ovog uređaja** ih popunjava iz telefona ili preglednika na kojem radi aplikacija Na Androidu, kada aplikacija nema pristup preciznoj lokaciji, prvo prikazuje Androidov vlastiti gumb za lokaciju, koji dijeli lokaciju do zatvaranja aplikacije | Isključeno |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Napredno: pinovi na koje je spojen dodatni GPS modul. Skriveno na pločama čiji je proizvođač ugradio GPS, osim ako pin već ima vrijednost | 0 |
 | GPS način | **Uključen**, **Isključen** ili **Nije prisutan**. Skriveno dok je uključen **Fiksni položaj** | Ovisi o hardveru |
 | Minimalna udaljenost | U metrima. Uz uključen **Pametni položaj**, koliko se morate pomaknuti prije nego se emitiranje razmatra | 100 m |

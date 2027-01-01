@@ -11,6 +11,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- **Föst staðsetning úr símanum.** Á Android, þegar forritið hefur ekki aðgang að nákvæmri staðsetningu, birtist gluggi með staðsetningarhnappi kerfisins, sem deilir staðsetningunni þar til forritinu er lokað.
 - **Umferð í Ástandi netsins.** Í stað teljara sem sífellt hækka sérðu hraðann: pakka á mínútu, klukkustund eða dag (að þínu vali), ásamt fjölda síðustu klukkustundar, dagsins í dag og 24 klukkustunda. Á löngum tímabilum og í samantekt netsins birtast þróun eftir tíma dags, vikudegi og klukkustund (meðaltöl, áætluð).
 - **Hnútamerki opna hnútinn.** Ýttu á merki (hvaða leið það kom, gáttir af netinu, stöðugluggi skilaboða) til að opna upplýsingar um hnútinn.
 - Í vafra virkar Wi-Fi tenging öðruvísi en í forritinu. Hún getur krafist nýrri fastbúnaðar á tækinu eða leyfis þíns í vafranum til að ná í staðarnetið. Ef ekki tengist: uppfærðu tækið, leyfðu aðganginn eða prófaðu annan vafra (Chrome, Edge).

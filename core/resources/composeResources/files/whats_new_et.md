@@ -11,6 +11,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- **Fikseeritud asukoht telefonist.** Androidis, kui rakendusel pole täpse asukoha luba, kuvab see akna süsteemse asukohanupuga, mis jagab asukohta kuni rakenduse sulgemiseni.
 - **Liiklus kaardil „Network condition“.** Kasvavate loendurite asemel näed kiirust: paketid minutis, tunnis või päevas (vali ise), kõrvuti viimase tunni, tänase ja 24 tunni arvuga. Pikkade vahemike puhul ja võrgu kokkuvõttes ilmuvad suundumused päevaaja, nädalapäeva ja tunni järgi (keskmised, ligikaudsed).
 - **Sõlmesildid avavad sõlme.** Puuduta silti (mille kaudu tuli, lüüsid internetist, sõnumi oleku aken), et avada selle sõlme üksikasjad.
 - Brauseris töötab Wi-Fi ühendus teisiti kui rakenduses. See võib vajada seadmes uuemat püsivara või brauseris teie luba kohtvõrgule juurdepääsuks. Kui ei ühendu: uuendage seadet, lubage juurdepääs või proovige teist brauserit (Chrome, Edge).

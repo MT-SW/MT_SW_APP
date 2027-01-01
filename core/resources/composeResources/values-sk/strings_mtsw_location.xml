@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_config_set_fixed_from_device_summary">Vyplní zemepisnú šírku, dĺžku a nadmorskú výšku podľa aktuálnej polohy tohto zariadenia.</string>
+</resources>

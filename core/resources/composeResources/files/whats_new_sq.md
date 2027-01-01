@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- **Pozicion fiks nga telefoni.** Në Android, kur aplikacioni nuk ka qasje te vendndodhja e saktë, shfaq një dritare me butonin e vendndodhjes së sistemit, i cili ndan vendndodhjen deri sa aplikacioni të mbyllet.
 **Trafiku në Shëndeti i rrjetit.** Në vend të numëruesve që rriten vazhdimisht, shihni shpejtësinë: paketa për minutë, orë ose ditë (sipas zgjedhjes suaj), pranë numrave të orës së fundit, sot dhe 24 orëve. Në intervale të gjata dhe në përmbledhjen e rrjetit shfaqen tendencat sipas pjesës së ditës, ditës së javës dhe orës (mesatare, përafërsisht).
 - **Etiketat e nyjeve hapin nyjen.** Prekni një etiketë (përmes çfarë erdhi, portat nga interneti, dritarja e gjendjes së mesazhit) për të hapur hollësitë e nyjes.
 - Në shfletues, lidhja me Wi-Fi funksionon ndryshe nga aplikacioni. Mund të kërkojë firmware më të ri në pajisje ose lejen tuaj në shfletues për qasje në rrjetin lokal. Nëse nuk lidhet: përditësoni pajisjen, lejoni qasjen ose provoni një shfletues tjetër (Chrome, Edge).

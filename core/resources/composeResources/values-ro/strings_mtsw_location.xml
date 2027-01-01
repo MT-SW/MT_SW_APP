@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_config_set_fixed_from_device_summary">Completează latitudinea, longitudinea și altitudinea cu locația curentă a acestui dispozitiv.</string>
+</resources>

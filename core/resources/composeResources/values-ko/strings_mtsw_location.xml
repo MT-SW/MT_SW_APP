@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_config_set_fixed_from_device_summary">이 기기의 현재 위치로 위도, 경도, 고도를 채웁니다.</string>
+</resources>

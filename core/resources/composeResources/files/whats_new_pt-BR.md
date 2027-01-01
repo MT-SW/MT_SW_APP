@@ -11,6 +11,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- **Posição fixa pelo celular.** No Android, quando o app não tem acesso à localização precisa, ele mostra uma janela com o botão de localização do sistema, que compartilha a localização até o app ser fechado.
 - **Tráfego em Condição da rede.** Em vez de contadores que só aumentam, você vê a taxa: pacotes por minuto, hora ou dia (você escolhe), ao lado das contagens da última hora, de hoje e de 24 horas. Em intervalos longos e no resumo da rede aparecem tendências por período do dia, dia da semana e hora (médias, aproximadas).
 - **As etiquetas de nó abrem o nó.** Toque numa etiqueta (por onde chegou, gateways da internet, janela de status da mensagem) para abrir os detalhes do nó.
 - No navegador, a conexão por Wi-Fi funciona de forma diferente do aplicativo. Pode exigir um firmware mais novo no dispositivo ou sua permissão no navegador para acessar a rede local. Se não conectar: atualize o dispositivo, permita o acesso ou tente outro navegador (Chrome, Edge).

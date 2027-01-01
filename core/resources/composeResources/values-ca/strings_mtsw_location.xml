@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="position_config_set_fixed_from_device_summary">Omple la latitud, la longitud i l’altitud amb la ubicació actual d’aquest dispositiu.</string>
+</resources>

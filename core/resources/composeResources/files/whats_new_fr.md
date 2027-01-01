@@ -11,6 +11,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- **Position fixe depuis le téléphone.** Sur Android, lorsque l'application n'a pas accès à la position précise, elle affiche une fenêtre avec le bouton de localisation du système, qui partage la position jusqu'à la fermeture de l'application.
 - **Trafic dans l’état du réseau.** Au lieu de compteurs qui ne cessent de grandir, vous voyez le débit : paquets par minute, par heure ou par jour (au choix), à côté des totaux de la dernière heure, d’aujourd’hui et des 24 heures. Sur les longues plages et dans le résumé du réseau, apparaissent les tendances par moment de la journée, jour de la semaine et heure (moyennes, approximatives).
 - **Les badges des nœuds ouvrent le nœud.** Touchez un badge (par où c'est arrivé, passerelles d'internet, fenêtre d'état du message) pour ouvrir les détails du nœud.
 - Dans un navigateur, la connexion en Wi-Fi fonctionne autrement que dans l’application. Elle peut nécessiter un micrologiciel plus récent sur l’appareil ou votre autorisation dans le navigateur pour accéder au réseau local. Si la connexion échoue : mettez l’appareil à jour, autorisez l’accès ou essayez un autre navigateur (Chrome, Edge).

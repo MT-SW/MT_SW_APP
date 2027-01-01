@@ -11,6 +11,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Poziție fixă de pe telefon.** Pe Android, când aplicația nu are acces la locația precisă, afișează o fereastră cu butonul de locație al sistemului, care partajează locația până la închiderea aplicației.
 - **Trafic în Starea rețelei.** În loc de contoare care tot cresc, vezi ritmul: pachete pe minut, oră sau zi (alegi tu), lângă numărul din ultima oră, de azi și din ultimele 24 de ore. La intervale lungi și în sumarul rețelei apar tendințele pe moment al zilei, zi a săptămânii și oră (medii, aproximative).
 - **Plăcuțele nodurilor deschid nodul.** Atinge o plăcuță (prin ce a venit, gateway-uri de pe internet, fereastra stării mesajului) pentru a deschide detaliile nodului.
 - În browser, conectarea prin Wi-Fi funcționează altfel decât în aplicație. Poate necesita un firmware mai nou pe dispozitiv sau permisiunea dumneavoastră în browser pentru acces la rețeaua locală. Dacă nu se conectează: actualizați dispozitivul, permiteți accesul sau încercați alt browser (Chrome, Edge).
