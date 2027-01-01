@@ -2,7 +2,7 @@
 title: Connexions
 parent: Guia d'usuari
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Quan us connecteu, un indicador d'estat mostra l'estat actual de la connexió. T
 
 ![Estat de connexió](../../assets/screenshots/connections_connecting.png)
 
-La línia d'estat indica el pas en curs: connexió amb el dispositiu, després càrrega de la seva configuració i de la seva llista de nodes. Un pas que dura menys de mig segon s'omet en lloc de mostrar-se un instant. Després d'una caiguda, compta enrere fins al següent intent. Quan un intent falla, una línia a sota explica per què:
+La línia d'estat indica el pas en curs: connexió amb el dispositiu, després càrrega de la seva configuració i de la seva llista de nodes. Un pas que dura menys de mig segon s'omet en lloc de mostrar-se un instant. Després d'una caiguda, compta enrere fins al següent intent. **Esperant per connectar** vol dir que una altra part de l'aplicació està usant l'enllaç, com una actualització del firmware per USB; la connexió comença quan acabi. Quan un intent falla, una línia a sota explica per què:
 
 | Missatge | Què fer |
 |---|---|

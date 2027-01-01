@@ -2,7 +2,7 @@
 title: Nodes
 parent: Guia d'usuari
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Consulteu, filtreu i ordeneu els nodes de la xarxa — vegeu els detalls, la qualitat del senyal, els rols i les accions ràpides.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Si manteniu premut **el vostre propi node**, obteniu un menú propi, només amb 
 - **Actualitza l'estat** obre la pantalla de configuració d'usuari amb el cursor ja al camp Missatge d'estat. Requereix firmware 2.7.20 o posterior amb el mòdul de missatge d'estat inclòs. Vegeu [Configuració — Dispositiu i usuari](settings-radio-user) per al camp mateix.
 - **Edita el nom** obre [Configuració - Dispositiu i usuari](settings-radio-user), on canvieu el nom que el vostre node emet a tothom.
 - **Comparteix el contacte** obre el [diàleg de contacte](#compartir-un-contacte), amb firmware 2.6.8 o posterior.
+
+### Sol·licitar en un canal secundari
+
+Per enviar una sol·licitud en un canal secundari, ves a la secció **Telemetria** de la pàgina de detall del node, prem i mantén o fes clic dret al botó d'actualitzar de la fila **Informació de l'usuari**, **Traçar ruta** o **Posicionament**, i tria un canal sota **Sol·licita pel canal**. El botó **Demana la posició** de la brúixola i els botons d'actualitzar dels registres de posició i de traçat de ruta tenen el mateix menú. Mostra els canals secundaris habilitats de la ràdio i no s'obre si no n'hi ha cap.
+
+L'altre node ha de tenir aquest canal per llegir la sol·licitud. Que respongui amb la seva posició depèn de la seva pròpia configuració de compartició de posició per al canal, no de la teva.
 
 ## Compartir un contacte
 

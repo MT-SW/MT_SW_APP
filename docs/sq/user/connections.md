@@ -2,7 +2,7 @@
 title: Lidhjet
 parent: Udhëzuesi i përdoruesit
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Gjatë lidhjes, një tregues shfaq gjendjen e tanishme të lidhjes — prekni **
 
 ![Gjendja e lidhjes](../../assets/screenshots/connections_connecting.png)
 
-Rreshti i gjendjes emëron hapin që po zhvillohet: lidhja me pajisjen, pastaj ngarkimi i konfigurimit dhe i listës së nyjeve të saj. Një hap që zgjat më pak se gjysmë sekondë kalohet e nuk shfaqet. Pas një ndërprerjeje, numërohet mbrapsht deri te tentativa e radhës. Kur një tentativë dështon, një rresht nën të thotë pse:
+Rreshti i gjendjes emëron hapin që po zhvillohet: lidhja me pajisjen, pastaj ngarkimi i konfigurimit dhe i listës së nyjeve të saj. Një hap që zgjat më pak se gjysmë sekondë kalohet e nuk shfaqet. Pas një ndërprerjeje, numërohet mbrapsht deri te tentativa e radhës. **Në pritje për lidhje** do të thotë se një pjesë tjetër e aplikacionit po e përdor lidhjen, si një përditësim i firmuerit përmes USB; lidhja fillon kur ai të mbarojë. Kur një tentativë dështon, një rresht nën të thotë pse:
 
 | Mesazhi | Çfarë të bëni |
 |---|---|

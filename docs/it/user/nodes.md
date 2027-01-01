@@ -2,7 +2,7 @@
 title: Nodi
 parent: Guida utente
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Sfoglia, filtra e ordina i nodi della mesh — visualizza i dettagli, la qualità del segnale, i ruoli e le azioni rapide.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Tenendo premuto **il tuo nodo** ottieni invece un menu tutto suo, con solo quest
 - **Aggiorna stato** apre la schermata Impostazioni utente con il cursore già nel campo Messaggio di stato. Richiede il firmware 2.7.20 o più recente con il modulo Messaggio di stato incluso. Vedi [Impostazioni — Radio e utente](settings-radio-user) per il campo stesso.
 - **Modifica nome** apre [Impostazioni - Radio e utente](settings-radio-user), dove cambi il nome che il tuo nodo trasmette a tutti.
 - **Condividi contatto** apre la [finestra del contatto](#condivisione-di-un-contatto), sul firmware 2.6.8 o più recente.
+
+### Richiesta su un canale secondario
+
+Per inviare una richiesta su un canale secondario, vai alla sezione **Telemetria** della pagina di dettaglio del nodo, tieni premuto o fai clic destro sul pulsante di aggiornamento della riga **Informazioni utente**, **Traceroute** o **Posizione**, e scegli un canale sotto **Richiedi sul canale**. Il pulsante **Scambia posizione** della bussola e i pulsanti di aggiornamento dei registri di posizione e traceroute hanno lo stesso menu. Elenca i canali secondari attivi della radio e non si apre se non ce ne sono.
+
+L'altro nodo deve avere quel canale per leggere la richiesta. Se risponde con la sua posizione dipende dalla condivisione di posizione che ha lui per quel canale, non da quella tua.
 
 ## Condivisione di un contatto
 

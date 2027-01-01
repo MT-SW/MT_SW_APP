@@ -2,7 +2,7 @@
 title: Node yo
 parent: Gid Itilizatè
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Olye tape epi kenbe **node pa ou**, ou jwenn yon meni pa li, ak sèlman aksyon s
 - **Mete estati ajou** louvri ekran paramèt Itilizatè a ak kursè a deja nan chan Mesaj Estati a. Li mande mikwojisyèl 2.7.20 oswa pi resan ak modil Mesaj Estati a. Gade [Paramèt — Aparèy & Itilizatè](settings-radio-user) pou chan an tèt li.
 - **Modifye non** louvri [Paramèt - Aparèy & Itilizatè](settings-radio-user), kote ou chanje non node ou a difize bay tout moun.
 - **Pataje Kontak** louvri [fenèt kontak la](#pataje-yon-kontak), sou mikwojisyèl 2.6.8 oswa pi resan.
+
+### Mande sou yon kanal segondè
+
+Pou voye yon demann sou yon kanal segondè, ale nan seksyon **Telemetri** nan paj detay node a, peze epi kenbe oswa klike dwa sou bouton rafrechi ki sou liy **Enfòmasyon sou itilizatè**, **Trase wout** oswa **Pozisyonman**, epi chwazi yon kanal anba **Mande sou kanal la**. Bouton **Mande pozisyon** ki sou bousòl la ak bouton rafrechi nan jounal pozisyon ak trase wout yo gen menm meni an. Li montre kanal segondè ki aktive nan radyo ou a, epi li pa louvri si pa gen okenn.
+
+Lòt node a dwe gen kanal sa a pou li demann lan. Si li reponn ak pozisyon li, sa depann de pwòp paramèt pataj pozisyon li pou kanal la, pa de pa w.
 
 ## Pataje yon kontak
 

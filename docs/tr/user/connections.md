@@ -2,7 +2,7 @@
 title: Bağlantılar
 parent: Kullanım Kılavuzu
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Telefonunuzu, masaüstünüzü ya da tarayıcınızı Bluetooth, USB, TCP/IP veya WebSocket üzerinden bir düğüme bağlayın.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Bağlanırken bir durum göstergesi mevcut bağlantı durumunu gösterir — den
 
 ![Bağlanma durumu](../../assets/screenshots/connections_connecting.png)
 
-Durum satırı devam eden adımı gösterir: önce cihaza bağlanma, ardından yapılandırmanın ve düğüm listesinin yüklenmesi. Yarım saniyeden kısa süren bir adım atlanır, göz kırpma gibi görünmez. Bir kopmadan sonra bir sonraki denemeye kadar geri sayım yapar. Bir deneme başarısız olduğunda altındaki satır nedenini söyler:
+Durum satırı devam eden adımı gösterir: önce cihaza bağlanma, ardından yapılandırmanın ve düğüm listesinin yüklenmesi. Yarım saniyeden kısa süren bir adım atlanır, göz kırpma gibi görünmez. Bir kopmadan sonra bir sonraki denemeye kadar geri sayım yapar. **Bağlanmayı bekliyor** ifadesi, uygulamanın başka bir bölümünün bağlantıyı kullandığı anlamına gelir; örneğin USB üzerinden bir donanım yazılımı güncellemesi. Bağlantı, o bittiğinde başlar. Bir deneme başarısız olduğunda altındaki satır nedenini söyler:
 
 | Mesaj | Ne yapmalısınız |
 |---|---|

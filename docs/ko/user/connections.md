@@ -2,7 +2,7 @@
 title: 연결
 parent: 사용자 가이드
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ MT_SW는 휴대폰이나 컴퓨터와 노드 사이의 통신을 위해 여러 �
 
 ![연결 상태](../../assets/screenshots/connections_connecting.png)
 
-상태 줄에는 지금 진행 중인 단계가 나옵니다. 먼저 기기에 연결하고, 그다음 기기의 구성과 노드 목록을 불러옵니다. 0.5초보다 짧은 단계는 깜빡이지 않도록 건너뜁니다. 연결이 끊기면 다음 시도까지 카운트다운합니다. 시도가 실패하면 그 아래 줄에 이유가 나옵니다.
+상태 줄에는 지금 진행 중인 단계가 나옵니다. 먼저 기기에 연결하고, 그다음 기기의 구성과 노드 목록을 불러옵니다. 0.5초보다 짧은 단계는 깜빡이지 않도록 건너뜁니다. 연결이 끊기면 다음 시도까지 카운트다운합니다. **연결 대기 중**은 USB를 통한 펌웨어 업데이트처럼 앱의 다른 기능이 연결을 사용 중이라는 뜻입니다. 그 작업이 끝나면 연결이 시작됩니다. 시도가 실패하면 그 아래 줄에 이유가 나옵니다.
 
 | 메시지 | 해야 할 일 |
 |---|---|

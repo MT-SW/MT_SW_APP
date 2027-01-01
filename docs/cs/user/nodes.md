@@ -2,7 +2,7 @@
 title: Uzly
 parent: Průvodce uživatele
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Procházejte, filtrujte a řaďte uzly mesh — zobrazte podrobnosti, kvalitu signálu, role a rychlé akce.
 aliases:
   - node-list
@@ -174,6 +174,12 @@ Dlouhý stisk **vlastního uzlu** místo toho nabídne jeho vlastní nabídku je
 - **Aktualizovat stav** otevře obrazovku Nastavení uživatele s kurzorem už ve poli Stavová zpráva. Vyžaduje firmware 2.7.20 nebo novější se zahrnutým modulem Stavová zpráva. Samotné pole najdete v [Nastavení — Rádio a uživatel](settings-radio-user).
 - **Upravit jméno** otevře [Nastavení — Rádio a uživatel](settings-radio-user), kde změníte jméno, které váš uzel vysílá všem.
 - **Sdílet kontakt** otevře [dialog kontaktu](#sdílení-kontaktu), na firmwaru 2.6.8 nebo novějším.
+
+### Dotaz na sekundárním kanálu
+
+Pro odeslání dotazu na sekundárním kanálu přejděte do sekce **Telemetrie** na detailu uzlu, podržte nebo klikněte pravým tlačítkem na tlačítko obnovení u řádku **Informace o uživateli**, **Traceroute** nebo **Pozice** a vyberte kanál pod položkou **Dotaz na kanálu**. Tlačítko **Vyžádat pozici** v kompasu a tlačítka obnovení v záznamech pozice a traceroute mají stejnou nabídku. Nabídka vypíše povolené sekundární kanály vašeho rádia a když žádné nejsou, neotevře se.
+
+Druhý uzel musí mít daný kanál, aby dotaz přečetl. To, zda odpoví svou pozicí, závisí na jeho vlastním nastavení sdílení pozice pro tento kanál, ne na vašem.
 
 ## Sdílení kontaktu
 

@@ -2,7 +2,7 @@
 title: Conexões
 parent: Guia do usuário
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Conecte o seu telefone, computador ou navegador a um nó da mesh por Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Ao conectar, um indicador mostra o estado atual da conexão — toque em **Parar
 
 ![Estado de conexão em andamento](../../assets/screenshots/connections_connecting.png)
 
-A linha de estado informa a etapa em andamento: conectando ao rádio, depois carregando a configuração e a lista de nós. Uma etapa que dura menos de meio segundo é pulada, em vez de piscar na tela. Após uma queda, a linha faz a contagem regressiva até a próxima tentativa. Quando uma tentativa falha, uma linha abaixo dela explica o motivo:
+A linha de estado informa a etapa em andamento: conectando ao rádio, depois carregando a configuração e a lista de nós. Uma etapa que dura menos de meio segundo é pulada, em vez de piscar na tela. Após uma queda, a linha faz a contagem regressiva até a próxima tentativa. **Aguardando para conectar** significa que outra parte do aplicativo está usando a conexão, como uma atualização de firmware por USB; a conexão começa quando isso terminar. Quando uma tentativa falha, uma linha abaixo dela explica o motivo:
 
 | Mensagem | O que fazer |
 |---|---|

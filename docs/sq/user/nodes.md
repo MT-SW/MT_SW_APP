@@ -2,7 +2,7 @@
 title: Nyjat
 parent: Udhëzuesi i përdoruesit
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Shfletoni, filtroni dhe renditni nyjat e rrjetit — shihni detajet, cilësinë e sinjalit, rolet dhe veprimet e shpejta.
 aliases:
   - node-list
@@ -172,6 +172,12 @@ Mbajeni shtypur **nyjën tuaj** në vend të kësaj dhe do të merrni një menu 
 - **Përditëso statusin** hap ekranin e cilësimeve të Përdoruesit me kursorin tashmë në fushën e Mesazhit të statusit. Kërkon firmware 2.7.20 ose më të ri me modulin e Statusit të mesazhit të përfshirë. Shih [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) për vetë fushën.
 - **Ndrysho emrin** hap [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user), ku ndryshoni emrin që nyja juaj transmeton për të gjithë.
 - **Ndaj kontaktin** hap [dritaren e kontaktit](#ndarja-e-një-kontakti), në firmware 2.6.8 ose më të ri.
+
+### Kërkesë në një kanal dytësor
+
+Për të dërguar një kërkesë në një kanal dytësor, shko te seksioni **Telemetria** në faqen e detajeve të nyjës, mbaj shtypur ose kliko me butonin e djathtë te butoni i rifreskimit në rreshtin **Informacion për përdoruesin**, **Gjurmimi i rrugës** ose **Pozicionimi**, dhe zgjidh një kanal nën **Kërko në kanal**. Butoni **Kërko pozicionin** te busulla dhe butonat e rifreskimit në regjistrat e pozicionit dhe të gjurmimit të rrugës kanë të njëjtin menu. Shfaq kanalet dytësore të aktivizuara të radios tënde dhe nuk hapet kur nuk ka asnjë.
+
+Nyja tjetër duhet ta ketë atë kanal për ta lexuar kërkesën. Nëse përgjigjet me pozicionin e saj varet nga ndarja e vet e pozicionit për kanalin, jo nga jotja.
 
 ## Ndarja e një kontakti
 

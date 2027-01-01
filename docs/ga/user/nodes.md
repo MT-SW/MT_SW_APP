@@ -2,7 +2,7 @@
 title: Nóid
 parent: Treoir Úsáideora
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Brúigh agus coinnigh **do nód féin** ina ionad, agus gheobhaidh tú roghchlá
 - **Nuashonraigh stádas** osclaíonn scáileán Socruithe an Úsáideora leis an gcúrsóir cheana sa réimse Teachtaireacht Stádais. Teastaíonn firmware 2.7.20 nó níos nuaí uaidh leis an modúl Teachtaireacht Stádais san áireamh. Féach [Socruithe — Gléas & Úsáideoir](settings-radio-user) don réimse féin.
 - **Cuir an t-ainm in eagar** osclaíonn [Socruithe - Gléas & Úsáideoir](settings-radio-user), áit a n-athraíonn tú an t-ainm a chraolann do nód do chách.
 - **Roinn Teagmháil** osclaíonn an [bosca teagmhála](#teagmháil-a-roinnt), ar firmware 2.6.8 nó níos nuaí.
+
+### Iarratas ar chainéal tánaisteach
+
+Chun iarratas a sheoladh ar chainéal tánaisteach, téigh go dtí an rannán **Teiliméadracht** de leathanach mionsonraí an nóid, brúigh agus coinnigh nó cliceáil go deas ar an gcnaipe athnuachana ar an líne **Eolas faoin úsáideoir**, **Céim rianadóireachta** nó **Suíomh**, agus roghnaigh cainéal faoi **Iarr ar an gcainéal**. Tá an roghchlár céanna ag an gcnaipe **Iarr suíomh** sa chompás agus ag cnaipí athnuachana na logaí suímh agus rianadóireachta. Liostaíonn sé cainéil thánaisteacha cumasaithe do raidió agus ní osclaíonn sé mura bhfuil aon cheann ann.
+
+Ní mór don nód eile an cainéal sin a bheith aige chun an t-iarratas a léamh. Cibé an bhfreagraíonn sé lena shuíomh ag brath ar a roinnt suímh féin don chainéal, ní ar do chuidse.
 
 ## Teagmháil a roinnt
 

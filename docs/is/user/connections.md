@@ -2,7 +2,7 @@
 title: Tengingar
 parent: Notendahandbók
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Tengdu símanum, tölvunni eða vafranum við mesh-hnút um Bluetooth, USB, TCP/IP eða WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Táknið **Tengjast** á leiðarstikunni sýnir stöðu tengingarinnar með lit:
 
 ![Staða tengingar](../../assets/screenshots/connections_connecting.png)
 
-Stöðulínan nefnir skrefið sem er í gangi: tengist tækinu, og svo hleðst stillingin og hnútalistinn. Skref sem tekur minna en hálfa sekúndu er sleppt í staðinn fyrir að blikka. Eftir rof telur það niður að næstu tilraun. Þegar tilraun mistekst, segir lína undir henni hvers vegna:
+Stöðulínan nefnir skrefið sem er í gangi: tengist tækinu, og svo hleðst stillingin og hnútalistinn. Skref sem tekur minna en hálfa sekúndu er sleppt í staðinn fyrir að blikka. Eftir rof telur það niður að næstu tilraun. **Bíður eftir tengingu** þýðir að annar hluti forritsins notar tenginguna, svo sem uppfærsla á fastbúnaði yfir USB; tengingin byrjar þegar því lýkur. Þegar tilraun mistekst, segir lína undir henni hvers vegna:
 
 | Skilaboð | Hvað á að gera |
 |---|---|

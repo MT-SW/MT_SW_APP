@@ -2,7 +2,7 @@
 title: Pripojenia
 parent: Používateľská príručka
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Pri pripájaní ukazuje indikátor stavu aktuálny stav spojenia — ťuknutím 
 
 ![Stav pripájania](../../assets/screenshots/connections_connecting.png)
 
-Stavový riadok pomenuje krok, ktorý prebieha: pripojenie k rádiu, potom načítanie jeho konfigurácie a zoznamu uzlov. Krok, ktorý trvá menej než pol sekundy, sa preskočí a neblikne. Po výpadku odpočítava do ďalšieho pokusu. Keď pokus zlyhá, riadok pod ním vysvetlí prečo:
+Stavový riadok pomenuje krok, ktorý prebieha: pripojenie k rádiu, potom načítanie jeho konfigurácie a zoznamu uzlov. Krok, ktorý trvá menej než pol sekundy, sa preskočí a neblikne. Po výpadku odpočítava do ďalšieho pokusu. **Čaká na pripojenie** znamená, že iná časť aplikácie používa spojenie, napríklad aktualizáciu firmvéru cez USB; pripojenie sa začne, keď to skončí. Keď pokus zlyhá, riadok pod ním vysvetlí prečo:
 
 | Hlásenie | Čo robiť |
 |---|---|

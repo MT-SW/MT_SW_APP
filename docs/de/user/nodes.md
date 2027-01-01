@@ -2,7 +2,7 @@
 title: Knoten
 parent: Benutzerhandbuch
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Mesh-Knoten durchsuchen, filtern und sortieren — Details, Signalqualität, Rollen und Schnellaktionen ansehen.
 aliases:
   - node-list
@@ -174,6 +174,12 @@ Gedrückt halten auf **deinem eigenen Knoten** öffnet stattdessen ein eigenes M
 - **Status aktualisieren** öffnet den Bildschirm Benutzereinstellungen mit dem Cursor schon im Feld Statusnachricht. Dafür werden Firmware 2.7.20 oder neuer mit dem Modul Statusnachricht benötigt. Zum Feld selbst siehe [Einstellungen — Funkgerät & Benutzer](settings-radio-user).
 - **Namen bearbeiten** öffnet [Einstellungen – Funkgerät & Benutzer](settings-radio-user), wo du den Namen änderst, den dein Knoten allen sendet.
 - **Kontakt teilen** öffnet den [Kontaktdialog](#kontakt-teilen), mit Firmware 2.6.8 oder neuer.
+
+### Anfrage auf einem sekundären Kanal
+
+Um eine Anfrage auf einem sekundären Kanal zu senden, öffne im Detail des Knotens den Bereich **Telemetrie**, tippe und halte bzw. klicke mit der rechten Maustaste auf die Aktualisieren-Schaltfläche in der Zeile **Benutzerinfo**, **Traceroute** oder **Standort** und wähle unter **Auf Kanal anfragen** einen Kanal. Die Schaltfläche **Standort austauschen** im Kompass sowie die Aktualisieren-Schaltflächen der Standort- und Traceroute-Protokolle haben dasselbe Menü. Es listet die aktivierten sekundären Kanäle deines Funkgeräts auf und öffnet sich nicht, wenn keine vorhanden sind.
+
+Der andere Knoten muss diesen Kanal haben, um die Anfrage zu lesen. Ob er mit seiner Position antwortet, hängt von seiner eigenen Positionsfreigabe für den Kanal ab, nicht von deiner.
 
 ## Kontakt teilen
 

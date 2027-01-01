@@ -2,7 +2,7 @@
 title: Připojení
 parent: Uživatelská příručka
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Připojte telefon, počítač nebo prohlížeč k uzlu sítě mesh přes Bluetooth, USB, TCP/IP nebo WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Při připojování ukazuje indikátor stavu aktuální stav připojení — kle
 
 ![Stav připojování](../../assets/screenshots/connections_connecting.png)
 
-Řádek stavu říká, který krok právě probíhá: připojení k rádiu, pak načítání jeho konfigurace a seznamu uzlů. Krok, který trvá méně než půl sekundy, se přeskočí, aby nebliknul. Po výpadku odpočítává do dalšího pokusu. Když pokus selže, pod ním je řádek, který říká proč:
+Řádek stavu říká, který krok právě probíhá: připojení k rádiu, pak načítání jeho konfigurace a seznamu uzlů. Krok, který trvá méně než půl sekundy, se přeskočí, aby nebliknul. Po výpadku odpočítává do dalšího pokusu. **Čeká na připojení** znamená, že jiná část aplikace právě používá spojení, například aktualizaci firmwaru přes USB; připojení začne, až to skončí. Když pokus selže, pod ním je řádek, který říká proč:
 
 | Hlášení | Co dělat |
 |---|---|

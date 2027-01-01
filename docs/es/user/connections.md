@@ -2,7 +2,7 @@
 title: Conexiones
 parent: Guía de usuario
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Conecta tu teléfono, ordenador o navegador a un nodo de la malla por Bluetooth, USB, TCP/IP o WebSocket.
 aliases:
   - bluetooth
@@ -79,7 +79,7 @@ Al conectar, un indicador muestra el estado actual de la conexión; toca **Deten
 
 ![Estado de conexión](../../assets/screenshots/connections_connecting.png)
 
-La línea de estado indica el paso en curso: conectando con la radio, y después cargando su configuración y su lista de nodos. Un paso que dura menos de medio segundo se omite en lugar de parpadear. Tras una caída, cuenta atrás hasta el siguiente intento. Cuando un intento falla, una línea debajo indica el motivo:
+La línea de estado indica el paso en curso: conectando con la radio, y después cargando su configuración y su lista de nodos. Un paso que dura menos de medio segundo se omite en lugar de parpadear. Tras una caída, cuenta atrás hasta el siguiente intento. **Esperando para conectar** significa que otra parte de la aplicación está usando el enlace, como una actualización de firmware por USB; la conexión comienza cuando termine. Cuando un intento falla, una línea debajo indica el motivo:
 
 | Mensaje | Qué hacer |
 |---|---|

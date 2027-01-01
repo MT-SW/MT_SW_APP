@@ -2,7 +2,7 @@
 title: Düğümler
 parent: Kullanım Kılavuzu
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -174,6 +174,12 @@ Bunun yerine **kendi düğümünüze** dokunup basılı tutarsanız, yalnızca �
 - **Durumu güncelle**, Durum Mesajı alanına imleç yerleştirilmiş olarak Kullanıcı ayarları ekranını açar. Durum Mesajı modülü dahil firmware 2.7.20 ya da daha yeni bir sürüm gerektirir. Alanın kendisi için bkz. [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user).
 - **Adı düzenle**, [Ayarlar - Cihaz ve Kullanıcı](settings-radio-user) ekranını açar; burada düğümünüzün herkese yayınladığı adı değiştirirsiniz.
 - **Kişiyi paylaş**, firmware 2.6.8 ya da daha yeni bir sürümde [kişi penceresini](#kişi-paylaşma) açar.
+
+### İkincil kanalda istek
+
+İkincil kanalda istek göndermek için düğümün ayrıntı sayfasındaki **Telemetri** bölümüne gidin, **Kullanıcı bilgisi**, **Yol izle** veya **Konum** satırındaki yenileme düğmesine basılı tutun ya da sağ tıklayın ve **Kanal üzerinden iste** altından bir kanal seçin. Pusuladaki **Konum takas et** düğmesi ile konum ve yol izleme günlüklerindeki yenileme düğmeleri aynı menüye sahiptir. Menüde radyonuzun etkin ikincil kanalları listelenir; hiç kanal yoksa açılmaz.
+
+Diğer düğümün isteği okuyabilmesi için o kanala sahip olması gerekir. Konumuyla yanıt verip vermemesi, sizin değil, kendi kanal için konum paylaşım ayarına bağlıdır.
 
 ## Kişi paylaşma
 

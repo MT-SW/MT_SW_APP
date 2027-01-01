@@ -2,7 +2,7 @@
 title: Yhteydet
 parent: Käyttöopas
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Yhdistäessä tilailmaisin näyttää nykyisen tilan. Napauta **Lopeta yhdistäm
 
 ![Yhdistymisen tila](../../assets/screenshots/connections_connecting.png)
 
-Tilarivi kertoo käynnissä olevan vaiheen: yhdistetään radioon, sitten ladataan sen asetukset ja solmuluettelo. Vaihe, joka kestää alle puoli sekuntia, ohitetaan eikä näy välähdyksenä. Pudotuksen jälkeen laskuri kertoo, milloin seuraava yritys tehdään. Kun yritys epäonnistuu, sen alla oleva rivi kertoo syyn:
+Tilarivi kertoo käynnissä olevan vaiheen: yhdistetään radioon, sitten ladataan sen asetukset ja solmuluettelo. Vaihe, joka kestää alle puoli sekuntia, ohitetaan eikä näy välähdyksenä. Pudotuksen jälkeen laskuri kertoo, milloin seuraava yritys tehdään. **Odottaa yhteyttä** tarkoittaa, että sovelluksen jokin muu osa käyttää yhteyttä, esimerkiksi laiteohjelmiston päivitystä USB:n kautta; yhteys alkaa, kun se on valmis. Kun yritys epäonnistuu, sen alla oleva rivi kertoo syyn:
 
 | Viesti | Mitä tehdä |
 |---|---|

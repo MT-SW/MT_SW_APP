@@ -2,7 +2,7 @@
 title: Węzły
 parent: Przewodnik użytkownika
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Przeglądaj, filtruj i sortuj węzły sieci mesh — szczegóły, jakość sygnału, role i szybkie akcje.
 aliases:
   - node-list
@@ -179,6 +179,12 @@ Jeśli dotkniesz i przytrzymasz **własny węzeł**, dostaniesz osobne menu, tyl
 - **Status aktualizacji** otwiera ekran ustawień Użytkownika z kursorem już w polu Status Message. Wymaga firmware 2.7.20 lub nowszego z dołączonym modułem Status Message. Samo pole opisano w [Ustawienia — Radio i użytkownik](settings-radio-user).
 - **Edytuj nazwę** otwiera [Ustawienia - Radio i użytkownik](settings-radio-user), gdzie zmieniasz nazwę, którą węzeł rozgłasza wszystkim.
 - **Udostępnij kontakt** otwiera [okno kontaktu](#udostępnianie-kontaktu), na firmware 2.6.8 lub nowszym.
+
+### Pytanie na kanale drugorzędnym
+
+Aby wysłać prośbę na kanale drugorzędnym, przejdź na stronie szczegółów węzła do sekcji **Telemetria**, przytrzymaj (albo kliknij prawym przyciskiem) przycisk odświeżania w wierszu **Informacje o użytkowniku**, **Wyznaczanie trasy** lub **Pozycja** i wybierz kanał z listy **Zapytaj na kanale**. To samo menu mają przycisk **Poproś o pozycję** w kompasie oraz przyciski odświeżania w dziennikach pozycji i traceroute. Lista pokazuje włączone kanały drugorzędne radia; gdy ich nie ma, menu się nie otwiera.
+
+Drugi węzeł musi mieć ten kanał, żeby odczytać prośbę. Czy odpowie pozycją, zależy od jego ustawień udostępniania pozycji na tym kanale, a nie od Twoich.
 
 ## Udostępnianie kontaktu
 

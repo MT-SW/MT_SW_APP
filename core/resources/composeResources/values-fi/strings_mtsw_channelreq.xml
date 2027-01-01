@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connection_waiting_to_resume">Odottaa yhteyttä</string>
-    <string name="request_channel_option">%1$d: %2$s</string>
     <string name="request_channel_tooltip_hint">%1$s (kanavan valintaan pidä painettuna tai napsauta hiiren oikealla)</string>
     <string name="request_on_channel">Pyydä kanavalla</string>
     <string name="requesting_from_on_channel">Pyydetään %1$s laitteelta %2$s kanavalla %3$d</string>

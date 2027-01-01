@@ -2,7 +2,7 @@
 title: Anslutningar
 parent: User Guide
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Anslut din telefon, dator eller webbläsare till en mesh-nod via Bluetooth, USB, TCP/IP eller WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ När appen ansluter visar en statusindikator det aktuella anslutningsläget. Try
 
 ![Anslutningsstatus](../../assets/screenshots/connections_connecting.png)
 
-Statusraden anger steget som pågår: ansluter till radion, och sedan laddar dess konfiguration och nodlista. Ett steg som tar under en halv sekund hoppas över i stället för att blinka förbi. Efter ett bortfall räknar den ned till nästa försök. När ett försök misslyckas visar en rad under det varför:
+Statusraden anger steget som pågår: ansluter till radion, och sedan laddar dess konfiguration och nodlista. Ett steg som tar under en halv sekund hoppas över i stället för att blinka förbi. Efter ett bortfall räknar den ned till nästa försök. **Väntar på att ansluta** betyder att någon annan del av appen använder anslutningen, till exempel en firmwareuppdatering via USB; anslutningen startar när det är klart. När ett försök misslyckas visar en rad under det varför:
 
 | Meddelande | Vad du ska göra |
 |---|---|

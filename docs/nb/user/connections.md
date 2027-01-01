@@ -2,7 +2,7 @@
 title: Tilkoblinger
 parent: Brukerveiledning
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Koble telefonen, datamaskinen eller nettleseren til en mesh-node over Bluetooth, USB, TCP/IP eller WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Når den kobler til, viser en statusindikator gjeldende tilkoblingstilstand — 
 
 ![Tilkoblingsstatus](../../assets/screenshots/connections_connecting.png)
 
-Statuslinjen viser hvilket trinn som pågår: å koble til radioen, deretter laste konfigurasjonen og nodelisten. Et trinn som varer under et halvt sekund hoppes over i stedet for å blinke. Etter et brudd teller den ned til neste forsøk. Når et forsøk mislykkes, forklarer en linje under det hvorfor:
+Statuslinjen viser hvilket trinn som pågår: å koble til radioen, deretter laste konfigurasjonen og nodelisten. Et trinn som varer under et halvt sekund hoppes over i stedet for å blinke. Etter et brudd teller den ned til neste forsøk. **Venter på å koble til** betyr at noe annet i appen bruker forbindelsen, for eksempel en fastvareoppdatering over USB; tilkoblingen starter når det er ferdig. Når et forsøk mislykkes, forklarer en linje under det hvorfor:
 
 | Melding | Hva du bør gjøre |
 |---|---|

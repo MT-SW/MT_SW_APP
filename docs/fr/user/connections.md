@@ -2,7 +2,7 @@
 title: Connexions
 parent: Guide de l'utilisateur
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connectez votre téléphone, votre ordinateur ou votre navigateur à un nœud du mesh par Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Pendant la connexion, un indicateur affiche l'état en cours — touchez **Arrê
 
 ![État de connexion en cours](../../assets/screenshots/connections_connecting.png)
 
-La ligne d'état indique l'étape en cours : connexion à la radio, puis chargement de sa configuration et de sa liste de nœuds. Une étape qui dure moins d'une demi-seconde est sautée au lieu d'apparaître un bref instant. Après une coupure, un compte à rebours précède la prochaine tentative. Lorsqu'une tentative échoue, une ligne dessous indique la raison :
+La ligne d'état indique l'étape en cours : connexion à la radio, puis chargement de sa configuration et de sa liste de nœuds. Une étape qui dure moins d'une demi-seconde est sautée au lieu d'apparaître un bref instant. Après une coupure, un compte à rebours précède la prochaine tentative. **En attente de connexion** signifie qu'une autre partie de l'application utilise la liaison, par exemple une mise à jour du firmware par USB ; la connexion démarre quand elle est terminée. Lorsqu'une tentative échoue, une ligne dessous indique la raison :
 
 | Message | Que faire |
 |---|---|

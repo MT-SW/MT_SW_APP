@@ -2,7 +2,7 @@
 title: Sõlmed
 parent: Kasutusjuhend
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Selle asemel puuduta **oma sõlme** ja hoia all, siis avaneb sellele oma menüü
 - **Uuenda olekut** avab kasutajaseadete ekraani, kus kursor on juba olekuteksti väljal. Vajab püsivara 2.7.20 või uuemat koos lisatud olekumooduliga. Väljale endale vaata [Seaded — Seade ja kasutaja](settings-radio-user).
 - **Muuda nime** avab [Seaded — Seade ja kasutaja](settings-radio-user), kus muudad nime, mille sinu sõlm kõigile edastab.
 - **Jaga kontakti** avab [kontaktidialoogi](#kontakti-jagamine), püsivaral 2.6.8 või uuemal.
+
+### Päring sekundaarkanalil
+
+Päringu saatmiseks sekundaarkanalil mine sõlme üksikasjalehe jaotisesse **Telemeetria**, vajuta ja hoia või tee paremklõps **Kasutaja teabe**, **Marsruudi** või **Asukoha** rea värskendusnupul ning vali kanal jaotises **Päri kanalilt**. Kompassi nupul **Jaga asukohta** ning asukoha- ja marsruudilogide värskendusnuppudel on sama menüü. See loetleb raadio lubatud sekundaarkanalid ega avane, kui neid pole.
+
+Teisel sõlmel peab see kanal olema, et päringut lugeda. Kas see vastab oma asukohaga, sõltub tema enda asukohajagamise seadistusest selle kanali jaoks, mitte sinu omast.
 
 ## Kontakti jagamine
 

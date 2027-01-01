@@ -2,7 +2,7 @@
 title: Connessioni
 parent: Guida utente
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Collega il telefono, il computer o il browser a un nodo della mesh tramite Bluetooth, USB, TCP/IP o WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Durante la connessione, un indicatore mostra lo stato attuale — tocca **Interr
 
 ![Stato di connessione](../../assets/screenshots/connections_connecting.png)
 
-La riga di stato indica il passo in corso: connessione alla radio, poi caricamento della sua configurazione e del suo elenco di nodi. Un passo che dura meno di mezzo secondo viene saltato invece di lampeggiare. Dopo una caduta, mostra un conto alla rovescia fino al prossimo tentativo. Quando un tentativo fallisce, una riga sotto spiega il motivo:
+La riga di stato indica il passo in corso: connessione alla radio, poi caricamento della sua configurazione e del suo elenco di nodi. Un passo che dura meno di mezzo secondo viene saltato invece di lampeggiare. Dopo una caduta, mostra un conto alla rovescia fino al prossimo tentativo. **In attesa di connessione** significa che un'altra parte dell'app sta usando il collegamento, ad esempio un aggiornamento del firmware via USB; la connessione parte quando questo finisce. Quando un tentativo fallisce, una riga sotto spiega il motivo:
 
 | Messaggio | Cosa fare |
 |---|---|

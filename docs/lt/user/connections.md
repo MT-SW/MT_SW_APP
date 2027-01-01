@@ -2,7 +2,7 @@
 title: Ryšiai
 parent: Naudotojo vadovas
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Kai jungiatės, būsenos indikatorius rodo dabartinę ryšio būseną – palies
 
 ![Jungimosi būsena](../../assets/screenshots/connections_connecting.png)
 
-Būsenos eilutėje nurodomas dabartinis žingsnis: jungimasis prie įrenginio, tada jo konfigūracijos ir mazgų sąrašo įkėlimas. Žingsnis, trunkantis trumpiau nei pusę sekundės, praleidžiamas, o ne mirksi. Po nutrūkimo rodoma atgalinė skaičiavimas iki kito bandymo. Kai bandymas nepavyksta, po juo rodoma eilutė, kuri paaiškina priežastį:
+Būsenos eilutėje nurodomas dabartinis žingsnis: jungimasis prie įrenginio, tada jo konfigūracijos ir mazgų sąrašo įkėlimas. Žingsnis, trunkantis trumpiau nei pusę sekundės, praleidžiamas, o ne mirksi. Po nutrūkimo rodoma atgalinė skaičiavimas iki kito bandymo. **Laukiama prisijungimo** reiškia, kad kita programos dalis naudoja ryšį, pavyzdžiui, programinės įrangos atnaujinimą per USB; ryšys prasideda, kai tai baigiasi. Kai bandymas nepavyksta, po juo rodoma eilutė, kuri paaiškina priežastį:
 
 | Pranešimas | Ką daryti |
 |---|---|

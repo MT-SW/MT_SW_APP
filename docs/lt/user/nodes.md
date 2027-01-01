@@ -2,7 +2,7 @@
 title: Mazgai
 parent: Naudotojo vadovas
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Palietę ir laikydami **savo mazgą**, gausite atskirą meniu tik su šiais veik
 - **Atnaujinti būseną** atveria naudotojo nustatymų ekraną su žymekliu jau Būsenos pranešimo lauke. Reikia programinės įrangos 2.7.20 ar naujesnės su įtrauktu Būsenos pranešimo moduliu. Patį lauką žr. [Nustatymai — Įrenginys ir naudotojas](settings-radio-user).
 - **Redaguoti vardą** atveria [Nustatymai — Įrenginys ir naudotojas](settings-radio-user), kur keičiate vardą, kurį jūsų mazgas transliuoja visiems.
 - **Bendrinti kontaktą** atveria [kontakto langą](#kontakto-bendrinimas), programinėje įrangoje 2.6.8 ar naujesnėje.
+
+### Užklausa antriniame kanale
+
+Norėdami išsiųsti užklausą antriniame kanale, eikite į mazgo išsamios informacijos puslapio skyrių **Telemetrija**, palieskite ir palaikykite arba dešiniuoju pelės klavišu spustelėkite atnaujinimo mygtuką eilutėje **Informacija apie naudotoją**, **Žinutės kelias** arba **Padėties nustatymas** ir pasirinkite kanalą po **Užklausti kanale**. Mygtukas **Prašyti pozicijos** kompase ir padėties bei maršruto žurnalų atnaujinimo mygtukai turi tą patį meniu. Jame rodomi įjungti jūsų radijo antriniai kanalai, o jei jų nėra, jis neatsidaro.
+
+Kad perskaitytų užklausą, kitas mazgas turi turėti tą kanalą. Ar jis atsakys savo padėtimi, priklauso nuo jo paties padėties bendrinimo nustatymų tam kanalui, o ne nuo jūsiškių.
 
 ## Kontakto bendrinimas
 

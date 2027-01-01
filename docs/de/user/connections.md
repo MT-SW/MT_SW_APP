@@ -2,7 +2,7 @@
 title: Verbindungen
 parent: Benutzerhandbuch
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Verbinde dein Telefon, deinen Desktop oder Browser über Bluetooth, USB, TCP/IP oder WebSocket mit einem Mesh-Knoten.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Beim Verbinden zeigt eine Statusanzeige den aktuellen Verbindungszustand. Tippe 
 
 ![Verbindungsstatus](../../assets/screenshots/connections_connecting.png)
 
-Die Statuszeile nennt den laufenden Schritt: Verbindung zum Funkgerät, dann Laden der Konfiguration und der Knotenliste. Ein Schritt, der weniger als eine halbe Sekunde dauert, wird übersprungen, statt kurz aufzublitzen. Nach einem Abbruch läuft ein Countdown bis zum nächsten Versuch. Schlägt ein Versuch fehl, sagt eine Zeile darunter, warum:
+Die Statuszeile nennt den laufenden Schritt: Verbindung zum Funkgerät, dann Laden der Konfiguration und der Knotenliste. Ein Schritt, der weniger als eine halbe Sekunde dauert, wird übersprungen, statt kurz aufzublitzen. Nach einem Abbruch läuft ein Countdown bis zum nächsten Versuch. **Wartet auf Verbindung** bedeutet, dass eine andere Funktion der App die Verbindung gerade nutzt, etwa ein Firmware-Update über USB; die Verbindung startet danach. Schlägt ein Versuch fehl, sagt eine Zeile darunter, warum:
 
 | Meldung | Was du tun solltest |
 |---|---|

@@ -2,7 +2,7 @@
 title: Čvorovi
 parent: Korisnički priručnik
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Dodirnite i držite **Vaš vlastiti čvor** i dobit ćete njegov izbornik, s ovi
 - **Ažuriraj status** otvara zaslon Korisnik s kursorom već u polju Poruka statusa. Treba firmware 2.7.20 ili noviji s uključenim modulom Poruka statusa. Za samo polje pogledajte [Postavke — Uređaj i korisnik](settings-radio-user).
 - **Uredi naziv** otvara [Postavke — Uređaj i korisnik](settings-radio-user), gdje mijenjate naziv koji Vaš čvor emitira svima.
 - **Dijeli kontakt** otvara [dijaloški okvir kontakta](#dijeljenje-kontakta), na firmwareu 2.6.8 ili novijem.
+
+### Zahtjev na sekundarnom kanalu
+
+Za slanje zahtjeva na sekundarnom kanalu idite u odjeljak **Telemetrija** na stranici s pojedinostima čvora, dodirnite i držite ili desnom tipkom miša kliknite gumb za osvježavanje u retku **Podaci o korisniku**, **Traceroute** ili **Položaj**, te odaberite kanal pod **Zatraži na kanalu**. Gumb **Zatraži poziciju** u kompasu i gumbi za osvježavanje u dnevnicima položaja i traceroutea imaju isti izbornik. Prikazuje omogućene sekundarne kanale vašeg radija i ne otvara se ako ih nema.
+
+Drugi čvor mora imati taj kanal da bi pročitao zahtjev. Hoće li odgovoriti svojim položajem ovisi o njegovoj vlastitoj dijeljenju položaja za kanal, a ne o vašoj.
 
 ## Dijeljenje kontakta
 

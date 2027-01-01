@@ -2,7 +2,7 @@
 title: Ligações
 parent: User Guide
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Ligue o seu telemóvel, computador ou navegador a um nó da mesh por Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Ao ligar, um indicador de estado mostra o estado atual da ligação — toque em
 
 ![Estado de ligação](../../assets/screenshots/connections_connecting.png)
 
-A linha de estado indica o passo em curso: a ligar ao rádio e, depois, a carregar a sua configuração e a sua lista de nós. Um passo que dure menos de meio segundo é saltado em vez de piscar no ecrã. Após uma queda, a aplicação faz uma contagem decrescente até à próxima tentativa. Quando uma tentativa falha, uma linha por baixo indica o motivo:
+A linha de estado indica o passo em curso: a ligar ao rádio e, depois, a carregar a sua configuração e a sua lista de nós. Um passo que dure menos de meio segundo é saltado em vez de piscar no ecrã. Após uma queda, a aplicação faz uma contagem decrescente até à próxima tentativa. **Aguardando para conectar** significa que outra parte da aplicação está a usar a ligação, como uma atualização do firmware por USB; a ligação começa quando isso terminar. Quando uma tentativa falha, uma linha por baixo indica o motivo:
 
 | Mensagem | O que fazer |
 |---|---|

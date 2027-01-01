@@ -2,7 +2,7 @@
 title: Hnútar
 parent: Notendahandbók
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Ef þú heldur inni **þínum eigin hnúti** færð þú þess í stað sérvalm
 - **Uppfæra stöðu** opnar skjá Notandastillinga með bendilinn þegar í reitnum Staðastexti. Það krefst fastbúnaðar 2.7.20 eða nýrri með Status Message einingunni með. Sjá [Stillingar — Tæki og notandi](settings-radio-user) fyrir reitinn sjálfan.
 - **Breyta nafni** opnar [Stillingar — Tæki og notandi](settings-radio-user), þar sem þú breytir nafninu sem hnúturinn þinn sendir öllum.
 - **Deila tengilið** opnar [tengiliðagluggann](#að-deila-tengilið), á fastbúnaði 2.6.8 eða nýrri.
+
+### Beiðni á aukarás
+
+Til að senda beiðni á aukarás, farðu í hlutann **Fjarmælingar** á upplýsingasíðu hnútsins, haltu inni eða hægrismelltu á endurnýjunarhnappinn í línunni **Upplýsingar um notanda**, **Ferilkönnun** eða **Staðsetning** og veldu rás undir **Biðja á rás**. Hnappurinn **Biðja um staðsetningu** í áttavitanum og endurnýjunarhnapparnir í staðsetningar- og ferilkönnunarskránum hafa sömu valmynd. Hún listar virkar aukarásir útvarpsins og opnast ekki þegar engar eru.
+
+Hinn hnúturinn þarf að hafa þessa rás til að lesa beiðnina. Hvort hann svarar með staðsetningu sinni fer eftir eigin staðsetningardeilingu fyrir rásina, ekki þinni.
 
 ## Að deila tengilið
 

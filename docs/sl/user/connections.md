@@ -2,7 +2,7 @@
 title: Povezave
 parent: Uporabniški priročnik
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Med povezovanjem kaže indikator stanja trenutno stanje povezave — tapnite **U
 
 ![Stanje povezovanja](../../assets/screenshots/connections_connecting.png)
 
-Vrstica stanja navaja korak, ki teče: povezovanje z radiom, nato nalaganje njegove konfiguracije in seznama vozlišč. Korak, ki traja manj kot pol sekunde, se preskoči in ne bliskne na zaslonu. Po prekinitvi odšteva do naslednjega poskusa. Ko poskus ne uspe, vrstica pod njim pove razlog:
+Vrstica stanja navaja korak, ki teče: povezovanje z radiom, nato nalaganje njegove konfiguracije in seznama vozlišč. Korak, ki traja manj kot pol sekunde, se preskoči in ne bliskne na zaslonu. Po prekinitvi odšteva do naslednjega poskusa. **Čaka na povezavo** pomeni, da drug del aplikacije uporablja povezavo, na primer posodobitev vdelane programske opreme prek USB; povezava se začne, ko se to konča. Ko poskus ne uspe, vrstica pod njim pove razlog:
 
 | Sporočilo | Kaj storiti |
 |---|---|

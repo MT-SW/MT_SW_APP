@@ -2,7 +2,7 @@
 title: Ühendus
 parent: Kasutusjuhend
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Need on neli olekut, mida rakendus mudeldab. "Seade magab" on energiasäästlike
 
 ![Ühendamise olek](../../assets/screenshots/connections_connecting.png)
 
-Olekurida nimetab käimasoleva sammu: seadmega ühendamine, seejärel selle seadistuse ja sõlmede loendi laadimine. Samm, mis kestab alla poole sekundi, jäetakse vahele ega välgata. Pärast katkestust loeb see järgmise katseni. Kui katse ebaõnnestub, ütleb selle all olev rida põhjuse:
+Olekurida nimetab käimasoleva sammu: seadmega ühendamine, seejärel selle seadistuse ja sõlmede loendi laadimine. Samm, mis kestab alla poole sekundi, jäetakse vahele ega välgata. Pärast katkestust loeb see järgmise katseni. **Ootab ühendust** tähendab, et rakenduse mõni muu osa kasutab ühendust, näiteks püsivara uuendust USB kaudu; ühendus algab, kui see lõppeb. Kui katse ebaõnnestub, ütleb selle all olev rida põhjuse:
 
 | Teade | Mida teha |
 |---|---|

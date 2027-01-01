@@ -2,7 +2,7 @@
 title: Noder
 parent: Användarguide
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Bläddra, filtrera och sortera mesh-noder — visa detaljer, signalkvalitet, roller och snabbåtgärder.
 aliases:
   - node-list
@@ -174,6 +174,12 @@ Tryck och håll i stället på **din egen nod** så får du en egen meny, med ba
 - **Uppdatera status** öppnar skärmen Användarinställningar med markören redan i fältet Statusmeddelande. Den kräver firmware 2.7.20 eller nyare med statusmeddelandemodulen. Se [Inställningar — Radio och användare](settings-radio-user) för själva fältet.
 - **Redigera namn** öppnar [Inställningar — Radio och användare](settings-radio-user), där du ändrar namnet din nod sänder till alla.
 - **Dela kontakt** öppnar [kontaktdialogen](#dela-en-kontakt), på firmware 2.6.8 eller nyare.
+
+### Begäran på en sekundärkanal
+
+För att skicka en begäran på en sekundärkanal, gå till avsnittet **Telemetri** på nodens detaljsida, tryck och håll kvar eller högerklicka på uppdateringsknappen på raden **Användarinfo**, **Traceroute (spåra rutt)** eller **Plats**, och välj en kanal under **Begär på kanal**. Knappen **Utbyt position** i kompassen och uppdateringsknapparna i positions- och traceroute-loggarna har samma meny. Den visar radions aktiverade sekundärkanaler och öppnas inte när det inte finns några.
+
+Den andra noden måste ha kanalen för att kunna läsa begäran. Om den svarar med sin position beror på dess egen positionsdelning för kanalen, inte på din.
 
 ## Dela en kontakt
 

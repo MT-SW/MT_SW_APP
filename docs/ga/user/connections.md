@@ -2,7 +2,7 @@
 title: Nascanna
 parent: Treoir Úsáideora
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Agus tú ag ceangal, taispeánann táscaire stádais an staid reatha nasctha —
 
 ![Stádas ag ceangal](../../assets/screenshots/connections_connecting.png)
 
-Ainmníonn an líne stádais an chéim atá ar siúl: ceangal leis an ngléas, ansin a chumraíocht agus a liosta nód a luchtú. Déantar céim a mhaireann faoi leath soicind a scipeáil in ionad í a thaispeáint ar feadh tamaill ghearr. Tar éis titim, comhaireann sé síos go dtí an chéad iarracht eile. Nuair a theipeann ar iarracht, deir líne faoi cén fáth:
+Ainmníonn an líne stádais an chéim atá ar siúl: ceangal leis an ngléas, ansin a chumraíocht agus a liosta nód a luchtú. Déantar céim a mhaireann faoi leath soicind a scipeáil in ionad í a thaispeáint ar feadh tamaill ghearr. Tar éis titim, comhaireann sé síos go dtí an chéad iarracht eile. Ciallaíonn **Ag fanacht le nascadh** go bhfuil rud eile san aip ag úsáid na nasctha, mar nuashonrú firmware thar USB; tosaíonn an nasc nuair a chríochnaíonn sé sin. Nuair a theipeann ar iarracht, deir líne faoi cén fáth:
 
 | Teachtaireacht | Cad is féidir a dhéanamh |
 |---|---|

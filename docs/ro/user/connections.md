@@ -2,7 +2,7 @@
 title: Conexiuni
 parent: Ghidul utilizatorului
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Când se conectează, un indicator arată starea curentă a conexiunii — ating
 
 ![Starea de conectare](../../assets/screenshots/connections_connecting.png)
 
-Linia de stare arată pasul în desfășurare: conectarea la dispozitiv, apoi încărcarea configurației și a listei de noduri. Un pas care durează sub o jumătate de secundă este sărit, nu afișat clipit. După o întrerupere, aplicația numără până la următoarea încercare. Când o încercare eșuează, o linie de sub ea spune motivul:
+Linia de stare arată pasul în desfășurare: conectarea la dispozitiv, apoi încărcarea configurației și a listei de noduri. Un pas care durează sub o jumătate de secundă este sărit, nu afișat clipit. După o întrerupere, aplicația numără până la următoarea încercare. **Se așteaptă conectarea** înseamnă că altă parte a aplicației folosește conexiunea, de exemplu o actualizare de firmware prin USB; conexiunea începe când se termină aceasta. Când o încercare eșuează, o linie de sub ea spune motivul:
 
 | Mesaj | Ce trebuie făcut |
 |---|---|

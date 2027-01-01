@@ -2,7 +2,7 @@
 title: Nodos
 parent: Guía del usuario
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Explora, filtra y ordena los nodos de la malla: ver detalles, calidad de señal, roles y acciones rápidas.
 aliases:
   - node-list
@@ -174,6 +174,12 @@ Mantén pulsado **tu propio nodo** en su lugar y verás un menú propio, con sol
 - **Actualizar estado** abre la pantalla de ajustes de Usuario con el cursor ya en el campo Mensaje de estado. Necesita firmware 2.7.20 o posterior con el módulo de mensaje de estado incluido. Consulta [Ajustes: Radio y usuario](settings-radio-user) para ver el propio campo.
 - **Editar nombre** abre [Ajustes: Radio y usuario](settings-radio-user), donde cambias el nombre que tu nodo difunde a todos.
 - **Compartir contacto** abre el [diálogo de contacto](#compartir-un-contacto), en firmware 2.6.8 o posterior.
+
+### Solicitar en un canal secundario
+
+Para enviar una solicitud en un canal secundario, ve a la sección **Telemetría** de la pantalla de detalle del nodo, mantén pulsado o haz clic derecho en el botón de actualizar de la fila **Información del usuario**, **Traceroute** o **Posición**, y elige un canal en **Pedir por canal**. El botón **Intercambiar Posición** de la brújula y los botones de actualizar de los registros de posición y de traceroute tienen el mismo menú. Muestra los canales secundarios activados de tu radio y no se abre si no hay ninguno.
+
+El otro nodo necesita tener ese canal para leer la solicitud. Si responde con su posición depende de su propia configuración de compartir posición para ese canal, no de la tuya.
 
 ## Compartir un contacto
 

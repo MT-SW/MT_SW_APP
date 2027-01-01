@@ -2,7 +2,7 @@
 title: Csomópontok
 parent: Felhasználói útmutató
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Ha ehelyett a **saját csomópontodon** koppintasz és tartod lenyomva, saját m
 - **Állapot frissítése** megnyitja a Felhasználói beállítások képernyőt, a kurzor már az Állapotüzenet mezőben van. Ehhez 2.7.20-as vagy újabb firmware kell, benne az Állapotüzenet modullal. A mezőről lásd: [Beállítások — Eszköz és felhasználó](settings-radio-user).
 - **Név szerkesztése** megnyitja a [Beállítások — Eszköz és felhasználó](settings-radio-user) képernyőt, ahol megváltoztathatod azt a nevet, amelyet a csomópontod mindenkinek sugároz.
 - **Kapcsolat megosztása** megnyitja a [kapcsolat-párbeszédablakot](#kapcsolat-megosztása), 2.6.8-as vagy újabb firmware-en.
+
+### Kérés másodlagos csatornán
+
+Másodlagos csatornán küldendő kérés indításához nyisd meg a csomópont részletei oldal **Telemetria** szakaszát, tartsd lenyomva vagy kattints jobb gombbal a **Felhasználói adatok**, **Traceroute** vagy **Pozíció** sor frissítés gombjára, majd a **Kérés a csatornán** alatt válassz csatornát. Az iránytű **Pozíciócsere** gombjának és a pozíció- és traceroute-naplók frissítés gombjainak ugyanez a menü felel meg. Felsorolja a rádió engedélyezett másodlagos csatornáit, és ha nincs ilyen, nem nyílik meg.
+
+A másik csomópontnak rendelkeznie kell ezzel a csatornával a kérés olvasásához. Hogy pozíciójával válaszol-e, az a saját pozíciómegosztási beállításától függ az adott csatornán, nem a tiédtől.
 
 ## Kapcsolat megosztása
 

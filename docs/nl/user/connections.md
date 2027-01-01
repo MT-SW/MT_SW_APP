@@ -2,7 +2,7 @@
 title: Verbindingen
 parent: Gebruikershandleiding
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Verbind je telefoon, desktop of browser met een mesh-node via Bluetooth, USB, TCP/IP of WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Tijdens het verbinden toont een statusindicator de huidige verbindingsstatus —
 
 ![Verbindingsstatus bezig met verbinden](../../assets/screenshots/connections_connecting.png)
 
-De statusregel noemt de stap die bezig is: verbinden met de radio, daarna het laden van de configuratie en de nodelijst. Een stap die korter dan een halve seconde duurt, wordt overgeslagen in plaats van even te flitsen. Na een onderbreking telt hij af tot de volgende poging. Wanneer een poging mislukt, staat er een regel onder die zegt waarom:
+De statusregel noemt de stap die bezig is: verbinden met de radio, daarna het laden van de configuratie en de nodelijst. Een stap die korter dan een halve seconde duurt, wordt overgeslagen in plaats van even te flitsen. Na een onderbreking telt hij af tot de volgende poging. **Wachten op verbinding** betekent dat iets anders in de app de verbinding gebruikt, zoals een firmware-update via USB; de verbinding start zodra dat klaar is. Wanneer een poging mislukt, staat er een regel onder die zegt waarom:
 
 | Melding | Wat te doen |
 |---|---|

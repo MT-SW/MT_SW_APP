@@ -2,7 +2,7 @@
 title: Conexións
 parent: Guía de usuario
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Ao conectar, un indicador mostra o estado actual da conexión — toca **Deixar 
 
 ![Estado de conexión](../../assets/screenshots/connections_connecting.png)
 
-A liña de estado indica o paso en curso: conectando co dispositivo, despois cargando a súa configuración e a súa lista de nodos. Un paso que dura menos de medio segundo sáltase en lugar de parpadear. Tras unha caída conta atrás ata o seguinte intento. Cando un intento falla, unha liña debaixo di o motivo:
+A liña de estado indica o paso en curso: conectando co dispositivo, despois cargando a súa configuración e a súa lista de nodos. Un paso que dura menos de medio segundo sáltase en lugar de parpadear. Tras unha caída conta atrás ata o seguinte intento. **Agardando para conectar** significa que outra parte da aplicación está usando a ligazón, como unha actualización do firmware por USB; a conexión comeza cando remate. Cando un intento falla, unha liña debaixo di o motivo:
 
 | Mensaxe | Que facer |
 |---|---|

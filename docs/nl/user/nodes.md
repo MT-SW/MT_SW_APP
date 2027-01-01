@@ -2,7 +2,7 @@
 title: Nodes
 parent: Gebruikershandleiding
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Blader door, filter en sorteer mesh-nodes — bekijk details, signaalkwaliteit, rollen en snelle acties.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Houd in plaats daarvan **je eigen node** ingedrukt, dan krijg je een eigen menu 
 - **Status bijwerken** opent het scherm Gebruikersinstellingen met de cursor al in het veld Statusbericht. Dit vereist firmware 2.7.20 of nieuwer met de module Statusbericht. Zie [Instellingen — Radio & gebruiker](settings-radio-user) voor het veld zelf.
 - **Naam bewerken** opent [Instellingen - Radio & gebruiker](settings-radio-user), waar je de naam wijzigt die je node aan iedereen uitzendt.
 - **Contact delen** opent het [contactdialoogvenster](#contact-delen), op firmware 2.6.8 of nieuwer.
+
+### Aanvragen op een secundair kanaal
+
+Om een verzoek op een secundair kanaal te sturen, ga je naar het gedeelte **Telemetrie** op de detailpagina van de node, houd je de vernieuwknop op de regel **Gebruikersinformatie**, **Traceroute** of **Positie** ingedrukt of klik je er met de rechtermuisknop op, en kies je een kanaal onder **Aanvragen op kanaal**. De knop **Positie uitwisselen** in het kompas en de vernieuwknoppen van de positie- en traceroute-logboeken hebben hetzelfde menu. Het toont de ingeschakelde secundaire kanalen van je radio en opent niet als er geen zijn.
+
+De andere node moet dat kanaal hebben om het verzoek te kunnen lezen. Of die met zijn positie antwoordt, hangt af van zijn eigen positiedeling voor het kanaal, niet van die van jou.
 
 ## Contact delen
 

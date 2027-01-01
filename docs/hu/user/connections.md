@@ -2,7 +2,7 @@
 title: Csatlakozások
 parent: Felhasználói útmutató
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Csatlakozás közben a státuszjelző mutatja az aktuális állapotot — a kís
 
 ![Csatlakozási állapot](../../assets/screenshots/connections_connecting.png)
 
-Az állapotsor azt mondja meg, melyik lépés tart éppen: csatlakozás az eszközhöz, majd a konfigurációja és csomóponti listája betöltése. Az fél másodpercnél rövidebb lépés kimarad, és nem villan fel. Megszakadás után visszaszámlál a következő próbálkozásig. Ha egy próbálkozás nem sikerül, alatta egy sor megmondja, miért:
+Az állapotsor azt mondja meg, melyik lépés tart éppen: csatlakozás az eszközhöz, majd a konfigurációja és csomóponti listája betöltése. Az fél másodpercnél rövidebb lépés kimarad, és nem villan fel. Megszakadás után visszaszámlál a következő próbálkozásig. A **Kapcsolódásra vár** azt jelenti, hogy az alkalmazás más része használja a kapcsolatot, például firmware-frissítés USB-n keresztül; a kapcsolat akkor indul, amikor ez befejeződik. Ha egy próbálkozás nem sikerül, alatta egy sor megmondja, miért:
 
 | Üzenet | Mit tegyél |
 |---|---|

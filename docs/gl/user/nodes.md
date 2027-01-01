@@ -2,7 +2,7 @@
 title: Nodos
 parent: Guía de usuario
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Se mantés premido **o teu propio nodo**, obtés un menú propio, só con estas 
 - **Actualizar estado** abre a pantalla de axustes do usuario co cursor xa no campo Mensaxe de estado. Necesita firmware 2.7.20 ou posterior con incluído o módulo de Mensaxe de estado. Ver [Axustes — Dispositivo e usuario](settings-radio-user) para o propio campo.
 - **Editar nome** abre [Axustes — Dispositivo e usuario](settings-radio-user), onde cambias o nome que o teu nodo emite a todos.
 - **Compartir contacto** abre o [diálogo de contacto](#compartir-un-contacto), con firmware 2.6.8 ou posterior.
+
+### Pedir nun canal secundario
+
+Para enviar unha petición nun canal secundario, vai á sección **Telemetría** da páxina de detalle do nodo, mantén premido ou fai clic dereito no botón de actualizar da fila **Información do usuario**, **Traza-ruta** ou **Posicionamento**, e escolle un canal en **Pedir no canal**. O botón **Pedir a posición** da brúxula e os botóns de actualizar dos rexistros de posición e de traza-ruta teñen o mesmo menú. Amosa os canais secundarios activados da radio e non se abre se non hai ningún.
+
+O outro nodo ten que ter ese canal para ler a petición. Se responde coa súa posición depende da súa propia configuración de compartir posición para ese canal, non da túa.
 
 ## Compartir un contacto
 

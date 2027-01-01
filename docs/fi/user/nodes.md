@@ -2,7 +2,7 @@
 title: Solmut
 parent: Käyttöopas
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Kun painat pitkään **omaa solmuasi**, saat sen oman valikon, jossa on vain nä
 - **Päivitä tila** avaa Käyttäjä-asetukset-näytön, ja tilakenttä on jo valmiiksi kohdistettuna. Se vaatii laiteohjelman 2.7.20 tai uudemman, jossa Tilaviesti-moduuli on mukana. Katso [Asetukset — Radio ja käyttäjä](settings-radio-user) itse kentästä.
 - **Muokkaa nimeä** avaa [Asetukset – Radio ja käyttäjä](settings-radio-user), jossa muutat nimen, jonka solmusi lähettää kaikille.
 - **Jaa yhteystieto** avaa [yhteystietoikkunan](#yhteystiedon-jakaminen) laiteohjelmassa 2.6.8 tai uudemmassa.
+
+### Pyytäminen toissijaisella kanavalla
+
+Lähettääksesi pyynnön toissijaisella kanavalla, siirry solmun tietosivun **Telemetria**-osioon, paina pitkään tai napsauta hiiren oikealla painikkeella **Käyttäjätiedot**-, **Reitinselvitys**- tai **Sijainti**-rivin päivityspainiketta ja valitse kanava kohdasta **Pyydä kanavalla**. Kompassin **Tarkastele sijaintia** -painikkeella ja sijainti- ja reitinselvityslokien päivityspainikkeilla on sama valikko. Se listaa radiosi käytössä olevat toissijaiset kanavat, eikä avaudu, jos niitä ei ole.
+
+Toisen solmun on oltava tällä kanavalla lukeakseen pyynnön. Vastaako se sijaintinsa, riippuu sen omasta sijainnin jakamisen asetuksesta kanavalle, ei sinun asetuksestasi.
 
 ## Yhteystiedon jakaminen
 

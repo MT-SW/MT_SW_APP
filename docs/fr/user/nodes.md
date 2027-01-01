@@ -2,7 +2,7 @@
 title: Nœuds
 parent: Guide de l'utilisateur
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Parcourir, filtrer et trier les nœuds du mesh — voir les détails, la qualité du signal, les rôles et les actions rapides.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Restez appuyé sur **votre propre nœud** à la place, et vous obtenez un menu q
 - **Mettre à jour le statut** ouvre l'écran Réglages utilisateur avec le curseur déjà dans le champ Message de statut. Il nécessite le firmware 2.7.20 ou plus récent avec le module Message de statut inclus. Voir [Réglages — Radio et utilisateur](settings-radio-user) pour le champ lui-même.
 - **Modifier le nom** ouvre [Réglages — Radio et utilisateur](settings-radio-user), où vous changez le nom que votre nœud diffuse à tous.
 - **Partager le contact** ouvre la [fenêtre de contact](#partager-un-contact), sur le firmware 2.6.8 ou plus récent.
+
+### Demander sur un canal secondaire
+
+Pour envoyer une demande sur un canal secondaire, allez à la section **Télémétrie** de la page de détail du nœud, appuyez longuement ou faites un clic droit sur le bouton d'actualisation de la ligne **Infos utilisateur**, **Traceroute** ou **Position**, puis choisissez un canal sous **Demander sur le canal**. Le bouton **Demander position** de la boussole et les boutons d'actualisation des journaux de position et de traceroute ont le même menu. Il liste les canaux secondaires activés de votre radio, et ne s'ouvre pas s'il n'y en a aucun.
+
+L'autre nœud doit avoir ce canal pour lire la demande. Sa réponse avec sa position dépend de son propre partage de position pour ce canal, pas du vôtre.
 
 ## Partager un contact
 

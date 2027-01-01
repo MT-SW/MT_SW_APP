@@ -2,7 +2,7 @@
 title: Koneksyon
 parent: Gid Itilizatè
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Konekte telefòn, òdinatè oswa navigatè ou ak yon nœud mesh pa Bluetooth, USB, TCP/IP oswa WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Lè l ap konekte, yon endikatè montre eta koneksyon aktyèl la — tape **Sispa
 
 ![Stati ap konekte](../../assets/screenshots/connections_connecting.png)
 
-Liy stati a di ki etap ap fèt: ap konekte ak aparèy la, epi apre sa ap chaje konfigirasyon li ak lis nœud li. Yon etap ki dire mwens pase demi segonn saute, li pa klinye. Apre yon koupe, li kontwe jiska tantativ pwochen an. Lè yon tantativ echwe, yon liy anba l di poukisa:
+Liy stati a di ki etap ap fèt: ap konekte ak aparèy la, epi apre sa ap chaje konfigirasyon li ak lis nœud li. Yon etap ki dire mwens pase demi segonn saute, li pa klinye. Apre yon koupe, li kontwe jiska tantativ pwochen an. **Ap tann pou konekte** vle di yon lòt pati nan aplikasyon an ap itilize koneksyon an, tankou yon mizajou firmware sou USB; koneksyon an kòmanse lè sa fini. Lè yon tantativ echwe, yon liy anba l di poukisa:
 
 | Mesaj | Sa pou fè |
 |---|---|

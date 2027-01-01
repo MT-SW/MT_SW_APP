@@ -2,7 +2,7 @@
 title: Nós
 parent: Guia do utilizador
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Ver, filtrar e ordenar os nós da mesh — ver detalhes, qualidade do sinal, funções e ações rápidas.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Se tocar e mantiver **o seu próprio nó**, obtém um menu próprio, só com est
 - **Atualizar estado** abre o ecrã Definições do utilizador com o cursor já no campo Mensagem de estado. Precisa de firmware 2.7.20 ou mais recente com o módulo Mensagem de estado incluído. Ver [Definições — Rádio e utilizador](settings-radio-user) para o próprio campo.
 - **Editar nome** abre [Definições - Rádio e utilizador](settings-radio-user), onde altera o nome que o seu nó envia a todos.
 - **Partilhar contacto** abre o [diálogo de contacto](#partilhar-um-contacto), no firmware 2.6.8 ou mais recente.
+
+### Pedir num canal secundário
+
+Para enviar um pedido num canal secundário, vá à secção **Telemetria** da página de detalhe do nó, mantenha premido ou clique com o botão direito no botão de atualizar da linha **Informação do utilizador**, **Traçar rota** ou **Posição**, e escolha um canal em **Solicitar no canal**. O botão **Intercâmbio de posições** da bússola e os botões de atualizar dos registos de posição e de traçar rota têm o mesmo menu. Lista os canais secundários ativos do seu rádio e não abre se não houver nenhum.
+
+O outro nó precisa ter esse canal para ler o pedido. Se responde com a sua posição depende da partilha de posição dele para o canal, não da sua.
 
 ## Partilhar um contacto
 

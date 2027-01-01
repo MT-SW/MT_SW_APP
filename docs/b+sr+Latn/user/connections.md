@@ -2,7 +2,7 @@
 title: Povezivanje
 parent: Uputstvo za korisnika
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ Dok se povezujete, indikator stanja pokazuje trenutno stanje veze — dodirnite 
 
 ![Stanje povezivanja](../../assets/screenshots/connections_connecting.png)
 
-Red stanja imenuje korak koji je u toku: povezivanje sa uređajem, zatim učitavanje njegovog podešavanja i spiska čvorova. Korak koji traje manje od pola sekunde se preskače, a ne privremeno prikazuje. Posle prekida odbrojava do sledećeg pokušaja. Kada pokušaj ne uspe, ispod njega se nalazi red koji objašnjava zašto:
+Red stanja imenuje korak koji je u toku: povezivanje sa uređajem, zatim učitavanje njegovog podešavanja i spiska čvorova. Korak koji traje manje od pola sekunde se preskače, a ne privremeno prikazuje. Posle prekida odbrojava do sledećeg pokušaja. **Čeka povezivanje** znači da neki drugi deo aplikacije koristi vezu, na primer ažuriranje firmvera preko USB-a; veza počinje kada se to završi. Kada pokušaj ne uspe, ispod njega se nalazi red koji objašnjava zašto:
 
 | Poruka | Šta da radite |
 |---|---|

@@ -2,7 +2,7 @@
 title: 连接
 parent: 使用文档
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
@@ -78,7 +78,7 @@ MT_SW 支持多种传输方式，用于在您的手机或电脑与节点之间�
 
 ![连接状态](../../assets/screenshots/connections_connecting.png)
 
-状态行会显示正在进行的步骤：先连接到设备，然后加载其配置和节点列表。持续时间不到半秒的步骤会被跳过，不会闪现。断开后，它会倒计时直到下一次尝试。当某次尝试失败时，其下方的一行文字会说明原因：
+状态行会显示正在进行的步骤：先连接到设备，然后加载其配置和节点列表。持续时间不到半秒的步骤会被跳过，不会闪现。断开后，它会倒计时直到下一次尝试。**等待连接**表示应用中的其他功能正在使用该连接，例如通过 USB 更新固件；该过程结束后连接才会开始。当某次尝试失败时，其下方的一行文字会说明原因：
 
 | 提示信息 | 应如何处理 |
 |---|---|

@@ -2,7 +2,7 @@
 title: Połączenia
 parent: Przewodnik użytkownika
 nav_order: 2
-last_updated: 2026-12-25
+last_updated: 2027-01-01
 description: Połącz telefon lub komputer z radiem przez Bluetooth, USB, TCP/IP lub WebSocket.
 aliases:
   - bluetooth
@@ -91,7 +91,7 @@ Podczas łączenia wskaźnik stanu pokazuje bieżący stan połączenia — dotk
 
 ![Stan łączenia](../../assets/screenshots/connections_connecting.png)
 
-Wiersz stanu podaje, co aplikacja robi w danej chwili: łączy się z urządzeniem, potem wczytuje jego ustawienia i listę węzłów. Krok, który trwa krócej niż pół sekundy, jest pomijany. Po utracie połączenia odlicza czas do następnej próby. Gdy próba się nie uda, linijka pod spodem mówi dlaczego:
+Wiersz stanu podaje, co aplikacja robi w danej chwili: łączy się z urządzeniem, potem wczytuje jego ustawienia i listę węzłów. Krok, który trwa krócej niż pół sekundy, jest pomijany. Po utracie połączenia odlicza czas do następnej próby. **Czeka na połączenie** oznacza, że łącza używa coś innego w aplikacji, na przykład aktualizacja firmware przez USB; połączenie ruszy, gdy to się skończy. Gdy próba się nie uda, linijka pod spodem mówi dlaczego:
 
 | Komunikat | Co zrobić |
 |---|---|

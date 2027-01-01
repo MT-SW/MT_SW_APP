@@ -2,7 +2,7 @@
 title: Vozlišča
 parent: Uporabniški priročnik
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Medtem ko je vozlišče prezrto, so dejanja priljubljeno, sporočilo, sledenje p
 - **Posodobi stanje** odpre zaslon Uporabnik z kazalcem že v polju Sporočilo stanja. Potrebuje firmware 2.7.20 ali novejši z vključenim modulom Sporočilo stanja. Za samo polje glejte [Nastavitve — Radio in uporabnik](settings-radio-user).
 - **Uredi ime** odpre [Nastavitve — Radio in uporabnik](settings-radio-user), kjer spremenite ime, ki ga vaše vozlišče oddaja vsem.
 - **Deli stik** odpre [pogovorno okno stika](#deljenje-stika), na firmwareu 2.6.8 ali novejšem.
+
+### Zahteva na sekundarnem kanalu
+
+Če želite poslati zahtevo na sekundarnem kanalu, pojdite na razdelek **Telemetrija** na strani s podrobnostmi vozlišča, pritisnite in zadržite ali z desnim klikom kliknite gumb za osvežitev v vrstici **Podatki o uporabniku**, **Pot** ali **Položaj** in izberite kanal pod **Zahtevaj na kanalu**. Gumb **Zamenjaj položaj** v kompasu in gumbi za osvežitev v dnevnikih položaja in poti imajo enak meni. Prikazuje omogočene sekundarne kanale vašega radia in se ne odpre, če jih ni.
+
+Drugo vozlišče mora imeti ta kanal, da lahko prebere zahtevo. Ali bo odgovorilo s svojim položajem, je odvisno od njegove lastne nastavitve deljenja položaja za kanal, ne od vaše.
 
 ## Deljenje stika
 

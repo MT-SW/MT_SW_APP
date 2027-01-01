@@ -2,7 +2,7 @@
 title: Noduri
 parent: Ghidul utilizatorului
 nav_order: 4
-last_updated: 2026-12-30
+last_updated: 2027-01-01
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
 aliases:
   - node-list
@@ -171,6 +171,12 @@ Dacă apăsați și țineți **propriul nod**, primiți un meniu al său, cu doa
 - **Actualizează starea** deschide ecranul de setări Utilizator cu cursorul deja în câmpul Mesajul de stare. Necesită firmware 2.7.20 sau mai nou, cu modulul Mesaj de stare inclus. Vezi [Setări — Dispozitiv și utilizator](settings-radio-user) pentru câmpul în sine.
 - **Modifică numele** deschide [Setări — Dispozitiv și utilizator](settings-radio-user), unde schimbați numele pe care nodul dvs. îl difuzează tuturor.
 - **Trimite contactul** deschide [fereastra contactului](#trimiterea-unui-contact), pe firmware 2.6.8 sau mai nou.
+
+### Solicitare pe un canal secundar
+
+Pentru a trimite o solicitare pe un canal secundar, mergi la secțiunea **Telemetrie** din pagina de detalii a nodului, apasă lung sau dă clic dreapta pe butonul de reîmprospătare de pe rândul **Informații utilizator**, **Trasare traseu** sau **Poziție** și alege un canal sub **Solicită pe canal**. Butonul **Schimb de poziție** din busolă și butoanele de reîmprospătare din jurnalele de poziție și trasare traseu au același meniu. Afișează canalele secundare activate ale radioului tău și nu se deschide când nu există niciunul.
+
+Celălalt nod trebuie să aibă canalul respectiv ca să citească solicitarea. Dacă răspunde cu poziția lui depinde de setările lui de partajare a poziției pentru canal, nu de ale tale.
 
 ## Trimiterea unui contact
 

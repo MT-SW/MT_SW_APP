@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connection_waiting_to_resume">Čeká na připojení</string>
-    <string name="request_channel_option">%1$d: %2$s</string>
     <string name="request_channel_tooltip_hint">%1$s (podržte nebo klikněte pravým tlačítkem pro kanál)</string>
     <string name="request_on_channel">Dotaz na kanálu</string>
     <string name="requesting_from_on_channel">Dotaz na %1$s od %2$s na kanálu %3$d</string>
