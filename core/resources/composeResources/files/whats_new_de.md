@@ -60,6 +60,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Übersichtlichere Knotenseite.** Die Schaltflächen für Aktualisieren und Verlauf stehen in geraden Spalten, die Kanalauswahl hat unser Aussehen und kleine Auswahlschaltflächen werfen einen kleineren Schatten.
 - **Gelesene Nachrichten gleiten nicht erneut ein.** Zurück in der App sind gelesene Nachrichten einfach da.
 - **Zur beantworteten Nachricht.** Ein Tippen auf ein Zitat scrollt jetzt flüssig dorthin, wie bei der Suche, statt zu springen.
 - **Einheitliches Aussehen.** Die Karte der Funk-Voreinstellung bei Kanälen, die Felder der SOS-Nachricht, Wartekreise und einige kleinere Elemente haben unser Aussehen.

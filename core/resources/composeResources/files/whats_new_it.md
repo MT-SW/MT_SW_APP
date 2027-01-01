@@ -60,6 +60,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Una pagina del nodo più ordinata.** I pulsanti di aggiornamento e cronologia stanno in colonne dritte, la scelta del canale ha il nostro aspetto e i piccoli pulsanti di scelta proiettano un'ombra più piccola.
 - **I messaggi letti non scorrono più in entrata.** Tornando in app, i messaggi letti sono semplicemente lì.
 - **Al messaggio a cui si risponde.** Toccando una citazione ora si scorre fluidamente fino a lì, come nella ricerca, invece di saltare.
 - **Un solo aspetto.** La scheda di preimpostazione radio sui canali, i campi del messaggio SOS, gli indicatori di attesa e alcuni elementi più piccoli hanno il nostro stile.

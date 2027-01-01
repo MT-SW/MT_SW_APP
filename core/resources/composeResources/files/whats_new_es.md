@@ -60,6 +60,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Una página de nodo más ordenada.** Los botones de actualizar e historial están en columnas rectas, la elección de canal tiene nuestro estilo y los botones pequeños de elección proyectan una sombra más pequeña.
 - **Los mensajes leídos ya no vuelven a deslizarse.** Al volver a la aplicación, los mensajes que has leído están simplemente ahí.
 - **Al mensaje respondido.** Al tocar una cita, ahora se desplaza suavemente hasta allí, como en la búsqueda, en lugar de saltar.
 - **Un solo aspecto.** La tarjeta de preajuste de radio en los canales, los campos del mensaje SOS, los indicadores de espera y algunos elementos más pequeños tienen nuestro estilo.

@@ -60,6 +60,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **O pagină de nod mai ordonată.** Butoanele de reîmprospătare și istoric stau în coloane drepte, alegerea canalului are aspectul nostru, iar butoanele mici de alegere proiectează o umbră mai mică.
 - **Mesajele citite nu mai alunecă din nou.** Când revii în aplicație, mesajele citite sunt pur și simplu acolo.
 - **Către mesajul la care s-a răspuns.** Atingerea unui citat derulează acum lin până acolo, ca la căutare, în loc să sară.
 - **Un singur aspect.** Cardul de presetare radio de pe canale, câmpurile mesajului SOS, indicatoarele de așteptare și câteva elemente mai mici au stilul nostru.

@@ -60,6 +60,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Uma página de nó mais organizada.** Os botões de atualizar e de histórico ficam em colunas retas, a escolha de canal tem o nosso visual e os botões pequenos de escolha projetam uma sombra menor.
 - **Mensagens lidas não deslizam mais para dentro.** De volta ao aplicativo, as mensagens que você já leu simplesmente estão lá.
 - **Para a mensagem respondida.** Tocar numa citação agora rola suavemente até ela, como na pesquisa, em vez de pular.
 - **Um só visual.** O cartão de predefinição do rádio nos canais, os campos da mensagem SOS, os indicadores de espera e alguns elementos menores têm o nosso estilo.

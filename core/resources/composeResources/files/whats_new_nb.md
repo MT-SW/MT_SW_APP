@@ -60,6 +60,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **En ryddigere nodeside.** Knappene for oppdatering og historikk står i rette kolonner, kanalvalget har vårt utseende, og små valgknapper kaster en mindre skygge.
 - **Leste meldinger glir ikke inn igjen.** Når du er tilbake i appen, er leste meldinger ganske enkelt der.
 - **Til meldingen det svares på.** Når du trykker på et sitat, blar appen nå jevnt dit, som i søk, i stedet for å hoppe.
 - **Ett utseende.** Radiovalgkortet på kanaler, feltene for SOS-melding, venteikonene og noen mindre elementer har vår stil.

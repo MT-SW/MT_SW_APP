@@ -60,6 +60,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Uma página de nó mais arrumada.** Os botões de atualizar e de histórico estão em colunas retas, a escolha de canal tem o nosso visual e os pequenos botões de escolha projetam uma sombra menor.
 - **Mensagens lidas já não voltam a deslizar.** De volta à aplicação, as mensagens lidas estão simplesmente lá.
 - **Para a mensagem respondida.** Tocar numa citação agora desloca-se suavemente até lá, como na pesquisa, em vez de saltar.
 - **Um só aspeto.** O cartão de predefinição do rádio nos canais, os campos da mensagem SOS, os indicadores de espera e alguns elementos menores têm o nosso estilo.

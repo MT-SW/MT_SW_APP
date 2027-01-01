@@ -60,6 +60,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Une page de nœud plus nette.** Les boutons d'actualisation et d'historique sont alignés en colonnes droites, le choix du canal a notre style et les petits boutons de choix projettent une ombre plus petite.
 - **Les messages lus ne glissent plus à nouveau.** Une fois revenu, les messages déjà lus sont simplement là.
 - **Vers le message auquel on répond.** Appuyer sur une citation fait maintenant défiler doucement jusqu'à lui, comme dans la recherche, au lieu de sauter.
 - **Un seul aspect.** La carte de préréglage radio des canaux, les champs du message SOS, les indicateurs de chargement et quelques petits éléments ont notre style.

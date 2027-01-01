@@ -60,6 +60,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Een netter knooppunt-scherm.** De knoppen voor verversen en geschiedenis staan in rechte kolommen, de kanaalkeuze heeft onze look en kleine keuzeknoppen werpen een kleinere schaduw.
 - **Gelezen berichten schuiven niet opnieuw binnen.** Terug in de app staan gelezen berichten gewoon op hun plek.
 - **Naar het beantwoorde bericht.** Tikken op een citaat scrolt nu soepel daarheen, zoals bij zoeken, in plaats van te springen.
 - **Eén look.** De radiovoorinstellingskaart bij kanalen, de velden van het SOS-bericht, wachtcirkels en een paar kleinere elementen hebben onze stijl.

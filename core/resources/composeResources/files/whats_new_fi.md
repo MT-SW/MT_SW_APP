@@ -60,6 +60,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Selkeämpi solusivu.** Päivitys- ja historianapit ovat suorissa sarakkeissa, kanavanvalinnalla on oma ulkoasumme ja pienet valintapainikkeet heittävät pienemmän varjon.
 - **Luetut viestit eivät liuku uudelleen sisään.** Palatessasi sovellukseen luetut viestit ovat yksinkertaisesti paikallaan.
 - **Vastattuun viestiin.** Lainauksen napauttaminen vierittää nyt sujuvasti sinne, kuten haussa, hyppäämisen sijaan.
 - **Yksi ulkoasu.** Kanavien radion esiasetuskortti, SOS-viestin kentät, odotuskehät ja muutama pienempi elementti ovat meidän tyylissämme.
