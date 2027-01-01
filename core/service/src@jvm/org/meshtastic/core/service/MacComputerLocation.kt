@@ -109,13 +109,15 @@ private object MacLocation {
 internal suspend fun readMacLocation(): Location? {
     var started: Pointer? = null
     val ran = MacLocation.onMain { started = MacLocation.start() }
-    return started?.takeIf { ran }?.let { manager ->
-        try {
-            awaitFix(manager)
-        } finally {
-            MacLocation.onMain { MacLocation.stop(manager) }
+    return started
+        ?.takeIf { ran }
+        ?.let { manager ->
+            try {
+                awaitFix(manager)
+            } finally {
+                MacLocation.onMain { MacLocation.stop(manager) }
+            }
         }
-    }
 }
 
 private suspend fun awaitFix(manager: Pointer): Location? {
