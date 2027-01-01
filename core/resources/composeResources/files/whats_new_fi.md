@@ -60,6 +60,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Verkon tila, Yhteenveto.** Sivu avautuu nopeammin (oletuksena 7 päivää), säilyttää tietonsa poistumisen ja vierittämisen jälkeen, ja latausympyrä näyttää, että se vielä lukee tietoja. Jakamis- ja latauskuvakkeet ovat harmaita.
 - **Yhteydet ja ilmoitukset.** Kortissa näkyy, että yhteys odottaa jatkumista; ikkunan kaventaminen ei enää sulje sovellusta; Bluetooth-nimet pysyvät vakaina; ryhmitelty ilmoitus avaa Viestit; ATAK säilyttää kaikki reitit.
 - **Kuva omaa versiota varten.** Laite, jolla on oma muunnelma (esimerkiksi karsittu), näyttää kysymysmerkin sijaan oman piirilevynsä kuvan.
 - **Keskustelu nykii yhdistämisen jälkeen.** Kun radio luovuttaa odottavat viestit, keskustelu päivittyy muutamassa vaiheessa, joten näyttö ei enää nykii. Viestit ilmestyvät edelleen yksi kerrallaan.

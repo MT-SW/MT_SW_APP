@@ -18,6 +18,9 @@
 
 package org.meshtastic.feature.node.health
 
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -326,13 +329,19 @@ internal fun TrafficTendenciesCard(tendencies: TrafficTendencies) {
 internal fun TrafficSummarySection(stats: TrafficStats?, onUnit: (Int) -> Unit) {
     SummarySection(title = tr("Tendencje ruchu"), icon = MeshtasticIcons.DataUsage, action = { TrafficInfo() }) {
         if (stats == null) {
-            Note("…")
+            SectionLoading()
             return@SummarySection
         }
         TrafficUnitChips(onSelect = onUnit)
         TrafficFigures(stats, showRange = true)
         TendencyContent(stats.tendencies)
     }
+}
+
+/** The spinner of a section whose data is still being read. */
+@Composable
+private fun SectionLoading() {
+    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
 }
 
 /** The periods of the network summary: the same ranges as on the charts, from a day up. */
@@ -401,7 +410,7 @@ internal fun PresenceSection(stats: PresenceStats?, names: Map<Int, String>) {
         },
     ) {
         if (stats == null) {
-            Note("…")
+            SectionLoading()
             return@SummarySection
         }
         if (stats.listenedHours == 0) {

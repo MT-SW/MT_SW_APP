@@ -60,6 +60,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Sante rezo a, Rezime.** Paj la louvri pi vit (7 jou pa defo), li kenbe done li yo apre ou fin sòti e ou fin defile, epi yon ikòn chajman montre li toujou ap li. Ikòn pataje ak telechaje yo gri.
 - **Koneksyon ak notifikasyon.** Kat la montre yon koneksyon ki ap tann pou rekòmanse; redwi fenèt la pa fèmen aplikasyon an ankò; non Bluetooth yo rete estab; notifikasyon gwoupe a louvri Mesaj yo; ATAK kenbe tout wout yo.
 - **Imaj pou yon bild pwòp pa w.** Yon aparèy ki gen yon varyant pa l (pa egzanp yon ki koupe) montre imaj kat li olye yon pwen entewogasyon.
 - **Chat ki fè ti tranble apre koneksyon.** Pandan radyo a ap voye mesaj ki ap tann yo, konvèsasyon an fè yon mizajou nan plizyè etap, kidonk ekran an pa dwe tranble ankò. Mesaj yo toujou parèt youn apre lòt.

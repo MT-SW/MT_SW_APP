@@ -60,6 +60,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Salut de la xarxa, Resum.** La pàgina s'obre més ràpidament (7 dies per defecte), manté les seves dades en sortir-ne i en desplaçar-se, i un indicador de càrrega mostra que encara està llegint. Les icones de compartir i de descarregar són grises.
 - **Connexions i notificacions.** La targeta mostra que una connexió espera per reprendre; reduir la finestra ja no fa tancar el programa; els noms de Bluetooth es mantenen estables; la notificació agrupada obre Missatges; ATAK conserva totes les rutes.
 - **Imatge per a una versió pròpia.** Un dispositiu amb una variant pròpia (per exemple, una de retallada) mostra la imatge de la seva placa, no un signe de pregunta.
 - **Xat que es bloqueja després de connectar.** Mentre la ràdio envia els missatges pendents, la conversa es refresca en uns quants passos, i la pantalla no hauria de bloquejar-se. Els missatges continuen apareixent un a un.

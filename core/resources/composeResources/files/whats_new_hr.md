@@ -60,6 +60,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Stanje mreže, Sažetak.** Stranica se otvara brže (prema zadanim postavkama 7 dana), zadržava podatke nakon izlaska i pomicanja, a kružić za učitavanje pokazuje da još čita. Ikone dijeljenja i preuzimanja su sive.
 - **Veze i obavijesti.** Kartica prikazuje da veza čeka nastavak; smanjivanje prozora više ne zatvara aplikaciju; nazivi Bluetootha ostaju stabilni; grupirana obavijest otvara Poruke; ATAK zadržava sve rute.
 - **Slika za vlastitu verziju.** Uređaj s vlastitom varijantom (na primjer okrnjenom) prikazuje sliku svoje pločice umjesto upitnika.
 - **Zapinjanje chata nakon spajanja.** Dok radio predaje čekajuće poruke, razgovor se osvježava u nekoliko koraka, pa zaslon više ne bi smio zapinjati. Poruke se i dalje pojavljuju jedna po jedna.

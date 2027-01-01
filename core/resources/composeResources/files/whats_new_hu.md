@@ -60,6 +60,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Hálózati állapot, Összefoglaló.** Az oldal gyorsabban nyílik meg (alapértelmezetten 7 nap), megőrzi az adatait kilépés és görgetés után, a betöltésjelző pedig mutatja, hogy még olvas. A megosztás és a letöltés ikonja szürke.
 - **Kapcsolatok és értesítések.** A kártya jelzi, hogy a kapcsolat a folytatásra vár; az ablak összezsugorítása már nem zárja be az alkalmazást; a Bluetooth-nevek stabilak maradnak; a csoportosított értesítés megnyitja az Üzeneteket; az ATAK megtart minden útvonalat.
 - **Kép saját buildhez.** Az a készülék, amelynek saját (például megcsonkított) változata van, a kérdőjel helyett a saját panelja képét mutatja.
 - **Akadozó csevegés kapcsolódás után.** Amíg a rádió átadja a várakozó üzeneteket, a beszélgetés több lépésben frissül, így a képernyő már nem akadozhat. Az üzenetek továbbra is egyenként érkeznek.

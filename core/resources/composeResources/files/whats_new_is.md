@@ -60,6 +60,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Ástand netsins, Yfirlit.** Síðan opnast hraðar (7 dagar sjálfgefið), geymir gögn sín eftir að farið er út og skrunað, og hleðsluhringur sýnir að hún er enn að lesa. Deilingar- og niðurhalstákn eru grá.
 - **Tengingar og tilkynningar.** Kortið sýnir að tenging bíður eftir að halda áfram; að minnka gluggann lokar ekki lengur forritinu; Bluetooth-nöfn haldast stöðug; hópuð tilkynning opnar Skilaboð; ATAK heldur öllum leiðum.
 - **Mynd fyrir eigin útgáfu.** Tæki með eigið afbrigði (til dæmis skorið niður) sýnir mynd af borði sínu í stað spurningarmerkis.
 - **Hökt í spjalli eftir tengingu.** Meðan útvarpið afhendir biðskilaboð er samtalið endurnýjað í nokkrum skrefum, þannig að skjárinn ætti ekki lengur að hökta. Skilaboð birtast áfram eitt í einu.

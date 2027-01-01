@@ -60,6 +60,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Stanje omrežja, Povzetek.** Stran se odpre hitreje (privzeto 7 dni), po odhodu in pomikanju ohrani svoje podatke, vrteči kazalec pa kaže, da jih še bere. Ikoni za deljenje in prenos sta sivi.
 - **Povezave in obvestila.** Kartica prikazuje, da povezava čaka na nadaljevanje; zožitev okna ne zapre več aplikacije; imena Bluetooth ostanejo stabilna; združeno obvestilo odpre Sporočila; ATAK ohrani vse poti.
 - **Slika za lastno različico.** Naprava s svojo različico (na primer okrnjeno) prikaže sliko svoje plošče namesto vprašaja.
 - **Zatikanje klepeta po povezavi.** Medtem ko radio predaja čakajoča sporočila, se pogovor osveži v nekaj korakih, zato se zaslon ne bi smel več zatikati. Sporočila se še vedno prikazujejo eno za drugim.

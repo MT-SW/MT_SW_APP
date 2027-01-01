@@ -23,6 +23,8 @@ import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +37,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
 import org.meshtastic.core.common.util.MetricFormatter
@@ -64,6 +67,7 @@ import org.meshtastic.feature.node.metrics.buildNetworkCoverageKml
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.TimeSource
 
 /** A node that needs attention; [template] and [args] are turned into the sentence only when it is shown. */
@@ -152,14 +156,14 @@ data class NetworkSummaryUiState(
     /** Nodes with a valid position, for the exported position sketch. */
     val mapPoints: List<MapPoint> = emptyList(),
     /** MT_SW: the chosen period of the traffic and devices cards. */
-    val period: NodeMetricRange = NodeMetricRange.MONTH,
+    val period: NodeMetricRange = NodeMetricRange.WEEK,
     /** MT_SW: the traffic our radio heard in the period; null while the history is being read. */
     val traffic: TrafficStats? = null,
     /** MT_SW: who was around in the period; null while the history is being read. */
     val presence: PresenceStats? = null,
     /** Names of the nodes listed in [presence]. */
     val presenceNames: Map<Int, String> = emptyMap(),
-    /** False until the first calculation has finished; the screen shows a loading indicator meanwhile. */
+    /** False until everything, the history too, has been read once; the screen shows a loading indicator meanwhile. */
     val isLoaded: Boolean = false,
 )
 
@@ -170,8 +174,33 @@ private const val MILLIS_PER_MINUTE = 60_000L
 private const val MAX_REPORT_NODES = 300
 private const val MAX_REPORT_POINTS = 500
 
-/** What the summary reads from the log once. */
-private class SummaryHistory(val ownNum: Int?, val readings: List<TrafficReading>, val heard: List<HeardHour>)
+/** How long a read history is shown again without reading the log anew. */
+private const val HISTORY_FRESH_MILLIS = 2 * MILLIS_PER_MINUTE
+
+/** What the summary reads from the log: our traffic counters back to [sinceMillis] and every heard hour. */
+internal class SummaryHistory(
+    val ownNum: Int?,
+    val sinceMillis: Long,
+    val readAtMillis: Long,
+    val readings: List<TrafficReading>,
+    val heard: List<HeardHour>,
+) {
+    fun covers(ownNum: Int?, sinceMillis: Long): Boolean = this.ownNum == ownNum && this.sinceMillis <= sinceMillis
+}
+
+/**
+ * Keeps the last summary while the app runs, so coming back to the screen shows it at once and refreshes it in the
+ * background.
+ */
+@Inject
+@SingleIn(AppScope::class)
+class NetworkSummaryCache {
+    internal var history: SummaryHistory? = null
+    internal var state: NetworkSummaryUiState? = null
+    internal var ownNum: Int? = null
+
+    internal fun stateFor(nodeNum: Int?): NetworkSummaryUiState? = state?.takeIf { ownNum == nodeNum }
+}
 
 private class PeriodData(val period: NodeMetricRange, val traffic: TrafficStats?, val presence: PresenceStats?)
 
@@ -182,7 +211,10 @@ class NetworkSummaryViewModel(
     private val meshLogRepository: MeshLogRepository,
     private val uiPrefs: UiPrefs,
     private val radioConfigRepository: RadioConfigRepository,
+    private val cache: NetworkSummaryCache,
 ) : ViewModel() {
+
+    private val cached = cache.stateFor(nodeRepository.myNodeInfo.value?.myNodeNum)
 
     /** The preset the signal is rated with, the same as on the node list. */
     private val modemPreset = radioConfigRepository.localConfigFlow.map { it.lora?.effectiveModemPreset() }
@@ -212,38 +244,59 @@ class NetworkSummaryViewModel(
         }
     }
 
-    private val periodFlow = MutableStateFlow(NodeMetricRange.MONTH)
+    private val periodFlow = MutableStateFlow(cached?.period ?: NodeMetricRange.WEEK)
 
-    // Read once for the radio that is connected: weeks of logs are too much to read again with every new packet.
+    // Read for the connected radio and only as far back as the chosen period: weeks of logs are too much to read
+    // again with every new packet, or on every return to the screen.
     private val historyFlow =
-        meshLogRepository
-            .getMyNodeInfo()
-            .map { it?.my_node_num }
-            .distinctUntilChanged()
-            .transformLatest<Int?, SummaryHistory?> { ownNum ->
-                emit(null)
-                val began = TimeSource.Monotonic.markNow()
-                val history =
-                    SummaryHistory(ownNum, meshLogRepository.ownTrafficHistory(), meshLogRepository.getHeardHours(0L))
-                emit(history)
-                Logger.i {
-                    "Network summary: ${history.readings.size} traffic readings, ${history.heard.size} heard hours " +
-                        "read in ${began.elapsedNow().inWholeMilliseconds} ms"
+        combine(meshLogRepository.getMyNodeInfo().map { it?.my_node_num }, periodFlow) { ownNum, period ->
+            ownNum to period.since(nowMillis)
+        }
+            .distinctUntilChanged { old, new -> old.first == new.first && new.second >= old.second }
+            .transformLatest<Pair<Int?, Long>, SummaryHistory?> { (ownNum, since) ->
+                val kept = cache.history?.takeIf { it.covers(ownNum, since) }
+                emit(kept)
+                if (kept == null || nowMillis - kept.readAtMillis > HISTORY_FRESH_MILLIS) {
+                    emit(readHistory(ownNum, kept?.sinceMillis ?: since))
                 }
             }
-            .catch {
+
+    private suspend fun readHistory(ownNum: Int?, since: Long): SummaryHistory {
+        val began = TimeSource.Monotonic.markNow()
+        return runCatching {
+            SummaryHistory(
+                ownNum = ownNum,
+                sinceMillis = since,
+                readAtMillis = nowMillis,
+                readings = meshLogRepository.ownTrafficHistory(since),
+                heard = meshLogRepository.getHeardHours(0L),
+            )
+                .also {
+                    cache.history = it
+                    Logger.i {
+                        "Network summary: ${it.readings.size} traffic readings, ${it.heard.size} heard hours " +
+                            "read in ${began.elapsedNow().inWholeMilliseconds} ms"
+                    }
+                }
+        }
+            .getOrElse {
+                if (it is CancellationException) throw it
                 Logger.w(it) { "Summary history could not be read" }
-                emit(null)
+                // An empty history: the rest of the summary still shows instead of a spinner that never ends.
+                SummaryHistory(ownNum, since, nowMillis, emptyList(), emptyList())
             }
+    }
 
     private val periodDataFlow =
         combine(historyFlow, periodFlow) { history, period ->
             val now = nowMillis
             val since = period.since(now)
+            // A history read for a shorter period says nothing about a longer one.
+            val usable = history?.takeIf { it.covers(it.ownNum, since + HISTORY_FRESH_MILLIS) }
             PeriodData(
                 period = period,
-                traffic = history?.let { trafficStats(it.readings, now, since) },
-                presence = history?.let { presenceStats(it.heard, it.ownNum, since, now) },
+                traffic = usable?.let { trafficStats(it.readings, now, since) },
+                presence = usable?.let { presenceStats(it.heard, it.ownNum, since, now) },
             )
         }
             .flowOn(Dispatchers.Default)
@@ -251,6 +304,8 @@ class NetworkSummaryViewModel(
     fun setPeriod(period: NodeMetricRange) {
         periodFlow.value = period
     }
+
+    private var loadedOnce = cached?.isLoaded == true
 
     val uiState: StateFlow<NetworkSummaryUiState> =
         combine(
@@ -535,8 +590,9 @@ class NetworkSummaryViewModel(
                     }
                 }
 
+            loadedOnce = loadedOnce || periodData.traffic != null
             NetworkSummaryUiState(
-                isLoaded = true,
+                isLoaded = loadedOnce,
                 period = periodData.period,
                 traffic = periodData.traffic,
                 presence = periodData.presence,
@@ -597,8 +653,15 @@ class NetworkSummaryViewModel(
         }
             // The calculations are heavy; never on the main thread.
             .flowOn(Dispatchers.Default)
+            .onEach {
+                // Only a complete state is kept: one with sections still being read would show them empty again.
+                if (it.isLoaded && it.traffic != null) {
+                    cache.state = it
+                    cache.ownNum = nodeRepository.myNodeInfo.value?.myNodeNum
+                }
+            }
             .catch { Logger.e(it) { "Network summary failed" } }
-            .stateInWhileSubscribed(initialValue = NetworkSummaryUiState())
+            .stateInWhileSubscribed(initialValue = cached ?: NetworkSummaryUiState())
 
     fun setTrafficUnit(unit: Int) {
         uiPrefs.setUiOption(UiOptions.TRAFFIC_UNIT, unit)

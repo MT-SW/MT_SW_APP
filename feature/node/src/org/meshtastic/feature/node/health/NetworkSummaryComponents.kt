@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,7 +80,8 @@ private val DISTRIBUTION_LEVELS =
 /** Goes from 0 to 1 shortly after the screen shows, so charts grow in. */
 @Composable
 private fun rememberGrow(): Float {
-    var target by remember { mutableFloatStateOf(0f) }
+    // Saved, so a chart scrolled out of the list and back stays grown instead of growing from nothing again.
+    var target by rememberSaveable { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { target = 1f }
     val value by animateFloatAsState(target, tween(GROW_MILLIS), label = "grow")
     return value

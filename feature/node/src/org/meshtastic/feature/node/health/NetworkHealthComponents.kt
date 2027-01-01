@@ -59,6 +59,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -323,7 +324,7 @@ internal fun DonutChart(
     sizeDp: Int = RING_SIZE_DP,
 ) {
     val total = segments.sumOf { it.second }
-    var target by remember { mutableFloatStateOf(0f) }
+    var target by rememberSaveable { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { target = 1f }
     val progress by
         animateFloatAsState(

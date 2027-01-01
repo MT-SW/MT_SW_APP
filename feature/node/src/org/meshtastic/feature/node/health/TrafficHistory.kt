@@ -28,7 +28,7 @@ private const val PAGE_SIZE = 1000
  * Read page by page and only the counters are kept, so weeks of telemetry do not sit in memory. Our own radio's logs
  * are stored under node number 0.
  */
-internal suspend fun MeshLogRepository.ownTrafficHistory(): List<TrafficReading> {
+internal suspend fun MeshLogRepository.ownTrafficHistory(sinceMillis: Long = 0L): List<TrafficReading> {
     val readings = mutableListOf<TrafficReading>()
     var last: MeshLog? = null
     do {
@@ -45,6 +45,6 @@ internal suspend fun MeshLogRepository.ownTrafficHistory(): List<TrafficReading>
         }
         last = page.lastOrNull()
         yield()
-    } while (page.size == PAGE_SIZE)
+    } while (page.size == PAGE_SIZE && page.last().received_date >= sinceMillis)
     return readings
 }

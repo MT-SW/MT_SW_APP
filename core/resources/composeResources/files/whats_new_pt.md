@@ -60,6 +60,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Estado da rede, Resumo.** A página abre mais depressa (7 dias por predefinição), mantém os dados ao sair e ao deslocar, e um indicador de carregamento mostra que ainda está a ler. Os ícones de partilha e transferência são cinzentos.
 - **Ligações e notificações.** O cartão mostra que uma ligação está à espera de retomar; reduzir a janela já não fecha a aplicação; os nomes do Bluetooth ficam estáveis; a notificação agrupada abre Mensagens; o ATAK mantém todas as rotas.
 - **Imagem para uma versão própria.** Um dispositivo com uma variante própria (por exemplo, uma reduzida) mostra a imagem da sua placa em vez de um ponto de interrogação.
 - **Chat a bloquear após a ligação.** Enquanto o rádio entrega as mensagens em espera, a conversa atualiza-se em poucas etapas, pelo que o ecrã já não deverá bloquear. As mensagens continuam a aparecer uma a uma.

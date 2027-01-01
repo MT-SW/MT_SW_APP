@@ -60,6 +60,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Starea rețelei, Rezumat.** Pagina se deschide mai repede (7 zile implicit), își păstrează datele după ieșire și derulare, iar un indicator de încărcare arată că încă citește. Pictogramele de partajare și descărcare sunt gri.
 - **Conexiuni și notificări.** Cardul arată că o conexiune așteaptă să fie reluată; micșorarea ferestrei nu mai închide aplicația; numele Bluetooth rămân stabile; notificarea grupată deschide Mesaje; ATAK păstrează toate rutele.
 - **Imagine pentru un build propriu.** Un dispozitiv cu o variantă proprie (de exemplu, una redusă) afișează imaginea plăcii sale în loc de un semn de întrebare.
 - **Chat care se blochează după conectare.** Cât timp radioul predă mesajele în așteptare, conversația se reîmprospătează în câțiva pași, așa că ecranul nu ar trebui să se mai blocheze. Mesajele continuă să apară unul câte unul.

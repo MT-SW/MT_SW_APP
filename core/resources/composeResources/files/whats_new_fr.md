@@ -60,6 +60,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Santé du réseau, Résumé.** La page s'ouvre plus vite (7 jours par défaut), conserve ses données après être sortie et avoir fait défiler, et un indicateur de chargement montre qu'elle lit encore. Les icônes de partage et de téléchargement sont grises.
 - **Connexions et notifications.** La carte affiche une connexion en attente de reprise; réduire la fenêtre ne ferme plus le programme; les noms Bluetooth restent stables; la notification groupée ouvre Messages; ATAK conserve toutes les routes.
 - **Image pour une version personnelle.** Un appareil ayant une variante propre (par exemple allégée) affiche l'image de sa carte au lieu d'un point d'interrogation.
 - **Discussion saccadée après la connexion.** Pendant que la radio transmet les messages en attente, la conversation se rafraîchit en quelques étapes, pour que l’écran ne saccade plus. Les messages continuent d’arriver un par un.

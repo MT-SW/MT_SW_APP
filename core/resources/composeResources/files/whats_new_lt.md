@@ -60,6 +60,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Tinklo būklė, Santrauka.** Puslapis atsidaro greičiau (pagal numatytuosius nustatymus 7 dienos), po išėjimo ir slinkimo išsaugo duomenis, o sukimosi indikatorius rodo, kad dar skaitoma. Bendrinimo ir atsisiuntimo piktogramos pilkos.
 - **Ryšiai ir pranešimai.** Kortelėje rodoma, kad ryšys laukia atnaujinimo; susiaurinus langą programa nebeuždaroma; Bluetooth pavadinimai išlieka pastovūs; sugrupuotas pranešimas atveria Žinutes; ATAK išsaugo visus maršrutus.
 - **Paveikslėlis savitai versijai.** Įrenginys su savu variantu (pavyzdžiui, apkarpytu) rodo savo plokštės paveikslėlį vietoj klaustuko.
 - **Pokalbis trūkčioja po prisijungimo.** Kol radijas perduoda laukiančias žinutes, pokalbis atnaujinamas keliais žingsniais, todėl ekranas nebeturėtų trūkčioti. Žinutės vis dar atsiranda po vieną.

@@ -60,6 +60,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Ağ sağlığı, Özet.** Sayfa daha hızlı açılır (varsayılan 7 gün), çıkıp kaydırdıktan sonra verilerini korur ve bir yükleme simgesi hâlâ okunduğunu gösterir. Paylaş ve indir simgeleri gridir.
 - **Bağlantılar ve bildirimler.** Kart, bir bağlantının devam etmeyi beklediğini gösterir; pencereyi daraltmak artık uygulamayı kapatmaz; Bluetooth adları sabit kalır; gruplanmış bildirim Mesajları açar; ATAK tüm rotaları korur.
 - **Kendi derlemesi için resim.** Kendi varyantı olan (örneğin kırpılmış bir) cihaz, soru işareti yerine kendi kartının resmini gösterir.
 - **Bağlantıdan sonra takılan sohbet.** Telsiz bekleyen mesajları iletirken sohbet birkaç adımda yenilenir, bu yüzden ekran artık takılmamalı. Mesajlar yine tek tek gelir.

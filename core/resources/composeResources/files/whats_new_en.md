@@ -60,6 +60,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Network health, Summary.** The page opens faster (7 days by default), keeps its data after leaving and scrolling, and a spinner shows that it is still reading. The share and download icons are grey.
 - **Connections and notifications.** The card shows that a connection is waiting to resume; narrowing the window no longer closes the app; Bluetooth names stay steady; the grouped notification opens Messages; ATAK keeps every route.
 - **Picture for an own build.** A device with a variant of its own (for example a trimmed one) shows the picture of its board instead of a question mark.
 - **Stuttering chat after connecting.** While the radio hands over waiting messages, the conversation refreshes in a few steps, so the screen should no longer stutter. Messages still slide in one by one.

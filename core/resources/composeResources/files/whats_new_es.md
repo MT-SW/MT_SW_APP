@@ -60,6 +60,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Estado de la red, Resumen.** La página se abre más rápido (7 días por defecto), conserva sus datos al salir y al desplazarse, y un indicador de carga muestra que sigue leyendo. Los iconos de compartir y descargar son grises.
 - **Conexiones y notificaciones.** La tarjeta muestra que una conexión espera para reanudarse; al reducir la ventana ya no se cierra la aplicación; los nombres de Bluetooth se mantienen estables; la notificación agrupada abre Mensajes; ATAK conserva todas las rutas.
 - **Imagen para una versión propia.** Un dispositivo con una variante propia (por ejemplo, una recortada) muestra la imagen de su placa en lugar de un signo de interrogación.
 - **Chat con tirones tras conectar.** Mientras la radio entrega los mensajes pendientes, la conversación se actualiza en varios pasos, por lo que la pantalla ya no debería dar tirones. Los mensajes siguen apareciendo uno a uno.

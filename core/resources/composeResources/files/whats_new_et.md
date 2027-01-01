@@ -60,6 +60,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Võrgu tervis, Kokkuvõte.** Leht avaneb kiiremini (vaikimisi 7 päeva), jätab andmed alles pärast lahkumist ja kerimist ning laadimisring näitab, et andmeid veel loetakse. Jagamise ja allalaadimise ikoonid on hallid.
 - **Ühendused ja teated.** Kaart näitab, et ühendus ootab jätkumist; akna kitsendamine ei sulge enam rakendust; Bluetoothi nimed jäävad püsivaks; grupeeritud teade avab Sõnumid; ATAK säilitab kõik marsruudid.
 - **Pilt eraldi versiooni puhul.** Seade, millel on oma variant (näiteks kärbitud), näitab küsimärgi asemel oma plaadi pilti.
 - **Vestlus tõmbleb pärast ühendamist.** Kui raadio edastab ootel sõnumeid, värskendatakse vestlust mitme sammuga, nii et ekraan ei peaks enam tõmblema. Sõnumid ilmuvad endiselt ükshaaval.

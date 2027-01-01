@@ -60,6 +60,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Stato della rete, Riepilogo.** La pagina si apre più velocemente (7 giorni per impostazione predefinita), conserva i dati dopo l'uscita e lo scorrimento, e un indicatore di caricamento mostra che sta ancora leggendo. Le icone di condivisione e download sono grigie.
 - **Connessioni e notifiche.** La scheda mostra che una connessione è in attesa di riprendere; restringere la finestra non chiude più il programma; i nomi Bluetooth restano stabili; la notifica raggruppata apre Messaggi; ATAK mantiene tutti i percorsi.
 - **Immagine per una build propria.** Un dispositivo con una variante propria (per esempio una ridotta) mostra l'immagine della sua scheda invece di un punto interrogativo.
 - **Chat a scatti dopo la connessione.** Mentre la radio consegna i messaggi in attesa, la conversazione si aggiorna in più passaggi, quindi la schermata non dovrebbe più scattare. I messaggi continuano ad apparire uno alla volta.

@@ -60,6 +60,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Stav siete, Súhrn.** Stránka sa otvorí rýchlejšie (predvolene 7 dní), po odchode a posúvaní si ponechá údaje a točiaci sa indikátor ukazuje, že ešte číta. Ikony zdieľania a sťahovania sú sivé.
 - **Pripojenia a upozornenia.** Karta ukazuje, že pripojenie čaká na obnovenie; zúženie okna už nezavrie aplikáciu; názvy Bluetooth zostávajú stále; zoskupené upozornenie otvorí Správy; ATAK zachová všetky trasy.
 - **Obrázok pri vlastnom zostavení.** Zariadenie s vlastnou variantou (napríklad okleštenou) zobrazuje obrázok svojej dosky namiesto otáznika.
 - **Zasekávanie chatu po pripojení.** Keď rádio odovzdáva čakajúce správy, konverzácia sa obnovuje v niekoľkých krokoch, takže by sa obrazovka už nemala zaseknúť. Správy sa stále objavujú jedna po druhej.

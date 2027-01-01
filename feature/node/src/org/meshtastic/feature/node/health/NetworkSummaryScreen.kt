@@ -172,16 +172,12 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                             share(report.toPlainText(), report.title)
                         },
                     ) {
-                        Icon(MeshtasticIcons.Share, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(MeshtasticIcons.Share, contentDescription = null)
                     }
                     // The box gives the list the width of its button, not of the whole bar.
                     Box {
                         IconButton(onClick = { menuOpen = true }) {
-                            Icon(
-                                MeshtasticIcons.Download,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
+                            Icon(MeshtasticIcons.Download, contentDescription = null)
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(

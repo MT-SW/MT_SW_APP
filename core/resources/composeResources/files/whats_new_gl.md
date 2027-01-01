@@ -60,6 +60,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Saúde da rede, Resumo.** A páxina ábrese máis rápido (7 días por defecto), conserva os seus datos ao saír e ao desprazarse, e un indicador de carga mostra que aínda está lendo. As iconas de compartir e descargar son grises.
 - **Conexións e notificacións.** A tarxeta mostra que unha conexión agarda para reanudarse; reducir a xanela xa non pecha a aplicación; os nomes de Bluetooth permanecen estables; a notificación agrupada abre Mensaxes; ATAK conserva todas as rutas.
 - **Imaxe para unha versión propia.** Un dispositivo cunha variante propia (por exemplo, unha recortada) mostra a imaxe da súa placa en lugar dun signo de interrogación.
 - **Chat que se atasca despois de conectar.** Mentres a radio entrega as mensaxes en espera, a conversa actualízase en varios pasos, polo que a pantalla xa non debería atascarse. As mensaxes seguen aparecendo unha a unha.

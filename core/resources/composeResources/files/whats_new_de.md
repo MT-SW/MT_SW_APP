@@ -60,6 +60,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Netzwerkzustand, Zusammenfassung.** Die Seite öffnet sich schneller (standardmäßig 7 Tage), behält ihre Daten nach dem Verlassen und Scrollen bei, und ein Ladekreis zeigt, dass sie noch liest. Die Symbole zum Teilen und Herunterladen sind grau.
 - **Verbindungen und Benachrichtigungen.** Die Karte zeigt, dass eine Verbindung auf die Wiederaufnahme wartet; das Verkleinern des Fensters schließt die App nicht mehr; Bluetooth-Namen bleiben stabil; die gruppierte Benachrichtigung öffnet Nachrichten; ATAK behält alle Routen bei.
 - **Bild bei eigenem Build.** Ein Gerät mit einer eigenen Variante (zum Beispiel einer abgespeckten) zeigt das Bild seiner Platine statt eines Fragezeichens.
 - **Ruckelnder Chat nach dem Verbinden.** Während das Funkgerät wartende Nachrichten übergibt, aktualisiert sich der Chat in mehreren Schritten, sodass der Bildschirm nicht mehr ruckeln sollte. Nachrichten erscheinen weiterhin einzeln.

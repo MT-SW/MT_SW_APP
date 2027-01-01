@@ -60,6 +60,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Saúde da rede, Resumo.** A página abre mais rápido (7 dias por padrão), mantém os dados ao sair e rolar, e um indicador de carregamento mostra que ela ainda está lendo. Os ícones de compartilhar e baixar são cinza.
 - **Conexões e notificações.** O cartão mostra que uma conexão está aguardando para retomar; diminuir a janela não fecha mais o aplicativo; os nomes do Bluetooth ficam estáveis; a notificação agrupada abre Mensagens; o ATAK mantém todas as rotas.
 - **Imagem para uma versão própria.** Um dispositivo com variante própria (por exemplo, uma reduzida) mostra a imagem da sua placa em vez de um ponto de interrogação.
 - **Chat travando após a conexão.** Enquanto o rádio entrega as mensagens pendentes, a conversa é atualizada em poucas etapas, então a tela não deve mais travar. As mensagens continuam aparecendo uma por uma.
