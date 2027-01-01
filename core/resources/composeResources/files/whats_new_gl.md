@@ -60,6 +60,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Entrar nun canal.** As mensaxes volven subir suavemente cando a pantalla da conversa xa se ve.
 - **Unha páxina de nodo máis ordenada.** Os botóns de actualizar e historial están en columnas rectas, a escolla de canle ten o noso aspecto e os botóns pequenos de escolla proxectan unha sombra máis pequena.
 - **As mensaxes lidas xa non entran deslizándose de novo.** Ao volver á aplicación, as mensaxes lidas están simplemente alí.
 - **Á mensaxe respondida.** Ao tocar unha cita, agora desprázase suavemente ata ela, como na busca, en lugar de saltar.

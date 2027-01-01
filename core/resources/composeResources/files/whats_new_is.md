@@ -60,6 +60,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Innskráning á rás.** Skilaboð renna aftur mjúklega upp þegar samtalsskjárinn er sýnilegur.
 - **Snyrtilegri hnútasíða.** Hnapparnir fyrir endurnýjun og feril standa í beinum dálkum, val á rás hefur okkar útlit og litlir valhnappar varpa minni skugga.
 - **Lesin skilaboð renna ekki aftur inn.** Þegar komið er aftur í forritið eru lesin skilaboð einfaldlega þarna.
 - **Í svarað skilaboð.** Ef smellt er á tilvitnun, flettist nú mjúklega þangað, eins og í leit, í stað þess að hoppa.

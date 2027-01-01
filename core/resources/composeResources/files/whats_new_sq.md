@@ -60,6 +60,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Hyrja në kanal.** Mesazhet ngrihen përsëri butësisht kur ekrani i bisedës është i dukshëm.
 - **Faqe nyje më e rregullt.** Butonat e rifreskimit dhe historikut qëndrojnë në kolona të drejta, zgjedhja e kanalit ka pamjen tonë dhe butonat e vegjël të zgjedhjes hedhin një hije më të vogël.
 - **Mesazhet e lexuara nuk rrëshqasin më.** Kur kthehesh te aplikacioni, mesazhet e lexuara thjesht janë aty.
 - **Te mesazhi i përgjigjur.** Prekja e një citimi tani lëviz butësisht deri atje, si në kërkim, në vend se të kërcejë.

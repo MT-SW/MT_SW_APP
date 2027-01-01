@@ -60,6 +60,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Dul isteach i gcainéal.** Ardaíonn teachtaireachtaí arís go réidh nuair a bhíonn scáileán na comhrá le feiceáil.
 - **Leathanach níos néata don nód.** Tá cnaipí athnuachana agus stair i gcolúin dhíreacha, tá stíl ár gcainéil ag rogha an chainéil agus caitheann cnaipí beaga roghnúcháin scáth níos lú.
 - **Ní shleamhnaíonn teachtaireachtaí léite isteach arís.** Nuair a thagann tú ar ais san aip, tá teachtaireachtaí léite ann go simplí.
 - **Chuig an teachtaireacht freagartha.** Nuair a thagann tú ar luachan, scrollaíonn sé go réidh ansin anois, mar a dhéantar sa chuardach, in ionad léim.

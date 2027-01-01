@@ -60,6 +60,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Vstup do kanálu.** Zprávy opět jemně vjíždějí nahoru, jakmile je vidět obrazovka konverzace.
 - **Přehlednější stránka uzlu.** Tlačítka obnovení a historie stojí v rovných sloupcích, volba kanálu má náš vzhled a malá volicí tlačítka vrhají menší stín.
 - **Přečtené zprávy znovu nevjíždějí.** Po návratu do aplikace jsou přečtené zprávy prostě tam.
 - **Na odpovězenou zprávu.** Klepnutí na citaci nyní plynule přejde k ní, jako při hledání, místo přeskočení.

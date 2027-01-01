@@ -60,6 +60,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Intrarea într-un canal.** Mesajele urcă din nou ușor, odată ce ecranul conversației este vizibil.
 - **O pagină de nod mai ordonată.** Butoanele de reîmprospătare și istoric stau în coloane drepte, alegerea canalului are aspectul nostru, iar butoanele mici de alegere proiectează o umbră mai mică.
 - **Mesajele citite nu mai alunecă din nou.** Când revii în aplicație, mesajele citite sunt pur și simplu acolo.
 - **Către mesajul la care s-a răspuns.** Atingerea unui citat derulează acum lin până acolo, ca la căutare, în loc să sară.

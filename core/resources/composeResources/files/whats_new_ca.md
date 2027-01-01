@@ -60,6 +60,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Entrar en un canal.** Els missatges tornen a pujar suaument quan la pantalla de la conversa ja es veu.
 - **Una pàgina de node més ordenada.** Els botons d'actualitzar i d'historial estan en columnes rectes, l'elecció de canal té el nostre aspecte i els botons petits d'elecció projecten una ombra més petita.
 - **Els missatges llegits ja no hi entren lliscant.** En tornar a la app, els missatges llegits hi són simplement.
 - **Fins al missatge respost.** En tocar una cita, ara es desplaça fins allà de manera fluida, com en la cerca, en lloc de saltar.

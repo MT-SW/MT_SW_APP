@@ -60,6 +60,7 @@
 - Дневник пакета заузима мање простора, а повезивање уписује мање уноса.
 - Прозори за ресетовање уређаја наводе чвор на који се односе.
 ## fix | Исправљене грешке
+- **Ulazak u kanal.** Poruke se ponovo nežno podižu kada je ekran razgovora vidljiv.
 - **Urednija stranica čvora.** Dugmad za osvežavanje i istoriju stoje u pravim kolonama, izbor kanala ima naš izgled, a mala dugmad za izbor bacaju manju senku.
 - **Прочитане поруке се више не враћају клизањем.** Када се вратите у апликацију, прочитане поруке једноставно су ту.
 - **До поруке на коју се одговара.** Додир на цитат сада глатко помера до ње, као у претрази, уместо да скочи.

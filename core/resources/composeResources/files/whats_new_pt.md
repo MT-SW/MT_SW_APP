@@ -60,6 +60,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Entrar num canal.** As mensagens voltam a subir suavemente assim que o ecrã da conversa está visível.
 - **Uma página de nó mais arrumada.** Os botões de atualizar e de histórico estão em colunas retas, a escolha de canal tem o nosso visual e os pequenos botões de escolha projetam uma sombra menor.
 - **Mensagens lidas já não voltam a deslizar.** De volta à aplicação, as mensagens lidas estão simplesmente lá.
 - **Para a mensagem respondida.** Tocar numa citação agora desloca-se suavemente até lá, como na pesquisa, em vez de saltar.

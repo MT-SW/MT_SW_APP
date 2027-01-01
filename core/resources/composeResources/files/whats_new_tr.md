@@ -60,6 +60,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Bir kanala girme.** Sohbet ekranı göründüğünde mesajlar yeniden yumuşakça yukarı kayar.
 - **Daha düzenli bir düğüm sayfası.** Yenileme ve geçmiş düğmeleri düz sütunlarda duruyor, kanal seçimi bizim görünümümüzde ve küçük seçim düğmeleri daha küçük bir gölge düşürüyor.
 - **Okunmuş mesajlar yeniden kayarak gelmez.** Uygulamaya geri dönüldüğünde okunmuş mesajlar olduğu yerde durur.
 - **Yanıtlanan mesaja.** Bir alıntıya dokunulduğunda artık arama gibi akıcı biçimde oraya kaydırılır, atlamak yerine.
