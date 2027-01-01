@@ -41,7 +41,9 @@ internal open class Coordinate : Structure() {
 
     @JvmField var longitude: Double = 0.0
 
-    class ByValue : Coordinate(), Structure.ByValue
+    class ByValue :
+        Coordinate(),
+        Structure.ByValue
 }
 
 private interface MainWork : Callback {
@@ -106,30 +108,43 @@ private object MacLocation {
 /** Waits up to half a minute, which also covers the time the person takes to answer the permission question. */
 internal suspend fun readMacLocation(): Location? {
     var started: Pointer? = null
-    if (!MacLocation.onMain { started = MacLocation.start() }) return null
-    val manager = started ?: return null
-    try {
-        repeat(POLLS) {
-            val status = MacLocation.number(manager, "authorizationStatus")
-            if (status == STATUS_DENIED || status == STATUS_RESTRICTED) {
-                Logger.i { "Lokalizacja komputera: system nie pozwala (stan $status)" }
-                return null
-            }
-            val fix = MacLocation.objectOf(manager, "location")
-            if (fix != null && MacLocation.decimal(fix, "horizontalAccuracy") >= 0) {
-                val place = MacLocation.coordinate(fix)
-                return Location(
-                    latitude = place.latitude,
-                    longitude = place.longitude,
-                    mslAltitudeMeters = MacLocation.decimal(fix, "altitude"),
-                    accuracyMeters = MacLocation.decimal(fix, "horizontalAccuracy").toFloat(),
-                    timeMillis = nowMillis,
-                )
-            }
-            delay(POLL_MS)
+    val ran = MacLocation.onMain { started = MacLocation.start() }
+    return started?.takeIf { ran }?.let { manager ->
+        try {
+            awaitFix(manager)
+        } finally {
+            MacLocation.onMain { MacLocation.stop(manager) }
         }
-        return null
-    } finally {
-        MacLocation.onMain { MacLocation.stop(manager) }
     }
 }
+
+private suspend fun awaitFix(manager: Pointer): Location? {
+    var fix: Location? = null
+    var refused = false
+    var polls = 0
+    while (fix == null && !refused && polls < POLLS) {
+        val status = MacLocation.number(manager, "authorizationStatus")
+        refused = status == STATUS_DENIED || status == STATUS_RESTRICTED
+        if (refused) {
+            Logger.i { "Lokalizacja komputera: system nie pozwala (stan $status)" }
+        } else {
+            fix = currentFix(manager)
+            if (fix == null) delay(POLL_MS)
+        }
+        polls++
+    }
+    return fix
+}
+
+private fun currentFix(manager: Pointer): Location? = MacLocation.objectOf(manager, "location")
+    ?.takeIf { MacLocation.decimal(it, "horizontalAccuracy") >= 0 }
+    ?.let { fix ->
+        val place = MacLocation.coordinate(fix)
+        Location(
+            latitude = place.latitude,
+            longitude = place.longitude,
+            mslAltitudeMeters = MacLocation.decimal(fix, "altitude"),
+            accuracyMeters = MacLocation.decimal(fix, "horizontalAccuracy").toFloat(),
+            timeMillis = nowMillis,
+        )
+    }

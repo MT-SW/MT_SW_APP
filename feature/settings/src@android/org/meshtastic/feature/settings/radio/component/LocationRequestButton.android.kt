@@ -46,7 +46,9 @@ internal actual fun LocationRequestButton(enabled: Boolean, onClick: () -> Unit,
         onClick = {
             when {
                 permission.isGranted -> onClick()
+
                 permission.status == PermissionStatus.PERMANENTLY_DENIED -> permission.openAppSettings()
+
                 else ->
                     ask.launch(
                         arrayOf(
