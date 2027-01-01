@@ -186,6 +186,7 @@ Do trzech radiów naraz, osobne okna.
 <details>
 <summary><b>Szczegóły</b></summary>
 
+- **Stała pozycja z lokalizacji** (telefon, przeglądarka i komputer): jeden przycisk wpisuje w ustawieniach radia położenie urządzenia, na którym działa aplikacja.
 - **Centrum połączeń:** do trzech zapisanych urządzeń, z każdym stałe połączenie, także w tle. Przełącznik w górnym pasku zmienia tylko widok, niczego nie rozłącza. Każde urządzenie ma własną bazę, a te pokazywane w tle dalej zbierają wiadomości, węzły, pozycje i telemetrię.
 - **Osobne okno dla urządzenia** (komputer i przeglądarka): cała aplikacja z drugim urządzeniem w osobnym oknie lub karcie, z własnymi ustawieniami i historią.
 - **Multiplexer TCP/BT:** inne programy łączą się z aplikacją jak z urządzeniem (sieć lub Bluetooth). Domyślnie wyłączony; można ograniczyć do odczytu albo zablokować administrowanie i wiadomości. Można ustawić hasło dostępu (domyślnie wyłączone).
@@ -728,6 +729,7 @@ Up to three radios at once, separate windows.
 <details>
 <summary><b>Details</b></summary>
 
+- **Fixed position from your location** (phone, browser and computer): one button fills the radio’s position settings with the place of the device the app runs on.
 - **Connection center:** up to three saved devices, each with a permanent connection, in the background too. The chooser in the top bar only switches the view and disconnects nothing. Every device has its own database, and those in the background keep collecting messages, nodes, positions and telemetry.
 - **A separate window for a device** (desktop and browser): the whole app with a second device in its own window or tab, with its own settings and history.
 - **Multiplexer TCP/BT:** other programs connect to the app as if it were the device (network or Bluetooth). Off by default; can be limited to reading, or administration and messages can be blocked. An access password can be set (off by default).

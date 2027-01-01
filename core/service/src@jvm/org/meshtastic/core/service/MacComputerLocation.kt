@@ -60,7 +60,7 @@ private object MacLocation {
 
     private fun selector(name: String): Pointer = objc.getFunction("sel_registerName").invokePointer(arrayOf(name))
 
-    fun object_(target: Pointer, name: String): Pointer? = send.invokePointer(arrayOf(target, selector(name)))
+    fun objectOf(target: Pointer, name: String): Pointer? = send.invokePointer(arrayOf(target, selector(name)))
 
     fun number(target: Pointer, name: String): Long = send.invokeLong(arrayOf(target, selector(name)))
 
@@ -93,7 +93,7 @@ private object MacLocation {
             manager
                 ?: run {
                     val type = objc.getFunction("objc_getClass").invokePointer(arrayOf("CLLocationManager"))
-                    checkNotNull(object_(checkNotNull(object_(type, "alloc")), "init")).also { manager = it }
+                    checkNotNull(objectOf(checkNotNull(objectOf(type, "alloc")), "init")).also { manager = it }
                 }
         send.invokeVoid(arrayOf(current, selector("requestWhenInUseAuthorization")))
         send.invokeVoid(arrayOf(current, selector("startUpdatingLocation")))
@@ -115,7 +115,7 @@ internal suspend fun readMacLocation(): Location? {
                 Logger.i { "Lokalizacja komputera: system nie pozwala (stan $status)" }
                 return null
             }
-            val fix = MacLocation.object_(manager, "location")
+            val fix = MacLocation.objectOf(manager, "location")
             if (fix != null && MacLocation.decimal(fix, "horizontalAccuracy") >= 0) {
                 val place = MacLocation.coordinate(fix)
                 return Location(
