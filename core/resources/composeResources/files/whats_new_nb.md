@@ -11,7 +11,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
-- **Fast posisjon fra telefonen.** På Android, når appen ikke har tilgang til presis posisjon, viser den et vindu med systemets posisjonsknapp, som deler posisjonen til appen lukkes.
+- **Fast posisjon fra telefonen.** På Android, når appen ikke har tilgang til nøyaktig posisjon, ber den først om det, og du velger nøyaktig eller omtrentlig.
 - **Trafikk i Nettverkstilstand.** I stedet for stadig økende tellere ser du farten: pakker per minutt, time eller døgn (du velger), ved siden av antallet for siste time, i dag og 24 timer. På lange perioder og i nettverksoppsummeringen vises trender etter tid på døgnet, ukedag og time (gjennomsnitt, omtrentlig).
 - **Nodemerker åpner noden.** Trykk på et merke (hva den kom gjennom, gatewayer fra internett, vinduet for meldingsstatus) for å åpne detaljene for noden.
 - I en nettleser virker tilkobling over Wi-Fi annerledes enn i appen. Det kan kreve nyere fastvare på enheten eller din tillatelse i nettleseren til å nå lokalnettet. Hvis den ikke kobler til: oppdater enheten, tillat tilgangen eller prøv en annen nettleser (Chrome, Edge).

@@ -11,7 +11,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
-- **Pozisyon fiks soti nan telefòn nan.** Sou Android, lè aplikasyon an pa gen aksè a lokalizasyon egzat, li montre yon fenèt ak bouton lokalizasyon sistèm nan, ki pataje lokalizasyon an jiska lè aplikasyon an fèmen.
+- **Pozisyon fiks soti nan telefòn nan.** Sou Android, lè aplikasyon an pa gen aksè a kote egzak la, li mande l anvan, epi ou chwazi egzak oswa apwoksimatif.
 - **Trafik nan Eta rezo a.** Olye de kontè ki toujou ap grandi, ou wè to a: pakè pa minit, pa lè oswa pa jou (chwa ou), akote kantite dènye lè a, jodi a ak 24 èdtan yo. Nan peryòd long ak nan rezime rezo a, tandans pa moman nan jounen an, pa jou nan semèn nan ak pa lè parèt (mwayèn, apwoksimatif).
 - **Etikèt nœud yo louvri nœud la.** Touche yon etikèt (kote l pase, pasrèl sou entènèt, fenèt eta mesaj la) pou louvri detay nœud sa a.
 - Nan yon navigatè, koneksyon Wi-Fi a mache yon lòt jan pase nan aplikasyon an. Li ka mande yon lojisyèl ki pi nouvo sou aparèy la oswa pèmisyon ou nan navigatè a pou antre nan rezo lokal la. Si li pa konekte: mete aparèy la ajou, bay pèmisyon an oswa eseye yon lòt navigatè (Chrome, Edge).

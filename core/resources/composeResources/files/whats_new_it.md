@@ -11,7 +11,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
-- **Posizione fissa dal telefono.** Su Android, quando l'app non ha accesso alla posizione precisa, mostra una finestra con il pulsante di posizione del sistema, che condivide la posizione fino alla chiusura dell'app.
+- **Posizione fissa dal telefono.** Su Android, quando l’app non ha accesso alla posizione precisa, prima lo chiede e tu scegli precisa o approssimativa.
 - **Traffico in Condizione della rete.** Invece di contatori che crescono sempre vedi la velocità: pacchetti al minuto, all’ora o al giorno (a tua scelta), accanto ai conteggi dell’ultima ora, di oggi e delle ultime 24 ore. Sugli intervalli lunghi e nel riepilogo della rete compaiono le tendenze per momento della giornata, giorno della settimana e ora (medie, approssimative).
 - **Le targhette dei nodi aprono il nodo.** Tocca una targhetta (da dove è arrivato, gateway da internet, finestra di stato del messaggio) per aprire i dettagli del nodo.
 - Nel browser la connessione tramite Wi-Fi funziona diversamente che nell’app. Può richiedere un firmware più recente sul dispositivo o il tuo permesso nel browser per accedere alla rete locale. Se non si connette: aggiorna il dispositivo, consenti l’accesso o prova un altro browser (Chrome, Edge).

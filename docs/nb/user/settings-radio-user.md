@@ -171,7 +171,7 @@ På **Innstillinger → Enhetskonfigurasjon → Posisjon**. Disse innstillingene
 | Innstilling | Beskrivelse | Standard |
 |---------|-------------|---------|
 | Utsendingsintervall | Lengst tid noden går uten å sende ut posisjonen sin: **Ikke satt**, eller 1 minutt til 72 timer | 1 time |
-| Fast posisjon | Send ut manuelt angitt **Breddegrad**, **Lengdegrad** og **Høyde** i stedet for en levende GPS-posisjon. **Sett fra denne enhetens posisjon** fyller dem inn fra telefonen eller nettleseren som kjører appen På Android, når appen ikke har tilgang til presis posisjon, vises først Androids egen posisjonsknapp, som deler posisjonen til appen lukkes | Av |
+| Fast posisjon | Send ut manuelt angitt **Breddegrad**, **Lengdegrad** og **Høyde** i stedet for en levende GPS-posisjon. På Android, når appen ikke har tilgang til nøyaktig posisjon, ber den først om det, og du velger nøyaktig eller omtrentlig | Av |
 | GPS-aktivering GPIO / GPS-mottak GPIO / GPS-sending GPIO | Avansert: pinnene en GPS-modul som tilleggsutstyr er koblet til. Skjult på kort der produsenten har koblet inn GPS-en, med mindre en pinne allerede har en verdi | 0 |
 | GPS-modus | **Aktivert**, **Deaktivert** eller **Ikke til stede**. Skjult mens **Fast posisjon** er på | Avhenger av maskinvaren |
 | Minsteavstand | I meter. Når **Smart posisjon** er på: hvor langt du må flytte deg før en utsending vurderes | 100 m |

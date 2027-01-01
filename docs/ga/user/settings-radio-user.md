@@ -171,7 +171,7 @@ Ar **Socruithe → Cumraíocht gléis → Suíomh**. Socraíonn na socruithe seo
 | Socrú | Cur síos | Réamhshocrú |
 |---------|-------------|---------|
 | Eatramh craolta | An fad is faide a théann an nód gan a shuíomh a chraoladh: **Gan socrú**, nó 1 nóiméad go 72 uair an chloig | 1 uair an chloig |
-| Suíomh seasta | Craol **Domhanleithead**, **Fadlíne** agus **Airde** a iontráladh de láimh in ionad seasamh beo GPS. **Socraigh ó shuíomh an ghléis seo** líonann iad ón bhfón nó ón mbrabhsálaí a reáchtálann an aip Ar Android, nuair nach bhfuil rochtain ag an aip ar shuíomh beacht, taispeántar cnaipe suímh Android féin ar dtús, a roinneann an suíomh go dtí go ndúnann an aip | As |
+| Suíomh seasta | Craol **Domhanleithead**, **Fadlíne** agus **Airde** a iontráladh de láimh in ionad seasamh beo GPS. Ar Android, nuair nach bhfuil rochtain bheacht ar shuíomh ag an aip, iarrann sí é ar dtús, agus roghnaíonn tú beacht nó neasach | As |
 | GPIO cumasaithe GPS / GPIO faighte GPS / GPIO tarchuir GPS | Ardchéim: na bioráin a nascaitear le modúl breiseáin GPS. Folaithe ar chláir a bhfuil GPS nasctha ag a ndéantóir, mura bhfuil luach ag bior cheana | 0 |
 | Mód GPS | **Cumasaithe**, **Díchumasaithe**, nó **Níl ann**. Folaithe fad a bhíonn **Suíomh seasta** ar siúl | Ag brath ar an gcrua-earra |
 | Fad íosta | I méadair. Le **Suíomh cliste** ar siúl, cé chomh fada agus is gá duit bogadh sula measfar craoladh | 100 m |

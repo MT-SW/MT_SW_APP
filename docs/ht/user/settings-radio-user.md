@@ -172,7 +172,7 @@ Sou **Paramèt → Konfigirasyon aparèy → Pozisyon**. Paramèt sa yo deside k
 | Paramèt | Deskripsyon | Defo |
 |---------|-------------|---------|
 | Entèval difizyon | Pi long tan node a ale san difize pozisyon li: **Pa fikse**, oswa 1 minit a 72 èdtan | 1 èdtan |
-| Pozisyon fiks | Difize yon **Latitid**, **Longitid** ak **Altitid** ke ou antre manyèlman olye yon GPS dirèk. **Mete sou pozisyon aparèy sa a** ranpli yo nan telefòn oswa navigatè ki fè aplikasyon an mache Sou Android, lè aplikasyon an pa gen aksè a pozisyon egzat, li premye montre bouton lokalizasyon pwòp Android la, ki pataje pozisyon an jiska aplikasyon an fèmen | Etenn |
+| Pozisyon fiks | Difize yon **Latitid**, **Longitid** ak **Altitid** ke ou antre manyèlman olye yon GPS dirèk. Sou Android, lè aplikasyon an pa gen aksè a kote egzak la, li mande l anvan, epi ou chwazi egzak oswa apwoksimatif | Etenn |
 | GPS Aktive GPIO / GPS Resevwa GPIO / GPS Transmèt GPIO | Avanse: pin modil GPS siplemantè a konekte ak yo. Kache sou tablo ki gen GPS nan fabrikan an, sof si yon pin deja gen yon valè | 0 |
 | Mòd GPS | **Aktive**, **Dezaktive**, oswa **Pa prezan**. Kache pandan **Pozisyon fiks** limen | Depann de materyèl la |
 | Distans minimòm | An mèt. Ak **Pozisyon Entelijan** limen, konbyen ou dwe deplase anvan yon difizyon konsidere | 100 m |

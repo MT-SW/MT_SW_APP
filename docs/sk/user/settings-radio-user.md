@@ -172,7 +172,7 @@ Na **Nastavenia → Konfigurácia zariadenia → Poloha**. Tieto nastavenia urč
 | Nastavenie | Popis | Predvolené |
 |---------|-------------|---------|
 | Interval vysielania | Najdlhší čas, počas ktorého uzol nevysiela svoju polohu: **Nenastavené**, alebo 1 minúta až 72 hodín | 1 hodina |
-| Pevná poloha | Vysiela ručne zadanú **zemepisnú šírku**, **zemepisnú dĺžku** a **nadmorskú výšku** namiesto živého GPS určenia. **Nastaviť z polohy tohto zariadenia** ich vyplní podľa telefónu alebo prehliadača, v ktorom aplikácia beží V Androide, keď aplikácia nemá prístup k presnej polohe, najskôr zobrazí vlastné tlačidlo polohy Androidu, ktoré zdieľa polohu až do zatvorenia aplikácie | Vypnuté |
+| Pevná poloha | Vysiela ručne zadanú **zemepisnú šírku**, **zemepisnú dĺžku** a **nadmorskú výšku** namiesto živého GPS určenia. V Androide, keď aplikácia nemá prístup k presnej polohe, najprv oň požiada a vy vyberiete presnú alebo približnú | Vypnuté |
 | GPIO povolenia GPS / GPIO príjmu GPS / GPIO vysielania GPS | Pokročilé: piny, na ktoré je pripojený doplnkový GPS modul. Skryté na doskách, kde výrobca GPS zapojil, pokiaľ niektorý pin už nemá hodnotu | 0 |
 | Režim GPS | **Zapnuté**, **Vypnuté** alebo **Nie je prítomné**. Skryté, kým je zapnutá **Pevná poloha** | Závisí od hardvéru |
 | Minimálna vzdialenosť | V metroch. Keď je zapnutá **Inteligentná poloha**, koľko sa musíte pohnúť, aby sa vysielanie považovalo za potrebné | 100 m |

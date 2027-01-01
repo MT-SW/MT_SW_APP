@@ -16,75 +16,49 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.core.locationbutton.compose.LocationButton
-import androidx.core.locationbutton.compose.LocationButtonTextType
 import co.touchlab.kermit.Logger
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.position_config_set_fixed_from_device
-import org.meshtastic.core.resources.position_config_set_fixed_from_device_summary
-import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberPreciseLocationPermissionState
 
+// MT_SW: Android's own question, where the person picks precise or approximate location, instead of the system
+// location button, which only ever shares the precise one.
 @Composable
 internal actual fun LocationRequestButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val permission = rememberPreciseLocationPermissionState()
-    var asking by rememberSaveable { mutableStateOf(false) }
+    val ask =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answers ->
+            val granted = answers.values.any { it }
+            Logger.i { "Stała pozycja: pytanie o lokalizację, zgoda $granted" }
+            if (granted && enabled) onClick()
+        }
 
     TextButton(
-        onClick = { if (permission.isGranted) onClick() else asking = true },
+        onClick = {
+            when {
+                permission.isGranted -> onClick()
+                permission.status == PermissionStatus.PERMANENTLY_DENIED -> permission.openAppSettings()
+                else ->
+                    ask.launch(
+                        arrayOf(
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION,
+                        ),
+                    )
+            }
+        },
         modifier = modifier,
         enabled = enabled,
     ) {
         Text(text = stringResource(Res.string.position_config_set_fixed_from_device))
-    }
-
-    if (asking && !enabled) asking = false
-
-    if (asking) {
-        // Android 17 draws the button in a surface above the window, which would cover the bars of a scrolling
-        // screen, so it is shown in a dialog.
-        MeshtasticDialog(
-            onDismiss = { asking = false },
-            dismissText = stringResource(Res.string.cancel),
-            title = stringResource(Res.string.position_config_set_fixed_from_device),
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(stringResource(Res.string.position_config_set_fixed_from_device_summary))
-                    LocationButton(
-                        modifier = Modifier.fillMaxWidth().height(56.dp),
-                        textType = LocationButtonTextType.UsePreciseLocation,
-                        onError = {
-                            Logger.w(it) { "The system location button failed, asking with the permission prompt" }
-                            asking = false
-                            if (permission.status == PermissionStatus.PERMANENTLY_DENIED) {
-                                permission.openAppSettings()
-                            } else {
-                                permission.request()
-                            }
-                        },
-                        onPermissionResult = { granted ->
-                            asking = false
-                            if (granted && enabled) onClick()
-                        },
-                    )
-                }
-            },
-        )
     }
 }

@@ -11,7 +11,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
-- **Feste Position vom Telefon.** Unter Android zeigt die App, wenn sie keinen genauen Standortzugriff hat, ein Fenster mit der Standort-Schaltfläche des Systems, die den Standort bis zum Schließen der App teilt.
+- **Feste Position vom Telefon.** Unter Android fragt die App, wenn sie keinen genauen Standortzugriff hat, zuerst danach, und Sie wählen genau oder ungefähr.
 - **Verkehr im Netzzustand.** Statt immer größer werdender Zähler sehen Sie die Rate: Pakete pro Minute, Stunde oder Tag (Sie wählen), neben den Zählwerten der letzten Stunde, von heute und der letzten 24 Stunden. Bei langen Zeiträumen und in der Netzübersicht erscheinen Trends nach Tageszeit, Wochentag und Stunde (Durchschnitte, ungefähr).
 - **Knotenschilder öffnen den Knoten.** Tippe auf ein Schild (worüber es kam, Gateways aus dem Internet, Fenster zum Nachrichtenstatus), um die Details des Knotens zu öffnen.
 - Im Browser funktioniert die Verbindung über WLAN anders als in der App. Sie kann eine neuere Firmware auf dem Gerät oder deine Erlaubnis im Browser für den Zugriff auf das lokale Netzwerk erfordern. Wenn keine Verbindung zustande kommt: Gerät aktualisieren, Zugriff erlauben oder einen anderen Browser probieren (Chrome, Edge).

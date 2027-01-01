@@ -171,7 +171,7 @@ Skiltyje **Nustatymai → Įrenginio konfigūracija → Pozicija**. Šie nustaty
 | Nustatymas | Aprašymas | Numatytasis |
 |---------|-------------|---------|
 | Transliavimo intervalas | Ilgiausias laikas, kiek mazgas gali neskelbti savo pozicijos: **Nenustatyta** arba nuo 1 minutės iki 72 valandų | 1 valanda |
-| Fiksuota pozicija | Transliuoti rankiniu būdu įvestą **platumą**, **ilgumą** ir **aukštį** vietoj gyvo GPS nustatymo. **Nustatyti iš šio įrenginio vietos** užpildo juos iš telefono ar naršyklės, kurioje veikia programa Android sistemoje, kai programa neturi tikslios vietos prieigos, pirmiausia rodomas paties Android vietos mygtukas, kuris bendrina vietą iki programos uždarymo | Išjungta |
+| Fiksuota pozicija | Transliuoti rankiniu būdu įvestą **platumą**, **ilgumą** ir **aukštį** vietoj gyvo GPS nustatymo. „Android“ sistemoje, kai programa neturi prieigos prie tikslios vietos, ji pirmiausia jos paprašo, o jūs pasirenkate tikslią arba apytikslę | Išjungta |
 | GPS įjungimo GPIO / GPS priėmimo GPIO / GPS perdavimo GPIO | Išplėstinė: prie kokių kontaktų prijungtas papildomas GPS modulis. Paslepiama plokštėse, kurių gamintojas prijungė GPS, nebent kontaktas jau turi reikšmę | 0 |
 | GPS režimas | **Įjungtas**, **Išjungtas** arba **Nėra**. Paslepiamas, kol įjungta **Fiksuota pozicija** | Priklauso nuo aparatinės įrangos |
 | Mažiausias atstumas | Metrais. Kai įjungta **Išmanioji pozicija**, nurodo, kiek reikia nukeliauti, kad transliacija būtų laikoma verta siuntimo | 100 m |

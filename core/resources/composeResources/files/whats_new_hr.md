@@ -11,7 +11,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
-- **Fiksna pozicija s telefona.** Na Androidu, kada aplikacija nema pristup preciznoj lokaciji, prikazuje prozor sa sistemskim gumbom za lokaciju, koji dijeli lokaciju dok se aplikacija ne zatvori.
+- **Fiksni položaj s telefona.** Na Androidu, kad aplikacija nema pristup preciznoj lokaciji, prvo ga zatraži, a vi birate preciznu ili približnu.
 - **Promet u Stanju mreže.** Umjesto brojila koja samo rastu vidite brzinu: paketi po minuti, satu ili danu (po izboru), uz brojke za zadnji sat, danas i 24 sata. Na dugim rasponima i u sažetku mreže pojavljuju se trendovi po dobu dana, danu u tjednu i satu (prosjeci, približno).
 - **Pločice čvorova otvaraju čvor.** Dodirnite pločicu (preko čega je stiglo, pristupnici s interneta, prozor stanja poruke) za otvaranje pojedinosti čvora.
 - U pregledniku veza putem Wi-Fi radi drukčije nego u aplikaciji. Može zahtijevati noviji firmver na uređaju ili vaše dopuštenje u pregledniku za pristup lokalnoj mreži. Ako se ne spaja: ažurirajte uređaj, dopustite pristup ili isprobajte drugi preglednik (Chrome, Edge).

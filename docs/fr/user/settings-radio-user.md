@@ -187,7 +187,7 @@ Dans **Paramètres → Configuration de l'appareil → Position**. Ces réglages
 | Réglage | Description | Par défaut |
 |---------|-------------|---------|
 | Intervalle de diffusion | Le délai maximal sans diffusion de position du nœud : **Non défini**, ou de 1 minute à 72 heures | 1 heure |
-| Position fixe | Diffuse une **Latitude**, une **Longitude** et une **Altitude** saisies à la main au lieu d'un point GPS en direct. **Définir depuis la position de cet appareil** les remplit à partir du téléphone ou du navigateur qui fait tourner l'application Sur Android, lorsque l’application n’a pas accès à la position précise, elle affiche d’abord le bouton de localisation d’Android, qui partage la position jusqu’à la fermeture de l’application | Désactivé |
+| Position fixe | Diffuse une **Latitude**, une **Longitude** et une **Altitude** saisies à la main au lieu d'un point GPS en direct. Sur Android, quand l’application n’a pas accès à la position précise, elle le demande d’abord et vous choisissez précise ou approximative | Désactivé |
 | Broche GPIO d'activation GPS / Broche GPIO de réception GPS / Broche GPIO d'émission GPS | Avancé : les broches auxquelles est relié un module GPS additionnel. Masquées sur les cartes dont le fabricant a câblé le GPS, sauf si une broche contient déjà une valeur | 0 |
 | Mode GPS | **Activé**, **Désactivé** ou **Absent**. Masqué lorsque **Position fixe** est activée | Selon le matériel |
 | Distance minimale | En mètres. Avec **Position intelligente** activée, distance à parcourir avant qu'une diffusion soit envisagée | 100 m |

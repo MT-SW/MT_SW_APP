@@ -11,7 +11,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
-- **Kiinteä sijainti puhelimesta.** Androidilla, kun sovelluksella ei ole tarkan sijainnin käyttöoikeutta, se näyttää ikkunan järjestelmän sijaintipainikkeella, joka jakaa sijainnin sovelluksen sulkemiseen asti.
+- **Kiinteä sijainti puhelimesta.** Androidissa, kun sovelluksella ei ole tarkan sijainnin käyttöoikeutta, se pyytää sitä ensin, ja valitset tarkan tai likimääräisen.
 - **Liikenne Verkon kunto -kortissa.** Kasvavien laskurien sijaan näet nopeuden: paketit minuutissa, tunnissa tai päivässä (valitset itse), viimeisen tunnin, tämän päivän ja 24 tunnin lukujen rinnalla. Pitkillä aikaväleillä ja verkon yhteenvedossa näkyvät suuntaukset vuorokaudenajan, viikonpäivän ja tunnin mukaan (keskiarvot, likimääräiset).
 - **Solmujen kyltit avaavat solmun.** Napauta kylttiä (minkä kautta tuli, yhdyskäytävät internetistä, viestin tilaikkuna) avataksesi solmun tiedot.
 - Selaimessa Wi-Fi-yhteys toimii eri tavalla kuin sovelluksessa. Se voi vaatia laitteeseen uudemman laiteohjelmiston tai luvan selaimessa paikallisverkon käyttöön. Jos yhteys ei synny: päivitä laite, salli käyttö tai kokeile toista selainta (Chrome, Edge).

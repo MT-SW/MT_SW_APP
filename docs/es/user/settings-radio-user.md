@@ -198,7 +198,7 @@ nodo y con qué frecuencia se comparte.
 | Ajuste | Descripción | Predeterminado |
 |---------|-------------|---------|
 | Intervalo de difusión | El tiempo máximo que el nodo pasa sin difundir su posición: **Sin definir**, o de 1 minuto a 72 horas | 1 hora |
-| Posición fija | Difunde una **Latitud**, **Longitud** y **Altitud** introducidas a mano en lugar de un fijo GPS en directo. **Establecer desde la ubicación de este dispositivo** las rellena desde el teléfono o navegador que ejecuta la app En Android, cuando la aplicación no tiene acceso a la ubicación precisa, primero muestra el botón de ubicación de Android, que comparte la ubicación hasta que se cierra la aplicación | Desactivado |
+| Posición fija | Difunde una **Latitud**, **Longitud** y **Altitud** introducidas a mano en lugar de un fijo GPS en directo. En Android, cuando la aplicación no tiene acceso a la ubicación precisa, primero lo pide y usted elige precisa o aproximada | Desactivado |
 | GPIO de activación GPS / GPIO de recepción GPS / GPIO de transmisión GPS | Avanzado: los pines a los que está conectado un módulo GPS adicional. Oculto en placas cuyo fabricante ya conectó el GPS, salvo que un pin ya tenga valor | 0 |
 | Modo GPS | **Activado**, **Desactivado** o **No presente**. Oculto mientras **Posición fija** está activa | Depende del hardware |
 | Distancia mínima | En metros. Con **Posición inteligente** activada, cuánto debes moverte antes de que se considere una difusión | 100 m |

@@ -171,7 +171,7 @@ La **Setări → Configurația dispozitivului → Poziție**. Aceste setări dec
 | Setare | Descriere | Implicit |
 |---------|-------------|---------|
 | Interval de difuzare | Cel mai lung timp în care nodul nu își difuzează poziția: **Nesetat**, sau de la 1 minut la 72 de ore | 1 oră |
-| Poziție fixă | Difuzează o **Latitudine**, **Longitudine** și **Altitudine** introduse manual, în loc de un fix GPS în timp real. **Setează din locația acestui dispozitiv** le completează de pe telefonul sau browserul care rulează aplicația Pe Android, când aplicația nu are acces la locația precisă, afișează mai întâi butonul de locație al sistemului Android, care partajează locația până la închiderea aplicației | Dezactivat |
+| Poziție fixă | Difuzează o **Latitudine**, **Longitudine** și **Altitudine** introduse manual, în loc de un fix GPS în timp real. Pe Android, când aplicația nu are acces la locația precisă, mai întâi îl cere, iar dumneavoastră alegeți precisă sau aproximativă | Dezactivat |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Avansat: pinii la care este conectat un modul GPS adăugat. Ascunse pe plăcile la care producătorul a conectat GPS-ul, dacă un pin nu are deja o valoare | 0 |
 | Mod GPS | **Activat**, **Dezactivat** sau **Nu este prezent**. Ascuns cât timp **Poziție fixă** este pornit | Depinde de hardware |
 | Distanța minimă | În metri. Cu **Poziție inteligentă** pornit, cât de mult trebuie să vă mutați înainte ca o difuzare să fie luată în considerare | 100 m |

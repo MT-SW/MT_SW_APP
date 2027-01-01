@@ -171,7 +171,7 @@ Kohdassa **Asetukset → Laitekokoonpano → Sijainti**. Nämä asetukset päät
 | Asetus | Kuvaus | Oletus |
 |---------|-------------|---------|
 | Lähetysväli | Pisin aika, jonka solmu kulkee ilman sijaintinsa lähettämistä: **Asettamaton** tai 1 minuutista 72 tuntiin | 1 tunti |
-| Kiinteä sijainti | Lähettää käsin syötetyt **leveyspiirin**, **pituuspiirin** ja **korkeuden** GPS-paikkatiedon sijaan. **Aseta tämän laitteen sijainnista** täyttää ne sovellusta ajavasta puhelimesta tai selaimesta Androidilla, kun sovelluksella ei ole tarkan sijainnin käyttöoikeutta, se näyttää ensin Androidin oman sijaintipainikkeen, joka jakaa sijainnin sovelluksen sulkemiseen asti | Pois |
+| Kiinteä sijainti | Lähettää käsin syötetyt **leveyspiirin**, **pituuspiirin** ja **korkeuden** GPS-paikkatiedon sijaan. Androidissa, kun sovelluksella ei ole tarkan sijainnin käyttöoikeutta, se pyytää sitä ensin, ja valitset tarkan tai likimääräisen | Pois |
 | GPS-käyttöönotto-GPIO / GPS-vastaanotto-GPIO / GPS-lähetys-GPIO | Edistynyt: nastat, joihin lisä-GPS-moduuli on kytketty. Piilotettu kortilla, jonka valmistaja on kytkenyt GPS:n, ellei nastalla jo ole arvoa | 0 |
 | GPS-tila | **Käytössä**, **Pois käytöstä** tai **Ei läsnä**. Piilotettu, kun **Kiinteä sijainti** on päällä | Riippuu laitteistosta |
 | Vähimmäisetäisyys | Metreinä. Kun **Älykäs sijainti** on päällä, kuinka pitkälle sinun on liikuttava, ennen kuin lähetystä harkitaan | 100 m |

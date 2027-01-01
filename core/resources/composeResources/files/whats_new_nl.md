@@ -11,7 +11,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
-- **Vaste positie vanaf de telefoon.** Op Android toont de app, als er geen toegang tot de precieze locatie is, een venster met de locatieknop van het systeem, die de locatie deelt tot de app wordt gesloten.
+- **Vaste positie vanaf de telefoon.** Op Android vraagt de app, als ze geen toegang tot de precieze locatie heeft, er eerst om, en u kiest precies of bij benadering.
 - **Verkeer in Netwerkstatus.** In plaats van steeds groeiende tellers zie je het tempo: pakketten per minuut, uur of dag (jouw keuze), naast de aantallen van het laatste uur, vandaag en 24 uur. Bij lange bereiken en in het netwerkoverzicht verschijnen trends per dagdeel, dag van de week en uur (gemiddelden, benaderd).
 - **Knooppuntplaatjes openen het knooppunt.** Tik op een plaatje (waarlangs het kwam, gateways van internet, venster met berichtstatus) om de details van dat knooppunt te openen.
 - In een browser werkt verbinden via Wi-Fi anders dan in de app. Mogelijk is nieuwere firmware op het apparaat nodig, of je toestemming in de browser voor toegang tot het lokale netwerk. Lukt verbinden niet: werk het apparaat bij, sta de toegang toe of probeer een andere browser (Chrome, Edge).
