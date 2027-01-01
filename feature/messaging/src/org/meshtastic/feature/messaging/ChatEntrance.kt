@@ -31,6 +31,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
+import co.touchlab.kermit.Logger
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.rememberMotionScale
 import kotlin.math.roundToInt
@@ -45,13 +46,15 @@ internal class ChatEntrance(val progress: Animatable<Float, AnimationVector1D>) 
 }
 
 @Composable
-internal fun rememberChatEntrance(ready: Boolean): ChatEntrance {
+internal fun rememberChatEntrance(conversation: String, ready: Boolean): ChatEntrance {
     val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    val entrance = remember { ChatEntrance(Animatable(0f)) }
-    LaunchedEffect(ready) {
+    // Each conversation rises anew, also when the same screen only switches to another one (a wide window).
+    val entrance = remember(conversation) { ChatEntrance(Animatable(0f)) }
+    LaunchedEffect(entrance, ready) {
         if (!ready) return@LaunchedEffect
         // Building the bubbles takes the first frames; a clock started with them would skip part of the movement.
         repeat(PREPARE_FRAMES) { withFrameNanos {} }
+        Logger.i { "Wiadomości: rozmowa unosi się, czas ${(ENTRANCE_MS * scale).roundToInt()} ms" }
         entrance.progress.animateTo(1f, tween((ENTRANCE_MS * scale).roundToInt(), easing = FastOutSlowInEasing))
     }
     return entrance
@@ -64,8 +67,11 @@ internal fun Modifier.chatBar(entrance: ChatEntrance): Modifier = onSizeChanged 
 
 internal fun Modifier.chatList(entrance: ChatEntrance): Modifier = graphicsLayer {
     alpha = entrance.progress.value
-    translationY = (1f - entrance.progress.value) * entrance.distance
+    translationY = (1f - entrance.progress.value) * entrance.distance * RISE_SHARE
 }
 
-private const val ENTRANCE_MS = 320
+private const val ENTRANCE_MS = 500
+
+/** How far below its place the conversation starts, in heights of the message field. */
+private const val RISE_SHARE = 2f
 private const val PREPARE_FRAMES = 2

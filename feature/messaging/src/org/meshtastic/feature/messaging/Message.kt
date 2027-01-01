@@ -478,7 +478,7 @@ fun MessageScreen(
         screenSettled && pagedMessages.itemCount == 0 && pagedMessages.loadState.refresh is LoadState.NotLoading
     // Only once the screen itself has slid in: the list can be ready at once (a conversation seen before), and the
     // rise then ran unseen, behind the screen change.
-    val chatEntrance = rememberChatEntrance(screenSettled && (listReady || nothingToShow))
+    val chatEntrance = rememberChatEntrance(contactKey, screenSettled && (listReady || nothingToShow))
 
     val gradualMessages = rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
     val reveal =
