@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Wartet auf Verbindung</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (für Kanal gedrückt halten oder rechtsklicken)</string>
+    <string name="request_on_channel">Auf Kanal anfragen</string>
+    <string name="requesting_from_on_channel">%1$s von %2$s auf Kanal %3$d anfragen</string>
+</resources>

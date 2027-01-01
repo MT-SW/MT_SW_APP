@@ -1,5 +1,6 @@
 # 7 | Versjon v7 (2.8.7)
 ## new | Nye funksjoner
+- **Spør en node på valgt kanal.** Med sekundære kanaler holder du inne (på datamaskin høyreklikk) oppdateringen av detaljer, posisjon eller rute og velger kanalen.
 - **Enheter i nettverksoppsummeringen.** Øverst i oppsummeringen velger du en periode fra én dag til «Alle». For den ser du trafikken, hvor mange enheter som kom og gikk, de faste besøkende, de korte besøkene, hvor lenge de vanligvis er der og borte, og når det er flest (omtrentlig; også i rapporter).
 - Du kan velge om enhetsbildene viser enheten i kabinett eller bare kretskortet (utseendeinnstillinger).
 - **Egne enhetsbilder.** Appen har våre tegninger av enhetene innebygd og laster ikke lenger ned bilder fra internett. Et trykk på bildet i nodedetaljene viser det på hele skjermen (for noen enheter med forside og bakside).
@@ -59,6 +60,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Tilkoblinger og varsler.** Kortet viser at en tilkobling venter på å gjenopptas; å gjøre vinduet smalere lukker ikke lenger appen; Bluetooth-navnene er stabile; det grupperte varselet åpner Meldinger; ATAK beholder alle rutene.
 - **Bilde for egen bygg.** En enhet med en egen variant (for eksempel en beskåret) viser bildet av kortet sitt i stedet for et spørsmålstegn.
 - **Chatten hakker etter tilkobling.** Mens radioen overfører ventende meldinger, oppdateres samtalen i flere trinn, så skjermen skal ikke lenger hakke. Meldingene kommer fortsatt inn én etter én.
 - **TAK-ruter (Android).** Rutefilen for ATAK lages nå riktig; en forkortet rute har «(incomplete)» i navnet, og en rute med ugyldige punkter lagres ikke.

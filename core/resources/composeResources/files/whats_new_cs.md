@@ -1,5 +1,6 @@
 # 7 | Verze v7 (2.8.7)
 ## new | Nové funkce
+- **Dotaz na uzel na zvoleném kanálu.** Při doplňkových kanálech podržte (na počítači pravé tlačítko) obnovení údajů, polohy nebo trasy a vyberte kanál.
 - **Zařízení v přehledu sítě.** Nahoře v přehledu zvolíte období od jednoho dne až po „Vše“. Pro něj vidíte provoz, kolik zařízení přišlo a odešlo, stálé návštěvníky, krátké návštěvy, jak dlouho obvykle zůstávají a chybí a kdy jich je nejvíc (přibližně; také v přehledech).
 - Můžete si vybrat, zda obrázky ukazují zařízení v krabičce, nebo jen desku (nastavení vzhledu).
 - **Vlastní obrázky zařízení.** Aplikace má zabudované naše kresby zařízení a už nestahuje obrázky z internetu. Klepnutí na obrázek v podrobnostech uzlu ho zobrazí na celou obrazovku (u některých zařízení přední a zadní strana).
@@ -59,6 +60,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Připojení a oznámení.** Karta ukazuje, že připojení čeká na obnovení; zúžení okna již neukončí aplikaci; názvy Bluetooth zůstávají stálé; seskupené oznámení otevře Zprávy; ATAK si ponechá všechny trasy.
 - **Obrázek u vlastního sestavení.** Zařízení s vlastní variantou (například okleštěnou) zobrazuje obrázek své desky místo otazníku.
 - **Zasekávání chatu po připojení.** Když rádio předává čekající zprávy, konverzace se obnovuje v několika krocích, takže by obrazovka už neměla drhnout. Zprávy se stále objevují jedna po druhé.
 - **Trasy TAK (Android).** Soubor trasy pro ATAK se nyní vytváří správně; zkrácená trasa má v názvu „(incomplete)“ a trasa s neplatnými body se neuloží.

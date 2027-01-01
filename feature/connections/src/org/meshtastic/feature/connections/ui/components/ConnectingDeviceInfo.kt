@@ -42,6 +42,7 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.connect
 import org.meshtastic.core.resources.connection_failed
@@ -86,7 +87,8 @@ import kotlin.time.Duration.Companion.seconds
  * and a client that stopped trying offers Connect next to the disconnect button. [deviceAddress] is display-only;
  * [selectionKey] carries the selected radio's unique full identity so the settle resets even between selections that
  * display the same address. [linkActivation] keeps Connect non-actionable while startup activation is pending or
- * failed.
+ * failed. [linkAdmission] gates [connectPending] on the service's admission: a stale hold whose service admission is
+ * stopped cannot keep hiding Connect, and an untracked admission keeps the hold visible.
  */
 @Suppress("LongMethod", "LongParameterList")
 @Composable
@@ -101,6 +103,8 @@ fun ConnectingDeviceInfo(
     restartExpected: Boolean = false,
     linkActivation: LinkActivation = LinkActivation.Ready,
     isBluetooth: Boolean = false,
+    connectPending: Boolean = false,
+    linkAdmission: LinkAdmissionState? = null,
     onClickConnect: () -> Unit = {},
     progress: String? = null,
     /** MT_SW: the yellow "i" in the top corner of the card. */
@@ -110,6 +114,8 @@ fun ConnectingDeviceInfo(
     /** MT_SW: what sits right under "Disconnect", with no more room than between two buttons. */
     belowDisconnect: @Composable () -> Unit = {},
 ) {
+    // A stale pending flag cannot hide Connect once the service admission is stopped.
+    val connectPendingForSelection = connectPending && linkAdmission != LinkAdmissionState.Stopped
     val waitingToRetry = (connectionState as? ConnectionState.Reconnecting)?.retryAt != null
     val now by
         produceState(Clock.System.now(), connectionState) {
@@ -130,6 +136,7 @@ fun ConnectingDeviceInfo(
                     restartExpected,
                     isBluetooth,
                     bleScanRequiresLocationServices,
+                    connectPendingForSelection,
                 )
                 .forLinkActivation(linkActivation, connectionState),
         )

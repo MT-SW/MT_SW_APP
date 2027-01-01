@@ -1,5 +1,6 @@
 # 7 | Versio v7 (2.8.7)
 ## new | Uudet toiminnot
+- **Laitteen kysyminen valitulla kanavalla.** Lisäkanavilla tietojen, sijainnin tai reitin päivityspainiketta voi pitää painettuna (tietokoneella hiiren oikealla) ja valita kanavan.
 - **Laitteet verkon yhteenvedossa.** Yhteenvedon yläosassa valitset ajanjakson yhdestä päivästä aina ”Kaikki”-vaihtoehtoon asti. Sen mukaan näet liikenteen, montako laitetta tuli ja lähti, säännölliset, lyhyet vierailijat, kuinka kauan ne yleensä pysyvät ja ovat poissa, ja milloin niitä on eniten (arvio; myös raporteissa).
 - Voit valita, näyttävätkö laitekuvat laitteen kotelossa vai pelkän piirilevyn (ulkoasun asetukset).
 - **Omat laitekuvat.** Sovellukseen on sisäänrakennettu omat laitepiirroksemme, eikä se enää lataa kuvia internetistä. Kuvan napauttaminen solmun tiedoissa näyttää sen koko näytön kokoisena (joillakin laitteilla etu- ja takapuoli).
@@ -59,6 +60,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Yhteydet ja ilmoitukset.** Kortissa näkyy, että yhteys odottaa jatkumista; ikkunan kaventaminen ei enää sulje sovellusta; Bluetooth-nimet pysyvät vakaina; ryhmitelty ilmoitus avaa Viestit; ATAK säilyttää kaikki reitit.
 - **Kuva omaa versiota varten.** Laite, jolla on oma muunnelma (esimerkiksi karsittu), näyttää kysymysmerkin sijaan oman piirilevynsä kuvan.
 - **Keskustelu nykii yhdistämisen jälkeen.** Kun radio luovuttaa odottavat viestit, keskustelu päivittyy muutamassa vaiheessa, joten näyttö ei enää nykii. Viestit ilmestyvät edelleen yksi kerrallaan.
 - **TAK-reitit (Android).** ATAKin reittitiedosto luodaan nyt oikein; lyhennetyn reitin nimessä on ”(incomplete)”, eikä reittiä, jossa on virheellisiä pisteitä, tallenneta.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Ootab ühendust</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (kanali valimiseks hoidke all või tehke parem klõps)</string>
+    <string name="request_on_channel">Päri kanalilt</string>
+    <string name="requesting_from_on_channel">Päritakse %1$s sõlmelt %2$s kanalil %3$d</string>
+</resources>

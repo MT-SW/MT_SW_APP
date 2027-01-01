@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | New features
+- **Asking a node on a chosen channel.** With secondary channels, hold (on a computer right-click) the refresh of details, position or route and pick the channel.
 - **Devices in the network summary.** At the top of the summary you choose a period from a day to "All". For it you see the traffic, how many devices arrived and left, the regulars, the short visitors, how long they usually stay and stay away, and when there are most of them (approximate; also in reports).
 - You can choose whether device pictures show the device in its case or the bare board (Look settings).
 - **Our own device pictures.** The app has our drawings of the devices built in and no longer downloads pictures from the internet. A tap on the picture in node details shows it on the whole screen (for some devices with front and back).
@@ -59,6 +60,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Connections and notifications.** The card shows that a connection is waiting to resume; narrowing the window no longer closes the app; Bluetooth names stay steady; the grouped notification opens Messages; ATAK keeps every route.
 - **Picture for an own build.** A device with a variant of its own (for example a trimmed one) shows the picture of its board instead of a question mark.
 - **Stuttering chat after connecting.** While the radio hands over waiting messages, the conversation refreshes in a few steps, so the screen should no longer stutter. Messages still slide in one by one.
 - **TAK routes (Android).** The route file for ATAK is now built correctly; a shortened route has "(incomplete)" in its name, and a route with invalid points is not saved.

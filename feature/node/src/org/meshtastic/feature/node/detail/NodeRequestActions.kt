@@ -31,15 +31,20 @@ interface NodeRequestActions {
     val tracerouteNaks: StateFlow<Map<Int, Int>>
         get() = NO_NAKS
 
-    suspend fun requestUserInfo(destNum: Int, longName: String)
+    suspend fun requestUserInfo(destNum: Int, longName: String, channelIndex: Int? = null)
 
     suspend fun requestNeighborInfo(destNum: Int, longName: String)
 
-    suspend fun requestPosition(destNum: Int, longName: String, position: Position = Position(0.0, 0.0, 0))
+    suspend fun requestPosition(
+        destNum: Int,
+        longName: String,
+        position: Position = Position(0.0, 0.0, 0),
+        channelIndex: Int? = null,
+    )
 
     suspend fun requestTelemetry(destNum: Int, longName: String, type: TelemetryType)
 
-    suspend fun requestTraceroute(destNum: Int, longName: String)
+    suspend fun requestTraceroute(destNum: Int, longName: String, channelIndex: Int? = null)
 
     suspend fun requestOnDemand(destNum: Int, longName: String, requestType: OnDemandType)
 

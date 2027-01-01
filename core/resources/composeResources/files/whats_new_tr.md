@@ -1,5 +1,6 @@
 # 7 | v7 sürümü (2.8.7)
 ## new | Yeni özellikler
+- **Seçilen kanaldaki bir düğüme sorma.** Ek kanallarda, ayrıntıların, konumun veya rotanın yenilenmesine basılı tutun (bilgisayarda sağ tıklayın) ve kanalı seçin.
 - **Ağ özetindeki cihazlar.** Özetin üstünde bir dönem seçersiniz: bir günden "Tümü"ne kadar. Bu dönem için trafiği, kaç cihazın geldiğini ve gittiğini, düzenli olanları, kısa ziyaretleri, genellikle ne kadar kaldıklarını ve uzak kaldıklarını ve en çok ne zaman olduklarını görürsünüz (yaklaşık; raporlarda da).
 - Cihaz resimlerinin cihazı kutusunda mı yoksa yalnızca kartı mı göstereceğini seçebilirsiniz (görünüm ayarları).
 - **Kendi cihaz görsellerimiz.** Uygulamaya cihazların kendi çizimlerimiz yerleşik geliyor ve artık internetten görsel indirmiyor. Düğüm ayrıntılarında görsele dokunmak onu tam ekranda gösterir (bazı cihazlarda ön ve arka yüz).
@@ -59,6 +60,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Bağlantılar ve bildirimler.** Kart, bir bağlantının devam etmeyi beklediğini gösterir; pencereyi daraltmak artık uygulamayı kapatmaz; Bluetooth adları sabit kalır; gruplanmış bildirim Mesajları açar; ATAK tüm rotaları korur.
 - **Kendi derlemesi için resim.** Kendi varyantı olan (örneğin kırpılmış bir) cihaz, soru işareti yerine kendi kartının resmini gösterir.
 - **Bağlantıdan sonra takılan sohbet.** Telsiz bekleyen mesajları iletirken sohbet birkaç adımda yenilenir, bu yüzden ekran artık takılmamalı. Mesajlar yine tek tek gelir.
 - **TAK rotaları (Android).** ATAK için rota dosyası artık doğru oluşturuluyor; kısaltılmış bir rotanın adında „(incomplete)“ bulunur ve geçersiz noktaları olan bir rota kaydedilmez.

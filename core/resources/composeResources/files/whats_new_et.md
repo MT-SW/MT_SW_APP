@@ -1,5 +1,6 @@
 # 7 | Versioon v7 (2.8.7)
 ## new | Uued funktsioonid
+- **Sõlme päring valitud kanalil.** Lisakanalite korral saab üksikasjade, asukoha või marsruudi värskendamist hoida all (arvutis parem klõps) ja valida kanali.
 - **Seadmed võrgu kokkuvõttes.** Kokkuvõtte ülaosas valid perioodi ühest päevast kuni „Kõik“. Selle järgi näed liiklust, mitu seadet on saabunud ja lahkunud, püsikasutajaid, lühikesi külastajaid, kui kaua nad tavaliselt viibivad ja eemal on ning millal neid on kõige rohkem (ligikaudu; ka aruannetes).
 - Saad valida, kas piltidel on seade korpuses või ainult plaat (välimuse seaded).
 - **Meie enda seadmepildid.** Rakendusse on sisse ehitatud meie seadmejoonised ning see ei laadi enam pilte internetist. Pildi puudutamine sõlme üksikasjades näitab seda kogu ekraanil (mõnel seadmel esi- ja tagakülg).
@@ -59,6 +60,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Ühendused ja teated.** Kaart näitab, et ühendus ootab jätkumist; akna kitsendamine ei sulge enam rakendust; Bluetoothi nimed jäävad püsivaks; grupeeritud teade avab Sõnumid; ATAK säilitab kõik marsruudid.
 - **Pilt eraldi versiooni puhul.** Seade, millel on oma variant (näiteks kärbitud), näitab küsimärgi asemel oma plaadi pilti.
 - **Vestlus tõmbleb pärast ühendamist.** Kui raadio edastab ootel sõnumeid, värskendatakse vestlust mitme sammuga, nii et ekraan ei peaks enam tõmblema. Sõnumid ilmuvad endiselt ükshaaval.
 - **TAK-marsruudid (Android).** ATAK-i marsruudifail luuakse nüüd õigesti; lühendatud marsruudi nimes on „(incomplete)“ ja vigaste punktidega marsruuti ei salvestata.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">等待连接</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s（长按或右键选择频道）</string>
+    <string name="request_on_channel">在频道上请求</string>
+    <string name="requesting_from_on_channel">正在通过频道 %3$d 向 %2$s 请求 %1$s</string>
+</resources>

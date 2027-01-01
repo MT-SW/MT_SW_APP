@@ -91,7 +91,6 @@ import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
-import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Route
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Snr
@@ -199,9 +198,11 @@ fun PositionLogScreen(
                     ClearPositionTrackButton(onConfirm = { viewModel.clearPosition() })
                 }
                 if (!state.isLocal) {
-                    IconButton(onClick = { viewModel.requestPosition() }) {
-                        Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null)
-                    }
+                    RequestPositionButton(
+                        onClick = { viewModel.requestPosition() },
+                        secondaryChannels = state.secondaryChannels,
+                        onSelectChannel = { viewModel.requestPosition(it) },
+                    )
                 }
             },
             chartPart = { modifier, selectedX, _, onPointSelected ->

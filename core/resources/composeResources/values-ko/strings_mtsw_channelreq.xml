@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">연결 대기 중</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (채널 선택: 길게 누르기 또는 마우스 오른쪽 클릭)</string>
+    <string name="request_on_channel">채널에서 요청</string>
+    <string name="requesting_from_on_channel">채널 %3$d에서 %2$s에게 %1$s 요청 중</string>
+</resources>

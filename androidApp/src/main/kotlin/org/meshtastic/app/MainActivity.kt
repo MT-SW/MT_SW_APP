@@ -19,8 +19,6 @@
 package org.meshtastic.app
 
 import android.app.ActivityManager
-import android.app.PendingIntent
-import android.app.TaskStackBuilder
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -78,7 +76,6 @@ import org.meshtastic.core.barcode.rememberBarcodeScanner
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.util.CommonUri
-import org.meshtastic.core.common.util.PendingIntents
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.util.toChannelSet
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
@@ -329,6 +326,15 @@ class MainActivity : AppCompatActivity() {
         model.startPeriodicRegionCheck()
     }
 
+    // Samsung builds of Android 8 and 9 throw from the system side of this startup metric.
+    override fun reportFullyDrawn() {
+        try {
+            super.reportFullyDrawn()
+        } catch (e: SecurityException) {
+            Logger.i { "The system refused reportFullyDrawn: ${e.message}" }
+        }
+    }
+
     override fun onPause() {
         super.onPause()
         model.stopPeriodicRegionCheck()
@@ -552,17 +558,6 @@ class MainActivity : AppCompatActivity() {
                     handleMeshtasticUri("$DEEP_LINK_BASE_URI/map".toUri())
                 }
             }
-        }
-    }
-
-    private fun createShareIntent(message: String): PendingIntent {
-        val spec = shareCallbackSpec(message)
-        val startActivityIntent =
-            Intent(spec.action, spec.data.toUri(), this, MainActivity::class.java).apply { flags = spec.flags }
-
-        return TaskStackBuilder.create(this).run {
-            addNextIntentWithParentStack(startActivityIntent)
-            PendingIntents.taskStack(this, 0)
         }
     }
 

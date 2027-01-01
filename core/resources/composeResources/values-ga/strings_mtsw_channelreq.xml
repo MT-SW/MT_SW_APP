@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Ag fanacht le nascadh</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (coinnigh nó cliceáil ar dheis le haghaidh cainéil)</string>
+    <string name="request_on_channel">Iarr ar an gcainéal</string>
+    <string name="requesting_from_on_channel">Ag iarraidh %1$s ó %2$s ar chainéal %3$d</string>
+</resources>

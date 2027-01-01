@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Bíður eftir tengingu</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (haltu inni eða hægrismelltu fyrir rás)</string>
+    <string name="request_on_channel">Biðja á rás</string>
+    <string name="requesting_from_on_channel">Bið um %1$s frá %2$s á rás %3$d</string>
+</resources>

@@ -39,10 +39,10 @@ interface QueryController {
     suspend fun refreshMetadata(destNum: Int): NodeRequest
 
     /** Requests the current position of a remote node, sharing ours when the user allows it. */
-    suspend fun requestPosition(destNum: Int, currentPosition: Position): NodeRequest
+    suspend fun requestPosition(destNum: Int, currentPosition: Position, channelIndex: Int? = null): NodeRequest
 
     /** Requests user info from a remote node, carrying ours. */
-    suspend fun requestUserInfo(destNum: Int): NodeRequest
+    suspend fun requestUserInfo(destNum: Int, channelIndex: Int? = null): NodeRequest
 
     /** Sends an OnDemand diagnostics query (e.g. node stats) to a remote node. */
     suspend fun requestOnDemand(destNum: Int, requestType: OnDemandType)
@@ -57,7 +57,7 @@ interface QueryController {
     suspend fun setPresenceConfig(destNum: Int, config: PresenceConfig)
 
     /** Initiates a traceroute request to a remote node. */
-    suspend fun requestTraceroute(destNum: Int): NodeRequest
+    suspend fun requestTraceroute(destNum: Int, channelIndex: Int? = null): NodeRequest
 
     /** Requests one kind of telemetry from a node. */
     suspend fun requestTelemetry(destNum: Int, type: TelemetryType): NodeRequest

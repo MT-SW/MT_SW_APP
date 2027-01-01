@@ -1,5 +1,6 @@
 # 7 | Versiunea v7 (2.8.7)
 ## new | Funcții noi
+- **Întrebarea unui nod pe canalul ales.** Cu canalele secundare, țineți apăsat (pe calculator, clic dreapta) pentru reîmprospătarea detaliilor, a poziției sau a rutei și alegeți canalul.
 - **Dispozitive în sumarul rețelei.** În partea de sus a sumarului alegi o perioadă, de la o zi până la „Toate”. Pentru ea vezi traficul, câte dispozitive au venit și au plecat, pe cele obișnuite, vizitele scurte, cât timp stau de obicei și cât lipsesc și când sunt cele mai multe (aproximativ; și în rapoarte).
 - Poți alege dacă imaginile arată dispozitivul în carcasă sau doar placa (setări de aspect).
 - **Imagini proprii ale dispozitivelor.** Aplicația are încorporate desenele noastre ale dispozitivelor și nu mai descarcă imagini de pe internet. Atingerea imaginii din detaliile nodului o afișează pe tot ecranul (la unele dispozitive, față și spate).
@@ -59,6 +60,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- **Conexiuni și notificări.** Cardul arată că o conexiune așteaptă să fie reluată; micșorarea ferestrei nu mai închide aplicația; numele Bluetooth rămân stabile; notificarea grupată deschide Mesaje; ATAK păstrează toate rutele.
 - **Imagine pentru un build propriu.** Un dispozitiv cu o variantă proprie (de exemplu, una redusă) afișează imaginea plăcii sale în loc de un semn de întrebare.
 - **Chat care se blochează după conectare.** Cât timp radioul predă mesajele în așteptare, conversația se reîmprospătează în câțiva pași, așa că ecranul nu ar trebui să se mai blocheze. Mesajele continuă să apară unul câte unul.
 - **Rute TAK (Android).** Fișierul de rută pentru ATAK se creează acum corect; o rută scurtată are „(incomplete)” în nume, iar o rută cu puncte invalide nu se salvează.

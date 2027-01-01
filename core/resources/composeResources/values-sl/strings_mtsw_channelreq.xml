@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Čaka na povezavo</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (pridržite ali desni klik za kanal)</string>
+    <string name="request_on_channel">Zahtevaj na kanalu</string>
+    <string name="requesting_from_on_channel">Zahtevam %1$s od %2$s na kanalu %3$d</string>
+</resources>

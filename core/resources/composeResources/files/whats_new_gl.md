@@ -1,5 +1,6 @@
 # 7 | Versión v7 (2.8.7)
 ## new | Novas funcións
+- **Preguntar a un nodo nun canal escollido.** Con canles secundarias, manteña premido (no ordenador, clic dereito) o refresco de detalles, posición ou ruta e escolla o canal.
 - **Dispositivos no resumo da rede.** Na parte superior do resumo elixes un período dun día ata «Todos». Para el ves o tráfico, cantos dispositivos chegaron e marcharon, os habituais, os visitantes breves, canto adoitan quedar e estar ausentes, e cando hai máis (aproximado; tamén nos informes).
 - Podes escoller se as imaxes amosan o dispositivo na caixa ou só a placa (axustes de aparencia).
 - **Imaxes propias dos dispositivos.** A aplicación inclúe os nosos debuxos dos dispositivos e xa non descarga imaxes da internet. Tocar a imaxe nos detalles do nodo móstrana en pantalla completa (en algúns dispositivos, dianteira e traseira).
@@ -59,6 +60,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Conexións e notificacións.** A tarxeta mostra que unha conexión agarda para reanudarse; reducir a xanela xa non pecha a aplicación; os nomes de Bluetooth permanecen estables; a notificación agrupada abre Mensaxes; ATAK conserva todas as rutas.
 - **Imaxe para unha versión propia.** Un dispositivo cunha variante propia (por exemplo, unha recortada) mostra a imaxe da súa placa en lugar dun signo de interrogación.
 - **Chat que se atasca despois de conectar.** Mentres a radio entrega as mensaxes en espera, a conversa actualízase en varios pasos, polo que a pantalla xa non debería atascarse. As mensaxes seguen aparecendo unha a unha.
 - **Rutas TAK (Android).** O ficheiro de ruta para ATAK xa se crea correctamente; unha ruta acurtada leva «(incomplete)» no nome, e unha ruta con puntos non válidos non se garda.

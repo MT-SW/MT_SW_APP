@@ -1,5 +1,6 @@
 # 7 | Versioni v7 (2.8.7)
 ## new | Veçori të reja
+- **Kërkesë një nyjeje në kanalin e zgjedhur.** Me kanale dytësore, mbajeni të shtypur (në kompjuter, klikoni me të djathtën) rifreskimin e detajeve, pozicionit ose rrugës dhe zgjidhni kanalin.
 - **Pajisjet në përmbledhjen e rrjetit.** Në krye të përmbledhjes zgjidhni një periudhë, nga një ditë deri te "Të gjitha". Për të shihni trafikun, sa pajisje kanë ardhur dhe kanë ikur, pajisjet e rregullta, vizitat e shkurtra, sa kohë zakonisht qëndrojnë dhe mungojnë dhe kur janë më shumë (përafërsisht; edhe në raporte).
 - Mund të zgjidhni nëse figurat tregojnë pajisjen me kuti apo vetëm pllakën (cilësimet e pamjes).
 - **Imazhet tona të pajisjeve.** Aplikacioni i ka të integruara vizatimet tona të pajisjeve dhe nuk shkarkon më imazhe nga interneti. Prekja e imazhit te hollësitë e nyjës e shfaq në ekran të plotë (për disa pajisje, përpara dhe prapa).
@@ -59,6 +60,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Lidhjet dhe njoftimet.** Karta shfaq se një lidhje pret të rifillojë; zvogëlimi i dritares nuk e mbyll më aplikacionin; emrat e Bluetooth mbeten të qëndrueshëm; njoftimi i grupuar hap Mesazhet; ATAK ruan të gjitha rrugët.
 - **Imazh për një ndërtim vetjak.** Një pajisje me variant të vet (për shembull një të shkurtuar) shfaq imazhin e pllakës së vet në vend të një shenje pyetjeje.
 - **Biseda që ngec pas lidhjes.** Ndërsa radioja dorëzon mesazhet në pritje, biseda rifreskohet në disa hapa, kështu që ekrani nuk duhet më të ngecë. Mesazhet vazhdojnë të shfaqen një nga një.
 - **Rrugët TAK (Android).** Skedari i rrugës për ATAK tani krijohet saktë; një rrugë e shkurtuar ka „(incomplete)“ në emër, dhe një rrugë me pika të pavlefshme nuk ruhet.

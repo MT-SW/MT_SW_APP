@@ -1,5 +1,6 @@
 # 7 | Verzió v7 (2.8.7)
 ## new | Új funkciók
+- **Kérdezés egy csomóponttól a kiválasztott csatornán.** Másodlagos csatornáknál tartsa nyomva (számítógépen jobb klikk) az adatok, a pozíció vagy az útvonal frissítését, és válassza ki a csatornát.
 - **Eszközök a hálózati összefoglalóban.** Az összefoglaló tetején egy naptól „Összes”-ig választhat időszakot. Ehhez látja a forgalmat, hány eszköz érkezett és távozott, a visszatérőket, a rövid látogatókat, hogy általában mennyit maradnak és hiányoznak, és mikor van belőlük a legtöbb (közelítő; a jelentésekben is).
 - Kiválaszthatod, hogy a képek dobozban vagy csak lapként mutassák az eszközt (megjelenés beállításai).
 - **Saját eszközképek.** Az alkalmazásba beépítettük a saját eszközrajzainkat, és már nem tölt le képeket az internetről. Az eszköz képére koppintva a csomópont részleteiben az teljes képernyőn jelenik meg (egyes eszközöknél elöl és hátul is).
@@ -59,6 +60,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **Kapcsolatok és értesítések.** A kártya jelzi, hogy a kapcsolat a folytatásra vár; az ablak összezsugorítása már nem zárja be az alkalmazást; a Bluetooth-nevek stabilak maradnak; a csoportosított értesítés megnyitja az Üzeneteket; az ATAK megtart minden útvonalat.
 - **Kép saját buildhez.** Az a készülék, amelynek saját (például megcsonkított) változata van, a kérdőjel helyett a saját panelja képét mutatja.
 - **Akadozó csevegés kapcsolódás után.** Amíg a rádió átadja a várakozó üzeneteket, a beszélgetés több lépésben frissül, így a képernyő már nem akadozhat. Az üzenetek továbbra is egyenként érkeznek.
 - **TAK-útvonalak (Android).** Az ATAK útvonalfájl most már helyesen készül; a rövidített útvonal nevében „(incomplete)” szerepel, az érvénytelen pontokat tartalmazó útvonal pedig nem mentődik.

@@ -1,5 +1,6 @@
 # 7 | v7 versija (2.8.7)
 ## new | Naujos funkcijos
+- **Klausimas mazgui pasirinktame kanale.** Su papildomais kanalais palaikykite (kompiuteryje – dešinysis pelės klavišas) išsamios informacijos, pozicijos ar maršruto atnaujinimą ir pasirinkite kanalą.
 - **Įrenginiai tinklo santraukoje.** Santraukos viršuje pasirinkite laikotarpį – nuo vienos dienos iki „Visi“. Jam matote srautą, kiek įrenginių atkeliavo ir išėjo, nuolatinius, trumpus apsilankymus, kiek laiko jie paprastai būna ir nebūna, bei kada jų būna daugiausia (apytiksliai; taip pat ataskaitose).
 - Galite pasirinkti, ar paveikslėliuose rodomas įrenginys korpuse, ar tik plokštė (išvaizdos nustatymai).
 - **Savi įrenginių vaizdai.** Programėlėje įdėti mūsų įrenginių piešiniai, ir ji nebeatsisiunčia vaizdų iš interneto. Palietus vaizdą mazgo informacijoje, jis rodomas visame ekrane (kai kuriems įrenginiams – priekis ir galas).
@@ -59,6 +60,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Ryšiai ir pranešimai.** Kortelėje rodoma, kad ryšys laukia atnaujinimo; susiaurinus langą programa nebeuždaroma; Bluetooth pavadinimai išlieka pastovūs; sugrupuotas pranešimas atveria Žinutes; ATAK išsaugo visus maršrutus.
 - **Paveikslėlis savitai versijai.** Įrenginys su savu variantu (pavyzdžiui, apkarpytu) rodo savo plokštės paveikslėlį vietoj klaustuko.
 - **Pokalbis trūkčioja po prisijungimo.** Kol radijas perduoda laukiančias žinutes, pokalbis atnaujinamas keliais žingsniais, todėl ekranas nebeturėtų trūkčioti. Žinutės vis dar atsiranda po vieną.
 - **TAK maršrutai (Android).** ATAK maršruto failas dabar sukuriamas teisingai; sutrumpintas maršrutas pavadinime turi „(incomplete)“, o maršrutas su neteisingais taškais neišsaugomas.

@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Neue Funktionen
+- **Einen Knoten auf einem gewählten Kanal fragen.** Bei zusätzlichen Kanälen halten Sie (am Computer per Rechtsklick) die Aktualisierung von Details, Position oder Route gedrückt und wählen den Kanal.
 - **Geräte in der Netzübersicht.** Oben in der Übersicht wählen Sie einen Zeitraum von einem Tag bis „Alle“. Dafür sehen Sie den Verkehr, wie viele Geräte gekommen und gegangen sind, die Stammgäste, die kurzen Besucher, wie lange sie meist bleiben und wegbleiben und wann es am meisten gibt (ungefähr; auch in Berichten).
 - Du kannst wählen, ob Gerätebilder das Gerät im Gehäuse oder nur die Platine zeigen (Einstellungen zum Aussehen).
 - **Eigene Gerätebilder.** Die App enthält unsere Zeichnungen der Geräte und lädt keine Bilder mehr aus dem Internet. Ein Tippen auf das Bild in den Knotendetails zeigt es auf dem ganzen Bildschirm (bei einigen Geräten mit Vorder- und Rückseite).
@@ -59,6 +60,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- **Verbindungen und Benachrichtigungen.** Die Karte zeigt, dass eine Verbindung auf die Wiederaufnahme wartet; das Verkleinern des Fensters schließt die App nicht mehr; Bluetooth-Namen bleiben stabil; die gruppierte Benachrichtigung öffnet Nachrichten; ATAK behält alle Routen bei.
 - **Bild bei eigenem Build.** Ein Gerät mit einer eigenen Variante (zum Beispiel einer abgespeckten) zeigt das Bild seiner Platine statt eines Fragezeichens.
 - **Ruckelnder Chat nach dem Verbinden.** Während das Funkgerät wartende Nachrichten übergibt, aktualisiert sich der Chat in mehreren Schritten, sodass der Bildschirm nicht mehr ruckeln sollte. Nachrichten erscheinen weiterhin einzeln.
 - **TAK-Routen (Android).** Die Routendatei für ATAK wird jetzt richtig erstellt; eine gekürzte Route hat „(incomplete)“ im Namen, und eine Route mit ungültigen Punkten wird nicht gespeichert.

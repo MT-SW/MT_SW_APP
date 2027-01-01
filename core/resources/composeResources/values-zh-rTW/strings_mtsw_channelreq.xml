@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">等待連線</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s（長按或右鍵選擇頻道）</string>
+    <string name="request_on_channel">在頻道上請求</string>
+    <string name="requesting_from_on_channel">正在透過頻道 %3$d 向 %2$s 請求 %1$s</string>
+</resources>

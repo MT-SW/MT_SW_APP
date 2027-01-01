@@ -838,6 +838,7 @@ internal constructor(
         val summary =
             NotificationSpec(
                 channel = NotificationChannelSpec.DirectMessages,
+                tap = deepLink(NotificationDeepLinks.MESSAGES, SUMMARY_ID),
                 title = appName,
                 text = lines.lastOrNull(),
                 style = StyleSpec.Inbox(appName, lines),

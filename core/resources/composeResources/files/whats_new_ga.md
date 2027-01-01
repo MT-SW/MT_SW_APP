@@ -1,5 +1,6 @@
 # 7 | Leagan v7 (2.8.7)
 ## new | Gnéithe nua
+- **Nód a iarraidh ar chainéal roghnaithe.** Le cainéil bhreise, coinnigh (ar ríomhaire, cliceáil ar dheis) an athnuachan sonraí, suíomh nó bealaigh agus roghnaigh an cainéal.
 - **Gléasanna i achoimre an lín.** Ag barr na hachoimre roghnaíonn tú tréimhse ó lá amháin go “Gach ceann”. Dó sin feiceann tú an trácht, cé mhéad gléas a tháinig agus a d’imigh, na rialta, na cuairteoirí gearra, cé chomh fada is a fhanann siad agus a bhíonn siad as láthair de ghnáth, agus cathain a bhíonn an líon is mó acu (thart ar; sna tuairiscí freisin).
 - Is féidir leat a roghnú an dtaispeánann na pictiúir an gléas ina chás nó an clár amháin (socruithe cuma).
 - **Pictiúirí dár ngléasanna féin.** Tá ár líníochtaí de na gléasanna ionsuite san aip agus ní íoslódálann sí pictiúirí ón idirlíon a thuilleadh. Má bhrúitear ar an bpictiúr i sonraí an nóid, taispeánfar é ar an scáileán iomlán (do roinnt gléasanna, tosaigh agus cúl).
@@ -59,6 +60,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Naisc agus fógraí.** Taispeánann an cárta go bhfuil nasc ag fanacht le atosú; ní dhúnann an fhuinneog chaolaithe an aip a thuilleadh; fanann ainmneacha Bluetooth seasta; osclaíonn an fógra grúpáilte Teachtaireachtaí; coinníonn ATAK gach bealach.
 - **Pictiúr do thógáil phearsanta.** Taispeánann gléas a bhfuil athchógán aige féin (mar shampla ceann gearrtha) pictiúr a chláir in ionad comhartha ceiste.
 - **Comhrá ag stróiceadh tar éis nascadh.** Agus an raidió ag seachadadh na dteachtaireachtaí atá ag fanacht, athnuaítear an comhrá i gcéimeanna beaga, ionas nach stróicfidh an scáileán a thuilleadh. Tagann teachtaireachtaí fós isteach ceann i ndiaidh a chéile.
 - **Bealaí TAK (Android).** Tá comhad an bhealaigh do ATAK á chruthú i gceart anois; tá „(incomplete)“ i logainm an bhealaigh ghearr, agus ní shábhálfar bealach a bhfuil pointí neamhbhailí air.

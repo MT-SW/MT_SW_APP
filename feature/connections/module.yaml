@@ -16,6 +16,7 @@ repositories:
 aliases:
   - nonWeb: [jvm, android, iosArm64, iosSimulatorArm64]
   - desktopIos: [jvm, iosArm64, iosSimulatorArm64]
+  - jvmIos: [jvm, iosArm64, iosSimulatorArm64]
 
 dependencies:
   - //core/common
@@ -38,9 +39,10 @@ dependencies@wasmJs:
 
 test-dependencies:
   - $libs.kable.core
+  - $libs.compose.multiplatform.ui.test
+  - $libs.compose.multiplatform.ui.test
 
 test-dependencies@jvm:
-  - $libs.compose.multiplatform.ui.test
   - $compose.desktop.currentOs
 
 settings:

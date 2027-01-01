@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Esperant per connectar</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (mantén premut o fes clic dret per al canal)</string>
+    <string name="request_on_channel">Sol·licita pel canal</string>
+    <string name="requesting_from_on_channel">Sol·licitant %1$s de %2$s al canal %3$d</string>
+</resources>

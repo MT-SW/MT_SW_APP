@@ -1,5 +1,6 @@
 # 7 | Versió v7 (2.8.7)
 ## new | Funcions noves
+- **Pregunta a un node per un canal triat.** Amb canals secundaris, mantén premut (al PC, clic dret) el refresc de dades, posició o ruta i tria el canal.
 - **Dispositius al resum de la xarxa.** A dalt del resum trieu un període, des d’un dia fins a «Tots». Per a aquest període veieu el trànsit, quants dispositius han arribat i han marxat, els habituals, els visitants breus, quant solen quedar-se i estar absents, i quan n’hi ha més (aproximat; també als informes).
 - Pots triar si les imatges mostren el dispositiu amb la caixa o només la placa (configuració d’aparença).
 - **Imatges pròpies dels dispositius.** L’aplicació inclou els nostres dibuixos dels dispositius i ja no baixa imatges d’internet. Tocar la imatge als detalls del node la mostra a pantalla completa (en alguns dispositius, davant i darrere).
@@ -59,6 +60,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Connexions i notificacions.** La targeta mostra que una connexió espera per reprendre; reduir la finestra ja no fa tancar el programa; els noms de Bluetooth es mantenen estables; la notificació agrupada obre Missatges; ATAK conserva totes les rutes.
 - **Imatge per a una versió pròpia.** Un dispositiu amb una variant pròpia (per exemple, una de retallada) mostra la imatge de la seva placa, no un signe de pregunta.
 - **Xat que es bloqueja després de connectar.** Mentre la ràdio envia els missatges pendents, la conversa es refresca en uns quants passos, i la pantalla no hauria de bloquejar-se. Els missatges continuen apareixent un a un.
 - **Rutes TAK (Android).** El fitxer de ruta per a ATAK ara es crea correctament; una ruta escurçada té «(incomplete)» al nom, i una ruta amb punts no vàlids no es desa.

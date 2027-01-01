@@ -1,5 +1,6 @@
 # 7 | Verzija v7 (2.8.7)
 ## new | Nove funkcije
+- **Upit čvoru na odabranom kanalu.** Uz sekundarne kanale držite (na računalu desnim klikom) osvježavanje pojedinosti, položaja ili rute i odaberite kanal.
 - **Uređaji u sažetku mreže.** Na vrhu sažetka birate razdoblje od jednog dana do „Sve“. Za njega vidite promet, koliko je uređaja došlo i otišlo, redovite, kratke posjetitelje, koliko dugo obično ostaju i izostaju te kada ih je najviše (približno; i u izvješćima).
 - Možete odabrati prikazuju li slike uređaj u kućištu ili samo pločicu (postavke izgleda).
 - **Vlastite slike uređaja.** Aplikacija ima ugrađene naše crteže uređaja i više ne preuzima slike s interneta. Dodir na sliku u pojedinostima čvora prikazuje je na cijelom zaslonu (kod nekih uređaja prednja i stražnja strana).
@@ -59,6 +60,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Veze i obavijesti.** Kartica prikazuje da veza čeka nastavak; smanjivanje prozora više ne zatvara aplikaciju; nazivi Bluetootha ostaju stabilni; grupirana obavijest otvara Poruke; ATAK zadržava sve rute.
 - **Slika za vlastitu verziju.** Uređaj s vlastitom varijantom (na primjer okrnjenom) prikazuje sliku svoje pločice umjesto upitnika.
 - **Zapinjanje chata nakon spajanja.** Dok radio predaje čekajuće poruke, razgovor se osvježava u nekoliko koraka, pa zaslon više ne bi smio zapinjati. Poruke se i dalje pojavljuju jedna po jedna.
 - **TAK rute (Android).** Datoteka rute za ATAK sada se ispravno izrađuje; skraćena ruta u nazivu ima „(incomplete)“, a ruta s neispravnim točkama se ne sprema.

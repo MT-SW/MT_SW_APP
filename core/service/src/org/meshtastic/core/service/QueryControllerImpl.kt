@@ -42,6 +42,7 @@ import org.meshtastic.proto.OnDemandType
 import org.meshtastic.proto.PresenceConfig
 import org.meshtastic.proto.RemoteHardwarePin
 import org.meshtastic.sdk.AdminResult
+import org.meshtastic.sdk.ChannelIndex
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.MeshtasticException
 import org.meshtastic.sdk.MessageHandle
@@ -135,7 +136,7 @@ internal class QueryControllerImpl(
         }
     }
 
-    override suspend fun requestPosition(destNum: Int, currentPosition: Position): NodeRequest {
+    override suspend fun requestPosition(destNum: Int, currentPosition: Position, channelIndex: Int?): NodeRequest {
         if (isLocal(destNum)) return NodeRequest.NONE
         val myNodeNum = nodeManager.myNodeNum.value ?: 0
         val ours =
@@ -162,10 +163,12 @@ internal class QueryControllerImpl(
         val node = NodeId(destNum)
         client.requireRemote(node, "Position request")
         val requestId = client.nextPacketId().raw
-        return rpc(client, requestId) { routingFor(local = false).requestPosition(node, null, shared, requestId) }
+        return rpc(client, requestId) {
+            routingFor(local = false).requestPosition(node, channelIndex?.let(::ChannelIndex), shared, requestId)
+        }
     }
 
-    override suspend fun requestUserInfo(destNum: Int): NodeRequest {
+    override suspend fun requestUserInfo(destNum: Int, channelIndex: Int?): NodeRequest {
         val myNum = nodeManager.myNodeNum.value ?: throw LocalNodeUnavailableException("User-info request")
         if (destNum == myNum) return NodeRequest.NONE
         val client = requireClient("User-info request")
@@ -174,15 +177,18 @@ internal class QueryControllerImpl(
         val node = NodeId(destNum)
         client.requireRemote(node, "User-info request")
         val requestId = client.nextPacketId().raw
-        return rpc(client, requestId) { routingFor(local = false).requestNodeInfo(node, null, requestId) }
+        return rpc(client, requestId) {
+            routingFor(local = false).requestNodeInfo(node, channelIndex?.let(::ChannelIndex), requestId)
+        }
     }
 
-    override suspend fun requestTraceroute(destNum: Int): NodeRequest {
+    override suspend fun requestTraceroute(destNum: Int, channelIndex: Int?): NodeRequest {
         val client = requireClient("Traceroute request")
         val requestId = client.nextPacketId().raw
         tracerouteHandler.recordStartTime(requestId, destNum)
         return rpc(client, requestId) {
-            routingFor(isLocal(destNum)).traceRoute(NodeId(destNum), requestId = requestId)
+            routingFor(isLocal(destNum))
+                .traceRoute(NodeId(destNum), channel = channelIndex?.let(::ChannelIndex), requestId = requestId)
         }
     }
 

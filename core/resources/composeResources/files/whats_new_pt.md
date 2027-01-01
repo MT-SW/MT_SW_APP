@@ -1,5 +1,6 @@
 # 7 | Versão v7 (2.8.7)
 ## new | Novas funcionalidades
+- **Pedir a um nó num canal escolhido.** Com canais secundários, mantenha premido (no computador, clique com o botão direito) a atualização de detalhes, posição ou rota e escolha o canal.
 - **Dispositivos no resumo da rede.** No topo do resumo escolhe um período, de um dia até "Tudo". Para ele vê o tráfego, quantos dispositivos chegaram e saíram, os habituais, as visitas curtas, quanto tempo costumam estar e estar ausentes, e quando há mais (aproximado; também nos relatórios).
 - Pode escolher se as imagens mostram o dispositivo na caixa ou só a placa (definições de aspeto).
 - **Imagens próprias dos dispositivos.** A aplicação tem os nossos desenhos dos dispositivos incorporados e já não transfere imagens da Internet. Um toque na imagem nos detalhes do nó mostra-a em ecrã inteiro (em alguns dispositivos, frente e verso).
@@ -59,6 +60,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Ligações e notificações.** O cartão mostra que uma ligação está à espera de retomar; reduzir a janela já não fecha a aplicação; os nomes do Bluetooth ficam estáveis; a notificação agrupada abre Mensagens; o ATAK mantém todas as rotas.
 - **Imagem para uma versão própria.** Um dispositivo com uma variante própria (por exemplo, uma reduzida) mostra a imagem da sua placa em vez de um ponto de interrogação.
 - **Chat a bloquear após a ligação.** Enquanto o rádio entrega as mensagens em espera, a conversa atualiza-se em poucas etapas, pelo que o ecrã já não deverá bloquear. As mensagens continuam a aparecer uma a uma.
 - **Rotas TAK (Android).** O ficheiro de rota para o ATAK passa agora a ser criado corretamente; uma rota encurtada tem «(incomplete)» no nome, e uma rota com pontos inválidos não é guardada.

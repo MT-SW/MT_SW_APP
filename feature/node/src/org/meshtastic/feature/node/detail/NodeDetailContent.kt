@@ -164,6 +164,7 @@ fun NodeDetailList(
                         lastRequestNeighborsTime = uiState.lastRequestNeighborsTime,
                         canRequestNeighborInfo = uiState.metricsState.canRequestNeighborInfo,
                         availableLogs = uiState.availableLogs,
+                        secondaryChannels = uiState.secondaryChannels,
                         onAction = onAction,
                         displayUnits = uiState.metricsState.displayUnits,
                         isFahrenheit = uiState.metricsState.isFahrenheit,

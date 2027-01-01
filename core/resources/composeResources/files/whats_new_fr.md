@@ -1,5 +1,6 @@
 # 7 | Version v7 (2.8.7)
 ## new | Nouvelles fonctionnalités
+- **Demander à un nœud sur un canal choisi.** Avec des canaux secondaires, maintiens appuyé (sur ordinateur, clic droit) le rafraîchissement des détails, de la position ou de la route, puis choisis le canal.
 - **Appareils dans le résumé du réseau.** En haut du résumé, vous choisissez une période allant d’un jour à « Tout ». Pour elle, vous voyez le trafic, combien d’appareils sont arrivés et sont partis, les habitués, les visiteurs de passage, combien de temps ils restent et s’absentent en général, et quand ils sont les plus nombreux (approximatif ; aussi dans les rapports).
 - Vous pouvez choisir si les images montrent l’appareil dans son boîtier ou la carte seule (réglages d’apparence).
 - **Nos propres images d’appareils.** L’application intègre nos dessins des appareils et ne télécharge plus d’images depuis internet. Un appui sur l’image dans les détails du nœud l’affiche en plein écran (pour certains appareils, avant et arrière).
@@ -59,6 +60,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Connexions et notifications.** La carte affiche une connexion en attente de reprise; réduire la fenêtre ne ferme plus le programme; les noms Bluetooth restent stables; la notification groupée ouvre Messages; ATAK conserve toutes les routes.
 - **Image pour une version personnelle.** Un appareil ayant une variante propre (par exemple allégée) affiche l'image de sa carte au lieu d'un point d'interrogation.
 - **Discussion saccadée après la connexion.** Pendant que la radio transmet les messages en attente, la conversation se rafraîchit en quelques étapes, pour que l’écran ne saccade plus. Les messages continuent d’arriver un par un.
 - **Itinéraires TAK (Android).** Le fichier d’itinéraire pour ATAK est désormais créé correctement ; un itinéraire raccourci porte « (incomplete) » dans son nom, et un itinéraire avec des points invalides n’est pas enregistré.

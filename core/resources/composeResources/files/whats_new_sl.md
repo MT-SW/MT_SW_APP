@@ -1,5 +1,6 @@
 # 7 | Različica v7 (2.8.7)
 ## new | Nove funkcije
+- **Zahteva vozlišču na izbranem kanalu.** Pri dodatnih kanalih pridržite (na računalniku desni klik) osvežitev podrobnosti, položaja ali poti in izberite kanal.
 - **Naprave v povzetku omrežja.** Na vrhu povzetka izberete obdobje od enega dne do »Vse«. Zanj vidite promet, koliko naprav je prišlo in odšlo, stalne obiskovalce, kratke obiske, kako dolgo običajno ostanejo in so odsotne ter kdaj jih je največ (približno; tudi v poročilih).
 - Izberete lahko, ali slike prikazujejo napravo v ohišju ali samo ploščico (nastavitve videza).
 - **Lastne slike naprav.** Aplikacija ima vgrajene naše risbe naprav in ne prenaša več slik iz interneta. Dotik slike v podrobnostih vozlišča jo prikaže čez cel zaslon (pri nekaterih napravah sprednja in zadnja stran).
@@ -59,6 +60,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Povezave in obvestila.** Kartica prikazuje, da povezava čaka na nadaljevanje; zožitev okna ne zapre več aplikacije; imena Bluetooth ostanejo stabilna; združeno obvestilo odpre Sporočila; ATAK ohrani vse poti.
 - **Slika za lastno različico.** Naprava s svojo različico (na primer okrnjeno) prikaže sliko svoje plošče namesto vprašaja.
 - **Zatikanje klepeta po povezavi.** Medtem ko radio predaja čakajoča sporočila, se pogovor osveži v nekaj korakih, zato se zaslon ne bi smel več zatikati. Sporočila se še vedno prikazujejo eno za drugim.
 - **Poti TAK (Android).** Datoteka poti za ATAK se zdaj ustvari pravilno; skrajšana pot ima v imenu »(incomplete)«, pot z neveljavnimi točkami pa se ne shrani.

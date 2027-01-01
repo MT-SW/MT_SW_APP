@@ -1,5 +1,6 @@
 # 7 | Wersja v7 (2.8.7)
 ## new | Nowe funkcje
+- **Pytanie węzła na wybranym kanale.** Gdy masz dodatkowe kanały, przytrzymaj (na komputerze kliknij prawym) odświeżanie danych, pozycji albo trasy i wybierz kanał.
 - **Urządzenia w podsumowaniu sieci.** U góry podsumowania wybierasz okres od doby do „Wszystko”. Dla niego widać ruch, ile urządzeń przybyło i ubyło, stałych bywalców, tych, którzy wpadają tylko na chwilę, jak długo zwykle są i na jak długo znikają oraz kiedy jest ich najwięcej (w przybliżeniu; także w raportach).
 - Możesz wybrać, czy obrazki urządzeń pokazują urządzenie w obudowie, czy samą płytkę (ustawienia wyglądu).
 - **Własne obrazki urządzeń.** Aplikacja ma w sobie nasze rysunki urządzeń i nie pobiera już obrazków z internetu. Dotknięcie obrazka w szczegółach węzła pokazuje go na całym ekranie (przy części urządzeń z przodem i tyłem).
@@ -59,6 +60,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Połączenia i powiadomienia.** Karta pokazuje, że połączenie czeka na wznowienie; zwężenie okna nie zamyka aplikacji; nazwy urządzeń Bluetooth nie migają; zbiorcze powiadomienie otwiera Wiadomości; ATAK zachowuje wszystkie trasy.
 - **Obrazek przy własnym oprogramowaniu.** Urządzenie z własnym wariantem (np. okrojonym) pokazuje obrazek swojej płytki zamiast znaku zapytania.
 - **Zacinanie rozmowy po połączeniu.** Gdy radio dosyła zaległe wiadomości, rozmowa odświeża się paczkami, więc ekran nie powinien się przycinać. Wiadomości dalej wjeżdżają po kolei.
 - **Trasy z TAK (Android).** Plik trasy dla ATAK powstaje teraz poprawnie; skrócona trasa ma w nazwie „(incomplete)”, a trasa z błędnymi punktami nie jest zapisywana.

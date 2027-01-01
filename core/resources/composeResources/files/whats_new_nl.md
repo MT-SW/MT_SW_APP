@@ -1,5 +1,6 @@
 # 7 | Versie v7 (2.8.7)
 ## new | Nieuwe functies
+- **Een knooppunt op een gekozen kanaal vragen.** Bij extra kanalen houdt u (op de computer met rechtsklik) het vernieuwen van details, positie of route ingedrukt en kiest u het kanaal.
 - **Apparaten in het netwerkoverzicht.** Bovenaan het overzicht kies je een periode van een dag tot "Alles". Daarvoor zie je het verkeer, hoeveel apparaten er kwamen en gingen, de vaste bezoekers, de korte bezoeken, hoe lang ze meestal blijven en wegblijven, en wanneer er het meest zijn (geschat; ook in rapporten).
 - Je kunt kiezen of afbeeldingen het apparaat in de behuizing of alleen de printplaat tonen (weergave-instellingen).
 - **Eigen apparaatafbeeldingen.** De app heeft onze tekeningen van de apparaten ingebouwd en downloadt geen afbeeldingen meer van internet. Tikken op de afbeelding in de nodedetails toont die op het hele scherm (bij sommige apparaten voor- en achterkant).
@@ -59,6 +60,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Verbindingen en meldingen.** De kaart toont dat een verbinding wacht om te hervatten; het smaller maken van het venster sluit de app niet meer; Bluetooth-namen blijven stabiel; de gegroepeerde melding opent Berichten; ATAK behoudt alle routes.
 - **Afbeelding bij een eigen build.** Een apparaat met een eigen variant (bijvoorbeeld een ingekorte) toont de afbeelding van het bord in plaats van een vraagteken.
 - **Haperende chat na verbinden.** Terwijl de radio wachtende berichten overdraagt, wordt het gesprek in een paar stappen ververst, zodat het scherm niet meer zou moeten haperen. Berichten verschijnen nog steeds één voor één.
 - **TAK-routes (Android).** Het routebestand voor ATAK wordt nu correct gemaakt; een ingekorte route heeft „(incomplete)“ in de naam, en een route met ongeldige punten wordt niet opgeslagen.

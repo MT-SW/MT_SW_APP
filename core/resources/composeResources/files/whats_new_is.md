@@ -1,5 +1,6 @@
 # 7 | Útgáfa v7 (2.8.7)
 ## new | Nýir eiginleikar
+- **Spurt hnút á völdu rás.** Með aukarásum er hægt að halda inni (í tölvu með hægri smelli) uppfærslu upplýsinga, staðsetningar eða leiðar og velja rásina.
 - **Tæki í samantekt netsins.** Efst í samantektinni velurðu tímabil frá einum degi upp í „Allt“. Fyrir það sérðu umferðina, hversu mörg tæki komu og fóru, fastagestina, stuttu gestina, hversu lengi þau yfirleitt dvelja og eru fjarverandi, og hvenær þau eru flest (áætlað; einnig í skýrslum).
 - Þú getur valið hvort myndirnar sýni tækið í hulstri eða aðeins prentplötuna (útlitsstillingar).
 - **Eigin myndir af tækjum.** Forritið hefur innbyggðar okkar teikningar af tækjunum og sækir ekki lengur myndir af netinu. Ef ýtt er á myndina í upplýsingum hnúts birtist hún á öllum skjánum (fyrir sum tæki, framhlið og bakhlið).
@@ -59,6 +60,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Tengingar og tilkynningar.** Kortið sýnir að tenging bíður eftir að halda áfram; að minnka gluggann lokar ekki lengur forritinu; Bluetooth-nöfn haldast stöðug; hópuð tilkynning opnar Skilaboð; ATAK heldur öllum leiðum.
 - **Mynd fyrir eigin útgáfu.** Tæki með eigið afbrigði (til dæmis skorið niður) sýnir mynd af borði sínu í stað spurningarmerkis.
 - **Hökt í spjalli eftir tengingu.** Meðan útvarpið afhendir biðskilaboð er samtalið endurnýjað í nokkrum skrefum, þannig að skjárinn ætti ekki lengur að hökta. Skilaboð birtast áfram eitt í einu.
 - **TAK-leiðir (Android).** Leiðaskráin fyrir ATAK er nú búin til rétt; stytt leið hefur „(incomplete)“ í nafninu og leið með ógildum punktum er ekki vistuð.

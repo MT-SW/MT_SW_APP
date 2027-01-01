@@ -17,6 +17,7 @@
 package org.meshtastic.feature.node.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +34,10 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,12 +57,15 @@ import org.meshtastic.core.resources.ic_person
 import org.meshtastic.core.resources.ic_thermostat
 import org.meshtastic.core.resources.ic_water_drop
 import org.meshtastic.core.resources.request_air_quality_metrics
+import org.meshtastic.core.resources.request_channel_tooltip_hint
+import org.meshtastic.core.resources.request_on_channel
 import org.meshtastic.core.resources.soil_water_metrics
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.userinfo
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalIconButton
 import org.meshtastic.core.ui.component.HintBubble
+import org.meshtastic.core.ui.component.LabelTooltipIcon
 import org.meshtastic.core.ui.component.TooltipBox
 import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Icon
@@ -66,12 +73,14 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.feature.node.model.LogsType
 import org.meshtastic.feature.node.model.NodeDetailAction
+import org.meshtastic.feature.node.model.SecondaryChannel
 import org.meshtastic.proto.Telemetry
 
 private data class TelemetricFeature(
     val titleRes: StringResource,
     val icon: DrawableResource,
     val requestAction: ((Node) -> NodeMenuAction)?,
+    val channelRequestAction: ((Node, Int) -> NodeMenuAction)? = null,
     val logsType: LogsType? = null,
     val isVisible: (Node) -> Boolean = { true },
     val cooldownTimestamp: Long? = null,
@@ -93,6 +102,7 @@ internal fun TelemetricActionsSection(
     isLocal: Boolean = false,
     airQualityHistory: List<Telemetry> = emptyList(),
     canRequestNeighborInfo: Boolean = false,
+    secondaryChannels: List<SecondaryChannel> = emptyList(),
 ) {
     val features =
         rememberTelemetricFeatures(
@@ -123,6 +133,7 @@ internal fun TelemetricActionsSection(
                         node = node,
                         feature = feature,
                         hasLogs = feature.logsType != null && availableLogs.contains(feature.logsType),
+                        secondaryChannels = secondaryChannels,
                         onAction = onAction,
                     )
                 }
@@ -158,12 +169,14 @@ private fun rememberTelemetricFeatures(
             titleRes = Res.string.userinfo,
             icon = Res.drawable.ic_person,
             requestAction = { NodeMenuAction.RequestUserInfo(it) },
+            channelRequestAction = { n, ch -> NodeMenuAction.RequestUserInfo(n, ch) },
             isVisible = { !isLocal },
         ),
         TelemetricFeature(
             titleRes = LogsType.TRACEROUTE.titleRes,
             icon = LogsType.TRACEROUTE.icon,
             requestAction = if (isLocal) null else { n -> NodeMenuAction.TraceRoute(n) },
+            channelRequestAction = if (isLocal) null else { n, ch -> NodeMenuAction.TraceRoute(n, ch) },
             logsType = LogsType.TRACEROUTE,
             cooldownTimestamp = lastTracerouteTime,
             isVisible = { !isLocal },
@@ -239,6 +252,7 @@ private fun rememberTelemetricFeatures(
             titleRes = LogsType.POSITIONS.titleRes,
             icon = LogsType.POSITIONS.icon,
             requestAction = if (isLocal) null else { n -> NodeMenuAction.RequestPosition(n) },
+            channelRequestAction = if (isLocal) null else { n, ch -> NodeMenuAction.RequestPosition(n, ch) },
             logsType = LogsType.POSITIONS,
             content = { node, action -> PositionInlineContent(node, ourNode, displayUnits, action) },
             hasContent = { it.latitude != 0.0 || it.longitude != 0.0 },
@@ -249,7 +263,13 @@ private fun rememberTelemetricFeatures(
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("LongMethod")
 @Composable
-private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean, onAction: (NodeDetailAction) -> Unit) {
+private fun FeatureRow(
+    node: Node,
+    feature: TelemetricFeature,
+    hasLogs: Boolean,
+    secondaryChannels: List<SecondaryChannel>,
+    onAction: (NodeDetailAction) -> Unit,
+) {
     val showContent = feature.content != null && feature.hasContent(node)
     val description = stringResource(feature.titleRes)
     val logsDescription = stringResource(Res.string.hint_saved_history, description)
@@ -286,28 +306,13 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
 
                         if (feature.requestAction != null) {
                             if (hasLogs) Spacer(modifier = Modifier.width(8.dp))
-                            TooltipBox(
-                                positionProvider =
-                                TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                                tooltip = { HintBubble(requestDescription) },
-                                state = rememberTooltipState(),
-                            ) {
-                                CooldownOutlinedIconButton(
-                                    onClick = {
-                                        val menuAction = feature.requestAction.invoke(node)
-                                        onAction(NodeDetailAction.HandleNodeMenuAction(menuAction))
-                                    },
-                                    label = requestDescription,
-                                    cooldownTimestamp = feature.cooldownTimestamp,
-                                    cooldownDuration = feature.cooldownDuration,
-                                ) {
-                                    Icon(
-                                        imageVector = MeshtasticIcons.Refresh,
-                                        contentDescription = requestDescription,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                            }
+                            RequestButton(
+                                node = node,
+                                feature = feature,
+                                requestDescription = requestDescription,
+                                secondaryChannels = secondaryChannels,
+                                onAction = onAction,
+                            )
                         }
                     }
                 },
@@ -338,5 +343,69 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
                 feature.content?.invoke(node, onAction)
             }
         }
+    }
+}
+
+/**
+ * The refresh button of a row. With secondary channels a long press (or right click) asks on a chosen channel; the hint
+ * then shows only under the mouse, so that the long press reaches the button.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RequestButton(
+    node: Node,
+    feature: TelemetricFeature,
+    requestDescription: String,
+    secondaryChannels: List<SecondaryChannel>,
+    onAction: (NodeDetailAction) -> Unit,
+) {
+    val requestAction = feature.requestAction ?: return
+    val onClick = { onAction(NodeDetailAction.HandleNodeMenuAction(requestAction(node))) }
+    val channelAction = feature.channelRequestAction
+    if (channelAction == null || secondaryChannels.isEmpty()) {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+            tooltip = { HintBubble(requestDescription) },
+            state = rememberTooltipState(),
+        ) {
+            CooldownOutlinedIconButton(
+                onClick = onClick,
+                label = requestDescription,
+                cooldownTimestamp = feature.cooldownTimestamp,
+                cooldownDuration = feature.cooldownDuration,
+            ) {
+                Icon(
+                    imageVector = MeshtasticIcons.Refresh,
+                    contentDescription = requestDescription,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        return
+    }
+    var channelMenuExpanded by remember { mutableStateOf(false) }
+    Box {
+        CooldownOutlinedIconButton(
+            onClick = onClick,
+            label = requestDescription,
+            cooldownTimestamp = feature.cooldownTimestamp,
+            cooldownDuration = feature.cooldownDuration,
+            onLongClick = { channelMenuExpanded = true },
+            onLongClickLabel = stringResource(Res.string.request_on_channel),
+        ) {
+            LabelTooltipIcon(
+                imageVector = MeshtasticIcons.Refresh,
+                text = requestDescription,
+                tint = MaterialTheme.colorScheme.primary,
+                tooltipText = stringResource(Res.string.request_channel_tooltip_hint, requestDescription),
+                hoverOnly = true,
+            )
+        }
+        RequestChannelDropdownMenu(
+            expanded = channelMenuExpanded,
+            secondaryChannels = secondaryChannels,
+            onSelectChannel = { onAction(NodeDetailAction.HandleNodeMenuAction(channelAction(node, it))) },
+            onDismiss = { channelMenuExpanded = false },
+        )
     }
 }

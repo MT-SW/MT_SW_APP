@@ -387,10 +387,14 @@ open class MetricsViewModel(
         (manualNodeId.value ?: nodeIdFromRoute)?.let { meshLogRepository.deleteTelemetryLog(it, telemetry) }
     }
 
-    fun requestPosition() {
+    fun requestPosition(channelIndex: Int? = null) {
         (manualNodeId.value ?: nodeIdFromRoute)?.let {
             safeLaunch(tag = "requestPosition") {
-                nodeRequestActions.requestPosition(it, state.value.node?.effectiveLongName.orEmpty())
+                nodeRequestActions.requestPosition(
+                    it,
+                    state.value.node?.effectiveLongName.orEmpty(),
+                    channelIndex = channelIndex,
+                )
             }
         }
     }
@@ -403,10 +407,14 @@ open class MetricsViewModel(
         }
     }
 
-    fun requestTraceroute() {
+    fun requestTraceroute(channelIndex: Int? = null) {
         (manualNodeId.value ?: nodeIdFromRoute)?.let {
             safeLaunch(tag = "requestTraceroute") {
-                nodeRequestActions.requestTraceroute(it, state.value.node?.effectiveLongName.orEmpty())
+                nodeRequestActions.requestTraceroute(
+                    it,
+                    state.value.node?.effectiveLongName.orEmpty(),
+                    channelIndex = channelIndex,
+                )
             }
         }
     }

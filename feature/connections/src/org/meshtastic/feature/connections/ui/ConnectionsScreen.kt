@@ -26,17 +26,11 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +39,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -77,6 +69,7 @@ import org.meshtastic.core.model.service.LockdownState
 import org.meshtastic.core.navigation.FirmwareRoute
 import org.meshtastic.core.navigation.Route
 import org.meshtastic.core.navigation.SettingsRoute
+import org.meshtastic.core.repository.LinkAdmissionState
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.ble_scan_needs_location_services
 import org.meshtastic.core.resources.bluetooth_disabled
@@ -110,7 +103,6 @@ import org.meshtastic.core.resources.transmit_disabled
 import org.meshtastic.core.resources.transmit_disabled_summary
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.resources.wifi_unavailable
-import org.meshtastic.core.ui.component.AdaptiveTwoPane
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
@@ -119,7 +111,6 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ImportKind
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.LocalAppBarExtras
-import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticImportFAB
 import org.meshtastic.core.ui.component.PermissionRationaleDialog
@@ -131,13 +122,10 @@ import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TransparentModeBanner
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
-import org.meshtastic.core.ui.component.isAdaptiveTwoPaneSplit
 import org.meshtastic.core.ui.component.rememberAnimatedColor
-import org.meshtastic.core.ui.component.rememberShadowInset
 import org.meshtastic.core.ui.component.rememberSidePageMillis
 import org.meshtastic.core.ui.component.sidePagesTransition
 import org.meshtastic.core.ui.component.styledIndicator
-import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.AppSettingsAlt
 import org.meshtastic.core.ui.icon.Bluetooth
 import org.meshtastic.core.ui.icon.CellTower
@@ -306,6 +294,7 @@ fun ConnectionsScreen(
 ) {
     val restartExpected by connectionsViewModel.restartExpected.collectAsStateWithLifecycle()
     val connectionState by connectionsViewModel.connectionState.collectAsStateWithLifecycle()
+    val connectPending by connectionsViewModel.connectPending.collectAsStateWithLifecycle()
     val ourNode by connectionsViewModel.ourNodeForDisplay.collectAsStateWithLifecycle()
     val firmwareUpdateNotice by connectionsViewModel.firmwareUpdateNotice.collectAsStateWithLifecycle()
     val regionUnset by connectionsViewModel.regionUnset.collectAsStateWithLifecycle()
@@ -676,6 +665,8 @@ fun ConnectionsScreen(
                                         connectionState = connectionState,
                                         restartExpected = restartExpected,
                                         linkActivation = linkActivation,
+                                        connectPending = connectPending,
+                                        linkAdmission = linkAdmission,
                                         onClickDisconnect = disconnectActive,
                                         onClickConnect = scanModel::connect,
                                         corner = extras.corner,
@@ -1130,89 +1121,16 @@ fun ConnectionsScreen(
                 )
             }
 
-        // Movable so the header's and the list's state survive a fold or resize across the breakpoint.
-        val currentHeader by rememberUpdatedState(connectionHeader)
-        val currentDeviceList by rememberUpdatedState(deviceListPane)
-        val header = remember { movableContentOf<ColumnScope> { currentHeader(it) } }
-        val deviceList = remember {
-            movableContentOf<Modifier, PaddingValues, (@Composable () -> Unit)?> {
-                    listModifier,
-                    listPadding,
-                    listHeader,
-                ->
-                currentDeviceList(listModifier, listPadding, listHeader)
-            }
-        }
-
         // The device list runs under the floating bar (shows through its glass) and ends above it.
         FloatingBarUnderlap()
-        val barInset = LocalFloatingBarInset.current
         // The connect-code button floats over the list (above the bar) unless the MT_SW top-bar menu option is on.
-        val fabClearance = if (connectCode != null && !importInTopBar) FabClearance else 0.dp
-        if (!listShown) {
-            Column(
-                modifier =
-                Modifier.fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 16.dp)
-                    .verticalScrollWithBar(rememberScrollState())
-                    .padding(top = 20.dp, bottom = barInset),
-                verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing),
-            ) {
-                header(this)
-            }
-        } else if (isAdaptiveTwoPaneSplit()) {
-            // The room the shadows and the glow of the elements need at the sides of each pane; it is taken from the
-            // empty margins, so the elements keep their width and place.
-            val room = rememberShadowInset()
-            Column(
-                modifier =
-                Modifier.fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(
-                        start = (16.dp - room).coerceAtLeast(0.dp),
-                        end = (16.dp - room).coerceAtLeast(0.dp),
-                    ),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Spacer(modifier = Modifier.height(4.dp))
-                // Each pane scrolls on its own, so a tall header (large font scale) can't push its own actions
-                // off screen.
-                AdaptiveTwoPane(
-                    firstPaneSideRoom = room,
-                    first = {
-                        Column(
-                            // The pane is wider by the room for shadows (taken from the margin and the gap), and the
-                            // content is inset by the same amount, so the buttons keep their width and place.
-                            modifier = Modifier.verticalScrollWithBar(rememberScrollState()).padding(horizontal = room),
-                            verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing),
-                        ) {
-                            header(this)
-                        }
-                    },
-                    second = {
-                        deviceList(
-                            Modifier.weight(1f).fillMaxWidth(),
-                            PaddingValues(bottom = barInset + fabClearance),
-                            null,
-                        )
-                    },
-                )
-            }
-        } else {
-            val layoutDirection = LocalLayoutDirection.current
-            deviceList(
-                Modifier.fillMaxSize().consumeWindowInsets(paddingValues),
-                PaddingValues(
-                    start = paddingValues.calculateStartPadding(layoutDirection) + 16.dp,
-                    top = paddingValues.calculateTopPadding() + 20.dp,
-                    end = paddingValues.calculateEndPadding(layoutDirection) + 16.dp,
-                    bottom = paddingValues.calculateBottomPadding() + barInset + fabClearance,
-                ),
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing)) { header(this) }
-            }
-        }
+        ConnectionsPanes(
+            paddingValues = paddingValues,
+            fabClearance = if (connectCode != null && !importInTopBar) FabClearance else 0.dp,
+            header = connectionHeader,
+            deviceList = deviceListPane,
+            listShown = listShown,
+        )
     }
 }
 
@@ -1220,7 +1138,7 @@ fun ConnectionsScreen(
 private class ActiveCardExtras(val corner: (@Composable () -> Unit)?, val ownButtons: (@Composable () -> Unit)?)
 
 /** The one gap between the header's cards and controls; the device list spaces its own items. */
-private val HeaderItemSpacing = 12.dp
+internal val HeaderItemSpacing = 12.dp
 
 /** Room under the last list row so the connect-code FAB never covers it. */
 private val FabClearance = 112.dp
@@ -1322,6 +1240,9 @@ private fun ConnectingDeviceContent(
     virtualDevices: List<DeviceListEntry>,
     connectionState: ConnectionState,
     restartExpected: Boolean,
+    linkActivation: LinkActivation,
+    connectPending: Boolean,
+    linkAdmission: LinkAdmissionState,
     onClickDisconnect: () -> Unit,
     onClickConnect: (String) -> Unit,
     progress: String? = null,
@@ -1354,6 +1275,8 @@ private fun ConnectingDeviceContent(
         handshakeProgress = handshakeProgress,
         restartExpected = restartExpected,
         linkActivation = linkActivation,
+        connectPending = connectPending,
+        linkAdmission = linkAdmission,
         isBluetooth = selectedDevice.isBluetoothAddress,
         onClickDisconnect = onClickDisconnect,
         onClickConnect = { onClickConnect(selectedDevice) },

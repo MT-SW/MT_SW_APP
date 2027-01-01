@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_waiting_to_resume">Чакае падключэння</string>
+    <string name="request_channel_option">%1$d: %2$s</string>
+    <string name="request_channel_tooltip_hint">%1$s (утрымайце або націсніце правай кнопкай для канала)</string>
+    <string name="request_on_channel">Запыт на канале</string>
+    <string name="requesting_from_on_channel">Запыт %1$s ад %2$s на канале %3$d</string>
+</resources>

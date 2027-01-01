@@ -1,5 +1,6 @@
 # 7 | Vèsyon v7 (2.8.7)
 ## new | Nouvo fonksyon
+- **Mande yon nœud sou yon kanal chwazi.** Ak kanal segondè yo, kenbe (sou òdinatè, klik dwat) pou rafrechi detay, pozisyon oswa wout la epi chwazi kanal la.
 - **Aparèy nan rezime rezo a.** Anlè rezime a, ou chwazi yon peryòd, depi yon jou rive nan « Tout ». Pou li, ou wè trafik la, konbyen aparèy ki vini ak ki ale, rejilye yo, vizitè kout yo, konbyen tan yo abityèlman rete ak absan, epi ki lè gen pi plis yo (apeprè; tou nan rapò yo).
 - Ou ka chwazi si foto yo montre aparèy la nan bwat li oswa sèlman kat la (anviwònman aparans).
 - **Pwòp imaj aparèy nou yo.** Aplikasyon an gen desen aparèy nou yo ladan l epi li pa telechaje imaj sou entènèt ankò. Yon tap sou imaj la nan detay nœud la montre l sou tout ekran an (pou kèk aparèy, devan ak dèyè).
@@ -59,6 +60,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Koneksyon ak notifikasyon.** Kat la montre yon koneksyon ki ap tann pou rekòmanse; redwi fenèt la pa fèmen aplikasyon an ankò; non Bluetooth yo rete estab; notifikasyon gwoupe a louvri Mesaj yo; ATAK kenbe tout wout yo.
 - **Imaj pou yon bild pwòp pa w.** Yon aparèy ki gen yon varyant pa l (pa egzanp yon ki koupe) montre imaj kat li olye yon pwen entewogasyon.
 - **Chat ki fè ti tranble apre koneksyon.** Pandan radyo a ap voye mesaj ki ap tann yo, konvèsasyon an fè yon mizajou nan plizyè etap, kidonk ekran an pa dwe tranble ankò. Mesaj yo toujou parèt youn apre lòt.
 - **Wout TAK (Android).** Fichye wout pou ATAK la kounye a fèt kòrèkteman; yon wout ki kout gen „(incomplete)“ nan non li, e yon wout ak pwen ki pa valab pa sove.
