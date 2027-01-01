@@ -28,9 +28,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -63,9 +60,7 @@ import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.userinfo
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalIconButton
-import org.meshtastic.core.ui.component.HintBubble
 import org.meshtastic.core.ui.component.LabelTooltipIcon
-import org.meshtastic.core.ui.component.TooltipBox
 import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -286,26 +281,18 @@ private fun FeatureRow(
                         // columns down the card.
                         Box(modifier = Modifier.size(ACTION_SLOT), contentAlignment = Alignment.Center) {
                             androidx.compose.animation.AnimatedVisibility(visible = hasLogs) {
-                                TooltipBox(
-                                    positionProvider =
-                                    TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                                    tooltip = { HintBubble(logsDescription) },
-                                    state = rememberTooltipState(),
+                                FilledTonalIconButton(
+                                    onClick = {
+                                        feature.logsType?.let {
+                                            onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
+                                        }
+                                    },
                                 ) {
-                                    FilledTonalIconButton(
-                                        onClick = {
-                                            feature.logsType?.let {
-                                                onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
-                                            }
-                                        },
-                                    ) {
-                                        Icon(
-                                            imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
-                                            modifier = Modifier.size(24.dp),
-                                            contentDescription = logsDescription,
-                                            tint = MaterialTheme.colorScheme.primary,
-                                        )
-                                    }
+                                    LabelTooltipIcon(
+                                        imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
+                                        text = logsDescription,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                    )
                                 }
                             }
                         }
@@ -374,23 +361,18 @@ private fun RequestButton(
     val onClick = { onAction(NodeDetailAction.HandleNodeMenuAction(requestAction(node))) }
     val channelAction = feature.channelRequestAction
     if (channelAction == null || secondaryChannels.isEmpty()) {
-        TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = { HintBubble(requestDescription) },
-            state = rememberTooltipState(),
+        // The hint lives inside the button: around it, it made every button look long-pressable to screen readers.
+        CooldownOutlinedIconButton(
+            onClick = onClick,
+            label = requestDescription,
+            cooldownTimestamp = feature.cooldownTimestamp,
+            cooldownDuration = feature.cooldownDuration,
         ) {
-            CooldownOutlinedIconButton(
-                onClick = onClick,
-                label = requestDescription,
-                cooldownTimestamp = feature.cooldownTimestamp,
-                cooldownDuration = feature.cooldownDuration,
-            ) {
-                Icon(
-                    imageVector = MeshtasticIcons.Refresh,
-                    contentDescription = requestDescription,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-            }
+            LabelTooltipIcon(
+                imageVector = MeshtasticIcons.Refresh,
+                text = requestDescription,
+                tint = MaterialTheme.colorScheme.primary,
+            )
         }
         return
     }
