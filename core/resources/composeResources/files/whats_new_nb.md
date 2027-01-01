@@ -60,6 +60,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Til meldingen det svares på.** Når du trykker på et sitat, blar appen nå jevnt dit, som i søk, i stedet for å hoppe.
 - **Ett utseende.** Radiovalgkortet på kanaler, feltene for SOS-melding, venteikonene og noen mindre elementer har vår stil.
 - **Knapper under innstillingene.** «Send» og «Avbryt» (for eksempel på kanaler) har vårt utseende.
 - **Enheter i perioden.** 24 timer viser ikke lenger 25 av 25 timer, og 7 dager viser ikke lenger 8 dager. Trafikkteljeren holder pakker fra før perioden utenfor.

@@ -60,6 +60,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- **Al messaggio a cui si risponde.** Toccando una citazione ora si scorre fluidamente fino a lì, come nella ricerca, invece di saltare.
 - **Un solo aspetto.** La scheda di preimpostazione radio sui canali, i campi del messaggio SOS, gli indicatori di attesa e alcuni elementi più piccoli hanno il nostro stile.
 - **Pulsanti sotto le impostazioni.** «Invia» e «Annulla» (per esempio sui canali) hanno il nostro aspetto.
 - **Dispositivi nel periodo.** 24 ore non mostra più 25 su 25 ore, e 7 giorni non mostra più 8 giorni. Il conteggio del traffico esclude i pacchetti precedenti al periodo.

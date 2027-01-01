@@ -60,6 +60,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- **Al mensaje respondido.** Al tocar una cita, ahora se desplaza suavemente hasta allí, como en la búsqueda, en lugar de saltar.
 - **Un solo aspecto.** La tarjeta de preajuste de radio en los canales, los campos del mensaje SOS, los indicadores de espera y algunos elementos más pequeños tienen nuestro estilo.
 - **Botones bajo los ajustes.** «Enviar» y «Cancelar» (por ejemplo, en los canales) tienen nuestro aspecto.
 - **Dispositivos en el periodo.** 24 horas ya no muestra 25 de 25 horas, y 7 días ya no muestra 8 días. El recuento de tráfico no incluye los paquetes anteriores al periodo.

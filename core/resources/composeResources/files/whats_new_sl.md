@@ -60,6 +60,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Na sporočilo, na katero se odgovarja.** Dotik citata se zdaj gladko pomakne tja, kot pri iskanju, namesto da skoči.
 - **En videz.** Kartica prednastavitve radia na kanalih, polja sporočila SOS, krogi čakanja in nekaj manjših elementov imajo naš slog.
 - **Gumbi pod nastavitvami.** »Pošlji« in »Prekliči« (na primer pri kanalih) imata naš videz.
 - **Naprave v obdobju.** 24 ur ne prikazuje več 25 od 25 ur, 7 dni pa ne več 8 dni. Števec prometa ne šteje paketov, ki so bili prejeti pred obdobjem.

@@ -60,6 +60,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- **Á mensaxe respondida.** Ao tocar unha cita, agora desprázase suavemente ata ela, como na busca, en lugar de saltar.
 - **Un só aspecto.** A tarxeta de predefinición da radio nos canais, os campos da mensaxe SOS, os indicadores de espera e algúns elementos máis pequenos teñen o noso estilo.
 - **Botóns baixo os axustes.** «Enviar» e «Cancelar» (por exemplo nos canles) teñen o noso aspecto.
 - **Dispositivos no período.** 24 horas xa non amosa 25 de 25 horas, e 7 días xa non amosa 8 días. O contador de tráfico non inclúe os paquetes anteriores ao período.

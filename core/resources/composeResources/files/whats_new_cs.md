@@ -60,6 +60,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- **Na odpovězenou zprávu.** Klepnutí na citaci nyní plynule přejde k ní, jako při hledání, místo přeskočení.
 - **Jednotný vzhled.** Karta předvolby rádia u kanálů, pole zprávy SOS, čekací kolečka a několik menších prvků mají náš styl.
 - **Tlačítka pod nastavením.** „Odeslat“ a „Zrušit“ (například u kanálů) mají náš vzhled.
 - **Zařízení v období.** 24 hodin již neukazuje 25 z 25 hodin a 7 dnů již neukazuje 8 dnů. Počítadlo provozu nezahrnuje pakety z doby před obdobím.

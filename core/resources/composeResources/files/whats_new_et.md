@@ -60,6 +60,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- **Vastatud sõnumini.** Tsitaadi puudutamine kerib nüüd sinna sujuvalt, nagu otsingus, selle asemel et hüpata.
 - **Ühtne välimus.** Kanalite raadio eelseadistuse kaart, SOS-sõnumi väljad, ootamise ringid ja mõned väiksemad elemendid on meie stiilis.
 - **Seadete all olevad nupud.** «Saada» ja «Tühista» (näiteks kanalites) on meie välimusega.
 - **Seadmed perioodil.** 24 tunni puhul ei näidata enam 25 tunnist 25 ja 7 päeva puhul enam 8 päeva. Liikluse loendur ei arvesta perioodist varasemaid pakette.

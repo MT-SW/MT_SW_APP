@@ -60,6 +60,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **To the answered message.** Tapping a quote now scrolls there smoothly, like in search, instead of jumping.
 - **One look.** The radio preset card on channels, the SOS message fields, waiting spinners and a few smaller elements have our style.
 - **Buttons under the settings.** "Send" and "Cancel" (for example on channels) have our look.
 - **Devices in the period.** 24 hours no longer shows 25 of 25 hours, and 7 days no longer shows 8 days; the traffic count leaves out packets from before the period.

@@ -60,6 +60,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- **Nan mesaj yo reponn lan.** Lè w tape yon sitasyon, li ap defile dousman jis la kounye a, tankou nan rechèch, olye li sote.
 - **Yon sèl aparans.** Kat preset radyo a sou chanèl yo, chan mesaj SOS la, sèk ap tann yo ak kèk ti eleman yo gen style nou an.
 - **Bouton anba paramèt yo.** "Voye" ak "Anile" (pa egzanp sou kanal yo) gen aparans nou an.
 - **Aparèy nan peryòd la.** 24 èdtan pa montre 25 sou 25 èdtan ankò, e 7 jou pa montre 8 jou ankò. Kont trafik la pa konte pake ki te resevwa anvan peryòd la.

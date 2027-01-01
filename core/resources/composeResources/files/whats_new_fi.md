@@ -60,6 +60,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Vastattuun viestiin.** Lainauksen napauttaminen vierittää nyt sujuvasti sinne, kuten haussa, hyppäämisen sijaan.
 - **Yksi ulkoasu.** Kanavien radion esiasetuskortti, SOS-viestin kentät, odotuskehät ja muutama pienempi elementti ovat meidän tyylissämme.
 - **Asetusten alla olevat painikkeet.** ”Lähetä” ja ”Peruuta” (esimerkiksi kanavissa) ovat meidän ulkoasullamme.
 - **Laitteet jaksolla.** 24 tunti ei enää näytä 25 tunnista 25:tä, eikä 7 päivää enää 8 päivää. Liikennelaskuri ei laske jaksoa edeltäneitä paketteja.

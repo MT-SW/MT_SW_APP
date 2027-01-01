@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -87,11 +88,14 @@ import org.meshtastic.core.repository.WaitingMessage
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.MESSAGE_ARRIVE_MS
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.ScrollMomentum
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMotionScale
+import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.smoothHeight
+import org.meshtastic.core.ui.component.steerToIndex
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
 import org.meshtastic.feature.messaging.component.MessageStatusDialog
@@ -570,6 +574,9 @@ private fun RenderPagedChatMessageRow(
     quickEmojis: List<String>,
     splitReassembly: SplitReassembly,
 ) {
+    val quoteGlideMs = rememberScrollGlideMillis()
+    val quoteDensity = LocalDensity.current.density
+    val quoteMomentum = remember { ScrollMomentum() }
     val ourNode = state.ourNode ?: return
     val selected by
         remember(message.uuid, state.selectedIds.value) {
@@ -640,7 +647,8 @@ private fun RenderPagedChatMessageRow(
                     state.messages.itemSnapshotList.indexOfFirst { it?.packetId == wanted }.takeIf { it != -1 }
 
                 if (targetIndex != null) {
-                    listState.animateScrollToItem(index = targetIndex)
+                    // The same calm ride as to a search result, not a jump.
+                    listState.steerToIndex(targetIndex, quoteMomentum, quoteGlideMs, quoteDensity)
                 }
             }
         },

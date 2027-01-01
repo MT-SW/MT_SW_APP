@@ -60,6 +60,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- **Na odpovedanú správu.** Klepnutie na citáciu teraz plynulo prejde k nej, ako pri hľadaní, namiesto preskočenia.
 - **Jednotný vzhľad.** Karta predvoľby rádia pri kanáloch, polia správy SOS, čakacie krúžky a niekoľko menších prvkov majú náš štýl.
 - **Tlačidlá pod nastaveniami.** „Odoslať“ a „Zrušiť“ (napríklad pri kanáloch) majú náš vzhľad.
 - **Zariadenia v období.** 24 hodín už neukazuje 25 z 25 hodín a 7 dní už neukazuje 8 dní. Počítadlo prevádzky nezahŕňa pakety z času pred obdobím.

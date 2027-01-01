@@ -60,6 +60,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Para a mensagem respondida.** Tocar numa citação agora rola suavemente até ela, como na pesquisa, em vez de pular.
 - **Um só visual.** O cartão de predefinição do rádio nos canais, os campos da mensagem SOS, os indicadores de espera e alguns elementos menores têm o nosso estilo.
 - **Botões sob as configurações.** “Enviar” e “Cancelar” (por exemplo, em canais) têm o nosso visual.
 - **Dispositivos no período.** 24 horas não mostra mais 25 de 25 horas, e 7 dias não mostra mais 8 dias. A contagem de tráfego não inclui os pacotes anteriores ao período.

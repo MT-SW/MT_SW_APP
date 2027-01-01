@@ -60,6 +60,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Te mesazhi i përgjigjur.** Prekja e një citimi tani lëviz butësisht deri atje, si në kërkim, në vend se të kërcejë.
 - **Një pamje.** Karta e paracaktimit të radios te kanalet, fushat e mesazhit SOS, rrethat e pritjes dhe disa elemente më të vogla kanë stilin tonë.
 - **Butonat nën cilësimet.** «Dërgo» dhe «Anulo» (për shembull te kanalet) kanë pamjen tonë.
 - **Pajisjet në periudhë.** 24 orët nuk tregojnë më 25 nga 25 orë, dhe 7 ditët nuk tregojnë më 8 ditë. Numëruesi i trafikut nuk i përfshin paketat e periudhës së mëparshme.

@@ -60,6 +60,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- **A megválaszolt üzenetre.** A idézetre koppintva most simán odagörget, mint a keresésnél, ahelyett hogy ugrana.
 - **Egységes megjelenés.** A csatornák rádió-előbeállítás kártyája, az SOS-üzenet mezői, a várakozást jelző körök és néhány kisebb elem a mi stílusunkat kapta.
 - **Gombok a beállítások alatt.** „Küldés” és „Mégse” (például a csatornáknál) a mi megjelenésünket kapták.
 - **Eszközök az időszakban.** A 24 óra már nem mutat 25-ből 25 órát, a 7 nap pedig nem mutat 8 napot. A forgalomszámlálóba nem számítanak bele az időszak előtti csomagok.

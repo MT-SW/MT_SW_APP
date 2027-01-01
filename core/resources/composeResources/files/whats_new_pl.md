@@ -60,6 +60,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Do wiadomości z odpowiedzi.** Po dotknięciu cytatu lista przewija się płynnie, jak przy wyszukiwaniu, zamiast przeskakiwać.
 - **Jednolity wygląd.** Karta ustawień radia przy kanałach, pola wiadomości SOS, kółka czekania i kilka mniejszych elementów mają nasz styl.
 - **Przyciski pod ustawieniami.** „Wyślij” i „Anuluj” (np. przy kanałach) mają nasz wygląd.
 - **Urządzenia w okresie.** Dla 24 godzin nie pokazuje już 25 z 25 godzin, a dla 7 dni 8 dni; licznik ruchu nie bierze pakietów sprzed okresu.

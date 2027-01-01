@@ -60,6 +60,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- **Naar het beantwoorde bericht.** Tikken op een citaat scrolt nu soepel daarheen, zoals bij zoeken, in plaats van te springen.
 - **Eén look.** De radiovoorinstellingskaart bij kanalen, de velden van het SOS-bericht, wachtcirkels en een paar kleinere elementen hebben onze stijl.
 - **Knoppen onder de instellingen.** „Verzenden“ en „Annuleren“ (bijvoorbeeld bij kanalen) hebben onze uitstraling.
 - **Apparaten in de periode.** 24 uur toont niet meer 25 van 25 uur, en 7 dagen toont niet meer 8 dagen. De verkeerstelling laat pakketten van voor de periode weg.

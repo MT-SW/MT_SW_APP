@@ -60,6 +60,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- **Do poruke na koju se odgovara.** Dodir na citat sada glatko pomiče do nje, kao kod pretrage, umjesto da skoči.
 - **Jedan izgled.** Kartica unaprijed postavljenog radija na kanalima, polja SOS poruke, kružići čekanja i nekoliko manjih elemenata imaju naš stil.
 - **Gumbi ispod postavki.** „Pošalji“ i „Odustani“ (na primjer kod kanala) imaju naš izgled.
 - **Uređaji u razdoblju.** 24 sata više ne prikazuje 25 od 25 sati, a 7 dana ne prikazuje 8 dana. Brojanje prometa ne uključuje pakete od prije razdoblja.

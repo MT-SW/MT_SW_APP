@@ -60,6 +60,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Vers le message auquel on répond.** Appuyer sur une citation fait maintenant défiler doucement jusqu'à lui, comme dans la recherche, au lieu de sauter.
 - **Un seul aspect.** La carte de préréglage radio des canaux, les champs du message SOS, les indicateurs de chargement et quelques petits éléments ont notre style.
 - **Boutons sous les réglages.** « Envoyer » et « Annuler » (par exemple pour les canaux) ont notre apparence.
 - **Appareils sur la période.** Sur 24 heures, on ne voit plus 25 heures sur 25, et sur 7 jours plus 8 jours. Le compteur de trafic exclut les paquets reçus avant la période.

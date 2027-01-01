@@ -60,6 +60,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- **Į atsakytą žinutę.** Palietus citatą dabar sklandžiai slenkama į ją, kaip paieškoje, o ne peršokama.
 - **Vienas stilius.** Kanalų radijo išankstinio nustatymo kortelė, SOS žinutės laukai, laukimo ratai ir keli smulkesni elementai turi mūsų stilių.
 - **Mygtukai po nustatymais.** „Siųsti“ ir „Atšaukti“ (pavyzdžiui, kanaluose) turi mūsų išvaizdą.
 - **Įrenginiai laikotarpiu.** 24 valandų laikotarpiu neberodoma 25 iš 25 valandų, o 7 dienų – 8 dienos. Srauto skaitiklis neįtraukia paketų, gautų prieš laikotarpį.

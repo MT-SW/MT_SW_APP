@@ -60,6 +60,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **Till det besvarade meddelandet.** Att trycka på ett citat scrollar nu mjukt dit, som i sökningen, i stället för att hoppa.
 - **Ett utseende.** Kortet för radioförinställningen på kanalerna, fälten för SOS-meddelandet, väntningscirklar och några mindre delar har vår stil.
 - **Knappar under inställningarna.** ”Skicka” och ”Avbryt” (till exempel på kanaler) har vårt utseende.
 - **Enheter under perioden.** 24 timmar visar inte längre 25 av 25 timmar, och 7 dagar visar inte längre 8 dagar. Trafikräknaren tar inte med paket från före perioden.

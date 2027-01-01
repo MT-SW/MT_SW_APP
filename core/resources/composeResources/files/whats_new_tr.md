@@ -60,6 +60,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Yanıtlanan mesaja.** Bir alıntıya dokunulduğunda artık arama gibi akıcı biçimde oraya kaydırılır, atlamak yerine.
 - **Tek görünüm.** Kanallardaki radyo ön ayar kartı, SOS mesajı alanları, bekleme göstergeleri ve birkaç küçük öğe bizim stilimizde.
 - **Ayarların altındaki düğmeler.** “Gönder” ve “İptal” (örneğin kanallarda) bizim görünümümüzde.
 - **Dönemdeki cihazlar.** 24 saat artık 25/25 saat göstermiyor, 7 gün de artık 8 gün göstermiyor. Trafik sayacı, dönemden önce gelen paketleri saymaz.
