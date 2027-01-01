@@ -1240,9 +1240,6 @@ private fun ConnectingDeviceContent(
     virtualDevices: List<DeviceListEntry>,
     connectionState: ConnectionState,
     restartExpected: Boolean,
-    linkActivation: LinkActivation,
-    connectPending: Boolean,
-    linkAdmission: LinkAdmissionState,
     onClickDisconnect: () -> Unit,
     onClickConnect: (String) -> Unit,
     progress: String? = null,
@@ -1251,6 +1248,9 @@ private fun ConnectingDeviceContent(
     belowDisconnect: @Composable () -> Unit = {},
     handshakeProgressFlow: StateFlow<HandshakeProgress?> = NO_HANDSHAKE,
     linkActivation: LinkActivation = LinkActivation.Ready,
+    // Defaults for a card of a radio connecting in the background: nothing holds its Connect back.
+    connectPending: Boolean = false,
+    linkAdmission: LinkAdmissionState? = null,
 ) {
     val selectedEntry =
         bleDevices.find { it.fullAddress == selectedDevice }
