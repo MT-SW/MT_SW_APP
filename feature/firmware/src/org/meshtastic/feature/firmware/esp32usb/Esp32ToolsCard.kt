@@ -18,7 +18,6 @@
 
 package org.meshtastic.feature.firmware.esp32usb
 
-import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,6 +49,7 @@ import org.meshtastic.core.resources.firmware_esp_tools_summary
 import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_wiped
+import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.ProgressLine

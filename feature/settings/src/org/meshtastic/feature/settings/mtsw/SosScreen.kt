@@ -19,8 +19,6 @@
 
 package org.meshtastic.feature.settings.mtsw
 
-import org.meshtastic.core.model.UiOptions
-import org.meshtastic.core.ui.component.elementLook
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,6 +53,7 @@ import org.meshtastic.core.model.ContactKey
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.repository.SosAck
 import org.meshtastic.core.repository.SosAckEntry
@@ -197,6 +196,7 @@ import org.meshtastic.core.ui.component.SosChip
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
+import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.verticalScrollWithBar

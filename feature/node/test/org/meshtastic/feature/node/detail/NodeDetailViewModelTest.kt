@@ -177,22 +177,17 @@ class NodeDetailViewModelTest {
                         .build(),
                 )
 
+            everySuspend { nodeRequestActions.requestUserInfo(any(), any(), any()) } returns Unit
+            everySuspend { nodeRequestActions.requestPosition(any(), any(), any(), any()) } returns Unit
+            everySuspend { nodeRequestActions.requestTraceroute(any(), any(), any()) } returns Unit
+
             viewModel.handleNodeMenuAction(NodeMenuAction.RequestUserInfo(node, channelIndex = 2))
             viewModel.handleNodeMenuAction(NodeMenuAction.RequestPosition(node, channelIndex = 3))
             viewModel.handleNodeMenuAction(NodeMenuAction.TraceRoute(node, channelIndex = 1))
 
-            assertEquals(
-                listOf(FakeNodeRequestActions.Request(1234, "Test Node", channelIndex = 2)),
-                nodeRequestActions.userInfoRequests,
-            )
-            assertEquals(
-                listOf(3),
-                nodeRequestActions.positionRequests.map { it.channelIndex },
-            )
-            assertEquals(
-                listOf(FakeNodeRequestActions.Request(1234, "Test Node", channelIndex = 1)),
-                nodeRequestActions.tracerouteRequests,
-            )
+            verifySuspend { nodeRequestActions.requestUserInfo(1234, "Test Node", 2) }
+            verifySuspend { nodeRequestActions.requestPosition(1234, "Test Node", any(), 3) }
+            verifySuspend { nodeRequestActions.requestTraceroute(1234, "Test Node", 1) }
         }
 
     @Test

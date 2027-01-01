@@ -93,10 +93,10 @@ import org.meshtastic.feature.node.domain.usecase.GetNodeDetailsUseCase
 import org.meshtastic.feature.node.metrics.EnvironmentMetricsState
 import org.meshtastic.feature.node.model.LogsType
 import org.meshtastic.feature.node.model.MetricsState
+import org.meshtastic.feature.node.model.SecondaryChannel
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.OnDemandType
 import org.meshtastic.proto.RemoteHardwarePin
-import org.meshtastic.feature.node.model.SecondaryChannel
 import org.meshtastic.proto.Routing
 import org.meshtastic.sdk.AdminSessionStatus
 

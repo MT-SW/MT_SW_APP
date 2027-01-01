@@ -16,8 +16,6 @@
  */
 package org.meshtastic.feature.settings.radio.channel
 
-import org.meshtastic.core.ui.component.Card
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -78,6 +76,7 @@ import org.meshtastic.core.resources.share_channels_replace_hint
 import org.meshtastic.core.resources.share_channels_subject
 import org.meshtastic.core.ui.component.AdaptiveTwoPane
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ChannelSelection
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset

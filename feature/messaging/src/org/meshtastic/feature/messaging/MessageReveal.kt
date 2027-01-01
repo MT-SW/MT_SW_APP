@@ -124,9 +124,9 @@ class MessageRevealState {
      * simply there, with everything older. True when that moved the start of the queue.
      */
     internal fun skipRead(items: List<Message>): Boolean {
-        val from = cutoff ?: return false
+        val from = cutoff
         val read = items.filter { it.read && !it.fromLocal && !it.filtered }.maxOfOrNull { it.receivedTime }
-        if (read == null || read <= from) return false
+        if (from == null || read == null || read <= from) return false
         // One's own answers that are in the conversation already do not rise either.
         val own = items.filter { it.fromLocal }.maxOfOrNull { it.receivedTime } ?: read
         val skipped = items.count { holds(it) && it.receivedTime <= read }

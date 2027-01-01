@@ -161,7 +161,11 @@ fun GlassChoiceChip(
         modifier =
         modifier
             .then(
-                if (glass) Modifier.elementLook(UiOptions.GROUP_INPUT, shape, CHOICE_CHIP_SHADOW_SCALE) else Modifier,
+                if (glass) {
+                    Modifier.elementLook(UiOptions.GROUP_INPUT, shape, CHOICE_CHIP_SHADOW_SCALE)
+                } else {
+                    Modifier
+                },
             )
             .clip(shape)
             .background(Brush.verticalGradient(if (glass) glassChipColors(base) else listOf(base, base)))

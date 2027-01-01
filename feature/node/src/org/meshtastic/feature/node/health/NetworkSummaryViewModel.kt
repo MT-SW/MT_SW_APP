@@ -27,6 +27,7 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,7 +68,6 @@ import org.meshtastic.feature.node.metrics.buildNetworkCoverageKml
 import org.meshtastic.proto.Config.LoRaConfig.ModemPreset
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
-import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.TimeSource
 
 /** A node that needs attention; [template] and [args] are turned into the sentence only when it is shown. */

@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.messaging
 
-import org.meshtastic.core.ui.component.ProgressSpinner
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -71,6 +70,7 @@ import org.meshtastic.core.resources.nethistory_sos
 import org.meshtastic.core.resources.nethistory_title
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors

@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.docs.ui
 
-import org.meshtastic.core.ui.component.AssistChip
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -76,6 +75,7 @@ import org.meshtastic.core.resources.chirpy_search_placeholder
 import org.meshtastic.core.resources.chirpy_thinking
 import org.meshtastic.core.resources.img_chirpy
 import org.meshtastic.core.resources.send
+import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ModalBottomSheet

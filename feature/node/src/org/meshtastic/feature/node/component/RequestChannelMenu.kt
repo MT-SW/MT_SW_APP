@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.node.component
 
-import org.meshtastic.core.ui.component.DropdownMenu
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
@@ -37,6 +36,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.request_channel_option
 import org.meshtastic.core.resources.request_on_channel
+import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.icon.Channel
 import org.meshtastic.core.ui.icon.Counter0
 import org.meshtastic.core.ui.icon.Counter1

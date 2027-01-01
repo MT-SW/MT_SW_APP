@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.messaging
 
-import org.meshtastic.core.ui.component.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -57,6 +56,7 @@ import org.meshtastic.core.resources.netcheck_title
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.LinkedNodeChip
+import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
