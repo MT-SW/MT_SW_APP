@@ -60,6 +60,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Równiejsza strona węzła.** Przyciski odświeżania i historii stoją w równych kolumnach, wybór kanału ma nasz wygląd, a małe przyciski wyboru mają mniejszy cień.
 - **Przeczytane nie wjeżdżają drugi raz.** Po powrocie do aplikacji wiadomości już przeczytane po prostu są na liście.
 - **Do wiadomości z odpowiedzi.** Po dotknięciu cytatu lista przewija się płynnie, jak przy wyszukiwaniu, zamiast przeskakiwać.
 - **Jednolity wygląd.** Karta ustawień radia przy kanałach, pola wiadomości SOS, kółka czekania i kilka mniejszych elementów mają nasz styl.

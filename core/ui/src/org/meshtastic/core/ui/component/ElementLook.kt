@@ -173,6 +173,11 @@ internal fun Modifier.searchShadow(shape: Shape): Modifier =
 fun Modifier.mainActionShadow(shape: Shape): Modifier =
     cardShadow(rememberUiOptions().glassShadowDp(), shape, isDarkSurface())
 
+/** The shadow of small choice buttons: a part of the card shadow, which is far too big for their size. */
+@Composable
+fun Modifier.smallActionShadow(shape: Shape): Modifier =
+    cardShadow(rememberUiOptions().glassShadowDp() * SMALL_SHADOW_SHARE, shape, isDarkSurface())
+
 /** Whether the current theme is dark, judged by its surface colour. */
 @Composable
 internal fun isDarkSurface(): Boolean =
@@ -390,6 +395,7 @@ private const val DARK_CONTACT_ALPHA = 0.26f
 private const val CARD_SHADOW_REACH = 0.5f
 private const val BAR_GLOW_SHARE = 0.9f
 private const val BUBBLE_SHADOW_SHARE = 0.8f
+private const val SMALL_SHADOW_SHARE = 0.45f
 private const val SHADOW_ALPHA = 0.3f
 private const val DARK_GLOW_ALPHA = 0.24f
 private const val DARK_DROP = 0.25f

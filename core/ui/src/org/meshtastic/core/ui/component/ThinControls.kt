@@ -399,7 +399,7 @@ fun FilterChip(
     shadow: Boolean = false,
 ) {
     // Without the invisible touch box of Material, or the shadow would be a plate bigger than the chip.
-    val placed = if (shadow) modifier.withGap(true).mainActionShadow(shape) else modifier
+    val placed = if (shadow) modifier.withGap(true).smallActionShadow(shape) else modifier
     WithoutTouchBox(shadow) {
         if (rememberThinControls()) {
             MaterialFilterChip(

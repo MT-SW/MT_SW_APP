@@ -724,7 +724,7 @@ fun AssistChip(
             label = label,
             modifier =
             if (shadowOnly) {
-                modifier.withGap(true).mainActionShadow(AssistChipDefaults.shape)
+                modifier.withGap(true).smallActionShadow(AssistChipDefaults.shape)
             } else {
                 modifier.withGap(!flat).styledControl(AssistChipDefaults.shape)
             },

@@ -16,8 +16,8 @@
  */
 package org.meshtastic.feature.node.component
 
+import org.meshtastic.core.ui.component.DropdownMenu
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -76,19 +76,25 @@ internal fun RequestChannelDropdownMenu(
     onDismiss: () -> Unit,
 ) {
     if (secondaryChannels.isEmpty()) return
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, matchAnchorWidth = false) {
         Text(
             text = stringResource(Res.string.request_on_channel),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
         )
         DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
             secondaryChannels.forEach { channel ->
                 val itemDescription = stringResource(Res.string.request_channel_option, channel.index, channel.name)
                 DropdownMenuItem(
                     modifier = Modifier.semantics { contentDescription = itemDescription },
-                    leadingIcon = { Icon(imageVector = channelIndexIcon(channel.index), contentDescription = null) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = channelIndexIcon(channel.index),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    },
                     text = { Text(text = channel.name) },
                     onClick = {
                         onSelectChannel(channel.index)

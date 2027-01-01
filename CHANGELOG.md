@@ -91,6 +91,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Reakcje pod wiadomością (wszystkie wersje):** dotknięcie plakietki pokazuje, kto zareagował, i niczego nie wysyła; dotknięcie i przytrzymanie otwiera pasek szybkich reakcji. Wcześniej samo dotknięcie od razu wysyłało tę samą reakcję.
 * **Linux: menu ikony przy zegarze:** kliknięcia działają także w środowiskach, które przesyłają je zbiorczo (np. Cinnamon).
 * **Statystyki po połączeniu.** Po połączeniu i po ponownym uruchomieniu nie pokazują się już przez chwilę same zera (wysłane, odebrane). Aplikacja brała własne zapytanie o statystyki za odpowiedź radia.
+* **Równiejsza strona węzła.** Przyciski odświeżania i historii w sekcji telemetrii stoją w równych kolumnach, menu „Zapytaj na kanale” ma nasz wygląd, a małe przyciski wyboru (np. w SOS) mają mniejszy cień.
 * **Przeczytane nie wjeżdżają drugi raz.** Po powrocie do otwartej rozmowy wiadomości już przeczytane (na przykład z powiadomienia) po prostu są na liście, bez ponownego wjeżdżania i przeskoków.
 * **Do wiadomości z odpowiedzi.** Po dotknięciu cytatu lista przewija się płynnie, z szybkością z ustawień przewijania, tak jak przy wyszukiwaniu.
 * **Jednolity wygląd.** Karta ustawień radia na ekranie kanałów, pola wiadomości SOS, kółka i pasek czekania, karta przystanku podróży i odnośniki w asystencie pomocy mają nasz styl.
@@ -1527,6 +1528,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Reactions under a message (all versions):** tapping a badge shows who reacted and sends nothing; touch & hold opens the quick reaction bar. Before, a tap sent the same reaction right away.
 * **Linux: tray menu:** clicks now work on desktops that send them in groups (e.g. Cinnamon).
 * **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while. The app took its own request for stats for the radio’s answer.
+* **A tidier node page.** Refresh and history buttons of the telemetry section stand in straight columns, the “Request on channel” menu has our look, and small choice buttons (for example in SOS) cast a smaller shadow.
 * **Read messages do not slide in again.** Back in an open conversation, messages already read (for example from a notification) are simply there, without sliding in again or jumping.
 * **To the answered message.** Tapping a quote scrolls there smoothly, at the speed set for scrolling, the same way as in search.
 * **One look.** The radio preset card on the channel screen, the SOS message fields, waiting spinners and bar, the trip stop card and the source links of the help assistant have our style.

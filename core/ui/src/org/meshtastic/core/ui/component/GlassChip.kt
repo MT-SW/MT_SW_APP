@@ -128,6 +128,7 @@ fun nodeChipTextColor(style: Int, foreground: Color): Color =
 @Composable fun rememberViewStyle(): Int = rememberUiOptions()[UiOptions.VIEW_STYLE]
 
 private const val CHOICE_CHIP_CORNER_DP = 12
+private const val CHOICE_CHIP_SHADOW_SCALE = 0.55f
 private const val CHOICE_CHIP_SELECTED_TINT = 0.18f
 private const val CHOICE_CHIP_SELECTED_RIM_DP = 2
 
@@ -159,7 +160,9 @@ fun GlassChoiceChip(
     Box(
         modifier =
         modifier
-            .then(if (glass) Modifier.elementLook(UiOptions.GROUP_INPUT, shape) else Modifier)
+            .then(
+                if (glass) Modifier.elementLook(UiOptions.GROUP_INPUT, shape, CHOICE_CHIP_SHADOW_SCALE) else Modifier,
+            )
             .clip(shape)
             .background(Brush.verticalGradient(if (glass) glassChipColors(base) else listOf(base, base)))
             .border(rimWidth, rim, shape)

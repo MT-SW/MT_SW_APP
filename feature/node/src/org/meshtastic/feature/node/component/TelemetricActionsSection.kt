@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.node.component
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,6 +74,9 @@ import org.meshtastic.feature.node.model.LogsType
 import org.meshtastic.feature.node.model.NodeDetailAction
 import org.meshtastic.feature.node.model.SecondaryChannel
 import org.meshtastic.proto.Telemetry
+
+/** The place one button of a row takes: its touch area. */
+private val ACTION_SLOT = 48.dp
 
 private data class TelemetricFeature(
     val titleRes: StringResource,
@@ -280,39 +282,46 @@ private fun FeatureRow(
             rowSlots(
                 control = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        AnimatedVisibility(visible = hasLogs) {
-                            TooltipBox(
-                                positionProvider =
-                                TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-                                tooltip = { HintBubble(logsDescription) },
-                                state = rememberTooltipState(),
-                            ) {
-                                FilledTonalIconButton(
-                                    onClick = {
-                                        feature.logsType?.let {
-                                            onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
-                                        }
-                                    },
+                        // MT_SW: each button has its own place, empty or not, so they stand in two straight
+                        // columns down the card.
+                        Box(modifier = Modifier.size(ACTION_SLOT), contentAlignment = Alignment.Center) {
+                            androidx.compose.animation.AnimatedVisibility(visible = hasLogs) {
+                                TooltipBox(
+                                    positionProvider =
+                                    TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+                                    tooltip = { HintBubble(logsDescription) },
+                                    state = rememberTooltipState(),
                                 ) {
-                                    Icon(
-                                        imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
-                                        modifier = Modifier.size(24.dp),
-                                        contentDescription = logsDescription,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                    )
+                                    FilledTonalIconButton(
+                                        onClick = {
+                                            feature.logsType?.let {
+                                                onAction(NodeDetailAction.Navigate(it.routeFactory(node.num)))
+                                            }
+                                        },
+                                    ) {
+                                        Icon(
+                                            imageVector = vectorResource(feature.logsType?.icon ?: feature.icon),
+                                            modifier = Modifier.size(24.dp),
+                                            contentDescription = logsDescription,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
                                 }
                             }
                         }
 
-                        if (feature.requestAction != null) {
-                            if (hasLogs) Spacer(modifier = Modifier.width(8.dp))
-                            RequestButton(
-                                node = node,
-                                feature = feature,
-                                requestDescription = requestDescription,
-                                secondaryChannels = secondaryChannels,
-                                onAction = onAction,
-                            )
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Box(modifier = Modifier.size(ACTION_SLOT), contentAlignment = Alignment.Center) {
+                            if (feature.requestAction != null) {
+                                RequestButton(
+                                    node = node,
+                                    feature = feature,
+                                    requestDescription = requestDescription,
+                                    secondaryChannels = secondaryChannels,
+                                    onAction = onAction,
+                                )
+                            }
                         }
                     }
                 },
