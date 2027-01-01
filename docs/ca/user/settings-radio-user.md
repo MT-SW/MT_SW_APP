@@ -171,7 +171,7 @@ A **Configuració → Configuració del dispositiu → Posició**. Aquests parà
 | Paràmetre | Descripció | Per defecte |
 |---------|-------------|---------|
 | Interval d'emissió | El temps màxim que el node passa sense emetre la seva posició: **No definit**, o d'1 minut a 72 hores | 1 hora |
-| Posició fixa | Emet una **Latitud**, **Longitud** i **Altitud** introduïdes a mà en lloc d'una posició GPS en directe. A Android, quan l’aplicació no té accés a la ubicació precisa, primer el demana i trieu precisa o aproximada | Desactivat |
+| Posició fixa | Emet una **Latitud**, **Longitud** i **Altitud** introduïdes a mà en lloc d'una posició GPS en directe. **Defineix des de la ubicació d'aquest dispositiu** les omple amb el telèfon o navegador que executa l'aplicació. A Android, quan l’aplicació no té accés a la ubicació precisa, primer el demana i trieu precisa o aproximada | Desactivat |
 | GPIO d'activació GPS / GPIO de recepció GPS / GPIO de transmissió GPS | Avançat: els pins als quals està connectat un mòdul GPS addicional. S'amaguen a les plaques on el fabricant ja ha connectat el GPS, tret que un pin ja tingui valor | 0 |
 | Mode GPS | **Activat**, **Desactivat** o **No present**. S'amaga mentre **Posició fixa** està activada | Depèn del maquinari |
 | Distància mínima | En metres. Amb **Posició intel·ligent** activada, quant cal moure's abans que es consideri una emissió | 100 m |

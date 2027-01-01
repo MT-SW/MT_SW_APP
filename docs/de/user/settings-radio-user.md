@@ -187,7 +187,7 @@ Unter **Einstellungen → Gerätekonfiguration → Position**. Diese Einstellung
 | Einstellung | Beschreibung | Standard |
 |---------|-------------|---------|
 | Sendeintervall | Die längste Zeit, die der Knoten ohne Positionsaussendung verstreichen lässt: **Nicht gesetzt** oder 1 Minute bis 72 Stunden | 1 Stunde |
-| Feste Position | Eine von Hand eingegebene **Breite**, **Länge** und **Höhe** statt eines Live-GPS-Fixes aussenden. Unter Android fragt die App, wenn sie keinen genauen Standortzugriff hat, zuerst danach, und Sie wählen genau oder ungefähr | Aus |
+| Feste Position | Eine von Hand eingegebene **Breite**, **Länge** und **Höhe** statt eines Live-GPS-Fixes aussenden. **Standort dieses Geräts verwenden** füllt sie mit dem Standort des Telefons oder Browsers, auf dem die App läuft. Unter Android fragt die App, wenn sie keinen genauen Standortzugriff hat, zuerst danach, und Sie wählen genau oder ungefähr | Aus |
 | GPS-Aktivierungs-GPIO / GPS-Empfangs-GPIO / GPS-Sende-GPIO | Erweitert: die Pins, an die ein zusätzliches GPS-Modul angeschlossen ist. Auf Platinen, deren Hersteller das GPS bereits verdrahtet hat, ausgeblendet, es sei denn, ein Pin hat schon einen Wert | 0 |
 | GPS-Modus | **Aktiviert**, **Deaktiviert** oder **Nicht vorhanden**. Ausgeblendet, solange **Feste Position** an ist | Hängt von der Hardware ab |
 | Mindestabstand | In Metern. Bei eingeschalteter **Intelligenter Position** die Strecke, die du zurücklegen musst, bevor eine Aussendung zählt | 100 m |

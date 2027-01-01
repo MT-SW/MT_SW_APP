@@ -187,7 +187,7 @@ Em **Definições → Configuração do dispositivo → Posição**. Estas defin
 | Definição | Descrição | Predefinição |
 |---------|-------------|---------|
 | Intervalo de transmissão | O período máximo sem o nó transmitir a sua posição: **Não definido**, ou de 1 minuto a 72 horas | 1 hora |
-| Posição fixa | Transmite a **Latitude**, **Longitude** e **Altitude** introduzidas manualmente, em vez de uma correção GPS em tempo real. No Android, quando a aplicação não tem acesso à localização precisa, primeiro pede-o e escolhe precisa ou aproximada | Desligado |
+| Posição fixa | Transmite a **Latitude**, **Longitude** e **Altitude** introduzidas manualmente, em vez de uma correção GPS em tempo real. **Definir a partir da localização deste dispositivo** preenche-as a partir do telemóvel ou navegador que executa a aplicação. No Android, quando a aplicação não tem acesso à localização precisa, primeiro pede-o e escolhe precisa ou aproximada | Desligado |
 | GPIO de ativação GPS / GPIO de receção GPS / GPIO de transmissão GPS | Avançado: os pinos a que está ligado um módulo GPS acessório. Ocultos em placas cujo fabricante já ligou o GPS, a menos que um pino já tenha um valor | 0 |
 | Modo GPS | **Ativado**, **Desativado** ou **Não presente**. Oculto enquanto a **Posição fixa** estiver ligada | Depende do hardware |
 | Distância mínima | Em metros. Com a **Posição inteligente** ligada, a distância que tem de percorrer antes de se considerar uma transmissão | 100 m |

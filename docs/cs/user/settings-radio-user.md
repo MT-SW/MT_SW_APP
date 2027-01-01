@@ -187,7 +187,7 @@ Na **Nastavení → Konfigurace zařízení → Poloha**. Tato nastavení určuj
 | Nastavení | Popis | Výchozí |
 |---------|-------------|---------|
 | Interval vysílání | Nejdelší doba, po kterou uzel nevysílá svou polohu: **Nenastaveno**, nebo 1 minuta až 72 hodin | 1 hodina |
-| Pevná poloha | Vysílá ručně zadané **zeměpisnou šířku**, **délku** a **nadmořskou výšku** místo živého GPS určení. Na Androidu, když aplikace nemá přístup k přesné poloze, o něj nejprve požádá a vy zvolíte přesnou nebo přibližnou | Vypnuto |
+| Pevná poloha | Vysílá ručně zadané **zeměpisnou šířku**, **délku** a **nadmořskou výšku** místo živého GPS určení. **Nastavit z polohy tohoto zařízení** je vyplní podle telefonu nebo prohlížeče, ve kterém aplikace běží. Na Androidu, když aplikace nemá přístup k přesné poloze, o něj nejprve požádá a vy zvolíte přesnou nebo přibližnou | Vypnuto |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Pokročilé: piny, ke kterým je připojen doplňkový GPS modul. Skryto na deskách, jejichž výrobce GPS zapojil, pokud pin už nemá hodnotu | 0 |
 | Režim GPS | **Zapnuto**, **Vypnuto** nebo **Není přítomno**. Skryto, dokud je zapnuta **Pevná poloha** | Závisí na hardwaru |
 | Minimální vzdálenost | V metrech. Při zapnutém **Chytré určení polohy** je to, o kolik se musíte pohnout, než se vysílání uváží | 100 m |

@@ -171,7 +171,7 @@ Jaotises **Seaded → Seadme seadistus → Asukoht**. Need seaded määravad, ku
 | Seade | Kirjeldus | Vaikimisi |
 |---------|-------------|---------|
 | Edastuse intervall | Pikim aeg, mille sõlm läbib ilma oma asukohta edastamata: **Määramata** või 1 minut kuni 72 tundi | 1 tund |
-| Fikseeritud asukoht | Edasta käsitsi sisestatud **Laiuskraad**, **Pikkuskraad** ja **Kõrgus** elava GPS-i asukoha asemel. Androidis, kui rakendusel puudub täpse asukoha luba, küsib see kõigepealt luba ja te valite täpse või ligikaudse | Väljas |
+| Fikseeritud asukoht | Edasta käsitsi sisestatud **Laiuskraad**, **Pikkuskraad** ja **Kõrgus** elava GPS-i asukoha asemel. **Määra selle seadme asukoha järgi** täidab need rakendust käivitavast telefonist või brauserist. Androidis, kui rakendusel puudub täpse asukoha luba, küsib see kõigepealt luba ja te valite täpse või ligikaudse | Väljas |
 | GPS-i lubamise GPIO / GPS-i vastuvõtu GPIO / GPS-i edastuse GPIO | Täpsemad: kontaktid, millele lisa-GPS-moodul on ühendatud. Peidetud plaatidel, mille tootja on GPS ise ühendanud, välja arvatud juhul, kui kontaktil on juba väärtus | 0 |
 | GPS-i režiim | **Lubatud**, **Keelatud** või **Puudub**. Peidetud, kui **Fikseeritud asukoht** on sees | Sõltub riistvarast |
 | Minimaalne vahemaa | Meetrites. Kui **Nutikas asukoht** on sees, siis kui palju pead liikuma, enne kui edastust arvestatakse | 100 m |

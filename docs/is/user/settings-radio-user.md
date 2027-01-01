@@ -176,7 +176,7 @@ Drægnisáætlanirnar í töflunni [Mótaldsforstillingar](#mótaldsforstillinga
 | Stilling | Lýsing | Sjálfgefið |
 |---------|-------------|---------|
 | Broadcast Interval | Lengsti tími sem hnúturinn líður án þess að senda út staðsetningu sína: **Unset**, eða 1 mínúta til 72 klukkustundir | 1 klukkustund |
-| Fixed Position | Senda út handslegna **Latitude**, **Longitude** og **Altitude** í stað lifandi GPS-staðsetningar. Á Android, þegar forritið hefur ekki aðgang að nákvæmri staðsetningu, biður það fyrst um hann og þú velur nákvæma eða áætlaða | Slökkt |
+| Fixed Position | Senda út handslegna **Latitude**, **Longitude** og **Altitude** í stað lifandi GPS-staðsetningar. **Stilla eftir staðsetningu þessa tækis** fyllir þær inn úr símanum eða vafranum sem keyrir appið. Á Android, þegar forritið hefur ekki aðgang að nákvæmri staðsetningu, biður það fyrst um hann og þú velur nákvæma eða áætlaða | Slökkt |
 | GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Ítarlegt: pinnarnir sem GPS-eining sem bætt er við er tengd við. Falið á borðum þar sem framleiðandinn tengdi GPS, nema pinni þegar hafi gildi | 0 |
 | GPS Mode | **Enabled**, **Disabled** eða **Not Present**. Falið meðan **Fixed Position** er kveikt | Fer eftir vélbúnaðinum |
 | Minimum Distance | Í metrum. Með **Smart Position** kveikt, hversu langt þú þarft að færa þig áður en útsending er talin | 100 m |
