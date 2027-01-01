@@ -22,7 +22,9 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -65,9 +67,12 @@ internal fun MainThreadWatch() {
     LaunchedEffect(Unit) {
         val log = Logger.withTag("Hang")
         // A test, or a place without a main thread, has nothing to watch: say so and stop instead of failing.
+        // The coroutine library wraps that refusal in an exception of its own, so any failure is caught here.
+        @Suppress("TooGenericExceptionCaught")
         try {
             withContext(Dispatchers.Default) { watchThread(Dispatchers.Main) { log.w { it } } }
-        } catch (e: IllegalStateException) {
+        } catch (e: Exception) {
+            currentCoroutineContext().ensureActive()
             log.d(e) { "Czujnik zawieszeń: brak wątku głównego, wyłączony" }
         }
     }
