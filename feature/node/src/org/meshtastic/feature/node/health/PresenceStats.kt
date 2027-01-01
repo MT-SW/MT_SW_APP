@@ -29,6 +29,7 @@ import kotlin.time.Instant
  */
 
 private const val MILLIS_PER_PRESENCE_HOUR = 3_600_000L
+private const val MILLIS_PER_PRESENCE_DAY = 24 * MILLIS_PER_PRESENCE_HOUR
 
 /** From this many listened days on, habits are judged by days; before that by hours. */
 private const val DAYS_TO_JUDGE_BY = 5
@@ -148,6 +149,24 @@ private fun habitsOf(
 }
 
 /**
+ * The hours of the period that count. The hour [sinceHour] starts at is the first one: the hour already under way when
+ * the period began would make "24 h" hold 25 hours. Likewise a period of several days touches one calendar date more
+ * than its length, so the oldest, partial date is left out and "7 days" never counts 8.
+ */
+private fun listenedHoursOf(
+    all: List<Long>,
+    sinceHour: Long,
+    periodDays: Long?,
+    localTime: (Long) -> LocalDateTime,
+): Map<Long, LocalDateTime> {
+    val times = all.filter { it >= sinceHour }.associateWith { localTime(it * MILLIS_PER_PRESENCE_HOUR) }
+    if (periodDays == null || periodDays < DAYS_TO_JUDGE_BY) return times
+    val dates = times.values.map { it.date }.distinct()
+    val kept = dates.takeLast(periodDays.toInt()).toSet()
+    return times.filterValues { it.date in kept }
+}
+
+/**
  * The statistics of the period that starts at [sinceMillis] (0 = all kept history). [ownNum] is our own node, which is
  * not counted as a device heard.
  */
@@ -159,10 +178,13 @@ internal fun presenceStats(
     localTime: (Long) -> LocalDateTime = ::systemTime,
 ): PresenceStats {
     val allListened = rows.map { it.hour }.distinct().sorted()
-    val sinceHour = sinceMillis / MILLIS_PER_PRESENCE_HOUR
-    val listened = allListened.filter { it >= sinceHour }
+    val periodHour = (sinceMillis + MILLIS_PER_PRESENCE_HOUR - 1) / MILLIS_PER_PRESENCE_HOUR
+    val periodDays = if (sinceMillis > 0) (nowMillis - sinceMillis) / MILLIS_PER_PRESENCE_DAY else null
+    val times = listenedHoursOf(allListened, periodHour, periodDays, localTime)
+    val listened = times.keys.toList()
     if (listened.isEmpty()) return PresenceStats()
-    val times = listened.associateWith { localTime(it * MILLIS_PER_PRESENCE_HOUR) }
+    // Where the counted time really begins: the period's start, or later when a partial first date was left out.
+    val sinceHour = if (periodDays != null && periodDays >= DAYS_TO_JUDGE_BY) listened.first() else periodHour
     val dayOfHour = times.mapValues { it.value.date.toString() }
     val listenedDays = dayOfHour.values.distinct()
     val byDays = listenedDays.size >= DAYS_TO_JUDGE_BY
@@ -181,7 +203,7 @@ internal fun presenceStats(
 
     // New and gone need listening from before the period; "all history" has none.
     val hasEarlier = sinceMillis > 0 && allListened.count { it < sinceHour } >= MIN_LISTENED_HOURS
-    val previousStart = sinceHour - (nowMillis / MILLIS_PER_PRESENCE_HOUR - sinceHour)
+    val previousStart = periodHour - (nowMillis / MILLIS_PER_PRESENCE_HOUR - periodHour)
     val before = if (hasEarlier) others.filter { it.hour < sinceHour } else emptyList()
     val everBefore = before.map { it.nodeNum }.toSet()
     val justBefore = before.filter { it.hour >= previousStart }.map { it.nodeNum }.toSet()

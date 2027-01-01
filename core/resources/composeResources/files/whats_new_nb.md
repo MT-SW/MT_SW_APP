@@ -60,6 +60,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- **Enheter i perioden.** 24 timer viser ikke lenger 25 av 25 timer, og 7 dager viser ikke lenger 8 dager. Trafikkteljeren holder pakker fra før perioden utenfor.
 - **Nettverkshelse, Oppsummering.** Siden åpnes raskere (7 dager som standard), beholder dataene sine etter at du har gått ut og scrollet, og en lastesirkel viser at den fortsatt leser. Ikonene for deling og nedlasting er grå.
 - **Tilkoblinger og varsler.** Kortet viser at en tilkobling venter på å gjenopptas; å gjøre vinduet smalere lukker ikke lenger appen; Bluetooth-navnene er stabile; det grupperte varselet åpner Meldinger; ATAK beholder alle rutene.
 - **Bilde for egen bygg.** En enhet med en egen variant (for eksempel en beskåret) viser bildet av kortet sitt i stedet for et spørsmålstegn.

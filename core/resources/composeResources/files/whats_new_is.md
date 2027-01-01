@@ -60,6 +60,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- **Tæki á tímabilinu.** 24 klukkustundir sýna ekki lengur 25 af 25 klukkustundum, og 7 dagar sýna ekki lengur 8 daga. Umferðarteljarinn telur ekki pakka frá því fyrir tímabilið.
 - **Ástand netsins, Yfirlit.** Síðan opnast hraðar (7 dagar sjálfgefið), geymir gögn sín eftir að farið er út og skrunað, og hleðsluhringur sýnir að hún er enn að lesa. Deilingar- og niðurhalstákn eru grá.
 - **Tengingar og tilkynningar.** Kortið sýnir að tenging bíður eftir að halda áfram; að minnka gluggann lokar ekki lengur forritinu; Bluetooth-nöfn haldast stöðug; hópuð tilkynning opnar Skilaboð; ATAK heldur öllum leiðum.
 - **Mynd fyrir eigin útgáfu.** Tæki með eigið afbrigði (til dæmis skorið niður) sýnir mynd af borði sínu í stað spurningarmerkis.

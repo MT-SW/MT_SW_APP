@@ -60,6 +60,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Gléasanna sa tréimhse.** Ní thaispeánann 24 uair 25 as 25 uair a thuilleadh, agus ní thaispeánann 7 lá 8 lá a thuilleadh. Ní chuireann comhaireamh an trafaic na paicéid ó roimh an tréimhse san áireamh.
 - **Sláinte an líonra, Achoimre.** Osclaíonn an leathanach níos tapúla (7 lá de réir réamhshocraithe), coinníonn a chuid sonraí tar éis dó fágáil agus scrollú, agus taispeánann casaire go bhfuil sé fós ag léamh. Tá na deilbhíní comhroinnte agus íoslódála liath.
 - **Naisc agus fógraí.** Taispeánann an cárta go bhfuil nasc ag fanacht le atosú; ní dhúnann an fhuinneog chaolaithe an aip a thuilleadh; fanann ainmneacha Bluetooth seasta; osclaíonn an fógra grúpáilte Teachtaireachtaí; coinníonn ATAK gach bealach.
 - **Pictiúr do thógáil phearsanta.** Taispeánann gléas a bhfuil athchógán aige féin (mar shampla ceann gearrtha) pictiúr a chláir in ionad comhartha ceiste.

@@ -60,6 +60,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Laitteet jaksolla.** 24 tunti ei enää näytä 25 tunnista 25:tä, eikä 7 päivää enää 8 päivää. Liikennelaskuri ei laske jaksoa edeltäneitä paketteja.
 - **Verkon tila, Yhteenveto.** Sivu avautuu nopeammin (oletuksena 7 päivää), säilyttää tietonsa poistumisen ja vierittämisen jälkeen, ja latausympyrä näyttää, että se vielä lukee tietoja. Jakamis- ja latauskuvakkeet ovat harmaita.
 - **Yhteydet ja ilmoitukset.** Kortissa näkyy, että yhteys odottaa jatkumista; ikkunan kaventaminen ei enää sulje sovellusta; Bluetooth-nimet pysyvät vakaina; ryhmitelty ilmoitus avaa Viestit; ATAK säilyttää kaikki reitit.
 - **Kuva omaa versiota varten.** Laite, jolla on oma muunnelma (esimerkiksi karsittu), näyttää kysymysmerkin sijaan oman piirilevynsä kuvan.

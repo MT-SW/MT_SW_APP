@@ -380,8 +380,9 @@ internal fun trafficStats(readings: List<TrafficReading>, nowMillis: Long, since
         lastHour = lastHour,
         today = all.receivedBetween(startOfDay(nowMillis), nowMillis),
         lastDay = all.receivedBetween(nowMillis - MILLIS_PER_TRAFFIC_DAY, nowMillis),
-        inRange = if (inRange.isEmpty()) null else inRange.sumOf { it.rx },
-        firstReadingMillis = inRange.firstOrNull()?.startMillis,
+        // Only the part of an interval inside the period: one that began before it would count more than the period.
+        inRange = inRange.receivedBetween(sinceMillis, Long.MAX_VALUE),
+        firstReadingMillis = inRange.firstOrNull()?.let { maxOf(it.startMillis, sinceMillis) },
         counters = readings.maxByOrNull { it.timeMillis },
         tendencies = trafficTendencies(inRange),
     )

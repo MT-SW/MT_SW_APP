@@ -60,6 +60,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- **Pajisjet në periudhë.** 24 orët nuk tregojnë më 25 nga 25 orë, dhe 7 ditët nuk tregojnë më 8 ditë. Numëruesi i trafikut nuk i përfshin paketat e periudhës së mëparshme.
 - **Shëndeti i rrjetit, Përmbledhje.** Faqja hapet më shpejt (7 ditë si parazgjedhje), ruan të dhënat pasi del dhe lëviz, dhe një rrotë ngarkimi tregon se ende po lexon. Ikonat e ndarjes dhe shkarkimit janë gri.
 - **Lidhjet dhe njoftimet.** Karta shfaq se një lidhje pret të rifillojë; zvogëlimi i dritares nuk e mbyll më aplikacionin; emrat e Bluetooth mbeten të qëndrueshëm; njoftimi i grupuar hap Mesazhet; ATAK ruan të gjitha rrugët.
 - **Imazh për një ndërtim vetjak.** Një pajisje me variant të vet (për shembull një të shkurtuar) shfaq imazhin e pllakës së vet në vend të një shenje pyetjeje.

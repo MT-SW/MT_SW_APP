@@ -60,6 +60,14 @@ class PresenceStatsTest {
     }
 
     @Test
+    fun periodNeverHoldsMoreHoursOrDaysThanItsLength() {
+        val now = (START + 20 * 24) * HOUR_MILLIS - HOUR_MILLIS / 2
+        val day = 24 * HOUR_MILLIS
+        assertEquals(24, presenceStats(rows, OWN, now - day, now, ::utc).listenedHours)
+        assertEquals(7, presenceStats(rows, OWN, now - 7 * day, now, ::utc).listenedDays)
+    }
+
+    @Test
     fun allHistoryHasNothingEarlierToCompareWith() {
         val result = stats(0)
         assertNull(result.arrived)
