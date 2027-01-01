@@ -329,6 +329,8 @@ private fun FeatureRow(
                     Icon(
                         imageVector = vectorResource(feature.icon),
                         contentDescription = null,
+                        // MT_SW: one size for every row; the position pin is drawn larger and pushed its title aside.
+                        modifier = Modifier.size(24.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 },
