@@ -278,6 +278,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
@@ -292,6 +293,7 @@ import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
@@ -680,22 +682,33 @@ private fun FirmwareUpdateScaffold(
                             state is FirmwareUpdateState.Checking
                         ) &&
                         (state as? FirmwareUpdateState.Ready)?.isRecovery != true
-                DeviceInfoCard(
-                    deviceHardware = shownHardware,
-                    release = if (choosingOther) null else selectedRelease,
-                    currentFirmwareVersion = if (choosingOther) null else currentVersion,
-                    selectedReleaseType = selectedReleaseType,
-                    bootloader = (state as? FirmwareUpdateState.Ready)?.bootloader,
-                    // Only Ready's release is the selected channel's; a channel switch checks again first.
-                    showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
-                    keepUpdateStatus = showReleaseSelector,
-                )
+                // MT_SW: the card of the connected device and that of another one fade into each other, and the
+                // height follows what the card shows.
+                SwapMotion(
+                    shownHardware to choosingOther,
+                    modifier = Modifier.fillMaxWidth().smoothHeight(anchorBottom = false),
+                    contentAlignment = Alignment.TopCenter,
+                    contentKey = { it.second to it.first.platformioTarget },
+                ) { (hardware, other) ->
+                    DeviceInfoCard(
+                        deviceHardware = hardware,
+                        release = if (other) null else selectedRelease,
+                        currentFirmwareVersion = if (other) null else currentVersion,
+                        selectedReleaseType = selectedReleaseType,
+                        bootloader = (state as? FirmwareUpdateState.Ready)?.bootloader,
+                        // Only Ready's release is the selected channel's; a channel switch checks again first.
+                        showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
+                        keepUpdateStatus = showReleaseSelector,
+                    )
+                }
                 Spacer(Modifier.height(16.dp))
-                // A plain condition: an animated one clips the shadow at its edges.
-                if (showReleaseSelector) {
-                    Column {
-                        ReleaseTypeSelector(selectedReleaseType, showNightly, actions.onReleaseTypeSelect)
-                        Spacer(Modifier.height(16.dp))
+                // MT_SW: fading and a height that follows, not an expanding part: that one clips the shadow.
+                Box(Modifier.fillMaxWidth().smoothHeight(anchorBottom = false)) {
+                    FadeMotion(visible = showReleaseSelector) {
+                        Column {
+                            ReleaseTypeSelector(selectedReleaseType, showNightly, actions.onReleaseTypeSelect)
+                            Spacer(Modifier.height(16.dp))
+                        }
                     }
                 }
             }
@@ -709,7 +722,7 @@ private fun FirmwareUpdateScaffold(
                         state is FirmwareUpdateState.Checking ||
                         state is FirmwareUpdateState.Ready
                 }
-                ?.let { BootloaderFaultLine(it) }
+                .let { fault -> ExpandMotion(value = fault) { BootloaderFaultLine(it) } }
         }
     }
 }
@@ -802,6 +815,17 @@ private fun FirmwareUpdateContent(
     )
 }
 
+private fun FirmwareUpdateState.stepKey(): Any = when {
+    this is FirmwareUpdateState.Ready ||
+        this is FirmwareUpdateState.ChoosePort ||
+        this is FirmwareUpdateState.Idle ||
+        this is FirmwareUpdateState.Checking -> "page"
+
+    runningStep() != null -> "progress"
+
+    else -> this::class
+}
+
 private class HeldReady {
     var ready: FirmwareUpdateState.Ready? = null
     var type = FirmwareReleaseType.STABLE
@@ -873,25 +897,37 @@ private fun FirmwareContentColumn(
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }
         Column(modifier = changing.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            val step = state.runningStep()
-            if (step != null) {
-                ProgressContent(
-                    stage = step.stage,
-                    progressState = step.progressState,
-                    onCancel = actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
-                    onPlayChirpyHop = onPlayChirpyHop,
-                    determinate = step.determinate,
-                    detailsExpanded = detailsExpanded,
-                    onDetailsExpandedChange = { detailsExpanded = it },
-                )
-            } else {
-                OtherStateContent(
-                    state = state,
-                    selectedReleaseType = selectedReleaseType,
-                    actions = actions,
-                    detailsExpanded = detailsExpanded,
-                    onDetailsExpandedChange = { detailsExpanded = it },
-                )
+            // MT_SW: another kind of step of a run fades in. The pages before a run change as one above, so they share
+            // a key here.
+            SwapMotion(
+                state,
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.TopCenter,
+                contentKey = { it.stepKey() },
+            ) { page ->
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val step = page.runningStep()
+                    if (step != null) {
+                        ProgressContent(
+                            stage = step.stage,
+                            progressState = step.progressState,
+                            onCancel =
+                            actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
+                            onPlayChirpyHop = onPlayChirpyHop,
+                            determinate = step.determinate,
+                            detailsExpanded = detailsExpanded,
+                            onDetailsExpandedChange = { detailsExpanded = it },
+                        )
+                    } else {
+                        OtherStateContent(
+                            state = page,
+                            selectedReleaseType = selectedReleaseType,
+                            actions = actions,
+                            detailsExpanded = detailsExpanded,
+                            onDetailsExpandedChange = { detailsExpanded = it },
+                        )
+                    }
+                }
             }
         }
     }
@@ -1099,7 +1135,10 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.maintenance.showBootloaderUpgrade || state.usbBootloaderOwnFile) {
+    ExpandMotion(
+        visible = state.maintenance.showBootloaderUpgrade || state.usbBootloaderOwnFile,
+        alignment = Alignment.CenterHorizontally,
+    ) {
         BootloaderChoiceCard(
             confirmText = stringResource(Res.string.firmware_bootloader_usb_text, device.displayName),
             infoText = Res.string.firmware_bootloader_usb_info,
@@ -1129,8 +1168,10 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    val bleOffer = state.bleBootloaderUpgrade
-    if (bleOffer != null && !state.isRecovery) {
+    ExpandMotion(
+        value = state.bleBootloaderUpgrade?.takeUnless { state.isRecovery },
+        alignment = Alignment.CenterHorizontally,
+    ) { bleOffer ->
         BootloaderChoiceCard(
             confirmText = stringResource(Res.string.firmware_bootloader_own_file_text, device.displayName),
             infoText = Res.string.firmware_bootloader_own_file_info,
@@ -1170,7 +1211,10 @@ private fun ReadyState(
 
     if (fromRelease) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
 
-    if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
+    ExpandMotion(
+        visible = (device.isNrf52Arc || device.isUnidentified) && !state.isRecovery,
+        alignment = Alignment.CenterHorizontally,
+    ) {
         // Over Bluetooth the bootloader itself says which eraser fits, so any known nRF52 will do.
         val canErase = if (overBluetooth) device.isNrf52Arc && !state.blePairingNeedsPin else actions.showNrfDriveTools
         LaunchedEffect(canErase, device.platformioTarget) {
@@ -1199,7 +1243,7 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.isRecovery) {
+    ExpandMotion(visible = state.isRecovery, alignment = Alignment.CenterHorizontally) {
         Text(
             text = stringResource(Res.string.firmware_recovery_explanation),
             style = MaterialTheme.typography.bodyMedium,
@@ -1215,7 +1259,10 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (selectedReleaseType == FirmwareReleaseType.LOCAL && device.isEsp32Arc) {
+    ExpandMotion(
+        visible = selectedReleaseType == FirmwareReleaseType.LOCAL && device.isEsp32Arc,
+        alignment = Alignment.CenterHorizontally,
+    ) {
         EspFullBinNotice()
         Spacer(Modifier.height(16.dp))
     }
@@ -1852,10 +1899,14 @@ private fun ChoosePortState(
             bluetoothAvailable = scan.supported,
             onChange = { bluetoothChosen = it },
         )
-        if (bluetooth) {
-            BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
-        } else {
-            CablePortsPart(state, onSelect, onRefresh)
+        SwapMotion(bluetooth, modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { wireless ->
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (wireless) {
+                    BluetoothDevicesPart(scan, onSelectDfu, scanViewModel::scan, scanViewModel::stop)
+                } else {
+                    CablePortsPart(state, onSelect, onRefresh)
+                }
+            }
         }
     }
 }
