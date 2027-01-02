@@ -59,6 +59,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_site_hint
 import org.meshtastic.core.resources.planner_site_radius
 import org.meshtastic.core.resources.planner_sites_count
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.theme.monoSafe
 import org.meshtastic.core.ui.util.BestSiteRequest
@@ -272,14 +273,16 @@ fun MapLibreNodeTrackMap(
             )
         }
 
-        if (snrByTime != null || compare != null) {
+        FadeMotion(
+            visible = snrByTime != null || compare != null,
+            modifier = Modifier.align(mapCorner(Alignment.TopStart)).mapPadding(CARD_INSET.dp),
+        ) {
             TrackLegend(
                 showSnr = snrByTime != null,
                 mainName = node?.user?.long_name.orEmpty(),
                 mainColor = trackColor,
                 compareName = compare?.label,
                 compareColor = compareColor,
-                modifier = Modifier.align(mapCorner(Alignment.TopStart)).mapPadding(CARD_INSET.dp),
             )
         }
 

@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.BatteryEmpty
 import org.meshtastic.core.ui.icon.ChannelUtilization
@@ -233,7 +234,7 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             return@Scaffold
         }
         ScrollbarLazyColumn(
-            modifier = Modifier.fillMaxWidth().padding(contentPadding),
+            modifier = Modifier.popIn().fillMaxWidth().padding(contentPadding),
             contentPadding =
             PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + LocalFloatingBarInset.current),
             verticalArrangement = Arrangement.spacedBy(14.dp),

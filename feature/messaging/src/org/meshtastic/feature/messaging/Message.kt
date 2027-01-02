@@ -183,6 +183,7 @@ import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
@@ -1243,10 +1244,12 @@ internal fun ComposerOrNotice(
     sendBlockedByTransparentMode: Boolean,
     composer: @Composable () -> Unit,
 ) {
-    when {
-        isRetiredChannel -> RetiredChannelNotice()
-        sendBlockedByTransparentMode -> TransparentModeSendNotice()
-        else -> composer()
+    Box(modifier = Modifier.popIn(isRetiredChannel || sendBlockedByTransparentMode)) {
+        when {
+            isRetiredChannel -> RetiredChannelNotice()
+            sendBlockedByTransparentMode -> TransparentModeSendNotice()
+            else -> composer()
+        }
     }
 }
 

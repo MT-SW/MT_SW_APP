@@ -76,6 +76,7 @@ import org.meshtastic.core.ui.component.ProgressRing
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberThinRings
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -130,7 +131,7 @@ fun NodeMetricDetailScreen(
             FullScreenLoading(modifier = Modifier.padding(contentPadding))
             return@Scaffold
         }
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.popIn().fillMaxSize()) {
             Column(
                 modifier =
                 Modifier.fillMaxSize()

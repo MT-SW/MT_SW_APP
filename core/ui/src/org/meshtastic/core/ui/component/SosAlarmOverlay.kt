@@ -59,6 +59,8 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
 import org.meshtastic.core.navigation.NotificationDeepLinks
+import org.meshtastic.core.repository.SosAlarmCenter
+import org.meshtastic.core.repository.SosAlert
 import org.meshtastic.core.repository.SosReply
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.sos_alarm_confirm
@@ -102,7 +104,12 @@ private const val PULSE_MIN = 0.7f
 fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     val center = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().sosAlarmCenter }
     val alert by center.alert.collectAsStateWithLifecycle()
-    val current = alert ?: return
+    FadeMotion(value = alert) { current -> SosAlarm(uiViewModel, center, current) }
+}
+
+@Composable
+@Suppress("LongMethod", "UnnecessaryLaunchedEffect")
+private fun SosAlarm(uiViewModel: UIViewModel, center: SosAlarmCenter, current: SosAlert) {
     val openConversation = {
         uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(current.contactKey)}"))
     }

@@ -17,6 +17,7 @@
 package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -265,11 +266,13 @@ private fun LazyListScope.bluetoothSection(
     }
     if (bleDevices.isEmpty()) {
         item(key = "empty:ble", contentType = "empty") {
-            SectionEmptyState(
-                text = stringResource(Res.string.no_bluetooth_devices_seen),
-                supportingText = stringResource(Res.string.no_bluetooth_devices_hint),
-                imageVector = MeshtasticIcons.Bluetooth,
-            )
+            Box(modifier = motionItem()) {
+                SectionEmptyState(
+                    text = stringResource(Res.string.no_bluetooth_devices_seen),
+                    supportingText = stringResource(Res.string.no_bluetooth_devices_hint),
+                    imageVector = MeshtasticIcons.Bluetooth,
+                )
+            }
         }
     }
 }
@@ -293,15 +296,17 @@ private fun LazyListScope.usbSection(
     }
     if (usbDevices.isEmpty()) {
         item(key = "empty:usb", contentType = "empty") {
-            // Where ports need an explicit grant, a plugged-in radio is not listed until it is picked once.
-            val needsGrant = onRequestUsbDevice != null
-            val title = if (needsGrant) Res.string.no_serial_ports_allowed else Res.string.no_usb_devices_seen
-            val hint = if (needsGrant) Res.string.no_serial_ports_allowed_hint else Res.string.no_usb_devices_hint
-            SectionEmptyState(
-                text = stringResource(if (blockedBySystem) Res.string.usb_blocked_title else title),
-                supportingText = stringResource(if (blockedBySystem) Res.string.usb_blocked_hint else hint),
-                imageVector = MeshtasticIcons.Usb,
-            )
+            Box(modifier = motionItem()) {
+                // Where ports need an explicit grant, a plugged-in radio is not listed until it is picked once.
+                val needsGrant = onRequestUsbDevice != null
+                val title = if (needsGrant) Res.string.no_serial_ports_allowed else Res.string.no_usb_devices_seen
+                val hint = if (needsGrant) Res.string.no_serial_ports_allowed_hint else Res.string.no_usb_devices_hint
+                SectionEmptyState(
+                    text = stringResource(if (blockedBySystem) Res.string.usb_blocked_title else title),
+                    supportingText = stringResource(if (blockedBySystem) Res.string.usb_blocked_hint else hint),
+                    imageVector = MeshtasticIcons.Usb,
+                )
+            }
         }
     }
     // Only present on platforms whose USB discovery needs an explicit grant step (web's Web Serial picker) rather
@@ -368,18 +373,20 @@ private fun LazyListScope.networkSection(
 
     if (discoveredTcpDevices.isEmpty() && recentTcpDevices.isEmpty()) {
         item(key = "empty:tcp", contentType = "empty") {
-            // Without a scan, nothing appears here until the user adds an address.
-            val (title, hint) =
-                if (networkScanSupported) {
-                    Res.string.no_network_devices_seen to Res.string.no_network_devices_hint
-                } else {
-                    Res.string.no_network_devices_saved to Res.string.network_scan_unavailable
-                }
-            SectionEmptyState(
-                text = stringResource(title),
-                supportingText = stringResource(hint),
-                imageVector = MeshtasticIcons.Wifi,
-            )
+            Box(modifier = motionItem()) {
+                // Without a scan, nothing appears here until the user adds an address.
+                val (title, hint) =
+                    if (networkScanSupported) {
+                        Res.string.no_network_devices_seen to Res.string.no_network_devices_hint
+                    } else {
+                        Res.string.no_network_devices_saved to Res.string.network_scan_unavailable
+                    }
+                SectionEmptyState(
+                    text = stringResource(title),
+                    supportingText = stringResource(hint),
+                    imageVector = MeshtasticIcons.Wifi,
+                )
+            }
         }
     }
 

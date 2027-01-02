@@ -85,6 +85,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.elementLook
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.core.ui.component.revealFromStart
 import org.meshtastic.core.ui.icon.BarChart
@@ -414,7 +415,7 @@ fun <T> BaseMetricScreen(
 
             AdaptiveMetricLayout(
                 isChartExpanded = isChartExpanded,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).popIn(),
                 chartPart = { modifier ->
                     chartPart(modifier, selectedX, vicoScrollState) { x ->
                         selectedX = x

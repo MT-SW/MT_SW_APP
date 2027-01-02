@@ -19,6 +19,7 @@
 package org.meshtastic.feature.discovery.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -98,6 +99,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.History
@@ -218,7 +220,7 @@ fun DiscoveryScanScreen(
         ) {
             // Connection warning
             if (!isConnected) {
-                item(key = "connection_warning") { ConnectionWarningCard() }
+                item(key = "connection_warning") { Box(modifier = motionItem()) { ConnectionWarningCard() } }
             }
 
             if (!isScanning) {
@@ -248,45 +250,55 @@ fun DiscoveryScanScreen(
 
                 // Preset picker
                 item(key = "preset_picker") {
-                    PresetPickerCard(
-                        selectedPresets = selectedPresets,
-                        homePreset = homePreset,
-                        onTogglePreset = viewModel::togglePreset,
-                        enabled = true,
-                        beaconPresets = beaconPresets,
-                    )
+                    Box(modifier = motionItem()) {
+                        PresetPickerCard(
+                            selectedPresets = selectedPresets,
+                            homePreset = homePreset,
+                            onTogglePreset = viewModel::togglePreset,
+                            enabled = true,
+                            beaconPresets = beaconPresets,
+                        )
+                    }
                 }
 
                 // Beacon channels — custom channels advertised by beacons (hidden when none recorded)
                 if (beaconChannels.isNotEmpty()) {
                     item(key = "beacon_channels") {
-                        BeaconChannelsCard(
-                            channels = beaconChannels,
-                            selectedIds = selectedBeaconChannels,
-                            onToggle = viewModel::toggleBeaconChannel,
-                            enabled = true,
-                        )
+                        Box(modifier = motionItem()) {
+                            BeaconChannelsCard(
+                                channels = beaconChannels,
+                                selectedIds = selectedBeaconChannels,
+                                onToggle = viewModel::toggleBeaconChannel,
+                                enabled = true,
+                            )
+                        }
                     }
                 }
 
                 // Dwell time picker
                 item(key = "dwell_picker") {
-                    DwellTimePicker(
-                        selectedMinutes = dwellMinutes,
-                        onMinuteSelect = viewModel::setDwellDuration,
-                        enabled = true,
-                    )
+                    Box(modifier = motionItem()) {
+                        DwellTimePicker(
+                            selectedMinutes = dwellMinutes,
+                            onMinuteSelect = viewModel::setDwellDuration,
+                            enabled = true,
+                        )
+                    }
                 }
 
                 // Keep awake toggle
                 item(key = "keep_awake_toggle") {
-                    KeepAwakeToggleCard(keepAwake = keepScreenAwake, onToggle = { keepScreenAwake = it })
+                    Box(modifier = motionItem()) {
+                        KeepAwakeToggleCard(keepAwake = keepScreenAwake, onToggle = { keepScreenAwake = it })
+                    }
                 }
             }
 
             // Scan progress section
             if (isScanning) {
-                item(key = "scan_progress") { ScanProgressSection(scanState = scanState) }
+                item(key = "scan_progress") {
+                    Box(modifier = motionItem()) { ScanProgressSection(scanState = scanState) }
+                }
             }
 
             // Bottom spacer

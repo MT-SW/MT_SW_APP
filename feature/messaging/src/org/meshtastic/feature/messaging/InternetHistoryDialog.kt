@@ -72,6 +72,7 @@ import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 
@@ -143,37 +144,42 @@ fun InternetHistoryDialog(channelIndex: Int, channelName: String, onDismiss: () 
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val result = added
-                when {
-                    busy -> ProgressSpinner()
+                Column(
+                    modifier = Modifier.popIn(busy to (result != null)),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    when {
+                        busy -> ProgressSpinner()
 
-                    result != null -> {
-                        Text(stringResource(Res.string.nethistory_added, result.size))
-                        SosFound(result, graph.nodeRepository.nodeDBbyNum.value)
-                    }
+                        result != null -> {
+                            Text(stringResource(Res.string.nethistory_added, result.size))
+                            SosFound(result, graph.nodeRepository.nodeDBbyNum.value)
+                        }
 
-                    list == null -> {
-                        Text(stringResource(Res.string.nethistory_how_far))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            for (option in HistoryHours.FILL) {
-                                val name =
-                                    if (option > DAY_HOURS) {
-                                        stringResource(Res.string.nethistory_days, option / DAY_HOURS)
-                                    } else {
-                                        stringResource(Res.string.nethistory_hours, option)
+                        list == null -> {
+                            Text(stringResource(Res.string.nethistory_how_far))
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                for (option in HistoryHours.FILL) {
+                                    val name =
+                                        if (option > DAY_HOURS) {
+                                            stringResource(Res.string.nethistory_days, option / DAY_HOURS)
+                                        } else {
+                                            stringResource(Res.string.nethistory_hours, option)
+                                        }
+                                    GlassChoiceChip(onClick = { hours = option }, selected = option == hours) {
+                                        Text(name)
                                     }
-                                GlassChoiceChip(onClick = { hours = option }, selected = option == hours) {
-                                    Text(name)
                                 }
                             }
                         }
+
+                        list.isEmpty() -> Text(stringResource(Res.string.nethistory_nothing))
+
+                        else -> ChannelList(list, names, channelName) { take(it) }
                     }
-
-                    list.isEmpty() -> Text(stringResource(Res.string.nethistory_nothing))
-
-                    else -> ChannelList(list, names, channelName) { take(it) }
                 }
             }
         },

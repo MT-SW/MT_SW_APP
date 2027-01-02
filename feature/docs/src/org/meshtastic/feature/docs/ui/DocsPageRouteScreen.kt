@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
@@ -191,7 +192,7 @@ fun DocsPageRouteScreen(
         },
         modifier = modifier,
     ) { innerPadding ->
-        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        Column(modifier = Modifier.fillMaxSize().padding(innerPadding).popIn(isLoading)) {
             when {
                 isLoading -> {
                     Column(

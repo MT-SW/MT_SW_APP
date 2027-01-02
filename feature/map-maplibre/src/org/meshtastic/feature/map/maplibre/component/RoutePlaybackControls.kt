@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.route_playback_play
 import org.meshtastic.core.resources.route_playback_reading
 import org.meshtastic.core.resources.route_playback_relay
 import org.meshtastic.core.resources.route_playback_stop
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
@@ -56,60 +57,63 @@ internal fun RoutePlaybackControls(modifier: Modifier = Modifier) {
     val playback: RoutePlayback = remember { graphAccessor<FeatureMapMaplibreCommonMainMtswAccessors>().routePlayback }
     val state by playback.state.collectAsStateWithLifecycle()
     val now = state.current
-    if (!state.active || now == null) return
-    Column(
-        modifier =
-        modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = PANEL_ALPHA))
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-    ) {
-        val tripId = state.tripId
-        val slide = now.slides.getOrNull(state.slide)
-        if (tripId != null) {
-            // A hike: the title of the place, and its picture with the caption while the walk is there.
-            Text(text = now.name, style = MaterialTheme.typography.titleSmall)
-            if (slide != null) {
-                TripSlideImage(tripId = tripId, file = slide.file, modifier = Modifier.fillMaxWidth())
-                if (slide.caption.isNotBlank()) Text(text = slide.caption, style = MaterialTheme.typography.bodyMedium)
-            }
-        } else {
-            val snr = now.snr?.let { " · SNR ${(it * 10).toInt() / 10f}" }.orEmpty()
-            Text(
-                text = stringResource(Res.string.route_playback_reading, now.name, now.rssi, snr),
-                style = MaterialTheme.typography.titleSmall,
-            )
-        }
-        if (tripId == null && !now.direct) {
-            Text(stringResource(Res.string.route_playback_relay), style = MaterialTheme.typography.bodySmall)
-        }
-        Slider(
-            value = state.index.toFloat(),
-            onValueChange = { playback.seek(it.toInt()) },
-            valueRange = 0f..state.steps.lastIndex.toFloat(),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+    FadeMotion(value = now.takeIf { state.active }, modifier = modifier) { now ->
+        Column(
+            modifier =
+            Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = PANEL_ALPHA))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
         ) {
-            TextButton(onClick = { playback.togglePause() }) {
+            val tripId = state.tripId
+            val slide = now.slides.getOrNull(state.slide)
+            if (tripId != null) {
+                // A hike: the title of the place, and its picture with the caption while the walk is there.
+                Text(text = now.name, style = MaterialTheme.typography.titleSmall)
+                if (slide != null) {
+                    TripSlideImage(tripId = tripId, file = slide.file, modifier = Modifier.fillMaxWidth())
+                    if (slide.caption.isNotBlank()) {
+                        Text(text = slide.caption, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            } else {
+                val snr = now.snr?.let { " · SNR ${(it * 10).toInt() / 10f}" }.orEmpty()
                 Text(
-                    stringResource(
-                        if (state.playing) Res.string.route_playback_pause else Res.string.route_playback_play,
-                    ),
+                    text = stringResource(Res.string.route_playback_reading, now.name, now.rssi, snr),
+                    style = MaterialTheme.typography.titleSmall,
                 )
             }
-            TextButton(
-                onClick = {
-                    val speeds = RoutePlayback.SPEEDS
-                    playback.setSpeed(speeds[(speeds.indexOf(state.speed) + 1) % speeds.size])
-                },
-            ) {
-                Text("${state.speed}x")
+            if (tripId == null && !now.direct) {
+                Text(stringResource(Res.string.route_playback_relay), style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = { playback.stop() }) { Text(stringResource(Res.string.route_playback_stop)) }
+            Slider(
+                value = state.index.toFloat(),
+                onValueChange = { playback.seek(it.toInt()) },
+                valueRange = 0f..state.steps.lastIndex.toFloat(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                TextButton(onClick = { playback.togglePause() }) {
+                    Text(
+                        stringResource(
+                            if (state.playing) Res.string.route_playback_pause else Res.string.route_playback_play,
+                        ),
+                    )
+                }
+                TextButton(
+                    onClick = {
+                        val speeds = RoutePlayback.SPEEDS
+                        playback.setSpeed(speeds[(speeds.indexOf(state.speed) + 1) % speeds.size])
+                    },
+                ) {
+                    Text("${state.speed}x")
+                }
+                TextButton(onClick = { playback.stop() }) { Text(stringResource(Res.string.route_playback_stop)) }
+            }
         }
     }
 }

@@ -38,6 +38,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.propagation_hour_ahead
 import org.meshtastic.core.resources.propagation_hour_now
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.feature.map.di.FeatureMapMaplibreCommonMainMtswAccessors
 import org.meshtastic.feature.map.propagation.PropagationController
@@ -57,36 +58,37 @@ internal fun PropagationOverlay(modifier: Modifier = Modifier) {
     }
     val state by controller.state.collectAsStateWithLifecycle()
     val grid = state.grid
-    if (!state.enabled || grid == null) return
-    Column(
-        modifier =
-        modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = OVERLAY_BACKGROUND_ALPHA))
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-    ) {
-        val ahead = state.hoursAhead
-        val last = state.hoursLeft.coerceAtLeast(1)
-        // One long, low bar: the hour on the left and a slider as wide as the bar, so it can be set precisely.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text =
-                if (ahead == 0) {
-                    stringResource(Res.string.propagation_hour_now)
-                } else {
-                    stringResource(Res.string.propagation_hour_ahead, ahead)
-                },
-                style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier.width(HOUR_LABEL_WIDTH_DP.dp),
-            )
-            Slider(
-                value = ahead.toFloat(),
-                onValueChange = { controller.setHoursAhead(it.toInt()) },
-                valueRange = 0f..last.toFloat(),
-                steps = (last - 1).coerceAtLeast(0),
-                modifier = Modifier.weight(1f).height(SLIDER_HEIGHT_DP.dp),
-            )
+    FadeMotion(value = grid.takeIf { state.enabled }, modifier = modifier) { grid ->
+        Column(
+            modifier =
+            Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = OVERLAY_BACKGROUND_ALPHA))
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+        ) {
+            val ahead = state.hoursAhead
+            val last = state.hoursLeft.coerceAtLeast(1)
+            // One long, low bar: the hour on the left and a slider as wide as the bar, so it can be set precisely.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text =
+                    if (ahead == 0) {
+                        stringResource(Res.string.propagation_hour_now)
+                    } else {
+                        stringResource(Res.string.propagation_hour_ahead, ahead)
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.width(HOUR_LABEL_WIDTH_DP.dp),
+                )
+                Slider(
+                    value = ahead.toFloat(),
+                    onValueChange = { controller.setHoursAhead(it.toInt()) },
+                    valueRange = 0f..last.toFloat(),
+                    steps = (last - 1).coerceAtLeast(0),
+                    modifier = Modifier.weight(1f).height(SLIDER_HEIGHT_DP.dp),
+                )
+            }
+            LegendLine()
         }
-        LegendLine()
     }
 }
