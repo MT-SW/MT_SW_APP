@@ -68,4 +68,13 @@ class ReleaseChoicesTest {
         )
         assertEquals("Paper (InkHUD)", all.single { it.platformioTarget == "paper-inkhud" }.displayName)
     }
+
+    @Test
+    fun `a listed board spelled otherwise in the file keeps its name`() {
+        val release = ours("MT_SW_firmware-Paper_-2.8.3.abc.bin")
+
+        val added = listOf(board).withReleaseTargets(listOf(release)).single { it.platformioTarget == "Paper_" }
+
+        assertEquals("Paper", added.displayName)
+    }
 }

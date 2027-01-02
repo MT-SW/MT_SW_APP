@@ -88,7 +88,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* **Aktualizacja firmware.** Nowsza wersja jest od razu na górze i wybrana domyślnie, także w MT_SW_FIRMWARE, a nowe płytki z wydania pojawiają się na liście bez aktualizacji aplikacji.
+* **Aktualizacja firmware.** Nowsza wersja jest od razu na górze i wybrana domyślnie, także w MT_SW_FIRMWARE, a nowe płytki z wydania pojawiają się na liście bez aktualizacji aplikacji, z nazwą i rysunkiem dopasowanymi po nazwie pliku (nieznane mają pytajnik).
 * **Reakcje pod wiadomością (wszystkie wersje):** dotknięcie plakietki pokazuje, kto zareagował, i niczego nie wysyła; dotknięcie i przytrzymanie otwiera pasek szybkich reakcji. Wcześniej samo dotknięcie od razu wysyłało tę samą reakcję.
 * **Linux: menu ikony przy zegarze:** kliknięcia działają także w środowiskach, które przesyłają je zbiorczo (np. Cinnamon).
 * **Statystyki po połączeniu.** Po połączeniu i po ponownym uruchomieniu nie pokazują się już przez chwilę same zera (wysłane, odebrane). Aplikacja brała własne zapytanie o statystyki za odpowiedź radia.
@@ -1532,7 +1532,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
-* **Firmware update.** A newer version is at the top and picked by default right away, also for MT_SW_FIRMWARE, and new boards of a release appear in the list without an app update.
+* **Firmware update.** A newer version is at the top and picked by default right away, also for MT_SW_FIRMWARE, and new boards of a release appear in the list without an app update, with the name and drawing matched by the file name (unknown ones get a question mark).
 * **Reactions under a message (all versions):** tapping a badge shows who reacted and sends nothing; touch & hold opens the quick reaction bar. Before, a tap sent the same reaction right away.
 * **Linux: tray menu:** clicks now work on desktops that send them in groups (e.g. Cinnamon).
 * **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while. The app took its own request for stats for the radio’s answer.

@@ -20,6 +20,7 @@ import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.asDeviceVersion
 import org.meshtastic.core.model.mtswBoards
+import org.meshtastic.core.model.plainDeviceName
 
 /** The newer of the saved release and the first one of the fresh list; the fresh one when the versions are equal. */
 internal fun newestRelease(saved: FirmwareRelease?, listed: FirmwareRelease?): FirmwareRelease? = when {
@@ -61,7 +62,17 @@ internal fun List<DeviceHardware>.withReleaseTargets(
                                 )
                     }
                         .maxByOrNull { it.platformioTarget.length }
-                if (base == null) {
+                // The same board under a slightly other spelling: by its target, model name or display name.
+                val wanted = plainDeviceName(target)
+                val same =
+                    firstOrNull { board ->
+                        board.family == guess.family &&
+                            listOf(board.platformioTarget, board.hwModelSlug, board.displayName)
+                                .any { plainDeviceName(it) == wanted }
+                    }
+                if (same != null) {
+                    same.copy(platformioTarget = target, softDeviceVariant = null)
+                } else if (base == null) {
                     val connected =
                         connectedArchitecture?.takeIf { guess.copy(architecture = it).family == guess.family }
                     guess.copy(architecture = connected ?: family)
