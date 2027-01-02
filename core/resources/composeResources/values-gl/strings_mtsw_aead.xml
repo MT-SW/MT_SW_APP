@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Cifrado reforzado</string>
     <string name="channel_aead_description">Un novo xeito de cifrar a canle (use_aead): tamén detecta mensaxes falsificadas e alteradas. Función experimental, require firmware 2.8.1 ou máis novo. Actívao en todos os da canle ou non poderedes lervos.</string>
+    <string name="channel_aead_warning">Actívao en todos os da canle ou non poderedes lervos. Función experimental, require firmware 2.8.1 ou máis novo.</string>
 </resources>

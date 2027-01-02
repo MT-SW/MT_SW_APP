@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Cifratura rafforzata</string>
     <string name="channel_aead_description">Un nuovo modo di cifrare il canale (use_aead): rileva anche i messaggi falsificati e alterati. Funzione sperimentale, richiede il firmware 2.8.1 o più recente. Attivala per tutti sul canale, altrimenti non potrete leggervi.</string>
+    <string name="channel_aead_warning">Attivala per tutti sul canale, altrimenti non potrete leggervi. Funzione sperimentale, richiede il firmware 2.8.1 o più recente.</string>
 </resources>

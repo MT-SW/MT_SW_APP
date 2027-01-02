@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Stronger encryption</string>
     <string name="channel_aead_description">A new way to encrypt the channel (use_aead): it also detects forged and altered messages. Experimental feature, needs firmware 2.8.1 or newer. Turn it on for everyone on this channel, or you cannot read each other.</string>
+    <string name="channel_aead_warning">Everyone on this channel must turn it on at the same time. Otherwise nobody will see the others’ messages. This is an experimental feature and needs firmware 2.8.1 or newer.</string>
 </resources>

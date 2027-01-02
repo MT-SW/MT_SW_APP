@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Güçlendirilmiş şifreleme</string>
     <string name="channel_aead_description">Kanalı şifrelemenin yeni yolu (use_aead): sahte ve değiştirilmiş mesajları da algılar. Deneysel özellik, 2.8.1 veya daha yeni yazılım gerektirir. Kanaldaki herkeste açın, yoksa birbirinizi okuyamazsınız.</string>
+    <string name="channel_aead_warning">Kanaldaki herkeste açın, yoksa birbirinizi okuyamazsınız. Deneysel özellik, 2.8.1 veya daha yeni yazılım gerektirir.</string>
 </resources>

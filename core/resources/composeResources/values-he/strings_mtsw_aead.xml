@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">הצפנה מחוזקת</string>
     <string name="channel_aead_description">דרך חדשה להצפנת הערוץ (use_aead): מזהה גם הודעות מזויפות ושהשתנו. תכונה ניסיונית, דורשת קושחה 2.8.1 ומעלה. יש להפעיל אצל כל מי שבערוץ, אחרת לא תוכלו לקרוא זה את זה.</string>
+    <string name="channel_aead_warning">יש להפעיל אצל כל מי שבערוץ, אחרת לא תוכלו לקרוא זה את זה. תכונה ניסיונית, דורשת קושחה 2.8.1 ומעלה.</string>
 </resources>

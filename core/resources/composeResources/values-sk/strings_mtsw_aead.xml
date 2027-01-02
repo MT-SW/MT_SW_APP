@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Posilnené šifrovanie</string>
     <string name="channel_aead_description">Nový spôsob šifrovania kanála (use_aead): odhalí aj podvrhnuté a upravené správy. Experimentálna funkcia, vyžaduje firmvér 2.8.1 alebo novší. Zapnite ho všetkým na kanáli, inak si správy neprečítate.</string>
+    <string name="channel_aead_warning">Zapnite ho všetkým na kanáli, inak si správy neprečítate. Experimentálna funkcia, vyžaduje firmvér 2.8.1 alebo novší.</string>
 </resources>

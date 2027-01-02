@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Criptografia reforçada</string>
     <string name="channel_aead_description">Uma nova forma de criptografar o canal (use_aead): também detecta mensagens falsificadas e alteradas. Recurso experimental, exige firmware 2.8.1 ou mais novo. Ative em todos no canal, senão vocês não conseguirão se ler.</string>
+    <string name="channel_aead_warning">Ative em todos no canal, senão vocês não conseguirão se ler. Recurso experimental, exige firmware 2.8.1 ou mais novo.</string>
 </resources>

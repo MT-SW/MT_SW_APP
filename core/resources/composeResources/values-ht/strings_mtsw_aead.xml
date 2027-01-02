@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Chifraj ranfòse</string>
     <string name="channel_aead_description">Yon nouvo fason pou chifre kanal la (use_aead): li detekte tou mesaj fo ak mesaj ki chanje. Fonksyon eksperimantal, li mande firmware 2.8.1 oswa pi nouvo. Aktive li pou tout moun sou kanal la, sinon nou p ap ka li mesaj youn lòt.</string>
+    <string name="channel_aead_warning">Aktive li pou tout moun sou kanal la, sinon nou p ap ka li mesaj youn lòt. Fonksyon eksperimantal, li mande firmware 2.8.1 oswa pi nouvo.</string>
 </resources>

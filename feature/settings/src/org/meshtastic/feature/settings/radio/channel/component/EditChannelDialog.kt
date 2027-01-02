@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.channel_aead_description
 import org.meshtastic.core.resources.channel_aead_title
+import org.meshtastic.core.resources.channel_aead_warning
 import org.meshtastic.core.resources.channel_description
 import org.meshtastic.core.resources.channel_description_summary
 import org.meshtastic.core.resources.channel_name
@@ -49,9 +50,11 @@ import org.meshtastic.core.resources.default_
 import org.meshtastic.core.resources.downlink_enabled
 import org.meshtastic.core.resources.mute_on_radio
 import org.meshtastic.core.resources.mute_on_radio_description
+import org.meshtastic.core.resources.okay
 import org.meshtastic.core.resources.psk
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.resources.uplink_enabled
+import org.meshtastic.core.resources.warning
 import org.meshtastic.core.ui.component.EditBase64Preference
 import org.meshtastic.core.ui.component.EditTextPreference
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -82,6 +85,22 @@ fun EditChannelDialog(
     var channelInput by remember(channelSettings) { mutableStateOf(channelSettings) }
     var pskEditState by remember(channelSettings, initialPskEditState) { mutableStateOf(initialPskEditState) }
     var descriptionInput by remember(channelSettings, description) { mutableStateOf(description) }
+
+    // MT_SW: turned on only after a clear warning, as it cuts off everyone who does not have it on.
+    var askAead by remember { mutableStateOf(false) }
+    if (askAead) {
+        MeshtasticDialog(
+            titleRes = Res.string.warning,
+            messageRes = Res.string.channel_aead_warning,
+            confirmTextRes = Res.string.okay,
+            onConfirm = {
+                channelInput = channelInput.newBuilder().also { wb -> wb.use_aead = true }.build()
+                askAead = false
+            },
+            dismissTextRes = Res.string.cancel,
+            onDismiss = { askAead = false },
+        )
+    }
 
     MeshtasticDialog(
         onDismiss = onDismissRequest,
@@ -155,7 +174,13 @@ fun EditChannelDialog(
                     summary = stringResource(Res.string.channel_aead_description),
                     checked = channelInput.use_aead,
                     enabled = true,
-                    onCheckedChange = { channelInput = channelInput.newBuilder().also { wb -> wb.use_aead = it }.build() },
+                    onCheckedChange = { on ->
+                        if (on) {
+                            askAead = true
+                        } else {
+                            channelInput = channelInput.newBuilder().also { wb -> wb.use_aead = false }.build()
+                        }
+                    },
                     padding = PaddingValues(0.dp),
                 )
 

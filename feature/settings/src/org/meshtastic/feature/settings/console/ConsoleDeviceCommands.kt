@@ -31,6 +31,7 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.TelemetryType
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.channel_aead_warning
 import org.meshtastic.core.resources.console_arg_channel
 import org.meshtastic.core.resources.console_arg_channel_fields
 import org.meshtastic.core.resources.console_arg_confirm
@@ -914,7 +915,12 @@ fun buildDeviceCommands(
                 if (updated == null || (index == 0 && !enabled)) {
                     ConsoleResult(listOf(getStringSuspend(Res.string.console_out_channel_bad, labels.channelSet.usage)))
                 } else {
-                    done(device.setChannel(index, updated, enabled))
+                    val sent = done(device.setChannel(index, updated, enabled))
+                    if (field == CHANNEL_FIELD_AEAD && flag == true) {
+                        ConsoleResult(sent.lines + getStringSuspend(Res.string.channel_aead_warning))
+                    } else {
+                        sent
+                    }
                 }
             }
         },

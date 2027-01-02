@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Styrkt dulkóðun</string>
     <string name="channel_aead_description">Ný leið til að dulkóða rásina (use_aead): greinir líka fölsuð og breytt skilaboð. Tilraunaeiginleiki, krefst fastbúnaðar 2.8.1 eða nýrri. Kveiktu á henni hjá öllum á rásinni, annars getið þið ekki lesið hvert annað.</string>
+    <string name="channel_aead_warning">Kveiktu á henni hjá öllum á rásinni, annars getið þið ekki lesið hvert annað. Tilraunaeiginleiki, krefst fastbúnaðar 2.8.1 eða nýrri.</string>
 </resources>

@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">強化された暗号化</string>
     <string name="channel_aead_description">チャンネルを暗号化する新しい方式（use_aead）です。偽造や改ざんされたメッセージも検出します。実験的な機能で、ファームウェア 2.8.1 以降が必要です。チャンネルの全員で有効にしないと、互いのメッセージを読めません。</string>
+    <string name="channel_aead_warning">チャンネルの全員で有効にしないと、互いのメッセージを読めません。実験的な機能で、ファームウェア 2.8.1 以降が必要です。</string>
 </resources>

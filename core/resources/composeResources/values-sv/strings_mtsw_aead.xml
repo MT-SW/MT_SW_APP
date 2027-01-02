@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Förstärkt kryptering</string>
     <string name="channel_aead_description">Ett nytt sätt att kryptera kanalen (use_aead): upptäcker även förfalskade och ändrade meddelanden. Experimentell funktion, kräver firmware 2.8.1 eller nyare. Slå på det hos alla på kanalen, annars kan ni inte läsa varandra.</string>
+    <string name="channel_aead_warning">Slå på det hos alla på kanalen, annars kan ni inte läsa varandra. Experimentell funktion, kräver firmware 2.8.1 eller nyare.</string>
 </resources>

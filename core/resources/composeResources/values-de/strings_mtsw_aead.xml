@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Stärkere Verschlüsselung</string>
     <string name="channel_aead_description">Eine neue Art, den Kanal zu verschlüsseln (use_aead): Sie erkennt auch gefälschte und veränderte Nachrichten. Experimentelle Funktion, braucht Firmware 2.8.1 oder neuer. Bei allen im Kanal einschalten, sonst könnt ihr einander nicht lesen.</string>
+    <string name="channel_aead_warning">Bei allen im Kanal einschalten, sonst könnt ihr einander nicht lesen. Experimentelle Funktion, braucht Firmware 2.8.1 oder neuer.</string>
 </resources>

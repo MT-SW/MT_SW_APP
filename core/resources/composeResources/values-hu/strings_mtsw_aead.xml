@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_aead_title">Erősített titkosítás</string>
     <string name="channel_aead_description">A csatorna titkosításának új módja (use_aead): a hamisított és módosított üzeneteket is észleli. Kísérleti funkció, 2.8.1-es vagy újabb firmware kell hozzá. Kapcsolja be a csatorna minden résztvevőjénél, különben nem tudják olvasni egymást.</string>
+    <string name="channel_aead_warning">Kapcsolja be a csatorna minden résztvevőjénél, különben nem tudják olvasni egymást. Kísérleti funkció, 2.8.1-es vagy újabb firmware kell hozzá.</string>
 </resources>
