@@ -16,11 +16,22 @@
  */
 package org.meshtastic.feature.firmware
 
+import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
+import org.meshtastic.core.model.FirmwareReleaseType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ReleaseChoicesTest {
+
+    private val board =
+        DeviceHardware(displayName = "Paper", architecture = "esp32-s3", platformioTarget = "paper")
+
+    private fun ours(vararg files: String) = FirmwareRelease(
+        id = "v2.8.3.abc",
+        releaseType = FirmwareReleaseType.MTSW,
+        assets = files.associateWith { "" },
+    )
 
     @Test
     fun `newer listed release replaces the saved one`() {
@@ -30,5 +41,31 @@ class ReleaseChoicesTest {
         assertEquals(listed, newestRelease(saved, listed))
         assertEquals(listed, newestRelease(listed, saved))
         assertEquals(saved, newestRelease(saved, null))
+    }
+
+    @Test
+    fun `boards of a release missing from the catalogue are added`() {
+        val release =
+            ours(
+                "MT_SW_firmware-2.8.3.abc-all.zip",
+                "MT_SW_firmware-paper-2.8.3.abc.bin",
+                "MT_SW_firmware-paper-inkhud-2.8.3.abc.factory.bin",
+                "MT_SW_firmware-new_board-2.8.3.abc-ota.zip",
+                "MT_SW_firmware-new_board-2.8.3.abc.uf2",
+                "MT_SW_firmware-other-2.8.3.abc.bin",
+            )
+
+        val all = listOf(board).withReleaseTargets(listOf(release), connectedArchitecture = "esp32-s3")
+
+        assertEquals(
+            mapOf(
+                "paper" to "esp32-s3",
+                "paper-inkhud" to "esp32-s3",
+                "new_board" to "nrf52840",
+                "other" to "esp32-s3",
+            ),
+            all.associate { it.platformioTarget to it.architecture },
+        )
+        assertEquals("Paper (InkHUD)", all.single { it.platformioTarget == "paper-inkhud" }.displayName)
     }
 }

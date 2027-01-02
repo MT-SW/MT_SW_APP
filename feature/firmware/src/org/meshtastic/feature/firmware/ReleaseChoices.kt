@@ -16,8 +16,10 @@
  */
 package org.meshtastic.feature.firmware
 
+import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.FirmwareRelease
 import org.meshtastic.core.model.asDeviceVersion
+import org.meshtastic.core.model.mtswBoards
 
 /** The newer of the saved release and the first one of the fresh list; the fresh one when the versions are equal. */
 internal fun newestRelease(saved: FirmwareRelease?, listed: FirmwareRelease?): FirmwareRelease? = when {
@@ -25,4 +27,57 @@ internal fun newestRelease(saved: FirmwareRelease?, listed: FirmwareRelease?): F
     saved == null -> listed
     saved.asDeviceVersion() > listed.asDeviceVersion() -> saved
     else -> listed
+}
+
+private val VARIANT_NAMES = mapOf("inkhud" to "InkHUD", "tft" to "TFT", "oled" to "OLED", "eink" to "E-Ink")
+
+private val DeviceHardware.family: String
+    get() = architecture.take("esp32".length).lowercase()
+
+/**
+ * The catalogue plus the boards our releases have files for and the catalogue lacks, so a newly published build shows
+ * without an app update. A variant of a listed board (`<board>-inkhud`) takes its chip, picture and name from it. A
+ * board with no such base is named by its target; its exact chip is not in the files, so next to a connected device of
+ * the same family it takes that device's [connectedArchitecture].
+ */
+internal fun List<DeviceHardware>.withReleaseTargets(
+    releases: List<FirmwareRelease>,
+    connectedArchitecture: String? = null,
+): List<DeviceHardware> {
+    val listed = map { it.platformioTarget.lowercase() }.toSet()
+    val added =
+        releases
+            .flatMap { it.mtswBoards().entries }
+            .distinctBy { it.key.lowercase() }
+            .filter { it.key.lowercase() !in listed }
+            .map { (target, family) ->
+                val guess = DeviceHardware(displayName = target, architecture = family, platformioTarget = target)
+                val base =
+                    filter {
+                        it.family == guess.family &&
+                            (
+                                target.startsWith("${it.platformioTarget}-", ignoreCase = true) ||
+                                    target.startsWith("${it.platformioTarget}_", ignoreCase = true)
+                                )
+                    }
+                        .maxByOrNull { it.platformioTarget.length }
+                if (base == null) {
+                    val connected =
+                        connectedArchitecture?.takeIf { guess.copy(architecture = it).family == guess.family }
+                    guess.copy(architecture = connected ?: family)
+                } else {
+                    val variant =
+                        target
+                            .substring(base.platformioTarget.length + 1)
+                            .split('-', '_')
+                            .joinToString(" ") { VARIANT_NAMES[it.lowercase()] ?: it }
+                    base.copy(
+                        displayName = "${base.displayName} ($variant)",
+                        platformioTarget = target,
+                        // The SoftDevice of a build the catalogue does not know is unknown: erasing stays refused.
+                        softDeviceVariant = null,
+                    )
+                }
+            }
+    return (this + added).sortedBy { it.displayName.lowercase() }
 }
