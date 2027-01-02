@@ -89,6 +89,7 @@ import org.meshtastic.core.resources.transport
 import org.meshtastic.core.resources.uptime
 import org.meshtastic.core.resources.user_id
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.Glyph
 import org.meshtastic.core.ui.component.NodeSecurityDialog
 import org.meshtastic.core.ui.component.TextButton
@@ -133,7 +134,7 @@ fun NodeDetailsSection(
 ) {
     SectionCard(title = Res.string.details, modifier = modifier) {
         Column(modifier = Modifier.animateContentSize()) {
-            if (node.mismatchKey) {
+            ExpandMotion(visible = node.mismatchKey) {
                 MismatchKeyWarning(isCollision = node.isKeyCollision, modifier = Modifier.padding(horizontal = 16.dp))
                 Spacer(Modifier.height(16.dp))
             }
@@ -201,7 +202,7 @@ private fun MainNodeDetails(
 ) {
     Column {
         NameAndRoleRow(node)
-        node.hiddenLongName?.let { broadcastName ->
+        ExpandMotion(value = node.hiddenLongName) { broadcastName ->
             SectionDivider()
             InfoItem(
                 label = stringResource(Res.string.long_name),
@@ -210,7 +211,7 @@ private fun MainNodeDetails(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        node.nodeStatus?.let { status ->
+        ExpandMotion(value = node.nodeStatus) { status ->
             SectionDivider()
             StatusMessageRow(status)
         }
@@ -220,11 +221,11 @@ private fun MainNodeDetails(
         HearsAndHopsRow(node, relayNodeName)
         SectionDivider()
         UserAndUptimeRow(node)
-        if (node.hopsAway == 0 && !node.viaMqtt) {
+        ExpandMotion(visible = node.hopsAway == 0 && !node.viaMqtt) {
             SectionDivider()
             SignalRow(node)
         }
-        if (node.viaMqtt || node.lastTransport != TransportMechanism.TRANSPORT_INTERNAL.value) {
+        ExpandMotion(visible = node.viaMqtt || node.lastTransport != TransportMechanism.TRANSPORT_INTERNAL.value) {
             SectionDivider()
             TransportRow(node)
         }
@@ -244,7 +245,7 @@ private fun MainNodeDetails(
                 isMismatch = node.mismatchKey,
             )
             val refusedKey = node.newPublicKey?.takeIf { node.mismatchKey && it.size > 0 }
-            if (refusedKey != null) {
+            ExpandMotion(value = refusedKey) { refusedKey ->
                 SectionDivider()
                 PublicKeyItem(
                     publicKeyBytes = refusedKey.toByteArray(),

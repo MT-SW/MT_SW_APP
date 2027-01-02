@@ -97,6 +97,7 @@ import org.meshtastic.core.resources.vanity_title
 import org.meshtastic.core.resources.vanity_update_message
 import org.meshtastic.core.resources.vanity_update_title
 import org.meshtastic.core.resources.wifi_pick_again
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -416,7 +417,7 @@ fun VanityColorPickerDialog(supported: Boolean, onKeyFound: (ByteString) -> Unit
                     valueRange = 0f..1f,
                 )
 
-                if (recentColors.isNotEmpty()) {
+                ExpandMotion(visible = recentColors.isNotEmpty()) {
                     Text(text = stringResource(Res.string.vanity_recent), modifier = Modifier.padding(top = 8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         recentColors.forEach { rgb ->

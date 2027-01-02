@@ -87,6 +87,7 @@ import org.meshtastic.core.resources.mt_sw_other_archive_body
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.EditPasswordPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
@@ -292,7 +293,7 @@ fun MessageArchiveScreen(onBack: () -> Unit) {
                         Text(stringResource(Res.string.archive_restore_button))
                     }
                 }
-                restoreResult?.let { result ->
+                ExpandMotion(value = restoreResult) { result ->
                     val resultText =
                         if (result.preview) {
                             Res.string.archive_restore_preview_result

@@ -66,6 +66,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownItem
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.RegularPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
@@ -244,7 +245,7 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                if (broadcastGate.sectionsVisible) {
+                ExpandMotion(visible = broadcastGate.sectionsVisible) {
                     HorizontalDivider()
                     EditTextPreference(
                         title = stringResource(Res.string.schema_meshbeacon_broadcast_message),

@@ -44,6 +44,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.add_a_note
 import org.meshtastic.core.resources.notes
 import org.meshtastic.core.resources.save
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.elementLook
@@ -55,7 +56,7 @@ import org.meshtastic.core.ui.theme.primaryText
 
 @Composable
 fun NotesSection(node: Node, onSaveNotes: (Int, String) -> Unit, modifier: Modifier = Modifier) {
-    if (node.isFavorite) {
+    ExpandMotion(visible = node.isFavorite) {
         StyledCard(
             modifier = modifier.fillMaxWidth(),
             baseColor = MaterialTheme.colorScheme.surfaceContainerHigh,

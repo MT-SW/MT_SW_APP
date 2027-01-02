@@ -65,6 +65,7 @@ import org.meshtastic.core.resources.presence_replace_unmessageable
 import org.meshtastic.core.resources.presence_show
 import org.meshtastic.core.resources.presence_show_summary
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.DisplaySettings
@@ -201,7 +202,7 @@ fun PresenceManualAsk() {
     ) {
         ask(others.filter { it.lastHeard != 0 }.map { it.num })
     }
-    if (running) {
+    ExpandMotion(visible = running) {
         Text(
             text = stringResource(Res.string.presence_ask_now_progress, done, total),
             style = MaterialTheme.typography.bodySmall,

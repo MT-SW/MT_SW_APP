@@ -94,6 +94,7 @@ import org.meshtastic.core.resources.status_message
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.OnboardingNotice
@@ -275,7 +276,7 @@ internal fun NamePage(
                 isLongNameError = user.long_name.isBlank() || user.long_name.utf8Size() > capabilities.maxLongNameBytes,
                 isShortNameError = user.short_name.isBlank() || user.short_name.utf8Size() > SHORT_NAME_MAX_BYTES,
             )
-            if (offersStatus) {
+            ExpandMotion(visible = offersStatus) {
                 HorizontalDivider()
                 StatusMessageField(
                     value = statusInput,
@@ -367,14 +368,14 @@ internal fun BeaconsPage(
                 onCheckedChange = onListenChange,
             )
         }
-        if (beaconConfig == null) {
+        ExpandMotion(visible = beaconConfig == null) {
             OnboardingNotice(icon = MeshtasticIcons.Info, text = stringResource(Res.string.radio_setup_beacons_waiting))
         }
         Text(
             text = stringResource(Res.string.mesh_beacon_invitations_title),
             style = MaterialTheme.typography.titleMedium,
         )
-        if (offers.isEmpty()) {
+        ExpandMotion(visible = offers.isEmpty()) {
             Text(
                 text = stringResource(Res.string.radio_setup_beacons_none),
                 style = MaterialTheme.typography.bodyMedium,

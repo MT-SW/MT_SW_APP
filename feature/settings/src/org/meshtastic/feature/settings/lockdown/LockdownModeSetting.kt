@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.web_passphrase_not_kept
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.feature.settings.radio.component.NodeActionButton
@@ -121,7 +122,7 @@ fun ColumnScope.LockdownModeSetting(
         onCheckedChange = { turnOn -> if (turnOn) showEnableDialog = true else showDisableDialog = true },
     )
 
-    if (unlocked) {
+    ExpandMotion(visible = unlocked) {
         LockdownSessionStatus(tokenInfo = tokenInfo)
         NodeActionButton(
             modifier = Modifier.padding(horizontal = SPACING_DP.dp),

@@ -62,6 +62,7 @@ import org.meshtastic.core.resources.planner_site_radius
 import org.meshtastic.core.resources.planner_sites_count
 import org.meshtastic.core.resources.planner_title
 import org.meshtastic.core.resources.trips_title
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.icon.CellTower
@@ -114,7 +115,7 @@ internal fun PositionInlineContent(
             overflow = TextOverflow.Ellipsis,
         )
     }
-    if (rememberMeshHudSupported() && node.validPosition != null) {
+    ExpandMotion(visible = rememberMeshHudSupported() && node.validPosition != null) {
         Spacer(Modifier.height(8.dp))
         FilledTonalButton(
             onClick = { onAction(NodeDetailAction.Navigate(MapRoute.MeshHud(focusNodeNum = node.num))) },
@@ -130,7 +131,7 @@ internal fun PositionInlineContent(
         }
     }
     // Centre the main map on this node and draw it above any others standing on the same spot.
-    if (node.validPosition != null) {
+    ExpandMotion(visible = node.validPosition != null) {
         Spacer(Modifier.height(8.dp))
         FilledTonalButton(
             onClick = { onAction(NodeDetailAction.Navigate(MapRoute.Map(focusNodeNum = node.num))) },
@@ -148,7 +149,7 @@ internal fun PositionInlineContent(
         }
     }
     // MT_SW: the hikes (own route with pictures) belong to this device's own node only.
-    if (ourNode != null && ourNode.num == node.num) {
+    ExpandMotion(visible = ourNode != null && ourNode.num == node.num) {
         Spacer(Modifier.height(8.dp))
         FilledTonalButton(
             onClick = {
@@ -171,7 +172,7 @@ internal fun PositionInlineContent(
     }
     // MT_SW: a hike that this node sent to us. The button is grey until the node has sent one.
     val importer: HikeImporter? = remember { graphAccessorOrNull<FeatureNodeCommonMainMtswAccessors>()?.hikeImporter }
-    if (importer != null && (ourNode == null || ourNode.num != node.num)) {
+    ExpandMotion(value = importer?.takeIf { ourNode == null || ourNode.num != node.num }) { importer ->
         val received by importer.receivedFrom.collectAsStateWithLifecycle()
         val hikeId = received[node.num]
         Spacer(Modifier.height(8.dp))
@@ -196,7 +197,7 @@ internal fun PositionInlineContent(
         }
     }
     // Open the native MT_SW Planner for this node (position-gated).
-    if (LocalPlannerAvailable.current && node.validPosition != null) {
+    ExpandMotion(visible = LocalPlannerAvailable.current && node.validPosition != null) {
         Spacer(Modifier.height(8.dp))
         FilledTonalButton(
             onClick = { onAction(NodeDetailAction.Navigate(MapRoute.Map(plannerNodeNum = node.num))) },

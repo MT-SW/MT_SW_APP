@@ -36,6 +36,7 @@ import org.meshtastic.core.resources.position_location_blocked
 import org.meshtastic.core.resources.position_location_unavailable
 import org.meshtastic.core.resources.position_location_unavailable_computer
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberLocationPermissionState
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
@@ -73,7 +74,7 @@ fun DeviceLocationButton(viewModel: RadioConfigViewModel, enabled: Boolean, onLo
                 },
             )
         }
-        if (hint) {
+        ExpandMotion(visible = hint) {
             val blocked = rememberLocationPermissionState().status == PermissionStatus.PERMANENTLY_DENIED
             if (blocked || noFix) {
                 Text(

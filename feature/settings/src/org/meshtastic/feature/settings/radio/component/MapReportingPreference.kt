@@ -44,6 +44,7 @@ import org.meshtastic.core.resources.schema_mapreportsettings_publish_interval_s
 import org.meshtastic.core.resources.schema_mapreportsettings_should_report_location
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled
 import org.meshtastic.core.resources.schema_mqtt_map_reporting_enabled_description
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.SwitchPreference
@@ -115,7 +116,7 @@ fun MapReportingPreference(
                         }
                     },
                 )
-                if (shouldReportLocation && mapReportingEnabled) {
+                ExpandMotion(visible = shouldReportLocation && mapReportingEnabled) {
                     Slider(
                         value = positionPrecision.toFloat(),
                         steps = POSITION_PRECISION_MAX - POSITION_PRECISION_MIN - 1,

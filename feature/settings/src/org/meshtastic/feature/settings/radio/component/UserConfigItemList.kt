@@ -63,6 +63,7 @@ import org.meshtastic.core.resources.unmonitored_or_infrastructure
 import org.meshtastic.core.resources.user
 import org.meshtastic.core.resources.user_config
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.RegularPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
@@ -168,7 +169,7 @@ fun UserConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, focusS
                     isLongNameError = !validLongName,
                     isShortNameError = !validShortName,
                 )
-                if (offersStatusMessage) {
+                ExpandMotion(visible = offersStatusMessage) {
                     HorizontalDivider()
                     StatusMessageField(
                         value = statusMessageInput,

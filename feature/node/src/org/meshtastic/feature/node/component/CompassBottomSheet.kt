@@ -81,6 +81,7 @@ import org.meshtastic.core.resources.mesh_hud_open
 import org.meshtastic.core.resources.request_on_channel
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ElevationInfo
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.styledControl
 import org.meshtastic.core.ui.icon.CenterFocusStrong
@@ -161,7 +162,7 @@ fun CompassSheetContent(
                         } ?: stringResource(Res.string.compass_uncertainty_unknown),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    uiState.targetAltitude?.let { altitude ->
+                    ExpandMotion(value = uiState.targetAltitude) { altitude ->
                         ElevationInfo(
                             altitude = altitude,
                             system = uiState.displayUnits,
@@ -172,7 +173,7 @@ fun CompassSheetContent(
             }
         }
 
-        uiState.lastUpdateAgeSeconds?.let { ageSeconds ->
+        ExpandMotion(value = uiState.lastUpdateAgeSeconds, alignment = Alignment.CenterHorizontally) { ageSeconds ->
             val age = stringResource(Res.string.duration_ago, formatDuration(ageSeconds))
             Text(
                 text = stringResource(Res.string.last_position_update) + ": $age",
@@ -186,7 +187,7 @@ fun CompassSheetContent(
             )
         }
 
-        onOpenMeshHud?.let { onClick ->
+        ExpandMotion(value = onOpenMeshHud, alignment = Alignment.CenterHorizontally) { onClick ->
             FilledTonalButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
                 Icon(imageVector = MeshtasticIcons.CenterFocusStrong, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))

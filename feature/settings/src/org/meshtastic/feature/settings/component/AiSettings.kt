@@ -141,6 +141,7 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
@@ -240,7 +241,7 @@ internal fun AiSettings() {
         enabled = true,
         onCheckedChange = { uiPrefs.setTranslatorEnabled(it) },
     )
-    if (translatorOn && effTranslator == null) {
+    ExpandMotion(visible = translatorOn && effTranslator == null) {
         ChooseModelHint(downloading = downloadingFor(AiRole.TRANSLATOR)) { tab = 1 }
     }
 
@@ -256,11 +257,11 @@ internal fun AiSettings() {
         enabled = assistantPossible,
         onCheckedChange = { uiPrefs.setAssistantEnabled(it) },
     )
-    if (assistantOn && assistantPossible && effAssistant == null) {
+    ExpandMotion(visible = assistantOn && assistantPossible && effAssistant == null) {
         ChooseModelHint(downloading = downloadingFor(AiRole.ASSISTANT)) { tab = 0 }
     }
 
-    if (assistantOn && assistantPossible) {
+    ExpandMotion(visible = assistantOn && assistantPossible) {
         SwitchPreference(
             title = stringResource(Res.string.ai_internet_title),
             summary = stringResource(Res.string.ai_internet_summary),
@@ -268,7 +269,7 @@ internal fun AiSettings() {
             enabled = true,
             onCheckedChange = { on -> if (on) askInternet = true else uiPrefs.setAssistantInternetEnabled(false) },
         )
-        if (internetOn) {
+        ExpandMotion(visible = internetOn) {
             Text(
                 text = stringResource(Res.string.ai_internet_on_indicator),
                 style = MaterialTheme.typography.labelLarge,
@@ -281,7 +282,7 @@ internal fun AiSettings() {
 
     // The model leaves the memory after a time without use (any function): the choice is here, 2 minutes by default.
     val idleMinutes by uiPrefs.aiIdleUnloadMinutes.collectAsStateWithLifecycle()
-    if (assistantOn || translatorOn || dictationOn) {
+    ExpandMotion(visible = assistantOn || translatorOn || dictationOn) {
         val minuteChoices =
             listOf(1, 2, 5, 10, 30, 60).map { it to stringResource(Res.string.ai_idle_unload_minutes, it) }
         DropDownPreference(

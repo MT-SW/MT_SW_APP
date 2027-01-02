@@ -79,6 +79,7 @@ import org.meshtastic.core.resources.debug_tab_mirror
 import org.meshtastic.core.resources.debug_tab_packets
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.CopyIconButton
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -269,7 +270,7 @@ fun DebugScreen(onNavigateUp: () -> Unit, viewModel: DebugViewModel) {
                             onFilterModeChange = { filterMode = it },
                             onExportLogs = { showExportWarning = true },
                         )
-                        if (showSettings) {
+                        ExpandMotion(visible = showSettings) {
                             DebugLogSettings(viewModel = viewModel)
                         }
                     }

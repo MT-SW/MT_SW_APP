@@ -407,7 +407,7 @@ internal fun GpioPanel(
                 )
             }
         }
-        if (!adminSupported) {
+        ExpandMotion(visible = !adminSupported) {
             Text(
                 text = stringResource(Res.string.gpio_pins_need_v3),
                 style = MaterialTheme.typography.labelMedium,
@@ -466,7 +466,7 @@ internal fun QuickCommandsPanel(node: Node, onAction: (NodeDetailAction) -> Unit
             hint = stringResource(Res.string.quick_commands_hint),
             accent = MaterialTheme.colorScheme.primary,
         )
-        if (!canSend) {
+        ExpandMotion(visible = !canSend) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(
                     imageVector = MeshtasticIcons.Lock,

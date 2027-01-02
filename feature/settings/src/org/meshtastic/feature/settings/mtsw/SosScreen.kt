@@ -184,6 +184,7 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoButton
@@ -319,7 +320,7 @@ fun SosScreen(onBack: () -> Unit) {
                         if (config.holdSeconds > 0) Res.string.sos_button_hold else Res.string.sos_button_tap,
                     ),
                 )
-                if (noTargets) {
+                ExpandMotion(visible = noTargets, alignment = Alignment.CenterHorizontally) {
                     Text(
                         text = stringResource(Res.string.sos_no_targets),
                         style = MaterialTheme.typography.bodyMedium,
@@ -444,7 +445,7 @@ fun SosScreen(onBack: () -> Unit) {
                         val name = channelNames.getOrNull(index).orEmpty()
                         SosTargets.channelKey(index) to name.ifBlank { stringResource(Res.string.sos_channel_n, index) }
                     } + config.nodes.map { num -> SosTargets.nodeKey(num) to sosNodeName(nodeDb[num], num) }
-                if (targets.isNotEmpty()) {
+                ExpandMotion(visible = targets.isNotEmpty()) {
                     Text(
                         text = stringResource(Res.string.sos_targets_note),
                         style = MaterialTheme.typography.bodySmall,
@@ -602,7 +603,7 @@ fun SosScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
-                if (repeatGate) {
+                ExpandMotion(visible = repeatGate) {
                     FlowRow(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -780,7 +781,7 @@ fun SosScreen(onBack: () -> Unit) {
                         prefs.setBarScreens(if (barScreens.isEmpty()) SosBarScreens.ALL.toSet() else emptySet())
                     },
                 )
-                if (barScreens.isNotEmpty()) {
+                ExpandMotion(visible = barScreens.isNotEmpty()) {
                     FlowRow(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1131,7 +1132,7 @@ private fun SosStatus(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (config.includePosition && state.attempt > 0) {
+        ExpandMotion(visible = config.includePosition && state.attempt > 0) {
             Text(
                 text =
                 stringResource(
@@ -1141,7 +1142,7 @@ private fun SosStatus(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (state.attempt > 0) {
+        ExpandMotion(visible = state.attempt > 0) {
             // With chosen nodes the button counts how many of them answered; otherwise how many answers there are.
             val answeredChosen = acks.map { it.nodeNum }.distinct().count { it in config.nodes }
             ButtonRow {
@@ -1156,7 +1157,7 @@ private fun SosStatus(
                 }
             }
         }
-        if (state.running) {
+        ExpandMotion(visible = state.running) {
             ButtonRow { Button(onClick = onCancel) { Text(stringResource(Res.string.sos_cancel)) } }
         }
         // Nobody confirmed it (or nothing could be sent): one tap sends the whole alarm once more.

@@ -65,6 +65,7 @@ import org.meshtastic.core.resources.units
 import org.meshtastic.core.resources.wifi_devices
 import org.meshtastic.core.resources.zh_CN
 import org.meshtastic.core.resources.zh_TW
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -186,7 +187,7 @@ fun SettingsScreen(
                         onToggleSniffer = { radioConfigViewModel.setSnifferEnabled(it) },
                         onNavigate = onNavigate,
                     )
-                    if (state.isLocal) {
+                    ExpandMotion(visible = state.isLocal) {
                         AppSettingsSections(
                             ui = appSettingsUi(settingsViewModel, radioConfigViewModel),
                             onNavigate = onNavigate,

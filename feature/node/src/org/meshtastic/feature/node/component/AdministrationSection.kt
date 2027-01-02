@@ -71,6 +71,7 @@ import org.meshtastic.core.resources.remote_shell_open_description
 import org.meshtastic.core.resources.session_active
 import org.meshtastic.core.resources.session_refresh_required
 import org.meshtastic.core.ui.component.AssistChip
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
@@ -174,7 +175,7 @@ fun AdministrationSection(
 
                 // Next to the on-demand diagnostics, and there for good once the device was confirmed as the user's
                 // own.
-                if (!metricsState.isLocal && remoteAdminKnown) {
+                ExpandMotion(visible = !metricsState.isLocal && remoteAdminKnown) {
                     SectionDivider()
                     RemoteListsEntry(node = node, isEnsuringSession = isEnsuringSession, onAction = onAction)
                 }
@@ -185,7 +186,7 @@ fun AdministrationSection(
 
         val firmwareVersion = node.metadata?.firmware_version
         val firmwareEdition = metricsState.firmwareEdition
-        if (firmwareVersion != null || (firmwareEdition != null && metricsState.isLocal)) {
+        ExpandMotion(visible = firmwareVersion != null || (firmwareEdition != null && metricsState.isLocal)) {
             FirmwareSection(metricsState, firmwareEdition, firmwareVersion, onFirmwareSelect)
         }
     }

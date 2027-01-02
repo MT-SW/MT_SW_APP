@@ -55,6 +55,7 @@ import org.meshtastic.core.resources.match_all
 import org.meshtastic.core.resources.match_any
 import org.meshtastic.core.resources.remove_filter
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.SidedRow
@@ -228,7 +229,7 @@ fun DebugActiveFilters(
 ) {
     val colorScheme = MaterialTheme.colorScheme
 
-    if (filterTexts.isNotEmpty()) {
+    ExpandMotion(visible = filterTexts.isNotEmpty()) {
         Column(modifier = modifier) {
             SidedRow(
                 control = {

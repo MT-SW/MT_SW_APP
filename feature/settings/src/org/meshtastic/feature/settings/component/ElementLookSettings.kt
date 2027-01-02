@@ -288,7 +288,7 @@ fun ElementBasicSettings(options: UiOptions, onChange: (String, Int) -> Unit) {
     )
     AreaLookPicker(stringResource(Res.string.look_all), UiOptions.ALL_GROUPS, options, onChange)
     for (area in LOOK_AREAS) AreaLookPicker(stringResource(area.title), area.groups, options, onChange)
-    if (options.element(UiOptions.GROUP_DIALOGS).look != ElementLook.FLAT) {
+    ExpandMotion(visible = options.element(UiOptions.GROUP_DIALOGS).look != ElementLook.FLAT) {
         SliderPreference(
             title = stringResource(Res.string.dialog_see_through),
             enabled = true,

@@ -78,6 +78,7 @@ import org.meshtastic.core.resources.mirror_unsupported
 import org.meshtastic.core.resources.mirror_unsupported_hint
 import org.meshtastic.core.resources.refresh
 import org.meshtastic.core.ui.component.EmptyState
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.Switch
@@ -177,7 +178,7 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
             onRefresh = viewModel::requestFrame,
         )
 
-        if (displayInfo?.panel_class == DisplayInfo.PanelClass.EINK) {
+        ExpandMotion(visible = displayInfo?.panel_class == DisplayInfo.PanelClass.EINK) {
             Text(text = stringResource(Res.string.mirror_eink_hint), style = MaterialTheme.typography.labelSmall)
         }
 

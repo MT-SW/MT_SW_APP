@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.clean_unknown_nodes
 import org.meshtastic.core.resources.clean_unknown_nodes_any_date
 import org.meshtastic.core.resources.nodes_queued_for_deletion
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.NodeChip
@@ -277,7 +278,7 @@ private fun AutoCleanNodesSection(
             Spacer(Modifier.weight(1f))
         }
 
-        if (autoCleanEnabled) {
+        ExpandMotion(visible = autoCleanEnabled) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 modifier = Modifier.padding(bottom = 8.dp),

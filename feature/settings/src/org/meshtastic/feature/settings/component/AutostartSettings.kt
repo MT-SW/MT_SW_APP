@@ -28,6 +28,7 @@ import org.meshtastic.core.resources.autostart_minimized_summary
 import org.meshtastic.core.resources.autostart_minimized_title
 import org.meshtastic.core.resources.autostart_summary
 import org.meshtastic.core.resources.autostart_title
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 
 /** The computer app's "start when I log in" switch; shown only where the platform installs it (the desktop app). */
@@ -42,7 +43,7 @@ fun AutostartSettings() {
         enabled = true,
         onCheckedChange = { control.setEnabled(it) },
     )
-    if (enabled) {
+    ExpandMotion(visible = enabled) {
         val minimized by control.startMinimized.collectAsStateWithLifecycle()
         SwitchPreference(
             title = stringResource(Res.string.autostart_minimized_title),

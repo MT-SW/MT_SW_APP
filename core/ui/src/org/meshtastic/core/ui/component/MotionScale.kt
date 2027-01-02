@@ -217,6 +217,7 @@ fun ExpandMotion(
     visible: Boolean,
     modifier: Modifier = Modifier,
     spacing: Dp = 0.dp,
+    alignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable () -> Unit,
 ) {
     val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
@@ -236,7 +237,7 @@ fun ExpandMotion(
             shrinkVertically(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate))
         },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(spacing)) { content() }
+        Column(verticalArrangement = Arrangement.spacedBy(spacing), horizontalAlignment = alignment) { content() }
     }
 }
 
@@ -246,11 +247,14 @@ fun <T : Any> ExpandMotion(
     value: T?,
     modifier: Modifier = Modifier,
     spacing: Dp = 0.dp,
+    alignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable (T) -> Unit,
 ) {
     val last = remember { LastValue<T>() }
     if (value != null) last.value = value
-    ExpandMotion(visible = value != null, modifier = modifier, spacing = spacing) { last.value?.let { content(it) } }
+    ExpandMotion(visible = value != null, modifier = modifier, spacing = spacing, alignment = alignment) {
+        last.value?.let { content(it) }
+    }
 }
 
 internal class LastValue<T> {

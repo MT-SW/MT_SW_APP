@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.sniffer_warning_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.AnimatedSnackbarHost
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -280,10 +281,10 @@ fun SnifferSettingsScreen(
         snackbarHost = { AnimatedSnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            loadedLog?.let { log ->
+            ExpandMotion(value = loadedLog) { log ->
                 LoadedLogBanner(fileName = log.fileName, onDismiss = panelViewModel::dismissLoadedLog)
             }
-            if (loadedLog == null && activeSource == SnifferSource.MQTT) {
+            ExpandMotion(visible = loadedLog == null && activeSource == SnifferSource.MQTT) {
                 MqttConnectionStatusRow(mqttConnectionState)
             }
 

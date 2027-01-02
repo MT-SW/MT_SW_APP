@@ -40,6 +40,7 @@ import org.meshtastic.core.resources.app_log_open_folder
 import org.meshtastic.core.resources.app_log_recent
 import org.meshtastic.core.resources.app_log_recent_summary
 import org.meshtastic.core.resources.app_log_summary
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.icon.BugReport
@@ -83,7 +84,7 @@ fun AppLogSettings() {
             failed = !control.openFolder()
         }
     }
-    if (failed) {
+    ExpandMotion(visible = failed) {
         Text(
             text = stringResource(Res.string.app_log_open_failed),
             style = MaterialTheme.typography.bodySmall,

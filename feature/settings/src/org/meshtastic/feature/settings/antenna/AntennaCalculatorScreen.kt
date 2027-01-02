@@ -270,6 +270,7 @@ import org.meshtastic.core.ui.component.AntennaPatternPlot
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -521,7 +522,7 @@ fun AntennaCalculatorScreen(onBack: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     val wire = type !in setOf(AntennaType.HELIX, AntennaType.PATCH, AntennaType.COAX_STUB)
-                    if (wire) {
+                    ExpandMotion(visible = wire) {
                         NumberField(stringResource(Res.string.antenna_diameter), diameterText) { diameterText = it }
                     }
                     when (type) {
@@ -1113,7 +1114,7 @@ private fun FeedSection(
             }
             resultLines.forEach { Line(it) }
             hintLines.forEach { Line(it) }
-            if (setups.isNotEmpty()) {
+            ExpandMotion(visible = setups.isNotEmpty()) {
                 DropDownPreference(
                     title = stringResource(Res.string.antenna_cmp_pick),
                     enabled = true,
@@ -1250,7 +1251,7 @@ private fun FeederEditor(cfg: FeederConfig, mhz: Double, sep: String, onChange: 
                     ) { v ->
                         update(section.copy(lengthM = v.coerceIn(0.0, MAX_SECTION_M)))
                     }
-                    if (isCustom) {
+                    ExpandMotion(visible = isCustom) {
                         DoubleField(
                             stringResource(Res.string.planner_feeder_custom_loss) +
                                 " (" +

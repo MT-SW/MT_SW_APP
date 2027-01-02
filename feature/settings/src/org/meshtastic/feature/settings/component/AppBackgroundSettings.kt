@@ -38,6 +38,7 @@ import org.meshtastic.core.resources.background_keepalive_title
 import org.meshtastic.core.resources.background_refresh_info
 import org.meshtastic.core.resources.background_refresh_summary
 import org.meshtastic.core.resources.background_refresh_title
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -61,7 +62,7 @@ fun AppBackgroundSettings() {
         enabled = true,
         onCheckedChange = { control.setEnabled(it) },
     )
-    if (enabled && !granted) {
+    ExpandMotion(visible = enabled && !granted) {
         Text(
             text = stringResource(Res.string.background_keepalive_permission),
             style = MaterialTheme.typography.bodySmall,
