@@ -225,7 +225,10 @@ class FirmwareUpdateViewModel(
                 types
                     .flatMap { safeCatching { firmwareReleaseRepository.listReleases(it) }.getOrDefault(emptyList()) }
                     .distinctBy { it.id }
-                    .sortedByDescending { it.asDeviceVersion() }
+                    // Ours stay as GitHub lists them, newest first: V3 may be built on the same base as V2.
+                    .let { all ->
+                        if (type == FirmwareReleaseType.MTSW) all else all.sortedByDescending { it.asDeviceVersion() }
+                    }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(VERSIONS_KEEP_MS), emptyList())
 
@@ -627,7 +630,11 @@ class FirmwareUpdateViewModel(
                     if (selectedType == FirmwareReleaseType.LOCAL) {
                         flowOf(null)
                     } else {
-                        firmwareReleaseRepository.getReleaseFlow(selectedType)
+                        // The default is the newest of the saved release and the list just fetched from the network.
+                        combine(firmwareReleaseRepository.getReleaseFlow(selectedType), channelReleases) { saved, all ->
+                            newestRelease(saved, all.firstOrNull { it.releaseType == selectedType })
+                        }
+                            .distinctUntilChanged()
                     }
                 // A BLE bootloader upgrade puts back the running release from whichever channel lists it. The nightly
                 // flow is read only when selected: locked users never fetch from the nightly host.

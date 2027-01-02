@@ -19,6 +19,7 @@ package org.meshtastic.core.data.datasource
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.database.DatabaseProvider
 import org.meshtastic.core.database.entity.FirmwareReleaseEntity
 import org.meshtastic.core.database.entity.asDeviceVersion
@@ -34,12 +35,18 @@ class FirmwareReleaseLocalDataSource(private val dbManager: DatabaseProvider) {
     }
 
     /** Transactionally replaces all rows of each given type with its API list; other types are untouched. */
-    suspend fun replaceFirmwareReleases(releasesByType: Map<FirmwareReleaseType, List<NetworkFirmwareRelease>>) {
+    suspend fun replaceFirmwareReleases(
+        releasesByType: Map<FirmwareReleaseType, List<NetworkFirmwareRelease>>,
+        fetchedAt: Long = nowMillis,
+    ) {
         dbManager.withDb {
             it.firmwareReleaseDao()
                 .replaceByTypes(
                     types = releasesByType.keys.toList(),
-                    releases = releasesByType.flatMap { (type, releases) -> releases.map { r -> r.asEntity(type) } },
+                    releases =
+                    releasesByType.flatMap { (type, releases) ->
+                        releases.map { r -> r.asEntity(type).copy(lastUpdated = fetchedAt) }
+                    },
                 )
         }
     }

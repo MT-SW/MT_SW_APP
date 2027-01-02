@@ -238,7 +238,8 @@ open class FirmwareReleaseRepositoryImpl(
                         .toMap()
                 if (toApply.isNotEmpty()) {
                     Logger.i { "FirmwareReleaseRepository: applying bundled snapshot for ${toApply.keys}" }
-                    localDataSource.replaceFirmwareReleases(toApply)
+                    // Never fetched: the bundle is as old as the app, so the network is asked right away.
+                    localDataSource.replaceFirmwareReleases(toApply, fetchedAt = 0L)
                 }
             }
         }
