@@ -55,6 +55,7 @@ import org.meshtastic.core.resources.chirpy_hop_update_interrupted
 import org.meshtastic.core.resources.game_play
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Dialog
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
@@ -127,11 +128,10 @@ internal fun ChirpyHopContent(
                     onScore = onScore,
                     modifier = Modifier.fillMaxSize(),
                 )
-                if (!active) {
+                FadeMotion(visible = !active, modifier = Modifier.align(Alignment.Center)) {
                     ChirpyFinishedCard(
                         status = status,
                         onClose = onClose,
-                        modifier = Modifier.align(Alignment.Center).popIn(),
                     )
                 }
             }

@@ -327,8 +327,8 @@ fun SosChip(
         remember(holdSeconds) { derivedStateOf { progress.value * holdSeconds > SOS_HOLD_POPUP_DELAY_SECONDS } }
     if (pressed && enabled && showBig) {
         SideEffect { held = true }
-        SosHoldPopup { progress.value }
     }
+    SosHoldPopup(visible = pressed && enabled && showBig) { progress.value }
     val corner = if (large) LARGE_CORNER else SMALL_CORNER
     val stroke = if (large) LARGE_STROKE else SMALL_STROKE
     val shape = RoundedCornerShape(corner)

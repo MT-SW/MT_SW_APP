@@ -85,6 +85,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberChartStyle
@@ -238,17 +239,19 @@ fun MetricChartScaffold(
     onToggle: ((Int) -> Unit)? = null,
     content: @Composable ColumnScope.(CartesianChartModelProducer, Modifier) -> Unit,
 ) {
-    Column(modifier = modifier.popIn(isEmpty)) {
-        if (isEmpty) return@Column
-        val modelProducer = remember { CartesianChartModelProducer() }
-        val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp)
-        content(modelProducer, chartModifier)
-        Legend(
-            legendData = legendData,
-            modifier = Modifier.padding(top = 0.dp),
-            hiddenSet = hiddenSet,
-            onToggle = onToggle,
-        )
+    SwapMotion(isEmpty, modifier = modifier) { empty ->
+        Column {
+            if (empty) return@Column
+            val modelProducer = remember { CartesianChartModelProducer() }
+            val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp)
+            content(modelProducer, chartModifier)
+            Legend(
+                legendData = legendData,
+                modifier = Modifier.padding(top = 0.dp),
+                hiddenSet = hiddenSet,
+                onToggle = onToggle,
+            )
+        }
     }
 }
 

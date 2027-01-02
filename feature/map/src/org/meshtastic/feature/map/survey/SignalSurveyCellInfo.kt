@@ -70,6 +70,7 @@ import org.meshtastic.core.resources.signal_survey_unplaced
 import org.meshtastic.core.resources.snr
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -99,8 +100,8 @@ fun SignalSurveyCellInfo(modifier: Modifier = Modifier, viewModel: SignalSurveyV
         .collectAsStateWithLifecycle()
     val names =
         remember(nodes) { nodes.mapValues { (_, node) -> node.user.short_name.ifBlank { node.user.long_name } } }
-    selected?.let {
-        SignalSurveyCellCard(it, links, onDismiss = { viewModel.selectCell(null) }, modifier = modifier, names = names)
+    FadeMotion(value = selected, modifier = modifier) {
+        SignalSurveyCellCard(it, links, onDismiss = { viewModel.selectCell(null) }, names = names)
     }
 }
 

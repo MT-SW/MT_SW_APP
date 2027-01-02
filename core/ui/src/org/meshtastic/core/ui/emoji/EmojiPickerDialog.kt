@@ -100,10 +100,10 @@ import org.meshtastic.core.resources.search_emoji
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.Popup
+import org.meshtastic.core.ui.component.PopupMotion
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.desktopScrollbar
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -636,26 +636,28 @@ private fun EmojiCellWithSkinTone(
             }
         }
 
-        if (showSkinTonePopup) {
-            SkinTonePopup(
-                emoji = emoji,
-                onSelect = { variant, toneIndex ->
-                    showSkinTonePopup = false
-                    onSkinToneSelect(toneIndex)
-                    onSelect(variant)
-                },
-                onDismiss = { showSkinTonePopup = false },
-            )
-        }
+        SkinTonePopup(
+                visible = showSkinTonePopup,
+            emoji = emoji,
+            onSelect = { variant, toneIndex ->
+                showSkinTonePopup = false
+                onSkinToneSelect(toneIndex)
+                onSelect(variant)
+            },
+            onDismiss = { showSkinTonePopup = false },
+        )
     }
 }
 
 // ── Skin Tone Popup ────────────────────────────────────────────────────────────
 
 @Composable
-private fun SkinTonePopup(emoji: Emoji, onSelect: (String, Int) -> Unit, onDismiss: () -> Unit) {
-    Popup(alignment = Alignment.TopCenter, onDismissRequest = onDismiss) {
-        Box(modifier = Modifier.popIn()) { SkinToneSurface(emoji = emoji, onSelect = onSelect) }
+private fun SkinTonePopup(visible: Boolean, emoji: Emoji, onSelect: (String, Int) -> Unit, onDismiss: () -> Unit) {
+    PopupMotion(
+        visible = visible,
+        popup = { Popup(alignment = Alignment.TopCenter, onDismissRequest = onDismiss, content = it) },
+    ) {
+        SkinToneSurface(emoji = emoji, onSelect = onSelect)
     }
 }
 

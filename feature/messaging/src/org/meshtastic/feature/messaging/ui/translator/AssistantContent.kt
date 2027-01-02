@@ -133,6 +133,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.MOTION_CHANGE_MS
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
@@ -173,376 +174,377 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
     }
 
     Column(modifier = modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (!enabled || !modelReady) {
-            Text(
-                text = stringResource(if (!enabled) Res.string.assistant_off else Res.string.assistant_model_missing),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.popIn().padding(vertical = 16.dp),
-            )
-            return@Column
-        }
-
-        val listState = rememberLazyListState()
-        val internetOn by remember {
-            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
-        }
-            .assistantInternetEnabled
-            .collectAsStateWithLifecycle()
-        val lastLength = state.lines.lastOrNull()?.text?.length ?: 0
-        // Follows the end of the answer while it is written (a long answer is taller than the screen).
-        // With the switch in the info window off, only the user's own message scrolls the chat (so it stays in sight);
-        // the answer comes in below and the user keeps reading where they are.
-        val autoScroll by remember {
-            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
-        }
-            .assistantAutoScroll
-            .collectAsStateWithLifecycle()
-        LaunchedEffect(state.lines.size, lastLength, autoScroll) {
-            if (state.lines.isNotEmpty() && (autoScroll || state.lines.last().fromUser)) {
-                listState.scrollToItem(state.lines.lastIndex, FOLLOW_END_OFFSET)
-            }
-        }
-
-        // The header (the notice and the copy/save buttons) folds away when the chat is scrolled with a finger and
-        // comes back
-        // on the opposite swipe, so that on a strongly enlarged screen it does not take the whole chat. The switch is
-        // in the
-        // info window; only a swipe of the user counts, not the chat following a new answer by itself.
-        val collapsible by remember {
-            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
-        }
-            .assistantHeaderCollapse
-            .collectAsStateWithLifecycle()
-        var headerFolded by rememberSaveable { mutableStateOf(false) }
-        val collapsibleNow by rememberUpdatedState(collapsible)
-        val headerShown = !(collapsible && headerFolded)
-        val swipeToFold = remember {
-            object : NestedScrollConnection {
-                override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                    if (collapsibleNow && source == NestedScrollSource.UserInput) {
-                        if (available.y < -HEADER_SWIPE_PX) {
-                            headerFolded = true
-                        } else if (available.y > HEADER_SWIPE_PX) {
-                            headerFolded = false
-                        }
-                    }
-                    return Offset.Zero
-                }
-            }
-        }
-
-        AnimatedVisibility(visible = headerShown) {
-            Column {
+        SwapMotion(enabled to modelReady, contentKey = { it.first && it.second }) { (on, ready) ->
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!on || !ready) {
                 Text(
-                    text =
-                    stringResource(
-                        if (internetOn) Res.string.assistant_disclaimer_web else Res.string.assistant_disclaimer,
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    // With the internet switched on the line warns about it, so it is red like a warning.
-                    color =
-                    if (internetOn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 8.dp),
+                    text = stringResource(if (!on) Res.string.assistant_off else Res.string.assistant_model_missing),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(vertical = 16.dp),
                 )
-                val memoryOn by remember {
+                } else {
+                val listState = rememberLazyListState()
+                val internetOn by remember {
                     graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
                 }
-                    .assistantMemoryEnabled
+                    .assistantInternetEnabled
                     .collectAsStateWithLifecycle()
-                if (memoryOn) {
-                    Text(
-                        text = stringResource(Res.string.assistant_memory_notice),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
-                    )
+                val lastLength = state.lines.lastOrNull()?.text?.length ?: 0
+                // Follows the end of the answer while it is written (a long answer is taller than the screen). With
+                // the switch in the info window off, only the user's own message scrolls the chat (so it stays in
+                // sight); the answer comes in below and the user keeps reading where they are.
+                val autoScroll by remember {
+                    graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
                 }
-            }
-        }
+                    .assistantAutoScroll
+                    .collectAsStateWithLifecycle()
+                LaunchedEffect(state.lines.size, lastLength, autoScroll) {
+                    if (state.lines.isNotEmpty() && (autoScroll || state.lines.last().fromUser)) {
+                        listState.scrollToItem(state.lines.lastIndex, FOLLOW_END_OFFSET)
+                    }
+                }
 
-        AnimatedVisibility(visible = headerShown && state.lines.isNotEmpty()) {
-            Column {
-                val clipboard = LocalClipboard.current
-                val exportScope = rememberCoroutineScope()
-                val fileService = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fileService }
-                val you = stringResource(Res.string.assistant_copy_you)
-                val assistant = stringResource(Res.string.assistant_copy_assistant)
-                val title = stringResource(Res.string.assistant_export_title)
-                val savedText = stringResource(Res.string.assistant_save_done)
-                val failedText = stringResource(Res.string.assistant_save_failed)
-                var saveMenu by remember { mutableStateOf(false) }
-                var saveResult by remember { mutableStateOf<String?>(null) }
-                var pendingBytes by remember { mutableStateOf<ByteArray?>(null) }
-                val saveLauncher = rememberSaveFileLauncher { uri ->
-                    val bytes = pendingBytes
-                    if (bytes != null) {
-                        exportScope.launch {
-                            val ok =
-                                try {
-                                    fileService.write(uri) { sink -> sink.write(bytes) }
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                                    false
+                // The header (the notice and the copy/save buttons) folds away when the chat is scrolled with a
+                // finger and comes back on the opposite swipe, so that on a strongly enlarged screen it does not take
+                // the whole chat. The switch is in the info window; only a swipe of the user counts, not the chat
+                // following a new answer by itself.
+                val collapsible by remember {
+                    graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+                }
+                    .assistantHeaderCollapse
+                    .collectAsStateWithLifecycle()
+                var headerFolded by rememberSaveable { mutableStateOf(false) }
+                val collapsibleNow by rememberUpdatedState(collapsible)
+                val headerShown = !(collapsible && headerFolded)
+                val swipeToFold = remember {
+                    object : NestedScrollConnection {
+                        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                            if (collapsibleNow && source == NestedScrollSource.UserInput) {
+                                if (available.y < -HEADER_SWIPE_PX) {
+                                    headerFolded = true
+                                } else if (available.y > HEADER_SWIPE_PX) {
+                                    headerFolded = false
                                 }
-                            saveResult = if (ok) savedText else failedText
-                            pendingBytes = null
-                        }
-                    }
-                }
-                ButtonRow {
-                    TextButton(
-                        onClick = {
-                            val whole = AssistantExport.text(AssistantExport.entries(state.lines), you, assistant)
-                            exportScope.launch { clipboard.setClipEntry(createClipEntry(whole, "")) }
-                        },
-                    ) {
-                        Text(stringResource(Res.string.assistant_copy_all))
-                    }
-                    Box {
-                        TextButton(onClick = { saveMenu = true }) { Text(stringResource(Res.string.assistant_save)) }
-                        DropdownMenu(expanded = saveMenu, onDismissRequest = { saveMenu = false }) {
-                            ExportFormat.entries.forEach { format ->
-                                DropdownMenuItem(
-                                    text = { Text(format.label) },
-                                    onClick = {
-                                        saveMenu = false
-                                        val entries = AssistantExport.entries(state.lines)
-                                        val stamp = DateFormatter.formatDateTime(nowMillis)
-                                        val bytes =
-                                            when (format) {
-                                                ExportFormat.PDF ->
-                                                    AssistantExport.pdf(entries, title, stamp, you, assistant)
-
-                                                ExportFormat.MARKDOWN ->
-                                                    AssistantExport.markdown(entries, title, stamp, you, assistant)
-                                                        .encodeToByteArray()
-
-                                                ExportFormat.TEXT ->
-                                                    AssistantExport.text(entries, you, assistant).encodeToByteArray()
-
-                                                ExportFormat.HTML ->
-                                                    AssistantExport.html(entries, title, stamp, you, assistant)
-                                                        .encodeToByteArray()
-
-                                                ExportFormat.JSON ->
-                                                    AssistantExport.json(entries, title, stamp).encodeToByteArray()
-                                            }
-                                        pendingBytes = bytes
-                                        saveResult = null
-                                        saveLauncher(
-                                            "mt_sw_assistant_" + nowMillis / 1000 + format.extension,
-                                            format.mime,
-                                        )
-                                    },
-                                )
                             }
+                            return Offset.Zero
                         }
                     }
                 }
-                saveResult?.let {
-                    Text(text = it, modifier = Modifier.popIn(it), style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
 
-        ScrollbarLazyColumn(
-            state = listState,
-            modifier = Modifier.nestedScroll(swipeToFold).weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (state.lines.isEmpty()) {
-                item {
-                    Bubble(fromUser = false, text = "", canRetry = false, onRetry = {}) {
+                AnimatedVisibility(visible = headerShown) {
+                    Column {
                         Text(
-                            text = stringResource(Res.string.assistant_greeting),
-                            style = MaterialTheme.typography.bodyLarge,
+                            text =
+                            stringResource(
+                                if (internetOn) Res.string.assistant_disclaimer_web else Res.string.assistant_disclaimer,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            // With the internet switched on the line warns about it, so it is red like a warning.
+                            color =
+                            if (internetOn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp),
                         )
-                    }
-                }
-                item {
-                    val suggestions =
-                        listOf(
-                            stringResource(Res.string.assistant_suggest_1),
-                            stringResource(Res.string.assistant_suggest_2),
-                            stringResource(Res.string.assistant_suggest_3),
-                            stringResource(Res.string.assistant_suggest_4),
-                        )
-                    // MT_SW: own tiles instead of the library chip: after the update the chips drew over each other.
-                    // Each
-                    // tile grows with its text and the rows keep a fixed gap.
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        suggestions.forEach { text ->
-                            SuggestionTile(
-                                text = text,
-                                onClick = {
-                                    viewModel.setInput(text)
-                                    viewModel.send()
-                                },
+                        val memoryOn by remember {
+                            graphAccessor<FeatureMessagingCommonMainMtswAccessors>().uiPrefs
+                        }
+                            .assistantMemoryEnabled
+                            .collectAsStateWithLifecycle()
+                        if (memoryOn) {
+                            Text(
+                                text = stringResource(Res.string.assistant_memory_notice),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
                             )
                         }
                     }
                 }
-                item {
-                    Text(
-                        text = stringResource(Res.string.assistant_empty_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 8.dp),
-                    )
-                }
-            }
-            itemsIndexed(state.lines) { index, line ->
-                val (shown, actions) = remember(line.text) { AssistantActions.parse(line.text) }
-                val web = remember(line.text) { AssistantActions.web(line.text) }
-                Bubble(
-                    modifier = Modifier.popIn(),
-                    fromUser = line.fromUser,
-                    text = shown,
-                    canRetry = !state.busy && line.text.isNotEmpty(),
-                    onRetry = { viewModel.retry(index) },
-                    onReadAloud = if (!line.fromUser && shown.isNotBlank()) ({ speaker.speak(shown) }) else null,
-                    onStopReading = if (!line.fromUser && shown.isNotBlank()) ({ speaker.stop() }) else null,
-                ) {
-                    if (line.text.isEmpty()) {
-                        TypingDots()
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (shown.isNotBlank()) Text(text = shown, style = MaterialTheme.typography.bodyLarge)
-                            if (!line.fromUser && shown.isNotBlank()) {
-                                // Google Play and EU rules: AI-made text must be marked as such.
-                                Text(
-                                    text = stringResource(Res.string.assistant_ai_label),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.StatusBlue,
-                                )
-                            }
-                            if (web != null) {
-                                // A small red note, like a warning: this answer used the internet.
-                                val details =
-                                    listOfNotNull(
-                                        web.queries
-                                            .takeIf { it.isNotBlank() }
-                                            ?.let { stringResource(Res.string.assistant_web_searched, it) },
-                                        web.sources
-                                            .takeIf { it.isNotBlank() }
-                                            ?.let { stringResource(Res.string.assistant_web_sources, it) },
-                                    )
-                                Text(
-                                    text =
-                                    web.note.ifBlank {
-                                        (listOf(stringResource(Res.string.assistant_web_used)) + details)
-                                            .joinToString(" · ")
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error,
-                                )
-                            }
-                            if (actions.isNotEmpty()) {
-                                FlowRow(
-                                    horizontalArrangement = buttonsArrangement(8.dp),
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    actions.forEach { action ->
-                                        TextButton(
-                                            onClick = {
-                                                SettingHighlight.show(action.highlight)
-                                                AssistantLinks.open(action.uri)
-                                            },
-                                        ) {
-                                            Text(
-                                                action.caption.ifBlank {
-                                                    stringResource(Res.string.assistant_go_to, action.label)
-                                                },
-                                            )
+
+                AnimatedVisibility(visible = headerShown && state.lines.isNotEmpty()) {
+                    Column {
+                        val clipboard = LocalClipboard.current
+                        val exportScope = rememberCoroutineScope()
+                        val fileService = remember { graphAccessor<FeatureMessagingCommonMainMtswAccessors>().fileService }
+                        val you = stringResource(Res.string.assistant_copy_you)
+                        val assistant = stringResource(Res.string.assistant_copy_assistant)
+                        val title = stringResource(Res.string.assistant_export_title)
+                        val savedText = stringResource(Res.string.assistant_save_done)
+                        val failedText = stringResource(Res.string.assistant_save_failed)
+                        var saveMenu by remember { mutableStateOf(false) }
+                        var saveResult by remember { mutableStateOf<String?>(null) }
+                        var pendingBytes by remember { mutableStateOf<ByteArray?>(null) }
+                        val saveLauncher = rememberSaveFileLauncher { uri ->
+                            val bytes = pendingBytes
+                            if (bytes != null) {
+                                exportScope.launch {
+                                    val ok =
+                                        try {
+                                            fileService.write(uri) { sink -> sink.write(bytes) }
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                                            false
                                         }
+                                    saveResult = if (ok) savedText else failedText
+                                    pendingBytes = null
+                                }
+                            }
+                        }
+                        ButtonRow {
+                            TextButton(
+                                onClick = {
+                                    val whole = AssistantExport.text(AssistantExport.entries(state.lines), you, assistant)
+                                    exportScope.launch { clipboard.setClipEntry(createClipEntry(whole, "")) }
+                                },
+                            ) {
+                                Text(stringResource(Res.string.assistant_copy_all))
+                            }
+                            Box {
+                                TextButton(onClick = { saveMenu = true }) { Text(stringResource(Res.string.assistant_save)) }
+                                DropdownMenu(expanded = saveMenu, onDismissRequest = { saveMenu = false }) {
+                                    ExportFormat.entries.forEach { format ->
+                                        DropdownMenuItem(
+                                            text = { Text(format.label) },
+                                            onClick = {
+                                                saveMenu = false
+                                                val entries = AssistantExport.entries(state.lines)
+                                                val stamp = DateFormatter.formatDateTime(nowMillis)
+                                                val bytes =
+                                                    when (format) {
+                                                        ExportFormat.PDF ->
+                                                            AssistantExport.pdf(entries, title, stamp, you, assistant)
+
+                                                        ExportFormat.MARKDOWN ->
+                                                            AssistantExport.markdown(entries, title, stamp, you, assistant)
+                                                                .encodeToByteArray()
+
+                                                        ExportFormat.TEXT ->
+                                                            AssistantExport.text(entries, you, assistant).encodeToByteArray()
+
+                                                        ExportFormat.HTML ->
+                                                            AssistantExport.html(entries, title, stamp, you, assistant)
+                                                                .encodeToByteArray()
+
+                                                        ExportFormat.JSON ->
+                                                            AssistantExport.json(entries, title, stamp).encodeToByteArray()
+                                                    }
+                                                pendingBytes = bytes
+                                                saveResult = null
+                                                saveLauncher(
+                                                    "mt_sw_assistant_" + nowMillis / 1000 + format.extension,
+                                                    format.mime,
+                                                )
+                                            },
+                                        )
                                     }
                                 }
                             }
-                            val stamp = AssistantClock.stamp(line.at, if (line.fromUser) 0L else line.tookMs)
-                            if (stamp.isNotBlank()) {
+                        }
+                        saveResult?.let {
+                            Text(text = it, modifier = Modifier.popIn(it), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+
+                ScrollbarLazyColumn(
+                    state = listState,
+                    modifier = Modifier.nestedScroll(swipeToFold).weight(1f).fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (state.lines.isEmpty()) {
+                        item {
+                            Bubble(fromUser = false, text = "", canRetry = false, onRetry = {}) {
                                 Text(
-                                    text = stamp,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    text = stringResource(Res.string.assistant_greeting),
+                                    style = MaterialTheme.typography.bodyLarge,
                                 )
+                            }
+                        }
+                        item {
+                            val suggestions =
+                                listOf(
+                                    stringResource(Res.string.assistant_suggest_1),
+                                    stringResource(Res.string.assistant_suggest_2),
+                                    stringResource(Res.string.assistant_suggest_3),
+                                    stringResource(Res.string.assistant_suggest_4),
+                                )
+                            // MT_SW: own tiles instead of the library chip: after the update the chips drew over each
+                            // other. Each tile grows with its text and the rows keep a fixed gap.
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                suggestions.forEach { text ->
+                                    SuggestionTile(
+                                        text = text,
+                                        onClick = {
+                                            viewModel.setInput(text)
+                                            viewModel.send()
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        item {
+                            Text(
+                                text = stringResource(Res.string.assistant_empty_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 8.dp),
+                            )
+                        }
+                    }
+                    itemsIndexed(state.lines) { index, line ->
+                        val (shown, actions) = remember(line.text) { AssistantActions.parse(line.text) }
+                        val web = remember(line.text) { AssistantActions.web(line.text) }
+                        Bubble(
+                            modifier = Modifier.popIn(),
+                            fromUser = line.fromUser,
+                            text = shown,
+                            canRetry = !state.busy && line.text.isNotEmpty(),
+                            onRetry = { viewModel.retry(index) },
+                            onReadAloud = if (!line.fromUser && shown.isNotBlank()) ({ speaker.speak(shown) }) else null,
+                            onStopReading = if (!line.fromUser && shown.isNotBlank()) ({ speaker.stop() }) else null,
+                        ) {
+                            if (line.text.isEmpty()) {
+                                TypingDots()
+                            } else {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (shown.isNotBlank()) Text(text = shown, style = MaterialTheme.typography.bodyLarge)
+                                    if (!line.fromUser && shown.isNotBlank()) {
+                                        // Google Play and EU rules: AI-made text must be marked as such.
+                                        Text(
+                                            text = stringResource(Res.string.assistant_ai_label),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.StatusBlue,
+                                        )
+                                    }
+                                    if (web != null) {
+                                        // A small red note, like a warning: this answer used the internet.
+                                        val details =
+                                            listOfNotNull(
+                                                web.queries
+                                                    .takeIf { it.isNotBlank() }
+                                                    ?.let { stringResource(Res.string.assistant_web_searched, it) },
+                                                web.sources
+                                                    .takeIf { it.isNotBlank() }
+                                                    ?.let { stringResource(Res.string.assistant_web_sources, it) },
+                                            )
+                                        Text(
+                                            text =
+                                            web.note.ifBlank {
+                                                (listOf(stringResource(Res.string.assistant_web_used)) + details)
+                                                    .joinToString(" · ")
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                    if (actions.isNotEmpty()) {
+                                        FlowRow(
+                                            horizontalArrangement = buttonsArrangement(8.dp),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            actions.forEach { action ->
+                                                TextButton(
+                                                    onClick = {
+                                                        SettingHighlight.show(action.highlight)
+                                                        AssistantLinks.open(action.uri)
+                                                    },
+                                                ) {
+                                                    Text(
+                                                        action.caption.ifBlank {
+                                                            stringResource(Res.string.assistant_go_to, action.label)
+                                                        },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                    val stamp = AssistantClock.stamp(line.at, if (line.fromUser) 0L else line.tookMs)
+                                    if (stamp.isNotBlank()) {
+                                        Text(
+                                            text = stamp,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
                 }
-            }
-        }
 
-        AnimatedVisibility(
-            visible = state.failed,
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            Text(
-                text = stringResource(Res.string.assistant_error),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-
-        OutlinedTextField(
-            value = state.input,
-            onValueChange = viewModel::setInput,
-            placeholder = { Text(stringResource(Res.string.assistant_input_hint)) },
-            minLines = 1,
-            maxLines = 4,
-            shape = BubbleShape,
-            colors = inputFieldColors(),
-            modifier =
-            Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent { event ->
-                // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal behaviour.
-                if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
-                    if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
-                        viewModel.send()
-                    }
-                    true
-                } else {
-                    false
-                }
-            },
-        )
-        // The buttons start from the right edge: "send" is the last one, right under the thumb.
-        Row(
-            horizontalArrangement = buttonsArrangement(),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-        ) {
-            AnimatedVisibility(
-                visible = state.lines.isNotEmpty() && !state.busy,
-                enter = fadeIn() + expandHorizontally(),
-                exit = fadeOut() + shrinkHorizontally(),
-            ) {
-                TextButton(onClick = viewModel::startNew) { Text(stringResource(Res.string.assistant_new)) }
-            }
-            if (dictation.available && !state.busy) {
-                TextButton(onClick = dictation.toggle, enabled = dictation.phase != DictationPhase.WORKING) {
+                AnimatedVisibility(
+                    visible = state.failed,
+                    enter = fadeIn() + expandVertically(),
+                    exit = fadeOut() + shrinkVertically(),
+                ) {
                     Text(
-                        stringResource(
-                            when (dictation.phase) {
-                                DictationPhase.IDLE -> Res.string.assistant_dictate
-                                DictationPhase.LISTENING -> Res.string.assistant_dictate_stop
-                                DictationPhase.WORKING -> Res.string.assistant_dictate_working
-                            },
-                        ),
+                        text = stringResource(Res.string.assistant_error),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-            }
-            SwitchMotion(targetState = state.busy, baseMs = MOTION_CHANGE_MS) { busy ->
-                if (busy) {
-                    OutlinedButton(onClick = viewModel::stop) { Text(stringResource(Res.string.assistant_stop)) }
-                } else {
-                    Button(onClick = viewModel::send, enabled = state.input.isNotBlank()) {
-                        Text(stringResource(Res.string.assistant_send))
+
+                OutlinedTextField(
+                    value = state.input,
+                    onValueChange = viewModel::setInput,
+                    placeholder = { Text(stringResource(Res.string.assistant_input_hint)) },
+                    minLines = 1,
+                    maxLines = 4,
+                    shape = BubbleShape,
+                    colors = inputFieldColors(),
+                    modifier =
+                    Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent { event ->
+                        // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal behaviour.
+                        if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
+                            if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
+                                viewModel.send()
+                            }
+                            true
+                        } else {
+                            false
+                        }
+                    },
+                )
+                // The buttons start from the right edge: "send" is the last one, right under the thumb.
+                Row(
+                    horizontalArrangement = buttonsArrangement(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                ) {
+                    AnimatedVisibility(
+                        visible = state.lines.isNotEmpty() && !state.busy,
+                        enter = fadeIn() + expandHorizontally(),
+                        exit = fadeOut() + shrinkHorizontally(),
+                    ) {
+                        TextButton(onClick = viewModel::startNew) { Text(stringResource(Res.string.assistant_new)) }
                     }
+                    if (dictation.available && !state.busy) {
+                        TextButton(onClick = dictation.toggle, enabled = dictation.phase != DictationPhase.WORKING) {
+                            Text(
+                                stringResource(
+                                    when (dictation.phase) {
+                                        DictationPhase.IDLE -> Res.string.assistant_dictate
+                                        DictationPhase.LISTENING -> Res.string.assistant_dictate_stop
+                                        DictationPhase.WORKING -> Res.string.assistant_dictate_working
+                                    },
+                                ),
+                            )
+                        }
+                    }
+                    SwitchMotion(targetState = state.busy, baseMs = MOTION_CHANGE_MS) { busy ->
+                        if (busy) {
+                            OutlinedButton(onClick = viewModel::stop) { Text(stringResource(Res.string.assistant_stop)) }
+                        } else {
+                            Button(onClick = viewModel::send, enabled = state.input.isNotBlank()) {
+                                Text(stringResource(Res.string.assistant_send))
+                            }
+                        }
+                    }
+                }
                 }
             }
         }

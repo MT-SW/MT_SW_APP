@@ -96,10 +96,10 @@ import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.PickField
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.messaging.DictationPhase
@@ -128,207 +128,209 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
         modifier = modifier.verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (!enabled) {
-            Text(
-                stringResource(Res.string.translator_off),
-                modifier = Modifier.popIn(),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            return@Column
-        }
-        if (modelState != TranslatorModelState.Ready) {
-            Text(
-                stringResource(Res.string.translator_model_missing),
-                modifier = Modifier.popIn(),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            return@Column
-        }
-
-        Text(
-            text = stringResource(Res.string.translator_info),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            LanguagePicker(
-                label = stringResource(Res.string.translator_from),
-                selected = state.sourceNllb,
-                allowAuto = true,
-                onSelect = viewModel::setSource,
-                modifier = Modifier.weight(1f),
-            )
-            LanguagePicker(
-                label = stringResource(Res.string.translator_to),
-                selected = state.targetNllb,
-                allowAuto = false,
-                onSelect = { it?.let(viewModel::setTarget) },
-                modifier = Modifier.weight(1f),
-            )
-        }
-        ButtonRow {
-            SmallButton(onClick = viewModel::swapLanguages, label = stringResource(Res.string.translator_swap))
-            TranslatorSaveButton(state.history)
-        }
-
-        OutlinedTextField(
-            value = state.input,
-            onValueChange = viewModel::setInput,
-            placeholder = { Text(stringResource(Res.string.translator_input_hint)) },
-            minLines = 3,
-            shape = TranslatorInputShape,
-            colors = inputFieldColors(),
-            modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, TranslatorInputShape),
-        )
-        // Buttons from the chosen edge: the main action is last, right under the thumb.
-        ButtonRow {
-            if (dictation.available && !state.busy) {
-                TextButton(onClick = dictation.toggle, enabled = dictation.phase != DictationPhase.WORKING) {
+        SwapMotion(enabled to (modelState == TranslatorModelState.Ready)) { (on, ready) ->
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                when {
+                    !on ->
                     Text(
-                        stringResource(
-                            when (dictation.phase) {
-                                DictationPhase.IDLE -> Res.string.assistant_dictate
-                                DictationPhase.LISTENING -> Res.string.assistant_dictate_stop
-                                DictationPhase.WORKING -> Res.string.assistant_dictate_working
-                            },
-                        ),
+                        stringResource(Res.string.translator_off),
+                                                style = MaterialTheme.typography.bodyMedium,
                     )
-                }
-            }
-            Button(onClick = viewModel::translate, enabled = !state.busy && state.input.isNotBlank()) {
-                Text(stringResource(if (state.busy) Res.string.translator_busy else Res.string.translator_action))
-            }
-        }
-
-        AnimatedVisibility(
-            visible = state.busy,
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            Column {
-                IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
-                Text(
-                    text = stringResource(Res.string.translator_loading_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        ExpandMotion(value = state.error) { error ->
-            Text(
-                text =
-                stringResource(
-                    when (error) {
-                        TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
-                        TranslatorError.SameLanguage -> Res.string.translator_error_same
-                        TranslatorError.ModelMissing -> Res.string.translator_model_missing
-                        TranslatorError.Failed -> Res.string.translator_error_failed
-                    },
-                ),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-
-        AnimatedVisibility(
-            visible = state.testLines.isNotEmpty() || state.testing,
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            // The translation test (the /tłumacz command): every sentence with its translation, check and time.
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SidedRow(
-                        control = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (state.testing) {
-                                    TextButton(onClick = viewModel::cancelTest) {
-                                        Text(stringResource(Res.string.cancel))
-                                    }
-                                }
-                                CopyIconButton(
-                                    valueToCopy =
-                                    state.testLines.joinToString("\n\n") {
-                                        "${it.source}\n${it.result}\n(${it.tookMs / 1000.0} s)"
-                                    },
-                                )
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.translator_test_title) + " (${state.testLines.size})",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
+                    !ready ->
+                    Text(
+                        stringResource(Res.string.translator_model_missing),
+                                                style = MaterialTheme.typography.bodyMedium,
+                    )
+                    else -> {
+                    Text(
+                        text = stringResource(Res.string.translator_info),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        LanguagePicker(
+                            label = stringResource(Res.string.translator_from),
+                            selected = state.sourceNllb,
+                            allowAuto = true,
+                            onSelect = viewModel::setSource,
+                            modifier = Modifier.weight(1f),
+                        )
+                        LanguagePicker(
+                            label = stringResource(Res.string.translator_to),
+                            selected = state.targetNllb,
+                            allowAuto = false,
+                            onSelect = { it?.let(viewModel::setTarget) },
+                            modifier = Modifier.weight(1f),
                         )
                     }
-                    state.testLines.forEach { line ->
+                    ButtonRow {
+                        SmallButton(onClick = viewModel::swapLanguages, label = stringResource(Res.string.translator_swap))
+                        TranslatorSaveButton(state.history)
+                    }
+
+                    OutlinedTextField(
+                        value = state.input,
+                        onValueChange = viewModel::setInput,
+                        placeholder = { Text(stringResource(Res.string.translator_input_hint)) },
+                        minLines = 3,
+                        shape = TranslatorInputShape,
+                        colors = inputFieldColors(),
+                        modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, TranslatorInputShape),
+                    )
+                    // Buttons from the chosen edge: the main action is last, right under the thumb.
+                    ButtonRow {
+                        if (dictation.available && !state.busy) {
+                            TextButton(onClick = dictation.toggle, enabled = dictation.phase != DictationPhase.WORKING) {
+                                Text(
+                                    stringResource(
+                                        when (dictation.phase) {
+                                            DictationPhase.IDLE -> Res.string.assistant_dictate
+                                            DictationPhase.LISTENING -> Res.string.assistant_dictate_stop
+                                            DictationPhase.WORKING -> Res.string.assistant_dictate_working
+                                        },
+                                    ),
+                                )
+                            }
+                        }
+                        Button(onClick = viewModel::translate, enabled = !state.busy && state.input.isNotBlank()) {
+                            Text(stringResource(if (state.busy) Res.string.translator_busy else Res.string.translator_action))
+                        }
+                    }
+
+                    AnimatedVisibility(
+                        visible = state.busy,
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically(),
+                    ) {
                         Column {
+                            IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
                             Text(
-                                text = line.source,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(text = line.result, style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                text = "${line.tookMs / 100 / 10.0} s",
-                                style = MaterialTheme.typography.labelSmall,
+                                text = stringResource(Res.string.translator_loading_hint),
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
-                }
-            }
-        }
 
-        AnimatedVisibility(
-            visible = state.output.isNotBlank(),
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically(),
-        ) {
-            Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SidedRow(
-                        control = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                TextButton(
-                                    onClick = {
-                                        if (reading) speaker.stop() else speaker.speak(state.output)
-                                        reading = !reading
+                    ExpandMotion(value = state.error) { error ->
+                        Text(
+                            text =
+                            stringResource(
+                                when (error) {
+                                    TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
+                                    TranslatorError.SameLanguage -> Res.string.translator_error_same
+                                    TranslatorError.ModelMissing -> Res.string.translator_model_missing
+                                    TranslatorError.Failed -> Res.string.translator_error_failed
+                                },
+                            ),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+
+                    AnimatedVisibility(
+                        visible = state.testLines.isNotEmpty() || state.testing,
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically(),
+                    ) {
+                        // The translation test (the /tłumacz command): every sentence with its translation, check and
+                        // time.
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                SidedRow(
+                                    control = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            if (state.testing) {
+                                                TextButton(onClick = viewModel::cancelTest) {
+                                                    Text(stringResource(Res.string.cancel))
+                                                }
+                                            }
+                                            CopyIconButton(
+                                                valueToCopy =
+                                                state.testLines.joinToString("\n\n") {
+                                                    "${it.source}\n${it.result}\n(${it.tookMs / 1000.0} s)"
+                                                },
+                                            )
+                                        }
                                     },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
-                                        stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud),
+                                        text = stringResource(Res.string.translator_test_title) + " (${state.testLines.size})",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.primary,
                                     )
                                 }
-                                CopyIconButton(valueToCopy = state.output)
+                                state.testLines.forEach { line ->
+                                    Column {
+                                        Text(
+                                            text = line.source,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        Text(text = line.result, style = MaterialTheme.typography.bodyMedium)
+                                        Text(
+                                            text = "${line.tookMs / 100 / 10.0} s",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
                             }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.translator_result),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
+                        }
                     }
-                    Text(text = state.output, style = MaterialTheme.typography.bodyLarge)
-                    if (viewModel.isTooLongForOnePacket(state.output)) {
-                        Text(
-                            text = stringResource(Res.string.translator_long_warning),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+
+                    AnimatedVisibility(
+                        visible = state.output.isNotBlank(),
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically(),
+                    ) {
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                SidedRow(
+                                    control = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            TextButton(
+                                                onClick = {
+                                                    if (reading) speaker.stop() else speaker.speak(state.output)
+                                                    reading = !reading
+                                                },
+                                            ) {
+                                                Text(
+                                                    stringResource(if (reading) Res.string.stop_reading else Res.string.read_aloud),
+                                                )
+                                            }
+                                            CopyIconButton(valueToCopy = state.output)
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(
+                                        text = stringResource(Res.string.translator_result),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                                Text(text = state.output, style = MaterialTheme.typography.bodyLarge)
+                                if (viewModel.isTooLongForOnePacket(state.output)) {
+                                    Text(
+                                        text = stringResource(Res.string.translator_long_warning),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    TranslatorHistory(state.history, onClear = viewModel::clearHistory)
                     }
                 }
             }
         }
-
-        TranslatorHistory(state.history, onClear = viewModel::clearHistory)
     }
 }
 

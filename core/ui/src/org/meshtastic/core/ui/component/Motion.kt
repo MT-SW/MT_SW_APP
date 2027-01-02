@@ -25,6 +25,7 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -122,6 +123,32 @@ fun <T : Any> FadeMotion(value: T?, modifier: Modifier = Modifier, content: @Com
     val last = remember { LastValue<T>() }
     if (value != null) last.value = value
     FadeMotion(visible = value != null, modifier = modifier) { last.value?.let { content(it) } }
+}
+
+/**
+ * MT_SW: content of a popup that fades both ways. [popup] stays in the window until the fade out has ended, so a popup
+ * closes smoothly too.
+ */
+@Composable
+fun PopupMotion(
+    visible: Boolean,
+    popup: @Composable (@Composable () -> Unit) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val state = remember { MutableTransitionState(false) }
+    state.targetState = visible
+    // Nothing shown: nothing else is read, a list holds many closed popups.
+    if (!state.currentState && !state.targetState) return
+    val ms = rememberMotionMillis(MOTION_CHANGE_MS, UiOptions.POP_MOTION_SCALE)
+    popup {
+        AnimatedVisibility(
+            visibleState = state,
+            enter = if (ms <= 0) EnterTransition.None else fadeIn(tween(ms, easing = Decelerate)),
+            exit = if (ms <= 0) ExitTransition.None else fadeOut(tween(ms, easing = Decelerate)),
+        ) {
+            content()
+        }
+    }
 }
 
 /** An item of a row (a mark beside a name): the row makes room for it sideways while it fades in. */

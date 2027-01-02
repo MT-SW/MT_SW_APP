@@ -81,8 +81,8 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.settings.export.rememberLogExportSaver
 import org.meshtastic.feature.settings.export.rememberLogImportPicker
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
@@ -289,53 +289,55 @@ fun SnifferSettingsScreen(
                 MqttConnectionStatusRow(mqttConnectionState)
             }
 
-            if (display.itemCount == 0) {
-                Column(modifier = Modifier.popIn().fillMaxSize().padding(16.dp)) {
-                    Text(
-                        text = snifferEmptyStateText(loadedLog, activeSource),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            } else {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    ScrollbarLazyColumn(
-                        state = listState,
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding =
-                        PaddingValues(
-                            start = 16.dp,
-                            top = 16.dp,
-                            end = 16.dp,
-                            bottom = 16.dp + LocalFloatingBarInset.current,
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (display.showingMqtt) {
-                            items(display.groupedMqttPackets, key = { it.listKey() }) { grouped ->
-                                var isExpanded by remember(grouped) { mutableStateOf(false) }
-                                GroupedMqttPacketCard(
-                                    grouped = grouped,
-                                    decryptPayloads = decryptPayloads,
-                                    isExpanded = isExpanded,
-                                    onClick = { isExpanded = !isExpanded },
-                                )
-                            }
-                        } else if (display.showingRadio) {
-                            items(
-                                display.groupedRadioPackets,
-                                key = {
-                                    "${it.packet.packetId}-${it.packet.receivedAtMillis}-" +
-                                        "${it.packet.fromId}-${it.packet.toId}"
-                                },
-                            ) { grouped ->
-                                var isExpanded by remember(grouped) { mutableStateOf(false) }
-                                GroupedRadioPacketCard(
-                                    grouped = grouped,
-                                    decryptPayloads = decryptPayloads,
-                                    isExpanded = isExpanded,
-                                    onClick = { isExpanded = !isExpanded },
-                                )
+            SwapMotion(display.itemCount == 0) { empty ->
+                if (empty) {
+                    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+                        Text(
+                            text = snifferEmptyStateText(loadedLog, activeSource),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        ScrollbarLazyColumn(
+                            state = listState,
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding =
+                            PaddingValues(
+                                start = 16.dp,
+                                top = 16.dp,
+                                end = 16.dp,
+                                bottom = 16.dp + LocalFloatingBarInset.current,
+                            ),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (display.showingMqtt) {
+                                items(display.groupedMqttPackets, key = { it.listKey() }) { grouped ->
+                                    var isExpanded by remember(grouped) { mutableStateOf(false) }
+                                    GroupedMqttPacketCard(
+                                        grouped = grouped,
+                                        decryptPayloads = decryptPayloads,
+                                        isExpanded = isExpanded,
+                                        onClick = { isExpanded = !isExpanded },
+                                    )
+                                }
+                            } else if (display.showingRadio) {
+                                items(
+                                    display.groupedRadioPackets,
+                                    key = {
+                                        "${it.packet.packetId}-${it.packet.receivedAtMillis}-" +
+                                            "${it.packet.fromId}-${it.packet.toId}"
+                                    },
+                                ) { grouped ->
+                                    var isExpanded by remember(grouped) { mutableStateOf(false) }
+                                    GroupedRadioPacketCard(
+                                        grouped = grouped,
+                                        decryptPayloads = decryptPayloads,
+                                        isExpanded = isExpanded,
+                                        onClick = { isExpanded = !isExpanded },
+                                    )
+                                }
                             }
                         }
                     }

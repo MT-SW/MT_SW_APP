@@ -64,8 +64,8 @@ import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.motionItem
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.BatteryEmpty
 import org.meshtastic.core.ui.icon.ChannelUtilization
@@ -230,255 +230,257 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
             )
         },
     ) { contentPadding ->
-        if (!uiState.isLoaded) {
-            FullScreenLoading(modifier = Modifier.padding(contentPadding))
-            return@Scaffold
-        }
-        ScrollbarLazyColumn(
-            modifier = Modifier.popIn().fillMaxWidth().padding(contentPadding),
-            contentPadding =
-            PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + LocalFloatingBarInset.current),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            item { SummaryHero(uiState) }
+        SwapMotion(uiState.isLoaded) { loaded ->
+            if (!loaded) {
+                FullScreenLoading(modifier = Modifier.padding(contentPadding))
+            } else {
+            ScrollbarLazyColumn(
+                modifier = Modifier.fillMaxWidth().padding(contentPadding),
+                contentPadding =
+                PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + LocalFloatingBarInset.current),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                item { SummaryHero(uiState) }
 
-            if (uiState.attentionItems.isNotEmpty()) {
-                item {
-                    Box(modifier = motionItem()) {
-                        SummarySection(title = tr("Wymaga uwagi"), icon = MeshtasticIcons.Warning, accent = purple) {
-                            uiState.attentionItems.forEach { item ->
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    HealthDot(color = purple)
-                                    Text(
-                                        text = "${item.nodeName}: ${item.reason}",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
+                if (uiState.attentionItems.isNotEmpty()) {
+                    item {
+                        Box(modifier = motionItem()) {
+                            SummarySection(title = tr("Wymaga uwagi"), icon = MeshtasticIcons.Warning, accent = purple) {
+                                uiState.attentionItems.forEach { item ->
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        HealthDot(color = purple)
+                                        Text(
+                                            text = "${item.nodeName}: ${item.reason}",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            item { PeriodChips(selected = uiState.period, onSelect = viewModel::setPeriod) }
-            item { TrafficSummarySection(stats = uiState.traffic, onUnit = viewModel::setTrafficUnit) }
-            item { PresenceSection(stats = uiState.presence, names = uiState.presenceNames) }
+                item { PeriodChips(selected = uiState.period, onSelect = viewModel::setPeriod) }
+                item { TrafficSummarySection(stats = uiState.traffic, onUnit = viewModel::setTrafficUnit) }
+                item { PresenceSection(stats = uiState.presence, names = uiState.presenceNames) }
 
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val battery = uiState.averageBatteryLevel
-                        StatTile(
-                            label = tr("Średnia bateria"),
-                            value = battery?.let { "$it%" } ?: "—",
-                            icon = MeshtasticIcons.BatteryEmpty,
-                            color = battery?.let { batteryLevelOf(it).color() } ?: gold,
-                            modifier = Modifier.weight(1f),
-                        )
-                        val ether = uiState.averageChannelUtilization
-                        StatTile(
-                            label = tr("Zajęcie kanału"),
-                            value = ether?.let { MetricFormatter.percent(it, decimalPlaces = 1) } ?: "—",
-                            icon = MeshtasticIcons.ChannelUtilization,
-                            color = ether?.let { etherLevelOf(it).color() } ?: gold,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        StatTile(
-                            label = tr("Szum (średnio)"),
-                            value = uiState.averageNoiseFloor?.let { "$it dB" } ?: "—",
-                            icon = MeshtasticIcons.SignalCellular4Bar,
-                            // Same limits and colours as the signal tab (the average is already after LNA).
-                            color = uiState.averageNoiseFloor?.let { noiseFloorLevel(it.toFloat()).color() } ?: gold,
-                            modifier = Modifier.weight(1f),
-                        )
-                        StatTile(
-                            label = tr("Wiadomości dziś"),
-                            value = "${uiState.totalMessagesToday}",
-                            icon = MeshtasticIcons.Message,
-                            color = gold,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-
-            if (uiState.presenceActiveCount + uiState.presenceAwayCount > 0) {
                 item {
-                    Box(modifier = motionItem()) {
-                        SummarySection(title = tr("Aktywność"), icon = MeshtasticIcons.Person) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                                BigNumber("${uiState.presenceActiveCount}", "aktywnych")
-                                BigNumber("${uiState.presenceAwayCount}", "nieobecnych")
-                            }
-                            Text(
-                                text =
-                                tr(
-                                    "Z %1\$s węzłów stan aktywności podaje %2\$s.",
-                                    uiState.totalCount,
-                                    uiState.presenceActiveCount + uiState.presenceAwayCount,
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            val battery = uiState.averageBatteryLevel
+                            StatTile(
+                                label = tr("Średnia bateria"),
+                                value = battery?.let { "$it%" } ?: "—",
+                                icon = MeshtasticIcons.BatteryEmpty,
+                                color = battery?.let { batteryLevelOf(it).color() } ?: gold,
+                                modifier = Modifier.weight(1f),
+                            )
+                            val ether = uiState.averageChannelUtilization
+                            StatTile(
+                                label = tr("Zajęcie kanału"),
+                                value = ether?.let { MetricFormatter.percent(it, decimalPlaces = 1) } ?: "—",
+                                icon = MeshtasticIcons.ChannelUtilization,
+                                color = ether?.let { etherLevelOf(it).color() } ?: gold,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            StatTile(
+                                label = tr("Szum (średnio)"),
+                                value = uiState.averageNoiseFloor?.let { "$it dB" } ?: "—",
+                                icon = MeshtasticIcons.SignalCellular4Bar,
+                                // Same limits and colours as the signal tab (the average is already after LNA).
+                                color = uiState.averageNoiseFloor?.let { noiseFloorLevel(it.toFloat()).color() } ?: gold,
+                                modifier = Modifier.weight(1f),
+                            )
+                            StatTile(
+                                label = tr("Wiadomości dziś"),
+                                value = "${uiState.totalMessagesToday}",
+                                icon = MeshtasticIcons.Message,
+                                color = gold,
+                                modifier = Modifier.weight(1f),
                             )
                         }
                     }
                 }
-            }
 
-            item {
-                SummarySection(title = tr("Zasilanie"), icon = MeshtasticIcons.BatteryEmpty) {
-                    DistributionBar(counts = uiState.batteryDistribution)
-                    Text(
-                        text =
-                        tr(
-                            "Słaba bateria: %1\$s, zasilanie zewnętrzne: %2\$s",
-                            uiState.lowBatteryCount,
-                            uiState.mainsPoweredCount,
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                if (uiState.presenceActiveCount + uiState.presenceAwayCount > 0) {
+                    item {
+                        Box(modifier = motionItem()) {
+                            SummarySection(title = tr("Aktywność"), icon = MeshtasticIcons.Person) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                    BigNumber("${uiState.presenceActiveCount}", "aktywnych")
+                                    BigNumber("${uiState.presenceAwayCount}", "nieobecnych")
+                                }
+                                Text(
+                                    text =
+                                    tr(
+                                        "Z %1\$s węzłów stan aktywności podaje %2\$s.",
+                                        uiState.totalCount,
+                                        uiState.presenceActiveCount + uiState.presenceAwayCount,
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
                 }
-            }
 
-            item {
-                SummarySection(title = tr("Sygnał"), icon = MeshtasticIcons.SignalCellular4Bar) {
-                    DistributionBar(counts = uiState.snrDistribution)
-                    if (uiState.topSignalNodes.isNotEmpty()) {
-                        Text(tr("Najlepszy sygnał"), style = MaterialTheme.typography.labelLarge)
-                        BarList(
-                            bars =
-                            uiState.topSignalNodes.map {
-                                ReportBar(it.nodeName, it.snr + SNR_BAR_OFFSET, MetricFormatter.snr(it.snr))
-                            },
+                item {
+                    SummarySection(title = tr("Zasilanie"), icon = MeshtasticIcons.BatteryEmpty) {
+                        DistributionBar(counts = uiState.batteryDistribution)
+                        Text(
+                            text =
+                            tr(
+                                "Słaba bateria: %1\$s, zasilanie zewnętrzne: %2\$s",
+                                uiState.lowBatteryCount,
+                                uiState.mainsPoweredCount,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                item {
+                    SummarySection(title = tr("Sygnał"), icon = MeshtasticIcons.SignalCellular4Bar) {
+                        DistributionBar(counts = uiState.snrDistribution)
+                        if (uiState.topSignalNodes.isNotEmpty()) {
+                            Text(tr("Najlepszy sygnał"), style = MaterialTheme.typography.labelLarge)
+                            BarList(
+                                bars =
+                                uiState.topSignalNodes.map {
+                                    ReportBar(it.nodeName, it.snr + SNR_BAR_OFFSET, MetricFormatter.snr(it.snr))
+                                },
+                                color = gold,
+                            )
+                        }
+                        Text(
+                            text = tr("Węzły ze słabym sygnałem: %1\$s", uiState.weakSignalCount),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                item {
+                    SummarySection(title = tr("Eter"), icon = MeshtasticIcons.ChannelUtilization) {
+                        EtherGauges(uiState)
+                    }
+                }
+
+                item {
+                    SummarySection(title = tr("Ruch"), icon = MeshtasticIcons.DataUsage) {
+                        TrafficBlock(uiState)
+                    }
+                }
+
+                item {
+                    SummarySection(title = tr("Sąsiedzi"), icon = MeshtasticIcons.MeshHub) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            BigNumber("${uiState.neighborReportingCount}", tr("węzłów z raportem"))
+                            BigNumber(
+                                uiState.averageNeighborCount?.let { oneDecimal(it) } ?: "—",
+                                tr("średnio sąsiadów"),
+                            )
+                        }
+                    }
+                }
+
+                item {
+                    SummarySection(title = tr("Wiadomości"), icon = MeshtasticIcons.Message) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            BigNumber("${uiState.totalMessagesWeek}", "w tygodniu")
+                            BigNumber("${uiState.totalMessagesToday}", tr("dziś"))
+                        }
+                        val days = uiState.messagesPerDay
+                        ColumnChart(
+                            values = days,
+                            labels =
+                            days.indices.map { if (it == days.lastIndex) tr("dziś") else "-${days.lastIndex - it}d" },
                             color = gold,
                         )
-                    }
-                    Text(
-                        text = tr("Węzły ze słabym sygnałem: %1\$s", uiState.weakSignalCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            item {
-                SummarySection(title = tr("Eter"), icon = MeshtasticIcons.ChannelUtilization) {
-                    EtherGauges(uiState)
-                }
-            }
-
-            item {
-                SummarySection(title = tr("Ruch"), icon = MeshtasticIcons.DataUsage) {
-                    TrafficBlock(uiState)
-                }
-            }
-
-            item {
-                SummarySection(title = tr("Sąsiedzi"), icon = MeshtasticIcons.MeshHub) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        BigNumber("${uiState.neighborReportingCount}", tr("węzłów z raportem"))
-                        BigNumber(
-                            uiState.averageNeighborCount?.let { oneDecimal(it) } ?: "—",
-                            tr("średnio sąsiadów"),
-                        )
+                        if (uiState.channelMessageCounts.isNotEmpty()) {
+                            Text(tr("Według kanałów (tydzień)"), style = MaterialTheme.typography.labelLarge)
+                            BarList(
+                                bars =
+                                uiState.channelMessageCounts.map {
+                                    ReportBar(
+                                        tr("Kanał %1\$s", it.channelIndex),
+                                        it.weekCount.toFloat(),
+                                        "${it.weekCount}",
+                                    )
+                                },
+                                color = red,
+                            )
+                        }
                     }
                 }
-            }
 
-            item {
-                SummarySection(title = tr("Wiadomości"), icon = MeshtasticIcons.Message) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        BigNumber("${uiState.totalMessagesWeek}", "w tygodniu")
-                        BigNumber("${uiState.totalMessagesToday}", tr("dziś"))
-                    }
-                    val days = uiState.messagesPerDay
-                    ColumnChart(
-                        values = days,
-                        labels =
-                        days.indices.map { if (it == days.lastIndex) tr("dziś") else "-${days.lastIndex - it}d" },
-                        color = gold,
-                    )
-                    if (uiState.channelMessageCounts.isNotEmpty()) {
-                        Text(tr("Według kanałów (tydzień)"), style = MaterialTheme.typography.labelLarge)
-                        BarList(
-                            bars =
-                            uiState.channelMessageCounts.map {
-                                ReportBar(
-                                    tr("Kanał %1\$s", it.channelIndex),
-                                    it.weekCount.toFloat(),
-                                    "${it.weekCount}",
-                                )
-                            },
-                            color = red,
-                        )
-                    }
-                }
+                rankingItem(
+                    tr("Najaktywniejsi (tydzień)"),
+                    iconMessage,
+                    uiState.topMessageSendersWeek.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
+                    gold,
+                )
+                rankingItem(
+                    tr("Najaktywniejsi (dziś)"),
+                    iconMessage,
+                    uiState.topMessageSendersToday.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
+                    gold,
+                )
+                rankingItem(
+                    tr("Najdłużej działające węzły"),
+                    iconSpeed,
+                    uiState.uptimeLeaders.map {
+                        ReportBar(it.nodeName, it.uptimeSeconds.toFloat(), uptimeText(it.uptimeSeconds))
+                    },
+                    gold,
+                )
+                rankingItem(
+                    tr("Najwięcej pozycji"),
+                    iconDistance,
+                    uiState.topPositionSenders.map {
+                        ReportBar(it.nodeName, it.positionCount.toFloat(), "${it.positionCount}")
+                    },
+                    gold,
+                )
+                rankingItem(
+                    tr("Najbliżej"),
+                    iconDistance,
+                    uiState.closestNodes.map {
+                        ReportBar(it.nodeName, it.distanceMeters.toFloat(), distanceText(it.distanceMeters))
+                    },
+                    purple,
+                )
+                rankingItem(
+                    tr("Najwięcej danych (telemetria)"),
+                    iconDataUsage,
+                    uiState.topTelemetryVolumeSenders.map {
+                        ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
+                    },
+                    red,
+                )
+                rankingItem(
+                    tr("Najwięcej danych (wszystkie pakiety)"),
+                    iconDataUsage,
+                    uiState.topAllPacketVolumeSenders.map {
+                        ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
+                    },
+                    red,
+                )
+                rankingItem(
+                    tr("Najdłużej milczą"),
+                    iconNodes,
+                    uiState.quietestNodes.map { ReportBar(it.nodeName, it.hoursSilent.toFloat(), "${it.hoursSilent} h") },
+                    purple,
+                )
             }
-
-            rankingItem(
-                tr("Najaktywniejsi (tydzień)"),
-                iconMessage,
-                uiState.topMessageSendersWeek.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
-                gold,
-            )
-            rankingItem(
-                tr("Najaktywniejsi (dziś)"),
-                iconMessage,
-                uiState.topMessageSendersToday.map { ReportBar(it.nodeName, it.count.toFloat(), "${it.count}") },
-                gold,
-            )
-            rankingItem(
-                tr("Najdłużej działające węzły"),
-                iconSpeed,
-                uiState.uptimeLeaders.map {
-                    ReportBar(it.nodeName, it.uptimeSeconds.toFloat(), uptimeText(it.uptimeSeconds))
-                },
-                gold,
-            )
-            rankingItem(
-                tr("Najwięcej pozycji"),
-                iconDistance,
-                uiState.topPositionSenders.map {
-                    ReportBar(it.nodeName, it.positionCount.toFloat(), "${it.positionCount}")
-                },
-                gold,
-            )
-            rankingItem(
-                tr("Najbliżej"),
-                iconDistance,
-                uiState.closestNodes.map {
-                    ReportBar(it.nodeName, it.distanceMeters.toFloat(), distanceText(it.distanceMeters))
-                },
-                purple,
-            )
-            rankingItem(
-                tr("Najwięcej danych (telemetria)"),
-                iconDataUsage,
-                uiState.topTelemetryVolumeSenders.map {
-                    ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
-                },
-                red,
-            )
-            rankingItem(
-                tr("Najwięcej danych (wszystkie pakiety)"),
-                iconDataUsage,
-                uiState.topAllPacketVolumeSenders.map {
-                    ReportBar(it.nodeName, it.packetCount.toFloat(), "${it.packetCount}")
-                },
-                red,
-            )
-            rankingItem(
-                tr("Najdłużej milczą"),
-                iconNodes,
-                uiState.quietestNodes.map { ReportBar(it.nodeName, it.hoursSilent.toFloat(), "${it.hoursSilent} h") },
-                purple,
-            )
+            }
         }
     }
 }

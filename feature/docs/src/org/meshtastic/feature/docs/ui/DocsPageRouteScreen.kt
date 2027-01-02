@@ -62,10 +62,10 @@ import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
@@ -193,85 +193,91 @@ fun DocsPageRouteScreen(
         },
         modifier = modifier,
     ) { innerPadding ->
-        Column(modifier = Modifier.fillMaxSize().padding(innerPadding).popIn(isLoading)) {
-            when {
-                isLoading -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        ProgressSpinner()
-                    }
-                }
-
-                content == null -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.doc_page_not_found, pageId),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                        Text(
-                            text = stringResource(Res.string.doc_page_not_found_detail),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(top = 8.dp),
-                        )
-                    }
-                }
-
-                else -> {
-                    val markdownText = content.markdown ?: stringResource(Res.string.doc_no_content)
-                    val platformUriHandler = LocalUriHandler.current
-                    val docsUriHandler =
-                        remember(platformUriHandler) {
-                            DocsLinkUriHandler(onNavigateToPage = onNavigateToPage, fallback = platformUriHandler)
+        SwapMotion(
+            isLoading to content,
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            contentKey = { it.first to (it.second == null) },
+        ) { (loading, page) ->
+            Column(modifier = Modifier.fillMaxSize()) {
+                when {
+                    loading -> {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            ProgressSpinner()
                         }
-                    CompositionLocalProvider(LocalUriHandler provides docsUriHandler) {
-                        Markdown(
-                            content = markdownText,
-                            imageTransformer = ComposeResourceImageTransformer(),
-                            typography = docsTypography(DocsTextScale.value),
-                            dimens = markdownDimens(tableCellWidth = 108.dp),
-                            components =
-                            markdownComponents(
-                                table = {
-                                    MarkdownTable(
-                                        content = it.content,
-                                        node = it.node,
-                                        style = it.typography.text,
-                                        headerBlock = { c, h, tw, s ->
-                                            MarkdownTableHeader(
-                                                content = c,
-                                                header = h,
-                                                tableWidth = tw,
-                                                style = s,
-                                                maxLines = Int.MAX_VALUE,
-                                                overflow = TextOverflow.Clip,
-                                            )
-                                        },
-                                        rowBlock = { c, r, tw, s ->
-                                            MarkdownTableRow(
-                                                content = c,
-                                                header = r,
-                                                tableWidth = tw,
-                                                style = s,
-                                                maxLines = Int.MAX_VALUE,
-                                                overflow = TextOverflow.Clip,
-                                            )
-                                        },
-                                    )
-                                },
-                            ),
-                            modifier =
-                            Modifier.fillMaxSize()
-                                .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
-                                .padding(16.dp)
-                                .floatingBarEndPadding(),
-                        )
+                    }
+
+                    page == null -> {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.doc_page_not_found, pageId),
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                            Text(
+                                text = stringResource(Res.string.doc_page_not_found_detail),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                        }
+                    }
+
+                    else -> {
+                        val markdownText = page.markdown ?: stringResource(Res.string.doc_no_content)
+                        val platformUriHandler = LocalUriHandler.current
+                        val docsUriHandler =
+                            remember(platformUriHandler) {
+                                DocsLinkUriHandler(onNavigateToPage = onNavigateToPage, fallback = platformUriHandler)
+                            }
+                        CompositionLocalProvider(LocalUriHandler provides docsUriHandler) {
+                            Markdown(
+                                content = markdownText,
+                                imageTransformer = ComposeResourceImageTransformer(),
+                                typography = docsTypography(DocsTextScale.value),
+                                dimens = markdownDimens(tableCellWidth = 108.dp),
+                                components =
+                                markdownComponents(
+                                    table = {
+                                        MarkdownTable(
+                                            content = it.content,
+                                            node = it.node,
+                                            style = it.typography.text,
+                                            headerBlock = { c, h, tw, s ->
+                                                MarkdownTableHeader(
+                                                    content = c,
+                                                    header = h,
+                                                    tableWidth = tw,
+                                                    style = s,
+                                                    maxLines = Int.MAX_VALUE,
+                                                    overflow = TextOverflow.Clip,
+                                                )
+                                            },
+                                            rowBlock = { c, r, tw, s ->
+                                                MarkdownTableRow(
+                                                    content = c,
+                                                    header = r,
+                                                    tableWidth = tw,
+                                                    style = s,
+                                                    maxLines = Int.MAX_VALUE,
+                                                    overflow = TextOverflow.Clip,
+                                                )
+                                            },
+                                        )
+                                    },
+                                ),
+                                modifier =
+                                Modifier.fillMaxSize()
+                                    .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
+                                    .padding(16.dp)
+                                    .floatingBarEndPadding(),
+                            )
+                        }
                     }
                 }
             }

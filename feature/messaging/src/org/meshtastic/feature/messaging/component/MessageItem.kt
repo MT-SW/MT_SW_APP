@@ -161,6 +161,7 @@ import org.meshtastic.core.ui.component.RelayedByLabel
 import org.meshtastic.core.ui.component.Rssi
 import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.Snr
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.TransportIcon
 import org.meshtastic.core.ui.component.buttonsOnLeft
@@ -169,7 +170,6 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.component.onRightClick
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.rememberWindowFade
@@ -1255,46 +1255,52 @@ private fun HikeLinkButton(url: String, senderNum: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        when (done) {
-            NOT_STARTED ->
-                TextButton(
-                    onClick = {
-                        done = 0
-                        Logger.i { "Wędrówki: odbieranie z wiadomości" }
-                        scope.launch {
-                            try {
-                                val id =
-                                    importer.import(url, senderNum) { d, t ->
-                                        done = d
-                                        total = t
+        SwapMotion(done, contentKey = { minOf(it, 0) to (it == DONE) }) { shown ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                when (shown) {
+                    NOT_STARTED ->
+                        TextButton(
+                            onClick = {
+                                done = 0
+                                Logger.i { "Wędrówki: odbieranie z wiadomości" }
+                                scope.launch {
+                                    try {
+                                        val id =
+                                            importer.import(url, senderNum) { d, t ->
+                                                done = d
+                                                total = t
+                                            }
+                                        HikeImportRequest.pendingReplay.value = id
+                                        done = DONE
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (e: Exception) {
+                                        Logger.w { "Wędrówki: odbieranie nie udało się: ${e.message}" }
+                                        done = NOT_STARTED
                                     }
-                                HikeImportRequest.pendingReplay.value = id
-                                done = DONE
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                Logger.w { "Wędrówki: odbieranie nie udało się: ${e.message}" }
-                                done = NOT_STARTED
-                            }
+                                }
+                            },
+                        ) {
+                            Text(stringResource(Res.string.trips_import_button))
                         }
-                    },
-                ) {
-                    Text(stringResource(Res.string.trips_import_button))
+
+                    DONE ->
+                        Text(
+                            text = stringResource(Res.string.trips_import_done),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+
+                    else -> {
+                        ProgressSpinner(size = 14.dp)
+                        Text(
+                            text = stringResource(Res.string.trips_import_progress, done, total),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
-
-            DONE ->
-                Text(
-                    text = stringResource(Res.string.trips_import_done),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.popIn(),
-                )
-
-            else -> {
-                Box(modifier = Modifier.popIn()) { ProgressSpinner(size = 14.dp) }
-                Text(
-                    text = stringResource(Res.string.trips_import_progress, done, total),
-                    style = MaterialTheme.typography.bodySmall,
-                )
             }
         }
     }

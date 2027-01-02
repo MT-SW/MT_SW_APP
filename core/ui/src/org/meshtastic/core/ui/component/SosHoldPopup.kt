@@ -77,7 +77,20 @@ private object WindowCenter : PopupPositionProvider {
  * that was pressed, and [progress] is the very value that one draws, so both lines close at the same moment.
  */
 @Composable
-internal fun SosHoldPopup(progress: () -> Float) {
+internal fun SosHoldPopup(visible: Boolean, progress: () -> Float) {
+    val position = remember { WindowCenter }
+    PopupMotion(
+        visible = visible,
+        popup = {
+            Popup(popupPositionProvider = position, properties = PopupProperties(focusable = false), content = it)
+        },
+    ) {
+        SosHoldCard(progress)
+    }
+}
+
+@Composable
+private fun SosHoldCard(progress: () -> Float) {
     val pulse by
         rememberInfiniteTransition()
             .animateFloat(
@@ -88,34 +101,30 @@ internal fun SosHoldPopup(progress: () -> Float) {
     val corner = 40.dp
     val shape = RoundedCornerShape(corner)
     val look = nodeChipLook(SosRed, Color.White, shape).clip(shape)
-    val position = remember { WindowCenter }
-    Popup(popupPositionProvider = position, properties = PopupProperties(focusable = false)) {
+    Box(
+        modifier =
+        Modifier.padding(24.dp)
+            .graphicsLayer {
+                scaleX = pulse
+                scaleY = pulse
+            }
+            .background(SosRed.copy(alpha = HALO_ALPHA), RoundedCornerShape(corner + 14.dp))
+            .padding(14.dp),
+    ) {
         Box(
             modifier =
-            Modifier.popIn()
-                .padding(24.dp)
-                .graphicsLayer {
-                    scaleX = pulse
-                    scaleY = pulse
-                }
-                .background(SosRed.copy(alpha = HALO_ALPHA), RoundedCornerShape(corner + 14.dp))
-                .padding(14.dp),
+            look.size(width = 260.dp, height = 180.dp).drawWithContent {
+                drawContent()
+                drawSosRing(progress(), 10.dp.toPx(), corner.toPx())
+            },
+            contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier =
-                look.size(width = 260.dp, height = 180.dp).drawWithContent {
-                    drawContent()
-                    drawSosRing(progress(), 10.dp.toPx(), corner.toPx())
-                },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(Res.string.sos_button),
-                    style = MaterialTheme.typography.displayLarge,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Color.White,
-                )
-            }
+            Text(
+                text = stringResource(Res.string.sos_button),
+                style = MaterialTheme.typography.displayLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color.White,
+            )
         }
     }
 }

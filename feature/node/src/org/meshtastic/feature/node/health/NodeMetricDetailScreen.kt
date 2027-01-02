@@ -76,8 +76,8 @@ import org.meshtastic.core.ui.component.LoadingIndicator
 import org.meshtastic.core.ui.component.ProgressRing
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.floatingBarEndPadding
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberThinRings
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -128,111 +128,113 @@ fun NodeMetricDetailScreen(
             )
         },
     ) { contentPadding ->
-        if (!uiState.isLoaded) {
-            FullScreenLoading(modifier = Modifier.padding(contentPadding))
-            return@Scaffold
-        }
-        Box(modifier = Modifier.popIn().fillMaxSize()) {
-            Column(
-                modifier =
-                Modifier.fillMaxSize()
-                    .verticalScrollWithBar(rememberScrollState())
-                    .padding(contentPadding)
-                    .padding(16.dp)
-                    .floatingBarEndPadding(),
-            ) {
-                NodeMetricHero(uiState = uiState)
-                Spacer(modifier = Modifier.height(12.dp))
-                uiState.traffic?.let {
-                    TrafficUnitChips(onSelect = viewModel::setTrafficUnit, modifier = Modifier.fillMaxWidth())
-                    Spacer(modifier = Modifier.height(8.dp))
-                    TrafficTotalsCard(stats = it)
+        SwapMotion(uiState.isLoaded) { loaded ->
+            if (!loaded) {
+                FullScreenLoading(modifier = Modifier.padding(contentPadding))
+            } else {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Column(
+                    modifier =
+                    Modifier.fillMaxSize()
+                        .verticalScrollWithBar(rememberScrollState())
+                        .padding(contentPadding)
+                        .padding(16.dp)
+                        .floatingBarEndPadding(),
+                ) {
+                    NodeMetricHero(uiState = uiState)
                     Spacer(modifier = Modifier.height(12.dp))
-                }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                ) {
-                    NodeMetricRange.entries.forEach { range ->
-                        FilterChip(
-                            selected = uiState.range == range,
-                            onClick = { viewModel.setRange(range) },
-                            label = { Text(tr(range.label)) },
-                        )
+                    uiState.traffic?.let {
+                        TrafficUnitChips(onSelect = viewModel::setTrafficUnit, modifier = Modifier.fillMaxWidth())
+                        Spacer(modifier = Modifier.height(8.dp))
+                        TrafficTotalsCard(stats = it)
+                        Spacer(modifier = Modifier.height(12.dp))
                     }
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                ) {
-                    DetailViewMode.entries.forEach { mode ->
-                        FilterChip(
-                            selected = DetailViewModeState.value == mode,
-                            onClick = { DetailViewModeState.value = mode },
-                            label = { Text(tr(mode.label)) },
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // The old charts stay while the new range is worked out. They dim only if it takes a moment and the
-                // spinner comes after a longer wait, so a quick switch never flashes anything.
-                val dim by
-                    animateFloatAsState(
-                        targetValue = if (uiState.isRefreshing) DIMMED_ALPHA else 1f,
-                        animationSpec =
-                        tween(
-                            durationMillis = DIM_FADE_MILLIS,
-                            delayMillis = if (uiState.isRefreshing) DIM_DELAY_MILLIS else 0,
-                        ),
-                        label = "rangeDim",
-                    )
-                Box {
-                    Column(modifier = Modifier.alpha(dim)) {
-                        val seriesByLabel = uiState.series.associateBy { it.label }
-                        // Series not covered by seriesGroups() (e.g. the SIGNAL tab's "Przeskoki") still show last.
-                        val knownLabels = uiState.metric.seriesGroups().flatten().toSet()
-                        val ordered =
-                            uiState.metric.seriesGroups().flatten().mapNotNull { seriesByLabel[it] } +
-                                uiState.series.filter { it.label !in knownLabels }
-                        val headlineLabel = headlineLabelFor(uiState)
-                        val shown =
-                            ordered
-                                .filter { it.points.isNotEmpty() }
-                                .sortedBy { if (it.label == headlineLabel) 0 else 1 }
-
-                        if (shown.isEmpty()) {
-                            Text(
-                                text = tr("Brak danych w tym zakresie — wróć za jakiś czas."),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    ) {
+                        NodeMetricRange.entries.forEach { range ->
+                            FilterChip(
+                                selected = uiState.range == range,
+                                onClick = { viewModel.setRange(range) },
+                                label = { Text(tr(range.label)) },
                             )
                         }
-                        shown.forEachIndexed { index, s ->
-                            // Traffic counters (except RX itself) also show their share of all received packets.
-                            val rx = seriesByLabel["RX"].takeIf { s.label in RX_SHARE_LABELS }
-                            SeriesCard(
-                                series = s,
-                                color = SERIES_COLORS.getOrElse(index) { Color.Gray },
-                                rx = rx,
-                                scale = scaleFor(uiState.metric, s.label, LocalModemPreset.current),
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    ) {
+                        DetailViewMode.entries.forEach { mode ->
+                            FilterChip(
+                                selected = DetailViewModeState.value == mode,
+                                onClick = { DetailViewModeState.value = mode },
+                                label = { Text(tr(mode.label)) },
                             )
-                            Spacer(modifier = Modifier.height(12.dp))
-                        }
-                        uiState.traffic?.let {
-                            TrafficCountersCard(stats = it)
-                            Spacer(modifier = Modifier.height(12.dp))
-                            TrafficTendenciesCard(tendencies = it.tendencies)
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // The old charts stay while the new range is worked out. They dim only if it takes a moment and the
+                    // spinner comes after a longer wait, so a quick switch never flashes anything.
+                    val dim by
+                        animateFloatAsState(
+                            targetValue = if (uiState.isRefreshing) DIMMED_ALPHA else 1f,
+                            animationSpec =
+                            tween(
+                                durationMillis = DIM_FADE_MILLIS,
+                                delayMillis = if (uiState.isRefreshing) DIM_DELAY_MILLIS else 0,
+                            ),
+                            label = "rangeDim",
+                        )
+                    Box {
+                        Column(modifier = Modifier.alpha(dim)) {
+                            val seriesByLabel = uiState.series.associateBy { it.label }
+                            // Series not covered by seriesGroups() (e.g. the SIGNAL tab's "Przeskoki") still show last.
+                            val knownLabels = uiState.metric.seriesGroups().flatten().toSet()
+                            val ordered =
+                                uiState.metric.seriesGroups().flatten().mapNotNull { seriesByLabel[it] } +
+                                    uiState.series.filter { it.label !in knownLabels }
+                            val headlineLabel = headlineLabelFor(uiState)
+                            val shown =
+                                ordered
+                                    .filter { it.points.isNotEmpty() }
+                                    .sortedBy { if (it.label == headlineLabel) 0 else 1 }
+
+                            if (shown.isEmpty()) {
+                                Text(
+                                    text = tr("Brak danych w tym zakresie — wróć za jakiś czas."),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            shown.forEachIndexed { index, s ->
+                                // Traffic counters (except RX itself) also show their share of all received packets.
+                                val rx = seriesByLabel["RX"].takeIf { s.label in RX_SHARE_LABELS }
+                                SeriesCard(
+                                    series = s,
+                                    color = SERIES_COLORS.getOrElse(index) { Color.Gray },
+                                    rx = rx,
+                                    scale = scaleFor(uiState.metric, s.label, LocalModemPreset.current),
+                                )
+                                Spacer(modifier = Modifier.height(12.dp))
+                            }
+                            uiState.traffic?.let {
+                                TrafficCountersCard(stats = it)
+                                Spacer(modifier = Modifier.height(12.dp))
+                                TrafficTendenciesCard(tendencies = it.tendencies)
+                            }
+                        }
+                    }
+                }
+                // Over the whole screen, not over the charts: the charts can reach far below the visible part.
+                FadeMotion(visible = uiState.isRefreshing) {
+                    LoadingIndicator(modifier = Modifier.fillMaxSize().padding(contentPadding))
                 }
             }
-            // Over the whole screen, not over the charts: the charts can reach far below the visible part.
-            FadeMotion(visible = uiState.isRefreshing) {
-                LoadingIndicator(modifier = Modifier.fillMaxSize().padding(contentPadding))
             }
         }
     }

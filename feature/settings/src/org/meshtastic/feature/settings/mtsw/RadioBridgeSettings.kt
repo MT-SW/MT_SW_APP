@@ -86,6 +86,7 @@ import org.meshtastic.core.resources.save
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ListItem
@@ -95,7 +96,6 @@ import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.utf8ByteLimit
 import org.meshtastic.core.ui.icon.AdminPanelSettings
 import org.meshtastic.core.ui.icon.Bluetooth
@@ -120,10 +120,8 @@ import org.meshtastic.proto.User
 @Composable
 fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
     val devices by viewModel.devices.collectAsStateWithLifecycle()
-    if (devices.isEmpty()) {
-        Text(stringResource(Res.string.radio_bridge_no_radio), modifier = Modifier.popIn())
-        return
-    }
+    ExpandMotion(visible = devices.isEmpty()) { Text(stringResource(Res.string.radio_bridge_no_radio)) }
+    if (devices.isEmpty()) return
     val clients by viewModel.bluetoothClients.collectAsStateWithLifecycle()
     val advertising by viewModel.bluetoothAdvertising.collectAsStateWithLifecycle()
     val problem by viewModel.bluetoothProblem.collectAsStateWithLifecycle()

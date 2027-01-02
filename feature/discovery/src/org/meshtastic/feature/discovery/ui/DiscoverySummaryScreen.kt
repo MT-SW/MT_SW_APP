@@ -73,7 +73,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
-import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Map
@@ -195,41 +195,42 @@ private fun DiscoverySummaryContent(
             )
         },
     ) { padding ->
-        if (session == null) {
-            LoadingIndicator(modifier = Modifier.fillMaxSize().padding(padding))
-            return@Scaffold
-        }
+        SwapMotion(session, contentKey = { it == null }) { session ->
+            if (session == null) {
+                LoadingIndicator(modifier = Modifier.fillMaxSize().padding(padding))
+            } else {
+            ScrollbarLazyColumn(
+                modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = LocalFloatingBarInset.current),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item { Spacer(modifier = Modifier.height(4.dp)) }
 
-        ScrollbarLazyColumn(
-            modifier = Modifier.popIn().fillMaxSize().padding(padding).padding(horizontal = 16.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = LocalFloatingBarInset.current),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { Spacer(modifier = Modifier.height(4.dp)) }
+                item { SessionOverviewCard(session = session) }
 
-            item { SessionOverviewCard(session = session) }
+                items(presetResults, key = { it.id }) { result ->
+                    val ranking = rankings.find { it.presetResult.id == result.id }
+                    PresetResultCard(
+                        result = result,
+                        nodes = nodesByPreset[result.id].orEmpty(),
+                        aiSummary = presetAiSummaries[result.id],
+                        rank = ranking?.rank,
+                        isTied = ranking?.isTied == true,
+                    )
+                }
 
-            items(presetResults, key = { it.id }) { result ->
-                val ranking = rankings.find { it.presetResult.id == result.id }
-                PresetResultCard(
-                    result = result,
-                    nodes = nodesByPreset[result.id].orEmpty(),
-                    aiSummary = presetAiSummaries[result.id],
-                    rank = ranking?.rank,
-                    isTied = ranking?.isTied == true,
-                )
+                item {
+                    AiSummaryCard(
+                        aiSummary = aiSummary ?: session.aiSummary,
+                        algorithmicSummary = algorithmicSummary,
+                        isGenerating = isGeneratingAi,
+                        onRerunAnalysis = onRerunAnalysis,
+                    )
+                }
+
+                item { Spacer(modifier = Modifier.height(16.dp)) }
             }
-
-            item {
-                AiSummaryCard(
-                    aiSummary = aiSummary ?: session.aiSummary,
-                    algorithmicSummary = algorithmicSummary,
-                    isGenerating = isGeneratingAi,
-                    onRerunAnalysis = onRerunAnalysis,
-                )
             }
-
-            item { Spacer(modifier = Modifier.height(16.dp)) }
         }
     }
 }
