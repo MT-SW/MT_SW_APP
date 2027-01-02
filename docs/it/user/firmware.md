@@ -19,7 +19,7 @@ Mantieni il tuo nodo della rete mesh aggiornato con l'ultimo firmware, per avere
 
 1. Apri **Impostazioni** del nodo collegato e, in **Avanzate**, tocca **Aggiornamento firmware**. La voce compare solo per i nodi che supportano l'aggiornamento OTA.
 2. La schermata si apre con una scheda per la tua radio: la sua immagine e il nome, il firmware che usa, e il confronto con la versione selezionata: **Aggiornato**, **La versione X è disponibile**, oppure **La versione X è più vecchia di questo firmware** quando l'installazione riporterebbe indietro la radio. **Avanzate** sulla scheda mostra il target PlatformIO e l'architettura, per l'assistenza.
-3. Sotto la scheda, scegli un canale di rilascio. Le note della versione selezionata si trovano sotto il pulsante **Aggiorna**.
+3. Sotto la scheda, scegli un canale di rilascio. Le note della versione selezionata si trovano sotto il pulsante **Aggiorna**. Una versione più nuova è subito in cima e scelta in modo predefinito, anche per MT_SW_FIRMWARE, e le nuove schede di un rilascio compaiono nell’elenco senza aggiornare l’app.
 
 ![La scheda della radio con un aggiornamento disponibile](../../assets/screenshots/firmware_radio_card.png)
 

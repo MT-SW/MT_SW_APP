@@ -19,7 +19,7 @@ Tartsd naprakészen a mesh-csomópontodat a legfrissebb firmware-rel az új funk
 
 1. Nyisd meg a csatlakoztatott csomópont **Beállítások** menüjét, és a **Speciális** alatt koppints a **Firmware-frissítés** pontra. A bejegyzés csak az OTA-képes csomópontoknál jelenik meg.
 2. A képernyő egy kártyával nyílik meg az eszközödről: képe és neve, az általa futtatott firmware, és az, hogy a kiválasztott kiadás hogyan viszonyul hozzá: **Naprakész**, **A X verzió elérhető**, vagy **A X verzió régebbi, mint ez a firmware**, ha a telepítés visszaminősítené az eszközt. A kártyán a **Speciális** a PlatformIO-célt és az architektúrát mutatja, támogatási célra.
-3. A kártya alatt válassz egy kiadási csatornát. A kiválasztott kiadás jegyzetei a **Frissítés** gomb alatt vannak.
+3. A kártya alatt válassz egy kiadási csatornát. A kiválasztott kiadás jegyzetei a **Frissítés** gomb alatt vannak. Az újabb verzió azonnal legfelül van és alapból ki van választva, az MT_SW_FIRMWARE-nél is, a kiadás új lapkái pedig az alkalmazás frissítése nélkül megjelennek a listában.
 
 ![Az eszközkártya, amelyen frissítés érhető el](../../assets/screenshots/firmware_radio_card.png)
 

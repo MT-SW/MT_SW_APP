@@ -19,7 +19,7 @@ Udržujte svůj mesh uzel aktuální s nejnovějším firmwarem kvůli novým fu
 
 1. Otevřete **Nastavení** pro připojený uzel a v části **Pokročilé** klepněte na **Aktualizace firmwaru**. Položka se zobrazí jen u uzlů, které podporují OTA.
 2. Obrazovka se otevře s kartou vašeho rádia: jeho obrázkem a názvem, firmwarem, který používá, a tím, jak se vybrané vydání srovnává: **Aktuální**, **Verze X je dostupná** nebo **Verze X je starší než tento firmware**, pokud by instalace znamenala downgrade rádia. Tlačítko **Pokročilé** na kartě ukazuje cíl PlatformIO a architekturu pro podporu.
-3. Pod kartou vyberte verzní kanál. Poznámky k vybranému vydání jsou pod tlačítkem **Aktualizovat**.
+3. Pod kartou vyberte verzní kanál. Poznámky k vybranému vydání jsou pod tlačítkem **Aktualizovat**. Novější verze je hned nahoře a vybraná jako výchozí, i u MT_SW_FIRMWARE, a nové desky z vydání se v seznamu objeví bez aktualizace aplikace.
 
 ![Karta rádia s dostupnou aktualizací](../../assets/screenshots/firmware_radio_card.png)
 

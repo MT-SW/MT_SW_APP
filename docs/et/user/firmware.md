@@ -19,7 +19,7 @@ Hoia oma mesh-i sõlm ajakohasena uusima püsivaraga, et saada uusi funktsioone,
 
 1. Ava ühendatud sõlme **Seaded** ja puuduta jaotises **Täpsemad** nuppu **Püsivara uuendus**. Kirje ilmub ainult sõlmedele, mis toetavad õhu kaudu (OTA) uuendamist.
 2. Ekraan avaneb kaardiga sinu seadme kohta: selle pilt ja nimi, püsivara, mida see käitab, ning kuidas valitud väljalase võrdleb: **Ajakohane**, **Versioon X on saadaval** või **Versioon X on vanem kui see püsivara**, kui selle paigaldamine seadme versiooni alandaks. Kaardi **Täpsemad** näitab toe jaoks PlatformIO sihtmärki ja arhitektuuri.
-3. Kaardi all vali väljalaskekanal. Valitud väljalaske märkmed asuvad nupu **Uuenda** all.
+3. Kaardi all vali väljalaskekanal. Valitud väljalaske märkmed asuvad nupu **Uuenda** all. Uuem versioon on kohe üleval ja vaikimisi valitud, ka MT_SW_FIRMWARE puhul, ning väljalaske uued plaadid ilmuvad loendisse ilma rakendust uuendamata.
 
 ![Seade kaardiga, kus uuendus on saadaval](../../assets/screenshots/firmware_radio_card.png)
 

@@ -19,7 +19,7 @@ Udržujte svoj uzol mesh na najnovšom firmvéri kvôli novým funkciám, oprav�
 
 1. Otvorte **Nastavenia** pre pripojený uzol a v časti **Rozšírené** ťuknite na **Aktualizácia firmvéru**. Položka sa zobrazí iba pri uzloch s podporou OTA.
 2. Obrazovka sa otvorí s kartou vášho rádia: jeho obrázok a názov, firmvér, ktorý používa, a ako sa vybraná verzia porovnáva: **Aktuálne**, **Verzia X je dostupná**, alebo **Verzia X je staršia ako tento firmvér**, keď by inštalácia rádio vrátila na staršiu verziu. **Rozšírené** na karte ukazuje cieľ PlatformIO a architektúru, na účely podpory.
-3. Pod kartou vyberte kanál vydaní. Poznámky k vybranému vydaniu sú pod tlačidlom **Aktualizovať**.
+3. Pod kartou vyberte kanál vydaní. Poznámky k vybranému vydaniu sú pod tlačidlom **Aktualizovať**. Novšia verzia je hneď navrchu a vybraná ako predvolená, aj pri MT_SW_FIRMWARE, a nové dosky z vydania sa v zozname objavia bez aktualizácie aplikácie.
 
 ![Karta rádia s dostupnou aktualizáciou](../../assets/screenshots/firmware_radio_card.png)
 

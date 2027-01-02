@@ -67,6 +67,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- **Posodobitev vdelane programske opreme.** Novejša različica je takoj na vrhu in privzeto izbrana, tudi pri MT_SW_FIRMWARE, nove plošče iz izdaje pa se na seznamu pojavijo brez posodobitve aplikacije.
 - Ob odprtju pogovora se sporočila dvignejo šele, ko je zaslon viden, nova pa sledijo za njimi.
 - **Vstop v kanal.** Sporočila se spet nežno dvignejo, ko je zaslon pogovora viden.
 - **Urejenejša stran vozlišča.** Gumba za osvežitev in zgodovino stojita v ravnih stolpcih, izbira kanala ima naš videz, majhni izbirni gumbi pa mečejo manjšo senco.

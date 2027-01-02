@@ -75,3 +75,6 @@ data class DeviceHardware(
  */
 val DeviceHardware.heroImageFile: String?
     get() = images?.getOrNull(1) ?: images?.getOrNull(0)
+
+/** A device name for comparing: without `-`, `_`, spaces and letter case. */
+fun plainDeviceName(name: String): String = name.filter { it.isLetterOrDigit() }.lowercase()

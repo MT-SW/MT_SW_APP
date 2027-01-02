@@ -19,7 +19,7 @@ Mantén o teu nodo de malla ao día co último firmware para ter novas funcións
 
 1. Abre **Axustes** do nodo conectado e, en **Avanzado**, toca **Actualización de firmware**. A entrada só aparece nos nodos que admiten OTA.
 2. A pantalla abre cunha tarxeta para o teu dispositivo: a súa imaxe e nome, o firmware que usa, e como se compara a versión elixida: **Ao día**, **A versión X está dispoñible**, ou **A versión X é anterior a este firmware** cando instalala suporía baixar a versión do dispositivo. **Avanzado** na tarxeta mostra o destino PlatformIO e a arquitectura, para soporte técnico.
-3. Debaixo da tarxeta, elixe un canal de publicación. As notas da versión elixida aparecen debaixo do botón **Actualizar**.
+3. Debaixo da tarxeta, elixe un canal de publicación. As notas da versión elixida aparecen debaixo do botón **Actualizar**. Unha versión máis nova aparece de contado arriba e queda escollida por defecto, tamén en MT_SW_FIRMWARE, e as placas novas dunha publicación saen na lista sen actualizar a aplicación.
 
 ![A tarxeta do dispositivo cunha actualización dispoñible](../../assets/screenshots/firmware_radio_card.png)
 

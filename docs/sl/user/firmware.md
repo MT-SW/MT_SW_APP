@@ -19,7 +19,7 @@ Vaše vozlišče mesh ohranjajte z najnovejšo vdelano programsko opremo zaradi 
 
 1. Odprite **Nastavitve** za povezano vozlišče in pod **Napredno** tapnite **Posodobitev firmwarea**. Vnos se prikaže samo pri vozliščih, ki podpirajo posodobitve OTA.
 2. Zaslon se odpre s kartico za vaš radio: njegova slika in ime, firmware, ki ga zdaj uporablja, ter kako se izbrana izdaja primerja: **Posodobljeno**, **Na voljo je različica X** ali **Različica X je starejša od tega firmwarea**, če bi namestitev pomenila nazaj na starejšo različico. **Napredno** na kartici prikaže ciljni PlatformIO in arhitekturo, za podporo.
-3. Pod kartico izberite kanal izdaj. Opombe k izbrani izdaji so pod gumbom **Posodobi**.
+3. Pod kartico izberite kanal izdaj. Opombe k izbrani izdaji so pod gumbom **Posodobi**. Novejša različica je takoj na vrhu in privzeto izbrana, tudi pri MT_SW_FIRMWARE, nove plošče iz izdaje pa se na seznamu pojavijo brez posodobitve aplikacije.
 
 ![Kartica radia s posodobitvijo na voljo](../../assets/screenshots/firmware_radio_card.png)
 

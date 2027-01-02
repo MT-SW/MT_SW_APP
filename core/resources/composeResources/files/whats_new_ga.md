@@ -67,6 +67,7 @@
 - Glacann an logchomhad paicéad níos lú spáis, agus scríobhann an nasc níos lú iontrálacha.
 - Luann dialóga athshocraithe an ghléis an nód a bhaineann leo.
 ## fix | Earráidí a ceartaíodh
+- **Nuashonrú dochtearraí.** Bíonn leagan níos nuaí ag an mbarr láithreach agus roghnaithe de réir réamhshocraithe, i MT_SW_FIRMWARE chomh maith, agus feictear cláir nua eisiúna sa liosta gan an aip a nuashonrú.
 - Nuair a osclaítear comhrá ní ardaíonn na teachtaireachtaí go dtí go bhfeictear an scáileán, agus leanann na cinn nua iad.
 - **Dul isteach i gcainéal.** Ardaíonn teachtaireachtaí arís go réidh nuair a bhíonn scáileán na comhrá le feiceáil.
 - **Leathanach níos néata don nód.** Tá cnaipí athnuachana agus stair i gcolúin dhíreacha, tá stíl ár gcainéil ag rogha an chainéil agus caitheann cnaipí beaga roghnúcháin scáth níos lú.

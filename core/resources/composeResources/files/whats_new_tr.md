@@ -67,6 +67,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- **Donanım yazılımı güncellemesi.** Yeni sürüm hemen en üstte görünür ve varsayılan olarak seçilir (MT_SW_FIRMWARE için de), bir yayındaki yeni kartlar da uygulama güncellenmeden listede belirir.
 - Bir konuşma açıldığında mesajlar ancak ekran göründükten sonra yükselir, yeniler de ardından gelir.
 - **Bir kanala girme.** Sohbet ekranı göründüğünde mesajlar yeniden yumuşakça yukarı kayar.
 - **Daha düzenli bir düğüm sayfası.** Yenileme ve geçmiş düğmeleri düz sütunlarda duruyor, kanal seçimi bizim görünümümüzde ve küçük seçim düğmeleri daha küçük bir gölge düşürüyor.

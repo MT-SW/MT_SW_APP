@@ -67,6 +67,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- **Actualització del microprogramari.** Una versió més nova surt de seguida a dalt i queda triada per defecte, també a MT_SW_FIRMWARE, i les plaques noves d’una publicació apareixen a la llista sense actualitzar l’aplicació.
 - En obrir una conversa, els missatges pugen quan la pantalla ja es veu, i els nous arriben després.
 - **Entrar en un canal.** Els missatges tornen a pujar suaument quan la pantalla de la conversa ja es veu.
 - **Una pàgina de node més ordenada.** Els botons d'actualitzar i d'historial estan en columnes rectes, l'elecció de canal té el nostre aspecte i els botons petits d'elecció projecten una ombra més petita.

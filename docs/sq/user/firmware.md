@@ -19,7 +19,7 @@ Mbajeni nyjen tuaj të mesh-it të përditësuar me firmware-in më të fundit p
 
 1. Hapni **Cilësimet** për nyjen e lidhur dhe, nën **Të avancuara**, prekni **Përditësimi i firmware-it**. Kjo hyrje shfaqet vetëm për nyjet që mbështesin përditësim OTA.
 2. Ekrani hapet me një kartelë për pajisjen tuaj: fotografinë dhe emrin e saj, firmware-in që përdor, dhe si krahasohet versioni i zgjedhur: **Është e përditësuar**, **Versioni X është i disponueshëm**, ose **Versioni X është më i vjetër se ky firmware** kur instalimi i tij do ta kthente pajisjen mbrapsht. **Të avancuara** te kartela tregon objektivin PlatformIO dhe arkitekturën, për mbështetje.
-3. Nën kartelën, zgjidhni një kanal publikimi. Shënimet e versionit të zgjedhur ndodhen nën butonin **Përditëso**.
+3. Nën kartelën, zgjidhni një kanal publikimi. Shënimet e versionit të zgjedhur ndodhen nën butonin **Përditëso**. Versioni më i ri del menjëherë në krye dhe zgjidhet si parazgjedhje, edhe te MT_SW_FIRMWARE, dhe pllakat e reja të një botimi shfaqen në listë pa përditësuar aplikacionin.
 
 ![Kartela e pajisjes me një përditësim të disponueshëm](../../assets/screenshots/firmware_radio_card.png)
 

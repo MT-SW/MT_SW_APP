@@ -19,7 +19,7 @@ Atnaujinkite savo mesh mazgo programinę įrangą naujausia versija, kad gautum�
 
 1. Atverkite prijungto mazgo **Nustatymus** ir skiltyje **Išplėstiniai** palieskite **Programinės įrangos atnaujinimas**. Ši eilutė rodoma tik mazgams, kurie palaiko atnaujinimą per orą (OTA).
 2. Ekranas atsidaro su jūsų įrenginio kortele: jo paveikslėliu ir pavadinimu, programine įranga, kuri jame veikia, ir tuo, kaip pasirinkta versija lyginasi: **Atnaujinta**, **Versija X yra prieinama** arba **Versija X senesnė nei ši programinė įranga**, kai jos įdiegimas grąžintų įrenginį į senesnę versiją. **Išplėstiniai** kortelėje rodo PlatformIO tikslą ir architektūrą, pagalbai.
-3. Po kortele pasirinkite leidimo kanalą. Pasirinktos versijos pastabos yra po mygtuku **Atnaujinti**.
+3. Po kortele pasirinkite leidimo kanalą. Pasirinktos versijos pastabos yra po mygtuku **Atnaujinti**. Naujesnė versija iškart yra viršuje ir pasirinkta pagal numatymą, taip pat ir MT_SW_FIRMWARE, o naujos leidimo plokštės sąraše atsiranda neatnaujinus programėlės.
 
 ![Įrenginio kortelė su prieinamu atnaujinimu](../../assets/screenshots/firmware_radio_card.png)
 

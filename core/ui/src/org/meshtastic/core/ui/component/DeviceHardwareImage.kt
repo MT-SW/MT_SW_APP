@@ -65,6 +65,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.heroImageFile
+import org.meshtastic.core.model.plainDeviceName
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.device_drawing_note
@@ -114,9 +115,16 @@ fun bundledDeviceImageName(deviceHardware: DeviceHardware): String? = listOfNotN
     deviceHardware.heroImageFile?.removeSuffix(".svg"),
     deviceHardware.platformioTarget,
     DRAWING_OF_TARGET[deviceHardware.platformioTarget],
+    drawingSpelledLike(deviceHardware.platformioTarget),
     deviceHardware.pictureTarget,
 )
     .firstOrNull { it in DEVICE_IMAGE_NAMES }
+
+/** Our drawing whose name differs from [target] only in `-`, `_` or letter case, as firmware file names often do. */
+private fun drawingSpelledLike(target: String): String? {
+    val wanted = plainDeviceName(target)
+    return DEVICE_IMAGE_NAMES.firstOrNull { wanted.isNotEmpty() && plainDeviceName(it) == wanted }
+}
 
 /**
  * MT_SW: a stand-in for a model the device list does not know, so that our drawing named after the model itself (for

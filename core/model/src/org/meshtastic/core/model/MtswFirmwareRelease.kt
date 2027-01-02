@@ -43,6 +43,21 @@ data class GithubAsset(
 private val MTSW_PACKAGE = Regex("^MT_SW_firmware-(.+)-all\\.zip$")
 private val MTSW_UF2 = Regex("^MT_SW_firmware-.+-(\\d+\\.\\d+\\.\\d+\\.[0-9a-f]+)\\.uf2$")
 
+private val MTSW_BOARD_FILE =
+    Regex("^MT_SW_firmware-(.+)-\\d+\\.\\d+\\.\\d+\\.[0-9a-f]+(-ota\\.zip|\\.uf2|\\.factory\\.bin|\\.bin)$")
+
+/** The boards this release has files for, each with the chip family its kinds of files point to. */
+fun FirmwareRelease.mtswBoards(): Map<String, String> = assets.keys
+    .mapNotNull { MTSW_BOARD_FILE.find(it) }
+    .groupBy({ it.groupValues[1] }, { it.groupValues[2] })
+    .mapValues { (_, kinds) ->
+        when {
+            "-ota.zip" in kinds -> "nrf52840"
+            ".uf2" in kinds -> "rp2040"
+            else -> "esp32"
+        }
+    }
+
 private const val MTSW_TITLE = "MT_SW_FIRMWARE"
 
 /** Our own version name from a release tag: "v2(2.8.2)" is V2; the base it was built on is added from the files. */

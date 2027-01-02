@@ -19,7 +19,7 @@ Coinnigh do nód mesh nuashonraithe leis an bhfirmware is déanaí le haghaidh g
 
 1. Oscail **Socruithe** don nód nasctha agus, faoi **Casta ar leith**, tapáil **Nuashonrú Firmware**. Ní thaispeántar an iontráil ach do nóid a bhfuil OTA ar a gcumas.
 2. Osclaítear an scáileán le cárta do ghléis: a phictiúr agus a ainm, an firmware a ritheann sé, agus conas a chuireann an scaoileadh roghnaithe i gcomparáid leis: **Suas chun dáta**, **Tá leagan X ar fáil**, nó **Tá leagan X níos sine ná an firmware seo** nuair a dhéanfadh a shuiteáil an gléas a chúlú. Taispeánann **Casta ar leith** ar an gcárta an sprioc PlatformIO agus an ailtireacht, le haghaidh tacaíochta.
-3. Faoin gcárta, roghnaigh cainéal scaoilte. Tá nótaí an scaoilte roghnaithe faoi chnaipe **Nuashonraigh**.
+3. Faoin gcárta, roghnaigh cainéal scaoilte. Tá nótaí an scaoilte roghnaithe faoi chnaipe **Nuashonraigh**. Bíonn leagan níos nuaí ag an mbarr láithreach agus roghnaithe de réir réamhshocraithe, i MT_SW_FIRMWARE chomh maith, agus feictear cláir nua eisiúna sa liosta gan an aip a nuashonrú.
 
 ![Cárta an ghléis le nuashonrú ar fáil](../../assets/screenshots/firmware_radio_card.png)
 

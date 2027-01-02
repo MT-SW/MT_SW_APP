@@ -19,7 +19,7 @@ Držite svoj čvor mreže ažurnim najnovijim firmverom radi novih funkcija, pop
 
 1. Otvorite **Podešavanja** za povezani čvor i, u odeljku **Napredno**, dodirnite **Ažuriranje firmvera**. Stavka se pojavljuje samo za čvorove koji podržavaju OTA.
 2. Ekran se otvara sa karticom za vaš uređaj: njegova slika i naziv, firmver koji pokreće i kako se izabrano izdanje poredi: **Ažurirano**, **Verzija X je dostupna** ili **Verzija X je starija od ovog firmvera** kada bi njeno instaliranje vratilo uređaj na stariju verziju. **Napredno** na kartici pokazuje PlatformIO cilj i arhitekturu, za podršku.
-3. Ispod kartice izaberite kanal izdanja. Beleške izabranog izdanja nalaze se ispod dugmeta **Ažuriraj**.
+3. Ispod kartice izaberite kanal izdanja. Beleške izabranog izdanja nalaze se ispod dugmeta **Ažuriraj**. Novija verzija je odmah na vrhu i podrazumevano izabrana, i za MT_SW_FIRMWARE, a nove pločice iz izdanja pojavljuju se na spisku bez ažuriranja aplikacije.
 
 ![Kartica uređaja sa dostupnim ažuriranjem](../../assets/screenshots/firmware_radio_card.png)
 

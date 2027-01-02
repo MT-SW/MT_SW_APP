@@ -19,7 +19,7 @@ Kenbe nœud mesh ou a ajou ak dènye firmware a pou nouvo fonksyon, koreksyon er
 
 1. Louvri **Paramèt** pou nœud konekte a epi, anba **Avanse**, tape **Mizajou firmware**. Antre sa a parèt sèlman pou nœud ki kapab OTA.
 2. Ekran an louvri ak yon kat pou aparèy ou a: imaj li ak non li, firmware li kouri, ak jan vèsyon chwazi a konpare: **Ajou**, **Vèsyon X disponib**, oswa **Vèsyon X pi ansyen pase firmware sa a** lè enstale l ta fè aparèy la retounen an aryè. **Avanse** sou kat la montre sib PlatformIO ak achitekti a, pou sipò.
-3. Anba kat la, chwazi yon chèn vèsyon. Nòt vèsyon chwazi a parèt anba bouton **Mete ajou**.
+3. Anba kat la, chwazi yon chèn vèsyon. Nòt vèsyon chwazi a parèt anba bouton **Mete ajou**. Vèsyon ki pi nouvo a parèt anwo touswit epi li chwazi pa default, nan MT_SW_FIRMWARE tou, epi nouvo kat yon piblikasyon parèt nan lis la san mete aplikasyon an ajou.
 
 ![Kat aparèy la ak yon mizajou disponib](../../assets/screenshots/firmware_radio_card.png)
 

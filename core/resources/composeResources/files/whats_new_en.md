@@ -67,6 +67,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- **Firmware update.** A newer version is at the top and picked by default right away, also for MT_SW_FIRMWARE, and new boards of a release appear in the list without an app update.
 - Opening a conversation, the messages rise only once the screen is in view, and the new ones follow them.
 - **Entering a channel.** Messages again rise gently once the conversation screen is in view.
 - **A tidier node page.** Refresh and history buttons stand in straight columns, the channel choice has our look and small choice buttons cast a smaller shadow.

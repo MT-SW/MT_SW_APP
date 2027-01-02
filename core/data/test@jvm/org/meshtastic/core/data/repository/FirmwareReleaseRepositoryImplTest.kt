@@ -201,6 +201,17 @@ class FirmwareReleaseRepositoryImplTest {
     }
 
     @Test
+    fun `bundled rows do not count as fetched so the network is asked right away`() = runRealTimeTest {
+        seedBundled(Releases(stable = listOf(release("v2.7.15.567b8ea"))))
+        serveReleases(NetworkFirmwareReleases(releases = Releases(stable = listOf(release("v2.7.26.54e0d8d")))))
+
+        val emissions = repository.stableRelease.toList()
+
+        assertEquals("v2.7.15.567b8ea", emissions.first()?.id)
+        assertEquals("v2.7.26.54e0d8d", emissions.last()?.id)
+    }
+
+    @Test
     fun newerBundledSnapshotReplacesOlderCache() = runRealTimeTest {
         // App update ships a fresher bundle than what a network-starved user has cached.
         dao.insert(FirmwareReleaseEntity(id = "v2.7.15.567b8ea", releaseType = FirmwareReleaseType.STABLE))

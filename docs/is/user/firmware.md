@@ -19,7 +19,7 @@ Haltu mesh-hnútnum þínum uppfærðum með nýjasta fastbúnaðinum fyrir nýj
 
 1. Opnaðu **Stillingar** fyrir tengda hnútinn og ýttu undir **Ítarlegt** á **Uppfærsla fastbúnaðar**. Atriðið birtist aðeins fyrir hnúta sem styðja OTA.
 2. Skjárinn opnast með korti fyrir tækið þitt: mynd þess og heiti, fastbúnaðinn sem það keyrir, og hvernig valda útgáfan ber sig saman: **Uppfært**, **Útgáfa X er tiltæk**, eða **Útgáfa X er eldri en þessi fastbúnaður** þegar uppsetning myndi færa tækið aftur á eldri útgáfu. **Ítarlegt** á kortinu sýnir PlatformIO-markmiðið og arkitektúrinn, til stuðnings.
-3. Fyrir neðan kortið velurðu útgáfurás. Útgáfuskýringar valinnar útgáfu eru undir hnappnum **Uppfæra**.
+3. Fyrir neðan kortið velurðu útgáfurás. Útgáfuskýringar valinnar útgáfu eru undir hnappnum **Uppfæra**. Nýrri útgáfa er strax efst og valin sjálfkrafa, líka fyrir MT_SW_FIRMWARE, og ný borð í útgáfu birtast á listanum án þess að uppfæra forritið.
 
 ![Tækiskortið með uppfærslu tiltæka](../../assets/screenshots/firmware_radio_card.png)
 

@@ -225,7 +225,10 @@ class FirmwareUpdateViewModel(
                 types
                     .flatMap { safeCatching { firmwareReleaseRepository.listReleases(it) }.getOrDefault(emptyList()) }
                     .distinctBy { it.id }
-                    .sortedByDescending { it.asDeviceVersion() }
+                    // Ours stay as GitHub lists them, newest first: V3 may be built on the same base as V2.
+                    .let { all ->
+                        if (type == FirmwareReleaseType.MTSW) all else all.sortedByDescending { it.asDeviceVersion() }
+                    }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(VERSIONS_KEEP_MS), emptyList())
 
@@ -345,12 +348,14 @@ class FirmwareUpdateViewModel(
     /** The models a connected device can be given by hand: only of its own architecture, so the installer fits. */
     @OptIn(ExperimentalCoroutinesApi::class)
     val connectedModels: StateFlow<List<DeviceHardware>> by lazy {
-        deviceHardware
-            .map { it?.architecture }
+        combine(deviceHardware.map { it?.architecture }.distinctUntilChanged(), channelReleases) { arch, releases ->
+            arch to releases.filter { it.releaseType == FirmwareReleaseType.MTSW }
+        }
             .distinctUntilChanged()
-            .mapLatest { architecture ->
+            .mapLatest { (architecture, ours) ->
                 safeCatching { deviceHardwareRepository.listAll() }
                     .getOrDefault(emptyList())
+                    .withReleaseTargets(ours, connectedArchitecture = architecture)
                     .filter { it.architecture == architecture && it.displayName.isNotBlank() }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(VERSIONS_KEEP_MS), emptyList())
@@ -469,7 +474,11 @@ class FirmwareUpdateViewModel(
         selectedReleaseType.value = type
         if (standaloneUpdate) {
             Logger.i { "Firmware update: channel $type chosen for a device with no connection" }
-            viewModelScope.launch { loadStandaloneReleases() }
+            // Our releases may carry boards the catalogue lacks, so the model list depends on the source.
+            viewModelScope.launch {
+                loadStandaloneModels()
+                loadStandaloneReleases()
+            }
             return
         }
         checkForUpdates()
@@ -627,7 +636,11 @@ class FirmwareUpdateViewModel(
                     if (selectedType == FirmwareReleaseType.LOCAL) {
                         flowOf(null)
                     } else {
-                        firmwareReleaseRepository.getReleaseFlow(selectedType)
+                        // The default is the newest of the saved release and the list just fetched from the network.
+                        combine(firmwareReleaseRepository.getReleaseFlow(selectedType), channelReleases) { saved, all ->
+                            newestRelease(saved, all.firstOrNull { it.releaseType == selectedType })
+                        }
+                            .distinctUntilChanged()
                     }
                 // A BLE bootloader upgrade puts back the running release from whichever channel lists it. The nightly
                 // flow is read only when selected: locked users never fetch from the nightly host.
@@ -895,6 +908,7 @@ class FirmwareUpdateViewModel(
             deviceHardwareRepository.listAll()
         }
             .getOrDefault(emptyList())
+            .withReleaseTargets(ownReleases())
             .filter {
                 val address = (state.value as? FirmwareUpdateState.Ready)?.address.orEmpty()
                 if (standaloneDfuAddress(address) != null) {
@@ -908,6 +922,13 @@ class FirmwareUpdateViewModel(
         Logger.i { "Firmware update: ${models.size} device models to choose from" }
         editChoice { it.copy(models = models, loading = false) }
     }
+
+    private suspend fun ownReleases(): List<FirmwareRelease> =
+        if (selectedReleaseType.value == FirmwareReleaseType.MTSW) {
+            safeCatching { firmwareReleaseRepository.listReleases(FirmwareReleaseType.MTSW) }.getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
 
     /** The board is not on the model list (home-made or other): its kind is asked for, then an own file is used. */
     fun selectStandaloneDiy() {

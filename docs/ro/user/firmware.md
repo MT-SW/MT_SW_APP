@@ -19,7 +19,7 @@ Mențineți nodul dvs. din rețeaua mesh la zi cu cel mai recent firmware, pentr
 
 1. Deschideți **Setări** pentru nodul conectat și, sub **Avansate**, atingeți **Actualizare firmware**. Opțiunea apare doar pentru nodurile care pot fi actualizate OTA.
 2. Ecranul se deschide cu un card pentru dispozitivul dvs.: imaginea și numele său, firmware-ul pe care rulează și cum se compară versiunea aleasă: **La zi**, **Versiunea X este disponibilă** sau **Versiunea X este mai veche decât acest firmware**, când instalarea ar readuce dispozitivul la o versiune mai veche. **Avansate** de pe card arată ținta PlatformIO și arhitectura, pentru suport.
-3. Sub card, alegeți un canal de versiuni. Notele versiunii alese se află sub butonul **Actualizați**.
+3. Sub card, alegeți un canal de versiuni. Notele versiunii alese se află sub butonul **Actualizați**. O versiune mai nouă apare imediat sus și este aleasă implicit, și la MT_SW_FIRMWARE, iar plăcile noi dintr-o lansare apar în listă fără actualizarea aplicației.
 
 ![Cardul dispozitivului cu o actualizare disponibilă](../../assets/screenshots/firmware_radio_card.png)
 
