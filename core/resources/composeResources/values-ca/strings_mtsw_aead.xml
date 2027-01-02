@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="channel_aead_title">Xifratge reforçat</string>
-    <string name="channel_aead_description">Una nova manera de xifrar el canal (use_aead): també detecta missatges falsificats i alterats. Cal un firmware més nou. Activeu-lo a tothom del canal o no us podreu llegir.</string>
+    <string name="channel_aead_description">Una nova manera de xifrar el canal (use_aead): també detecta missatges falsificats i alterats. Funció experimental, cal el firmware 2.8.1 o més nou. Activeu-lo a tothom del canal o no us podreu llegir.</string>
 </resources>

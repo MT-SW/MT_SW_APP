@@ -11,7 +11,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
-- Sterkere versleuteling: Een nieuwe manier om het kanaal te versleutelen (use_aead): herkent ook vervalste en gewijzigde berichten. Vereist nieuwere firmware. Zet dit aan bij iedereen op het kanaal, anders kunnen jullie elkaar niet lezen.
+- Sterkere versleuteling: Een nieuwe manier om het kanaal te versleutelen (use_aead): herkent ook vervalste en gewijzigde berichten. Experimentele functie, vereist firmware 2.8.1 of nieuwer. Zet dit aan bij iedereen op het kanaal, anders kunnen jullie elkaar niet lezen.
 - **Ook vloeiend in de rest van de app.** Velden en kaarten in instellingen en knooppuntdetails, panelen op de kaart, het SOS-alarm, laadschermen en apparaatlijsten verschijnen niet meer plotseling. Ze verdwijnen ook vloeiend, kaarten in de lange lijsten met radio-instellingen schuiven op hun plaats en een gewijzigde meting knippert kort.
 - De kaarten van buren, route en netwerkzoektocht schuiven van onderaf in beeld.
 - **Lijsten omhoog en omlaag scrollen.** Het duurt altijd even lang en hapert niet meer bij kaarten van verschillende hoogte, ook op Android.

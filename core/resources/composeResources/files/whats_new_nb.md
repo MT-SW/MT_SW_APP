@@ -11,7 +11,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
-- Forsterket kryptering: En ny måte å kryptere kanalen på (use_aead): den oppdager også forfalskede og endrede meldinger. Krever nyere fastvare. Slå den på hos alle på kanalen, ellers kan dere ikke lese hverandre.
+- Forsterket kryptering: En ny måte å kryptere kanalen på (use_aead): den oppdager også forfalskede og endrede meldinger. Eksperimentell funksjon, krever fastvare 2.8.1 eller nyere. Slå den på hos alle på kanalen, ellers kan dere ikke lese hverandre.
 - **Jevnt også i resten av appen.** Felt og kort i innstillinger og nodedetaljer, paneler på kartet, SOS-alarmen, lasteskjermer og enhetslister spretter ikke lenger plutselig frem. De forsvinner også mykt, kort i de lange listene med radioinnstillinger glir på plass, og en endret måling blinker kort.
 - Kartene for naboer, rute og nettverkssøk glir inn nedenfra.
 - **Rulling i lister opp og ned.** Den tar alltid like lang tid og hakker ikke lenger med kort i ulik høyde, heller ikke på Android.

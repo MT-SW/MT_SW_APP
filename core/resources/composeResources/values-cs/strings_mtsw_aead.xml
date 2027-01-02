@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="channel_aead_title">Posílené šifrování</string>
-    <string name="channel_aead_description">Nový způsob šifrování kanálu (use_aead): odhalí i podvržené a upravené zprávy. Vyžaduje novější firmware. Zapněte ho všem na kanálu, jinak si zprávy nepřečtete.</string>
+    <string name="channel_aead_description">Nový způsob šifrování kanálu (use_aead): odhalí i podvržené a upravené zprávy. Experimentální funkce, vyžaduje firmware 2.8.1 nebo novější. Zapněte ho všem na kanálu, jinak si zprávy nepřečtete.</string>
 </resources>

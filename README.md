@@ -191,7 +191,7 @@ Do trzech radiów naraz, osobne okna.
 - **Osobne okno dla urządzenia** (komputer i przeglądarka): cała aplikacja z drugim urządzeniem w osobnym oknie lub karcie, z własnymi ustawieniami i historią.
 - **Multiplexer TCP/BT:** inne programy łączą się z aplikacją jak z urządzeniem (sieć lub Bluetooth). Domyślnie wyłączony; można ograniczyć do odczytu albo zablokować administrowanie i wiadomości. Można ustawić hasło dostępu (domyślnie wyłączone).
 - **Porównanie urządzeń** obok siebie oraz **Konsola** z prostymi poleceniami po polsku.
-- **Wzmocnione szyfrowanie kanału** (use_aead): przełącznik w ustawieniach kanału i w Konsoli; muszą go włączyć wszyscy na kanale.
+- **Wzmocnione szyfrowanie kanału** (use_aead): przełącznik w ustawieniach kanału i w Konsoli; muszą go włączyć wszyscy na kanale. Funkcja eksperymentalna, wymaga firmware 2.8.1 lub nowszego.
 - Ikona połączenia zmienia kolor: złoty (połączone), biały (łączenie), czerwony (rozłączone), fioletowy (urządzenie śpi) i mruga przy nadawaniu i odbiorze.
 - Rozpoznaje oprogramowanie radia MT_SW_FIRMWARE i pokazuje jego nazwę.
 - **Lokalny serwer TAK** dla programów ATAK i podobnych.
@@ -736,7 +736,7 @@ Up to three radios at once, separate windows.
 - **A separate window for a device** (desktop and browser): the whole app with a second device in its own window or tab, with its own settings and history.
 - **Multiplexer TCP/BT:** other programs connect to the app as if it were the device (network or Bluetooth). Off by default; can be limited to reading, or administration and messages can be blocked. An access password can be set (off by default).
 - **Device comparison** side by side and a **Console** with simple commands.
-- **Stronger channel encryption** (use_aead): a switch in the channel settings and in the console; everyone on the channel needs it.
+- **Stronger channel encryption** (use_aead): a switch in the channel settings and in the console; everyone on the channel needs it. Experimental feature, needs firmware 2.8.1 or newer.
 - The connection icon changes colour: gold (connected), white (connecting), red (disconnected), purple (device asleep), and blinks when sending and receiving.
 - Recognizes the MT_SW_FIRMWARE radio firmware and shows its name.
 - **Local TAK server** for ATAK and similar programs.

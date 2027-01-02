@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="channel_aead_title">Okrepljeno šifriranje</string>
-    <string name="channel_aead_description">Nov način šifriranja kanala (use_aead): zazna tudi ponarejena in spremenjena sporočila. Potrebuje novejšo vdelano programsko opremo. Vklopite ga vsem na kanalu, sicer si sporočil ne morete brati.</string>
+    <string name="channel_aead_description">Nov način šifriranja kanala (use_aead): zazna tudi ponarejena in spremenjena sporočila. Poskusna funkcija, potrebuje vdelano programsko opremo 2.8.1 ali novejšo. Vklopite ga vsem na kanalu, sicer si sporočil ne morete brati.</string>
 </resources>

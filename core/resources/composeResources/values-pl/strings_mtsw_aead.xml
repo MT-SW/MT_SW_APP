@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="channel_aead_title">Wzmocnione szyfrowanie</string>
-    <string name="channel_aead_description">Nowy sposób szyfrowania kanału (use_aead): wykrywa też podrobione i zmienione wiadomości. Wymaga nowszego firmware. Włącz go u wszystkich na tym kanale, inaczej nie odczytacie swoich wiadomości.</string>
+    <string name="channel_aead_description">Nowy sposób szyfrowania kanału (use_aead): wykrywa też podrobione i zmienione wiadomości. Funkcja eksperymentalna, wymaga firmware 2.8.1 lub nowszego. Włącz go u wszystkich na tym kanale, inaczej nie odczytacie swoich wiadomości.</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="channel_aead_title">加强加密</string>
-    <string name="channel_aead_description">一种新的频道加密方式（use_aead）：还能发现伪造和被篡改的消息。需要较新的固件。请让频道上的所有人都开启，否则无法读取彼此的消息。</string>
+    <string name="channel_aead_description">一种新的频道加密方式（use_aead）：还能发现伪造和被篡改的消息。实验性功能，需要 2.8.1 或更新版本的固件。请让频道上的所有人都开启，否则无法读取彼此的消息。</string>
 </resources>
