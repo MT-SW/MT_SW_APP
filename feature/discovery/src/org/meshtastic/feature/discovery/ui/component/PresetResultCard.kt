@@ -75,10 +75,10 @@ fun PresetResultCard(
 
             // Per-preset AI summary
             val summaryText = aiSummary ?: result.aiSummary
-            ExpandMotion(visible = !summaryText.isNullOrBlank()) {
+            ExpandMotion(value = summaryText?.takeIf { it.isNotBlank() }) { text ->
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                 Text(
-                    text = summaryText,
+                    text = text,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
