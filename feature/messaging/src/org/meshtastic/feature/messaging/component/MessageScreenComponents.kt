@@ -139,6 +139,7 @@ import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.ExtendedFloatingActionButton
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingActionButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.LinkedNodeChip
@@ -153,11 +154,11 @@ import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.smartScrollToIndex
@@ -234,30 +235,33 @@ fun BoxScope.ScrollToBottomFab(
             )
         }
 
-    if (unreadCount > 0 && newestUnreadSender != null) {
-        ExtendedFloatingActionButton(
-            modifier = fabModifier.popIn(),
-            onClick = onClick,
-            icon = icon,
-            text = {
-                Text(
-                    text =
-                    if (unreadCount > 1) {
-                        stringResource(Res.string.jump_to_latest_from_and_more, newestUnreadSender, unreadCount - 1)
-                    } else {
-                        stringResource(Res.string.jump_to_latest_from, newestUnreadSender)
+    SwapMotion(newestUnreadSender.takeIf { unreadCount > 0 }, modifier = fabModifier) { sender ->
+        if (sender != null) {
+            ExtendedFloatingActionButton(
+                onClick = onClick,
+                icon = icon,
+                text = {
+                    Text(
+                        text =
+                        if (unreadCount > 1) {
+                            stringResource(Res.string.jump_to_latest_from_and_more, sender, unreadCount - 1)
+                        } else {
+                            stringResource(Res.string.jump_to_latest_from, sender)
+                        },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+            )
+        } else {
+            FloatingActionButton(onClick = onClick) {
+                BadgedBox(
+                    badge = {
+                        FadeMotion(value = unreadCount.takeIf { it > 0 }) { count -> Badge { Text(count.toString()) } }
                     },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-        )
-    } else {
-        FloatingActionButton(modifier = fabModifier.popIn(), onClick = onClick) {
-            if (unreadCount > 0) {
-                BadgedBox(badge = { Badge(modifier = Modifier.popIn()) { Text(unreadCount.toString()) } }) { icon() }
-            } else {
-                icon()
+                ) {
+                    icon()
+                }
             }
         }
     }
