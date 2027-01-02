@@ -11,6 +11,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kompiuteryje naujesnė pokalbio žinutė pakeičia senesnį pranešimą, o ne prideda dar vieną.
 - **Pranešimai apie žinutes.** „Android“ sistemoje kiekvienas pokalbis turi savo pranešimą, o palietus atveriamas būtent jis.
 - **Padėtis iš kompiuterio.** Mygtukas, nustatantis fiksuotą padėtį pagal jūsų vietą, dabar veikia ir kompiuteryje.
 - **Fiksuota padėtis iš telefono.** „Android“ sistemoje, kai programa neturi prieigos prie tikslios vietos, ji pirmiausia jos paprašo, o jūs pasirenkate tikslią arba apytikslę.

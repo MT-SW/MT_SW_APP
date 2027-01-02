@@ -11,6 +11,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- På datorn ersätter ett nyare meddelande i en konversation den äldre aviseringen i stället för att lägga till en till.
 - **Meddelandeaviseringar.** På Android har varje konversation en egen avisering, och ett tryck öppnar just den.
 - **Position från datorn.** Knappen som ställer in fast position från din plats fungerar nu även på datorn.
 - **Fast position från telefonen.** På Android, när appen inte har åtkomst till exakt plats, ber den först om det, och du väljer exakt eller ungefärlig.

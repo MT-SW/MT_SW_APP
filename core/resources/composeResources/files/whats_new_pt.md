@@ -11,6 +11,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- No computador, uma mensagem mais recente de uma conversa substitui a notificação anterior em vez de acrescentar outra.
 - **Notificações de mensagens.** No Android cada conversa tem a sua própria notificação, e um toque abre essa conversa.
 - **Posição a partir do computador.** O botão que define a posição fixa a partir da sua localização funciona agora também no computador.
 - **Posição fixa a partir do telefone.** No Android, quando a aplicação não tem acesso à localização precisa, primeiro pede-o e escolhe precisa ou aproximada.

@@ -11,6 +11,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- En el ordenador, un mensaje más nuevo de una conversación sustituye a su notificación anterior en lugar de añadir otra.
 - **Notificaciones de mensajes.** En Android cada conversación tiene su propia notificación, y al tocarla se abre esa.
 - **Posición desde el ordenador.** El botón para fijar la posición desde su ubicación ahora funciona también en el ordenador.
 - **Posición fija desde el teléfono.** En Android, cuando la aplicación no tiene acceso a la ubicación precisa, primero lo pide y usted elige precisa o aproximada.

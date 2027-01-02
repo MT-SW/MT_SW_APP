@@ -11,6 +11,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- On computers a newer message of a conversation replaces its older notification instead of adding another.
 - **Message notifications.** On Android every conversation has its own notification, and a tap opens that one.
 - **Position from the computer.** The button that sets the fixed position from your location now works on computers too.
 - **Fixed position from the phone.** On Android, when the app has no precise location access, it first asks for it, and you choose precise or approximate.

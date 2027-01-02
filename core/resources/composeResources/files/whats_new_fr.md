@@ -11,6 +11,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Sur ordinateur, un message plus récent d’une conversation remplace son ancienne notification au lieu d’en ajouter une autre.
 - **Notifications de messages.** Sur Android, chaque conversation a sa propre notification, et un toucher ouvre celle-ci.
 - **Position depuis l’ordinateur.** Le bouton qui définit la position fixe à partir de votre position fonctionne désormais aussi sur ordinateur.
 - **Position fixe depuis le téléphone.** Sur Android, quand l’application n’a pas accès à la position précise, elle le demande d’abord et vous choisissez précise ou approximative.

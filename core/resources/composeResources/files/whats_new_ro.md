@@ -11,6 +11,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Pe computer un mesaj mai nou dintr-o conversație înlocuiește notificarea veche în loc să adauge alta.
 - **Notificări pentru mesaje.** Pe Android fiecare conversație are propria notificare, iar o atingere o deschide pe aceea.
 - **Poziție de pe computer.** Butonul care stabilește poziția fixă din locația dumneavoastră funcționează acum și pe computer.
 - **Poziție fixă de pe telefon.** Pe Android, când aplicația nu are acces la locația precisă, mai întâi îl cere, iar dumneavoastră alegeți precisă sau aproximativă.

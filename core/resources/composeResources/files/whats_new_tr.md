@@ -11,6 +11,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Bilgisayarda bir konuşmanın yeni mesajı, yeni bir bildirim eklemek yerine eskisinin yerini alır.
 - **Mesaj bildirimleri.** Android’de her konuşmanın kendi bildirimi var ve dokununca o konuşma açılır.
 - **Bilgisayardan konum.** Sabit konumu bulunduğunuz yerden ayarlayan düğme artık bilgisayarda da çalışıyor.
 - **Telefondan sabit konum.** Android’de uygulamanın kesin konum erişimi yoksa önce izin ister; kesin veya yaklaşık konumu siz seçersiniz.

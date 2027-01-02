@@ -11,6 +11,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Na počítači novější zpráva z konverzace nahradí starší oznámení místo přidání dalšího.
 - **Oznámení o zprávách.** V Androidu má každá konverzace vlastní oznámení a klepnutí otevře právě ji.
 - **Poloha z počítače.** Tlačítko pro nastavení pevné polohy podle vaší polohy nyní funguje i na počítači.
 - **Pevná poloha z telefonu.** Na Androidu, když aplikace nemá přístup k přesné poloze, o něj nejprve požádá a vy zvolíte přesnou nebo přibližnou.

@@ -11,6 +11,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- Na komputerze nowsza wiadomość z rozmowy zastępuje starsze powiadomienie, zamiast dokładać kolejne.
 - **Powiadomienia o wiadomościach.** Na Androidzie każda rozmowa ma własne powiadomienie, a dotknięcie otwiera właśnie ją.
 - **Pozycja z komputera.** Przycisk ustawiania stałej pozycji z lokalizacji działa teraz także na komputerze.
 - **Stała pozycja z lokalizacji telefonu.** Na Androidzie, gdy aplikacja nie ma dostępu do dokładnej lokalizacji, najpierw o nią pyta, a Ty wybierasz dokładną albo przybliżoną.

@@ -92,6 +92,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Linux: menu ikony przy zegarze:** kliknięcia działają także w środowiskach, które przesyłają je zbiorczo (np. Cinnamon).
 * **Statystyki po połączeniu.** Po połączeniu i po ponownym uruchomieniu nie pokazują się już przez chwilę same zera (wysłane, odebrane). Aplikacja brała własne zapytanie o statystyki za odpowiedź radia.
 * **Powiadomienia o wiadomościach (z oryginału).** Na Androidzie każda rozmowa ma własne powiadomienie, a dotknięcie otwiera właśnie ją.
+* **Powiadomienia na komputerze.** Na komputerze nowsza wiadomość z rozmowy zastępuje starsze powiadomienie, zamiast dokładać kolejne.
 * **Pozycja z komputera.** Przycisk „Ustaw z bieżącej lokalizacji” działa także na komputerze (macOS, Windows, Linux z usługą lokalizacji).
 * **Stała pozycja z lokalizacji telefonu (z oryginału).** Na Androidzie bez dostępu do dokładnej lokalizacji aplikacja najpierw o nią pyta: dokładna albo przybliżona.
 * **Wejście na kanał.** Delikatne uniesienie wiadomości przy wejściu na kanał zaczyna się dopiero, gdy ekran już się pokaże, więc je widać.
@@ -1533,6 +1534,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Linux: tray menu:** clicks now work on desktops that send them in groups (e.g. Cinnamon).
 * **Stats after connecting.** After connecting or restarting, the sent and received counts no longer show zeros for a while. The app took its own request for stats for the radio’s answer.
 * **Message notifications (from upstream).** On Android every conversation has its own notification, and a tap opens that one.
+* **Notifications on computers.** On computers a newer message of a conversation replaces its older notification instead of adding another.
 * **Position from the computer.** “Set from this device’s location” now works on computers too (macOS, Windows, Linux with a location service).
 * **Fixed position from the phone (from upstream).** On Android without precise location access the app first asks for it: precise or approximate.
 * **Entering a channel.** The gentle rise of the messages starts only once the screen is in view, so it can be seen.

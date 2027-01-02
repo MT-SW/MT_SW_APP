@@ -11,6 +11,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- Ar ríomhaire cuireann teachtaireacht níos nuaí ó chomhrá in áit an tseanfhógra in ionad ceann eile a chur leis.
 - **Fógraí teachtaireachtaí.** Ar Android tá a fógra féin ag gach comhrá, agus osclaíonn tapáil an ceann sin.
 - **Suíomh ón ríomhaire.** Oibríonn an cnaipe a shocraíonn an suíomh seasta ó do shuíomh ar ríomhairí anois freisin.
 - **Suíomh seasta ón bhfón.** Ar Android, nuair nach bhfuil rochtain bheacht ar shuíomh ag an aip, iarrann sí é ar dtús, agus roghnaíonn tú beacht nó neasach.

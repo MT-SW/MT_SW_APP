@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Në kompjuter një mesazh më i ri i bisedës zëvendëson njoftimin e vjetër në vend që të shtojë një tjetër.
 - **Njoftimet e mesazheve.** Në Android çdo bisedë ka njoftimin e vet dhe prekja hap pikërisht atë.
 - **Pozicion nga kompjuteri.** Butoni që cakton pozicionin fiks nga vendndodhja juaj tani punon edhe në kompjuter.
 - **Pozicion fiks nga telefoni.** Në Android, kur aplikacioni nuk ka qasje në vendndodhjen e saktë, së pari e kërkon atë dhe ju zgjidhni të saktë ose të përafërt.

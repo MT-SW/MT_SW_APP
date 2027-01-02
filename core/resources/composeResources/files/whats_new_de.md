@@ -11,6 +11,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Am Computer ersetzt eine neuere Nachricht einer Unterhaltung deren ältere Benachrichtigung, statt eine weitere hinzuzufügen.
 - **Nachrichtenbenachrichtigungen.** Unter Android hat jede Unterhaltung ihre eigene Benachrichtigung, und Antippen öffnet genau diese.
 - **Position vom Computer.** Die Schaltfläche, die die feste Position aus dem Standort übernimmt, funktioniert jetzt auch am Computer.
 - **Feste Position vom Telefon.** Unter Android fragt die App, wenn sie keinen genauen Standortzugriff hat, zuerst danach, und Sie wählen genau oder ungefähr.
