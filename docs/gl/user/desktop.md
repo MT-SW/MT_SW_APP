@@ -114,6 +114,8 @@ Os atallos usan **⌘** (Command) en macOS e **Ctrl** en Windows e Linux. (A tec
 
 A aplicación de escritorio ofrece interruptores dentro da aplicación para controlar que notificacións se mostran. Atópaos na sección **Notificacións da aplicación** da pantalla de Axustes: **Notificacións de mensaxes directas**, **Notificacións de nodos novos**, **Notificacións de batería baixa**, **Notificacións de reaccións**, **Notificacións de puntos de referencia**, **Vixilancia de nodos (un nodo está en silencio)**, **Notificacións de alarma** (mensaxes coa campá), **Avisos do dispositivo** e **Notificacións de actualización**.
 
+En Windows e macOS as notificacións de mensaxes agrúpanse, un grupo por conversa.
+
 ## Navegador da documentación integrado
 
 A aplicación de escritorio inclúe un navegador de documentación integrado para acceder rapidamente á axuda sen saír da aplicación.

@@ -114,6 +114,8 @@ Prečaci koriste **⌘** (Command) na macOS-u i **Ctrl** na Windowsu i Linuxu. (
 
 Aplikacija za računalo ima prekidače u aplikaciji za upravljanje time koje obavijesti se prikazuju. Nalaze se u odjeljku **Obavijesti aplikacije** na zaslonu Postavke: **Obavijesti o izravnim porukama**, **Obavijesti o novim čvorovima**, **Obavijesti o niskoj bateriji**, **Obavijesti o reakcijama**, **Obavijesti o točkama**, **Nadzor čvora (čvor je tih)**, **Obavijesti o alarmu** (poruke sa zvonom), **Obavijesti s uređaja** i **Obavijesti o ažuriranju**.
 
+U sustavima Windows i macOS obavijesti o porukama grupirane su, jedna grupa po razgovoru.
+
 ## Ugrađeni preglednik dokumentacije
 
 Aplikacija za računalo uključuje ugrađeni preglednik dokumentacije za brzi pristup pomoći bez napuštanja aplikacije.

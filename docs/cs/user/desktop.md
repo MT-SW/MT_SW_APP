@@ -114,6 +114,8 @@ Zkratky používají **⌘** (Command) na macOS a **Ctrl** na Windows a Linuxu. 
 
 Desktopová aplikace nabízí přepínače v aplikaci, kterými řídíte, která oznámení se zobrazují. Najdete je v sekci **Oznámení aplikace** na obrazovce Nastavení: **Oznámení přímých zpráv**, **Oznámení nových uzlů**, **Oznámení nízké baterie**, **Oznámení reakcí**, **Oznámení bodů zájmu**, **Hlídač uzlu (uzel mlčí)**, **Oznámení alarmů** (zprávy se zvonkem), **Hlášení z rádia** a **Oznámení o aktualizacích**.
 
+Ve Windows a macOS jsou oznámení o zprávách seskupena, každá konverzace má svou skupinu.
+
 ## Prohlížeč dokumentace
 
 Desktopová aplikace obsahuje vestavěný prohlížeč dokumentace, který umožňuje rychlý přístup k nápovědě bez opuštění aplikace.

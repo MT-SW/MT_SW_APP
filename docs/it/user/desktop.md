@@ -114,6 +114,8 @@ Le scorciatoie usano **⌘** (Command) su macOS e **Ctrl** su Windows e Linux. (
 
 L'app desktop offre interruttori interni per scegliere quali notifiche mostrare. Li trovi nella sezione **Notifiche dell'app** della schermata Impostazioni: **Notifiche di messaggi diretti**, **Notifiche di nuovi nodi**, **Notifiche di batteria scarica**, **Notifiche di reazioni**, **Notifiche di waypoint**, **Controllo nodo (un nodo tace)**, **Notifiche di allarme** (messaggi con la campana), **Avvisi dalla radio** e **Notifiche di aggiornamento**.
 
+Su Windows e macOS le notifiche dei messaggi sono raggruppate, un gruppo per conversazione.
+
 ## Browser della documentazione integrata
 
 L'app desktop include un browser della documentazione per consultare la guida senza uscire dall'app.

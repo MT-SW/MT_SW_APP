@@ -114,6 +114,8 @@ Os atalhos usam **⌘** (Command) no macOS e **Ctrl** no Windows e Linux. (A tec
 
 A aplicação de computador oferece interruptores na aplicação para controlar que notificações são mostradas. Encontre-os na secção **Notificações da aplicação** do ecrã de Definições: **Notificações de mensagens diretas**, **Notificações de novos nós**, **Notificações de bateria fraca**, **Notificações de reações**, **Notificações de pontos de passagem**, **Vigilância de nó (um nó está em silêncio)**, **Notificações de alarme** (mensagens com o sino), **Avisos do rádio** e **Notificações de atualização**.
 
+No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.
+
 ## Navegador de documentação integrado
 
 A aplicação de computador inclui um navegador de documentação integrado, para consultar a ajuda sem sair da aplicação.

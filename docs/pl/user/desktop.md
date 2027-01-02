@@ -120,6 +120,8 @@ Skróty używają **⌘** (Command) w macOS oraz **Ctrl** w Windows i Linuxie. (
 
 Aplikacja na komputer ma przełączniki, którymi wybierasz, jakie powiadomienia mają być pokazywane. Znajdziesz je w sekcji **Powiadomienia aplikacji** na ekranie Ustawienia: **Powiadomienia o bezpośredniej wiadomości**, **Powiadomienia o nowych węzłach**, **Powiadomienia o niskim poziomie baterii**, **Powiadomienia o reakcjach**, **Powiadomienia o punktach trasy**, **Strażnik węzła (węzeł milczy)**, **Powiadomienia o alarmach** (wiadomości z dzwonkiem), **Komunikaty z radia** i **Powiadomienia o aktualizacjach**.
 
+Na Windows i macOS powiadomienia o wiadomościach są zebrane w grupy, osobną dla każdej rozmowy.
+
 ## Wbudowana przeglądarka dokumentacji
 
 Aplikacja na komputer zawiera wbudowaną przeglądarkę dokumentacji, dzięki której szybko znajdziesz pomoc bez wychodzenia z aplikacji.

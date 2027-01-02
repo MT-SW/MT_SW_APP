@@ -114,6 +114,8 @@ Pikanäppäimet käyttävät **⌘**-näppäintä (Command) macOS:ssä ja **Ctrl
 
 Työpöytäsovellus tarjoaa sovelluksen sisäiset kytkimet sen hallitsemiseen, mitkä ilmoitukset näytetään. Löydät ne Asetukset-näytön osiosta **Sovelluksen ilmoitukset**: **Yksityisviestien ilmoitukset**, **Uuden solmun ilmoitukset**, **Heikon akun ilmoitukset**, **Reaktioiden ilmoitukset**, **Reittipisteiden ilmoitukset**, **Solmuvahti (solmu on hiljaa)**, **Hälytysilmoitukset** (kellolla varustetut viestit), **Radion ilmoitukset** ja **Päivitysilmoitukset**.
 
+Windowsissa ja macOS:ssä viesti-ilmoitukset ryhmitellään keskusteluittain.
+
 ## Sisäänrakennettu dokumentaatioselain
 
 Työpöytäsovellus sisältää dokumentaatioselaimen, jolla saat ohjeet nopeasti avattua poistumatta sovelluksesta.

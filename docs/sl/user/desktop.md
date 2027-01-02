@@ -114,6 +114,8 @@ Bližnjice uporabljajo **⌘** (Command) na macOS in **Ctrl** na Windows in Linu
 
 Namizna aplikacija ponuja preklopnike v aplikaciji, s katerimi nadzorujete, katera obvestila se prikazujejo. Najdete jih v razdelku **Obvestila aplikacije** na zaslonu Nastavitve: **Obvestila o neposrednih sporočilih**, **Obvestila o novih vozliščih**, **Obvestila o nizki bateriji**, **Obvestila o odzivih**, **Obvestila o točkah poti**, **Nadzornik vozlišča (vozlišče molči)**, **Alarmna obvestila** (sporočila z zvoncem), **Obvestila z radia** in **Obvestila o posodobitvah**.
 
+V sistemih Windows in macOS so obvestila o sporočilih združena v skupine po pogovorih.
+
 ## Vgrajeni brskalnik dokumentacije
 
 Namizna aplikacija vključuje vgrajen brskalnik dokumentacije za hiter dostop do pomoči, ne da bi zapustili aplikacijo.

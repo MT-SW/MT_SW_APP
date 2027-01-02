@@ -114,6 +114,8 @@ Kısayollarda macOS'ta **⌘** (Command), Windows ve Linux'ta **Ctrl** kullanıl
 
 Masaüstü uygulaması hangi bildirimlerin gösterileceğini denetlemek için uygulama içi anahtarlar sunar. Bunları Ayarlar ekranındaki **Uygulama bildirimleri** bölümünde bulursunuz: **Doğrudan mesaj bildirimleri**, **Yeni düğüm bildirimleri**, **Düşük pil bildirimleri**, **Tepki bildirimleri**, **İşaretçi bildirimleri**, **Düğüm bekçisi (bir düğüm sessiz)**, **Alarm bildirimleri** (zilli mesajlar), **Radyodan bildirimler** ve **Güncelleme bildirimleri**.
 
+Windows ve macOS’ta mesaj bildirimleri konuşmaya göre gruplanır.
+
 ## Yerleşik belge tarayıcısı
 
 Masaüstü uygulaması, yardım içeriğine uygulamadan çıkmadan hızlıca bakmak için yerleşik bir belge tarayıcısı içerir.

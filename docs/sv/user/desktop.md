@@ -114,6 +114,8 @@ Kortkommandona använder **⌘** (Command) på macOS och **Ctrl** på Windows oc
 
 Skrivbordsappen har omkopplare i appen för att välja vilka aviseringar som visas. Du hittar dem i avsnittet **Aviseringar i appen** på sidan Inställningar: **Aviseringar för direktmeddelanden**, **Aviseringar om nya noder**, **Aviseringar om låg batterinivå**, **Aviseringar om reaktioner**, **Aviseringar om vägpunkter**, **Nodvakt (en nod är tyst)**, **Larmaviseringar** (meddelanden med klockan), **Meddelanden från radion** och **Aviseringar om uppdateringar**.
 
+I Windows och macOS grupperas meddelandeaviseringar, en grupp per konversation.
+
 ## Inbyggd dokumentationsläsare
 
 Skrivbordsappen har en inbyggd dokumentationsläsare, så att du snabbt kan komma åt hjälpen utan att lämna appen.

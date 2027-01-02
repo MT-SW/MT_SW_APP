@@ -114,6 +114,8 @@ Rakourci yo itilize **⌘** (Command) sou macOS ak **Ctrl** sou Windows ak Linux
 
 Aplikasyon òdinatè a bay bouton pou kontwole ki notifikasyon yo montre. Jwenn yo nan seksyon **Notifikasyon aplikasyon** nan ekran Paramèt la: **Notifikasyon mesaj dirèk**, **Notifikasyon nouvo nœud**, **Notifikasyon batri ki prèske vid**, **Notifikasyon reyaksyon**, **Notifikasyon pwen wout**, **Kontwolè nœud (yon nœud silans)**, **Notifikasyon alam** (mesaj ak kloch la), **Avi nan aparèy la** ak **Notifikasyon mizajou**.
 
+Sou Windows ak macOS notifikasyon mesaj yo gwoupe, yon gwoup pou chak konvèsasyon.
+
 ## Navigatè dokimantasyon entegre
 
 Aplikasyon òdinatè a gen yon navigatè dokimantasyon entegre pou aksè rapid a kontni ed san ou pa kite aplikasyon an.

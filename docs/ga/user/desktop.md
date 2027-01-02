@@ -114,6 +114,8 @@ Tacaítear le Bluetooth Low Energy ar dheasc tríd an leabharlann [Kable](https:
 
 Soláthraíonn an aip deisce lasca sa aip chun a rialú cé na fógraí a thaispeántar. Faigh iad sa chuid **Fógraí aipe** de scáileán na Socruithe: **Fógraí teachtaireachta dírí**, **Fógraí nód nua**, **Fógraí ceallraí íseal**, **Fógraí imoibrithe**, **Fógraí pointí bealaigh**, **Faire nóid (tá nód ciúin)**, **Fógraí foláirimh** (teachtaireachtaí leis an gclog), **Fógraí ón ngléas** agus **Fógraí nuashonraithe**.
 
+Ar Windows agus macOS déantar fógraí teachtaireachtaí a ghrúpáil, grúpa amháin do gach comhrá.
+
 ## Taifeadán Doiciméadaithe Ionsuite
 
 Tá taifeadán doiciméadaithe ionsuite ag an aip deisce chun cabhair a fháil go tapa gan an aip a fhágáil.

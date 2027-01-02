@@ -114,6 +114,8 @@ Prečice koriste **⌘** (Command) na macOS-u i **Ctrl** na Windows-u i Linux-u.
 
 Aplikacija za računar ima prekidače u aplikaciji za to koja obaveštenja se prikazuju. Nalaze se u odeljku **Obaveštenja aplikacije** na ekranu Podešavanja: **Obaveštenja o direktnim porukama**, **Obaveštenja o novim čvorovima**, **Obaveštenja o slaboj bateriji**, **Obaveštenja o reakcijama**, **Obaveštenja o tačkama puta**, **Nadzor čvora (čvor je tih)**, **Obaveštenja o upozorenjima** (poruke sa zvonikom), **Napomene sa uređaja** i **Obaveštenja o ažuriranju**.
 
+Na sistemima Windows i macOS obaveštenja o porukama su grupisana, po jedna grupa za svaki razgovor.
+
 ## Ugrađeni pregledač dokumentacije
 
 Aplikacija za računar uključuje ugrađeni pregledač dokumentacije za brz pristup sadržaju pomoći bez napuštanja aplikacije.

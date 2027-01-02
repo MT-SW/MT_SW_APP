@@ -114,6 +114,8 @@ Flýtilyklar nota **⌘** (Command) á macOS og **Ctrl** á Windows og Linux. (S
 
 Skjáforritið býður rofa í forritinu til að stjórna hvaða tilkynningar birtast. Finndu þá í hlutanum **Tilkynningar forritsins** á Stillingaskjánum: **Tilkynningar um bein skilaboð**, **Tilkynningar um nýja hnúta**, **Tilkynningar um lága rafhlöðu**, **Tilkynningar um viðbrögð**, **Tilkynningar um leiðarpunkta**, **Vaktari hnúta (hnútur þegir)**, **Viðvörunartilkynningar** (skilaboð með bjöllunni), **Tilkynningar tækis** og **Uppfærslutilkynningar**.
 
+Í Windows og macOS eru tilkynningar um skilaboð flokkaðar, einn hópur fyrir hvert samtal.
+
 ## Innbyggður skjávafri
 
 Skjáforritið hefur innbyggðan skjávafra fyrir skjöl til að skoða hjálparefni fljótt án þess að yfirgefa forritið.

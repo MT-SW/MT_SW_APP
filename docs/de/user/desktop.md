@@ -114,6 +114,8 @@ Die Kürzel verwenden **⌘** (Command) unter macOS und **Strg** unter Windows u
 
 Die Desktop-App bietet In-App-Schalter, mit denen du steuerst, welche Benachrichtigungen angezeigt werden. Du findest sie im Abschnitt **App-Benachrichtigungen** der Einstellungen: **Benachrichtigungen für Direktnachrichten**, **Benachrichtigungen für neue Knoten**, **Benachrichtigungen bei niedrigem Akkustand**, **Reaktionsbenachrichtigungen**, **Wegpunkt-Benachrichtigungen**, **Knoten-Wachhund (ein Knoten ist still)**, **Alarmbenachrichtigungen** (Nachrichten mit der Glocke), **Hinweise vom Funkgerät** und **Update-Benachrichtigungen**.
 
+Unter Windows und macOS sind Nachrichtenbenachrichtigungen gruppiert, eine Gruppe je Unterhaltung.
+
 ## Eingebauter Dokumentationsbrowser
 
 Die Desktop-App enthält einen eingebauten Dokumentationsbrowser, mit dem du Hilfeinhalte aufrufen kannst, ohne die App zu verlassen.

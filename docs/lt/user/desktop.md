@@ -114,6 +114,8 @@ Spartieji klavišai naudoja **⌘** (Command) macOS sistemoje ir **Ctrl** Window
 
 Darbalaukio programoje yra programos jungikliai, kuriais valdoma, kurie pranešimai rodomi. Juos rasite Nustatymų ekrano skyriuje **Programos pranešimai**: **Tiesioginių žinučių pranešimai**, **Naujų mazgų pranešimai**, **Mažo akumuliatoriaus pranešimai**, **Reakcijų pranešimai**, **Žymių pranešimai**, **Mazgo stebėjimas (mazgas tyli)**, **Signalo pranešimai** (žinutės su varpeliu), **Pranešimai iš įrenginio** ir **Atnaujinimų pranešimai**.
 
+„Windows“ ir „macOS“ sistemose pranešimai apie žinutes sugrupuoti pagal pokalbius.
+
 ## Įtaisyta dokumentacijos naršyklė
 
 Darbalaukio programoje yra įtaisyta dokumentacijos naršyklė, kad pagalbos turinys būtų greitai pasiekiamas neišeinant iš programos.

@@ -114,6 +114,8 @@ Shkurtoret përdorin **⌘** (Command) në macOS dhe **Ctrl** në Windows dhe Li
 
 Aplikacioni për kompjuter ofron ndërrues brenda aplikacionit për të kontrolluar cilat njoftime shfaqen. I gjeni te seksioni **Njoftimet e aplikacionit** të ekranit të Cilësimeve: **Njoftimet e mesazheve direkte**, **Njoftimet për nyje të reja**, **Njoftimet e baterisë së ulët**, **Njoftimet e reagimeve**, **Njoftimet e pikave**, **Roja e nyjes (një nyje është e heshtur)**, **Njoftimet e alarmeve** (mesazhet me zilen), **Njoftimet nga pajisja** dhe **Njoftimet e përditësimit**.
 
+Në Windows dhe macOS njoftimet e mesazheve grupohen, një grup për çdo bisedë.
+
 ## Shfletuesi i dokumentacionit të integruar
 
 Aplikacioni për kompjuter përfshin një shfletues dokumentacioni të integruar për qasje të shpejtë te përmbajtja e ndihmës pa dalë nga aplikacioni.

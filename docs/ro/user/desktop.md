@@ -114,6 +114,8 @@ Scurtăturile folosesc **⌘** (Command) pe macOS și **Ctrl** pe Windows și Li
 
 Aplicația pentru desktop are comutatoare în aplicație pentru a controla ce notificări se afișează. Le găsiți în secțiunea **Notificările aplicației** din ecranul Setări: **Notificări pentru mesajele directe**, **Notificări pentru noduri noi**, **Notificări pentru bateria slabă**, **Notificări pentru reacții**, **Notificări pentru waypoint-uri**, **Monitorizarea nodului (un nod tace)**, **Notificări de alarmă** (mesajele cu clopoțel), **Anunțuri de la dispozitiv** și **Notificări de actualizare**.
 
+Pe Windows și macOS notificările de mesaje sunt grupate, câte un grup pentru fiecare conversație.
+
 ## Browserul documentației încorporat
 
 Aplicația pentru desktop include un browser de documentație, pentru acces rapid la ajutor fără să părăsiți aplicația.

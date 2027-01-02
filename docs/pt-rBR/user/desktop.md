@@ -114,6 +114,8 @@ Os atalhos usam **⌘** (Command) no macOS e **Ctrl** no Windows e Linux. (A tec
 
 O aplicativo para computador tem opções na tela para escolher quais notificações aparecem. Elas ficam na seção **Notificações do aplicativo** da tela Configurações: **Notificações de mensagens diretas**, **Notificações de novos nós**, **Notificações de bateria fraca**, **Notificações de reações**, **Notificações de waypoints**, **Vigilância de nó (um nó está em silêncio)**, **Notificações de alarme** (mensagens com o sino), **Avisos do rádio** e **Notificações de atualização**.
 
+No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.
+
 ## Navegador de documentação embutido
 
 O aplicativo para computador tem um navegador de documentação embutido, para consultar a ajuda sem sair do aplicativo.

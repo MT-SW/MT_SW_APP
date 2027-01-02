@@ -114,6 +114,8 @@ Les dreceres fan servir **⌘** (Command) a macOS i **Ctrl** a Windows i Linux. 
 
 L'aplicació d'escriptori ofereix interruptors dins de l'aplicació per controlar quines notificacions es mostren. Els trobareu a la secció **Notificacions de l'aplicació** de la pantalla de Configuració: **Notificacions de missatges directes**, **Notificacions de nodes nous**, **Notificacions de bateria baixa**, **Notificacions de reaccions**, **Notificacions de punts de ruta**, **Vigilant de nodes (un node està en silenci)**, **Notificacions d'alarma** (missatges amb la campana), **Avisos del dispositiu de ràdio** i **Notificacions d'actualització**.
 
+Al Windows i al macOS les notificacions de missatges s’agrupen, un grup per conversa.
+
 ## Navegador de documentació integrat
 
 L'aplicació d'escriptori inclou un navegador de documentació integrat per accedir ràpidament a l'ajuda sense sortir de l'aplicació.

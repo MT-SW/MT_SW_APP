@@ -114,6 +114,8 @@ Skratky používajú **⌘** (Command) na macOS a **Ctrl** vo Windows a Linuxe. 
 
 Desktopová aplikácia poskytuje prepínače v aplikácii na riadenie toho, ktoré upozornenia sa zobrazia. Nájdete ich v sekcii **Upozornenia aplikácie** na obrazovke Nastavenia: **Upozornenia na priame správy**, **Upozornenia na nové uzly**, **Upozornenia na nízku batériu**, **Upozornenia na reakcie**, **Upozornenia na body záujmu**, **Strážca uzla (uzol je ticho)**, **Upozornenia na alarm** (správy so zvoncom), **Oznámenia z rádia** a **Upozornenia na aktualizácie**.
 
+Vo Windows a macOS sú upozornenia na správy zoskupené, každá konverzácia má svoju skupinu.
+
 ## Vstavaný prehliadač dokumentácie
 
 Desktopová aplikácia obsahuje vstavaný prehliadač dokumentácie pre rýchly prístup k pomocnému obsahu bez opustenia aplikácie.

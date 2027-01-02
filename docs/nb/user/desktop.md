@@ -114,6 +114,8 @@ Snarveier bruker **⌘** (Command) på macOS og **Ctrl** på Windows og Linux. (
 
 Skrivebordsappen har bryterne i appen for å styre hvilke varsler som vises. Finn dem i delen **App-varsler** på Innstillinger-skjermen: **Varsler for direktemeldinger**, **Varsler for nye noder**, **Varsler for lavt batteri**, **Varsler for reaksjoner**, **Varsler for veipunkter**, **Nodevakthund (en node er stille)**, **Alarmvarsler** (meldinger med klokken), **Meldinger fra radioen** og **Oppdateringsvarsler**.
 
+På Windows og macOS grupperes meldingsvarsler, én gruppe per samtale.
+
 ## Innebygd dokumentasjonsleser
 
 Skrivebordsappen har en innebygd dokumentasjonsleser for rask tilgang til hjelpeinnhold uten å forlate appen.

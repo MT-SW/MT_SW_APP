@@ -114,6 +114,8 @@ Kiirklahvid kasutavad macOS-is **⌘** (Command) klahvi ja Windowsis ning Linuxi
 
 Töölaua rakendus pakub rakendusesiseseid lüliteid selle juhtimiseks, milliseid teavitusi näidatakse. Leiad need ekraani Seaded jaotisest **Rakenduse teated**: **Otsesõnumite teavitused**, **Uute sõlmede teavitused**, **Madala aku teavitused**, **Reaktsioonide teavitused**, **Teekonnapunktide teavitused**, **Sõlme valvur (sõlm on vaikne)**, **Hoiatusteavitused** (sõnumid kellaga), **Teated seadmelt** ja **Uuenduste teavitused**.
 
+Windowsis ja macOS-is on sõnumite teavitused rühmitatud, iga vestlus eraldi.
+
 ## Sisseehitatud dokumentatsiooni sirvija
 
 Töölaua rakendus sisaldab sisseehitatud dokumentatsiooni sirvijat, et abisisu kiiresti avada ilma rakendusest lahkumata.

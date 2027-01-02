@@ -114,6 +114,8 @@ Los atajos usan **⌘** (Comando) en macOS y **Ctrl** en Windows y Linux. (La te
 
 La app de escritorio ofrece interruptores dentro de la app para controlar qué notificaciones se muestran. Los encontrarás en la sección **Notificaciones de la app** de la pantalla Ajustes: **Notificaciones de mensajes directos**, **Notificaciones de nuevos nodos**, **Notificaciones de batería baja**, **Notificaciones de reacciones**, **Notificaciones de puntos de referencia**, **Vigilancia de nodos (un nodo está en silencio)**, **Notificaciones de alarma** (mensajes con la campana), **Avisos de la radio** y **Notificaciones de actualizaciones**.
 
+En Windows y macOS las notificaciones de mensajes se agrupan, un grupo por conversación.
+
 ## Navegador de documentación integrado
 
 La app de escritorio incluye un navegador de documentación integrado para consultar la ayuda sin salir de la app.

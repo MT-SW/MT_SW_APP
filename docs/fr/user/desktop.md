@@ -114,6 +114,8 @@ Les raccourcis utilisent **⌘** (Commande) sous macOS et **Ctrl** sous Windows 
 
 L'application bureau propose des interrupteurs dans l'application pour choisir les notifications affichées. Ils se trouvent dans la section **Notifications de l'application** de l'écran Paramètres : **Notifications des messages directs**, **Notifications des nouveaux nœuds**, **Notifications de batterie faible**, **Notifications des réactions**, **Notifications des points de repère**, **Surveillance des nœuds (un nœud est silencieux)**, **Notifications d'alarme** (messages avec la cloche), **Avis de la radio** et **Notifications de mise à jour**.
 
+Sous Windows et macOS, les notifications de messages sont regroupées, un groupe par conversation.
+
 ## Navigateur de documentation intégré
 
 L'application bureau comprend un navigateur de documentation intégré, pour consulter l'aide sans quitter l'application.

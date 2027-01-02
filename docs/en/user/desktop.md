@@ -114,6 +114,8 @@ Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The
 
 The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, **Waypoint notifications**, **Node watchdog (a node is silent)**, **Alarm notifications** (messages with the bell), **Notices from the radio** and **Update notifications**.
 
+On Windows and macOS message notifications are grouped, one group per conversation.
+
 ## Built-in Documentation Browser
 
 The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.

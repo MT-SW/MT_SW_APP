@@ -114,6 +114,8 @@ Sneltoetsen gebruiken **⌘** (Command) op macOS en **Ctrl** op Windows en Linux
 
 De desktop-app biedt schakelaars in de app om te bepalen welke meldingen worden getoond. Je vindt ze in het gedeelte **Meldingen van de app** op het scherm Instellingen: **Meldingen voor directe berichten**, **Meldingen voor nieuwe node**, **Meldingen voor lage batterij**, **Meldingen voor reacties**, **Meldingen voor waypoints**, **Nodebewaking (een node is stil)**, **Alarmmeldingen** (berichten met de bel), **Mededelingen van de radio** en **Updatemeldingen**.
 
+Op Windows en macOS worden berichtmeldingen gegroepeerd, één groep per gesprek.
+
 ## Ingebouwde documentatiebrowser
 
 De desktop-app bevat een ingebouwde documentatiebrowser voor snelle toegang tot hulpinhoud zonder de app te verlaten.

@@ -114,6 +114,8 @@ A parancsok macOS-en a **⌘** (Command) billentyűt, Windowson és Linuxon a **
 
 Az asztali alkalmazás alkalmazáson belüli kapcsolókat ad, amelyekkel szabályozhatod, mely értesítések jelenjenek meg. Az **Alkalmazás-értesítések** részben találod a Beállítások képernyőn: **Közvetlen üzenet értesítések**, **Új csomópont értesítések**, **Alacsony akkumulátor-értesítések**, **Reakció-értesítések**, **Útpont-értesítések**, **Csomópont-őrző (egy csomópont néma)**, **Riasztás-értesítések** (a harangos üzenetek), **Értesítések az eszköztől** és **Frissítés-értesítések**.
 
+Windowson és macOS-en az üzenetértesítések beszélgetésenként csoportosulnak.
+
 ## Beépített dokumentációböngésző
 
 Az asztali alkalmazás beépített dokumentációböngészőt tartalmaz, hogy a súgótartalmat az alkalmazás elhagyása nélkül érd el.
