@@ -17,6 +17,7 @@
 package org.meshtastic.feature.firmware
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -66,6 +67,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Memory
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Settings
@@ -146,8 +148,10 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                 tint = Color(HINT_INFO_YELLOW),
             )
         }
-        if (state.busy) ProgressSpinner()
-        if (state.saved.isEmpty()) Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
+        if (state.busy) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
+        ExpandMotion(visible = state.saved.isEmpty()) {
+            Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
+        }
         val picker: @Composable () -> Unit = {
             val taken = state.saved.map { it.target }.filter { it != place }
             ModelVersionPicker(
@@ -186,7 +190,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                     Text(stringResource(Res.string.delete))
                 }
             }
-            if (place == item.target && !state.busy) picker()
+            ExpandMotion(visible = place == item.target && !state.busy) { picker() }
         }
         ExpandMotion(visible = state.saved.size >= MAX_SAVED_BOOTLOADERS) {
             Text(
@@ -212,7 +216,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                     ),
                 )
             }
-            if (place == "") picker()
+            ExpandMotion(visible = place == "") { picker() }
         }
         SavedFirmwareSection(actions)
     }
@@ -238,7 +242,7 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
             tint = Color(HINT_INFO_YELLOW),
         )
     }
-    if (state.busy) ProgressSpinner()
+    if (state.busy) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
     state.saved.forEach { item ->
         SidedRow(
             control = {
@@ -275,7 +279,7 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
         }
     } else {
         Text(model.displayName, style = MaterialTheme.typography.titleSmall)
-        if (state.releases.isEmpty()) ProgressSpinner()
+        if (state.releases.isEmpty()) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
         state.releases.forEach { release ->
             ButtonRow {
                 TextButton(
@@ -297,7 +301,7 @@ internal fun SavedFirmwareChoice(actions: FirmwareUpdateActions, target: String,
     val fitting = actions.savedFirmware.saved.filter { it.target == target }
     if (fitting.isEmpty()) return
     Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+        modifier = Modifier.popIn().fillMaxWidth().padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(stringResource(Res.string.firmware_saved_firmware), style = MaterialTheme.typography.titleSmall)
@@ -343,7 +347,9 @@ private fun ModelVersionPicker(
             if (state.versionsFor != model || state.versions.isEmpty()) {
                 ProgressSpinner()
             } else {
-                state.versions.forEach { tag -> TextButton(onClick = { onVersion(model, tag) }) { Text(tag) } }
+                state.versions.forEach { tag ->
+                    TextButton(onClick = { onVersion(model, tag) }, modifier = Modifier.popIn()) { Text(tag) }
+                }
             }
         }
     }

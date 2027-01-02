@@ -73,6 +73,7 @@ import org.meshtastic.core.resources.signal_survey_hud_recording
 import org.meshtastic.core.resources.signal_survey_readings
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.Quality
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.snrBands
 import org.meshtastic.core.ui.theme.TracerouteColors
 import org.meshtastic.core.ui.util.LocalModemPreset
@@ -427,7 +428,9 @@ fun MeshHudScreen(
             modifier =
             Modifier.align(Alignment.BottomStart).onPlaced { bottomPanelTopPx = it.positionInParent().y.toInt() },
         )
-        if (!coachSeen && camera.isGranted) HudCoach(onDismiss = viewModel::dismissCoach)
+        if (!coachSeen && camera.isGranted) {
+            Box(modifier = Modifier.popIn()) { HudCoach(onDismiss = viewModel::dismissCoach) }
+        }
     }
 
     if (showFilters) {

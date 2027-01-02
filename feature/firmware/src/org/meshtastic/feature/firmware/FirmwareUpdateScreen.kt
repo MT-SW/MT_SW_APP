@@ -300,6 +300,7 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -1057,11 +1058,15 @@ private fun ReadyState(
     // Unknown == no update path for this transport+device combo (e.g. ESP32 over Serial, nRF52 over TCP). Say so
     // up front instead of offering a button whose handler would only throw on press.
     if (state.updateMethod is FirmwareUpdateMethod.Unknown) {
-        UnsupportedTransportState()
+        Box(modifier = Modifier.popIn()) {
+            UnsupportedTransportState()
+        }
         return
     }
     if (state.blePairingNeedsPin) {
-        PinPairingRequiredState(onOpenBluetoothSettings = actions.onOpenBluetoothSettings)
+        Box(modifier = Modifier.popIn()) {
+            PinPairingRequiredState(onOpenBluetoothSettings = actions.onOpenBluetoothSettings)
+        }
         return
     }
 
@@ -1139,21 +1144,28 @@ private fun ReadyState(
     // Without a connection the list stands next to the model; with one it is offered here. An own file has no choice
     // of model or version: it goes to the connected device, and another one is picked in "Other device".
     val fromRelease = !state.isRecovery && selectedReleaseType != FirmwareReleaseType.LOCAL
-    if (fromRelease && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
-        // The model (ours only) and the version: two small fields side by side.
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (selectedReleaseType == FirmwareReleaseType.MTSW) {
-                ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel, Modifier.weight(1f))
+    ExpandMotion(visible = fromRelease && actions.versions.isNotEmpty()) {
+        if (fromRelease && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
+            // The model (ours only) and the version: two small fields side by side.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (selectedReleaseType == FirmwareReleaseType.MTSW) {
+                    ModelPicker(
+                        state.deviceHardware,
+                        actions.connectedModels,
+                        actions.onSelectModel,
+                        Modifier.weight(1f),
+                    )
+                }
+                VersionPicker(
+                    releases = actions.versions,
+                    selected = state.release,
+                    loading = false,
+                    onSelect = actions.onSelectRelease,
+                    modifier = Modifier.weight(1f),
+                )
             }
-            VersionPicker(
-                releases = actions.versions,
-                selected = state.release,
-                loading = false,
-                onSelect = actions.onSelectRelease,
-                modifier = Modifier.weight(1f),
-            )
+            Spacer(Modifier.height(16.dp))
         }
-        Spacer(Modifier.height(16.dp))
     }
 
     if (fromRelease) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
@@ -1894,7 +1906,7 @@ private fun CablePortsPart(
         Button(
             onClick = { onSelect(port) },
             shapes = ButtonDefaults.shapesFor(largeHeight),
-            modifier = Modifier.fillMaxWidth().height(largeHeight),
+            modifier = Modifier.popIn().fillMaxWidth().height(largeHeight),
         ) {
             Icon(MeshtasticIcons.Usb, contentDescription = null)
             Spacer(Modifier.width(8.dp))
@@ -2367,7 +2379,7 @@ internal fun DeviceInfoCard(
                     )
                 }
             }
-            bootloader?.let { BootloaderVersionLines(it) }
+            ExpandMotion(value = bootloader) { BootloaderVersionLines(it) }
             AdvancedDetails(deviceHardware)
         }
     }

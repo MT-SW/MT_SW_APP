@@ -73,6 +73,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Map
@@ -200,7 +201,7 @@ private fun DiscoverySummaryContent(
         }
 
         ScrollbarLazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
+            modifier = Modifier.popIn().fillMaxSize().padding(padding).padding(horizontal = 16.dp),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = LocalFloatingBarInset.current),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

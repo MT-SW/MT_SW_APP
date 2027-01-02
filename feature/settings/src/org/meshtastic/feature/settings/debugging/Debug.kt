@@ -87,6 +87,7 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -235,11 +236,11 @@ fun DebugScreen(onNavigateUp: () -> Unit, viewModel: DebugViewModel) {
                 )
             }
             if (selectedTab == 1) {
-                LogcatContent(modifier = Modifier.fillMaxSize())
+                LogcatContent(modifier = Modifier.popIn().fillMaxSize())
                 return@Column
             }
             if (selectedTab == 2) {
-                DeviceLogsContent(logs = logs, modifier = Modifier.fillMaxSize())
+                DeviceLogsContent(logs = logs, modifier = Modifier.popIn().fillMaxSize())
                 return@Column
             }
             if (selectedTab == 3) {

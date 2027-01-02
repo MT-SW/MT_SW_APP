@@ -82,6 +82,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.settings.export.rememberLogExportSaver
 import org.meshtastic.feature.settings.export.rememberLogImportPicker
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
@@ -289,7 +290,7 @@ fun SnifferSettingsScreen(
             }
 
             if (display.itemCount == 0) {
-                Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+                Column(modifier = Modifier.popIn().fillMaxSize().padding(16.dp)) {
                     Text(
                         text = snifferEmptyStateText(loadedLog, activeSource),
                         style = MaterialTheme.typography.bodyMedium,

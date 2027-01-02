@@ -43,6 +43,7 @@ import org.meshtastic.core.resources.map_render_failed_no_vulkan_device
 import org.meshtastic.core.resources.map_render_failed_other
 import org.meshtastic.core.resources.map_render_failed_renderer
 import org.meshtastic.core.resources.map_render_failed_vulkan_import
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ErrorOutline
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -69,7 +70,7 @@ internal fun BoxScope.MapRenderFailureOverlay(mapState: MapState) {
             MapRenderFailed(
                 cause = mapRenderFailureCause(it.error),
                 report = failureReport(it.error),
-                modifier = Modifier.matchParentSize().background(MaterialTheme.colorScheme.surface),
+                modifier = Modifier.popIn().matchParentSize().background(MaterialTheme.colorScheme.surface),
             )
         }
 }

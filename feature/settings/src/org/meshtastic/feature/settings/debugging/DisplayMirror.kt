@@ -81,7 +81,9 @@ import org.meshtastic.core.ui.component.EmptyState
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Device
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -133,11 +135,13 @@ internal fun MirrorHeaderRow(
             )
         }
         OutlinedButton(onClick = onRefresh, enabled = active) { Text(stringResource(Res.string.refresh)) }
-        if (frame != null) {
-            Text(
-                text = stringResource(Res.string.mirror_frame_info, frame.width, frame.height, frame.frameId),
-                style = MaterialTheme.typography.labelSmall,
-            )
+        SideMotion(visible = frame != null) {
+            if (frame != null) {
+                Text(
+                    text = stringResource(Res.string.mirror_frame_info, frame.width, frame.height, frame.frameId),
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
         }
     }
 }
@@ -182,37 +186,39 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
             Text(text = stringResource(Res.string.mirror_eink_hint), style = MaterialTheme.typography.labelSmall)
         }
 
-        when {
-            !connected -> {
-                Text(text = stringResource(Res.string.mirror_not_connected))
-                DpadCluster(enabled = false, onEvent = viewModel::sendKey)
-            }
+        Column(modifier = Modifier.popIn(listOf(connected, supported, currentFrame == null))) {
+            when {
+                !connected -> {
+                    Text(text = stringResource(Res.string.mirror_not_connected))
+                    DpadCluster(enabled = false, onEvent = viewModel::sendKey)
+                }
 
-            !supported -> {
-                EmptyState(
-                    icon = MeshtasticIcons.Device,
-                    title = stringResource(Res.string.mirror_unsupported),
-                    supportingText = stringResource(Res.string.mirror_unsupported_hint),
-                )
-                DpadCluster(enabled = keysActive, onEvent = viewModel::sendKey)
-            }
+                !supported -> {
+                    EmptyState(
+                        icon = MeshtasticIcons.Device,
+                        title = stringResource(Res.string.mirror_unsupported),
+                        supportingText = stringResource(Res.string.mirror_unsupported_hint),
+                    )
+                    DpadCluster(enabled = keysActive, onEvent = viewModel::sendKey)
+                }
 
-            currentFrame == null -> {
-                Text(text = stringResource(Res.string.mirror_no_frame_yet))
-                DpadCluster(enabled = active, onEvent = viewModel::sendKey)
-            }
+                currentFrame == null -> {
+                    Text(text = stringResource(Res.string.mirror_no_frame_yet))
+                    DpadCluster(enabled = active, onEvent = viewModel::sendKey)
+                }
 
-            else ->
-                MirrorWithControls(
-                    currentFrame,
-                    renderedFrame,
-                    enabled = active,
-                    // MUI (the only RGB565 source) feeds taps to its own virtual pointer, touch panel or not
-                    hasTouch = displayInfo?.has_touch == true || currentFrame.format == DisplayFrame.Format.RGB565,
-                    onEvent = viewModel::sendKey,
-                    onTouch = viewModel::sendTouch,
-                    onChar = viewModel::sendChar,
-                )
+                else ->
+                    MirrorWithControls(
+                        currentFrame,
+                        renderedFrame,
+                        enabled = active,
+                        // MUI (the only RGB565 source) feeds taps to its own virtual pointer, touch panel or not
+                        hasTouch = displayInfo?.has_touch == true || currentFrame.format == DisplayFrame.Format.RGB565,
+                        onEvent = viewModel::sendKey,
+                        onTouch = viewModel::sendTouch,
+                        onChar = viewModel::sendChar,
+                    )
+            }
         }
     }
 }

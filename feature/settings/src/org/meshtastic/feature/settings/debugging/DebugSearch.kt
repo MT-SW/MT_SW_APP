@@ -48,6 +48,7 @@ import org.meshtastic.core.resources.debug_search_clear
 import org.meshtastic.core.resources.debug_search_next
 import org.meshtastic.core.resources.debug_search_prev
 import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.icon.Close
@@ -121,12 +122,14 @@ fun DebugSearchBar(
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (searchState.hasMatches) {
-                    DebugSearchNavigation(
-                        searchState = searchState,
-                        onNextMatch = onNextMatch,
-                        onPreviousMatch = onPreviousMatch,
-                    )
+                SideMotion(visible = searchState.hasMatches) {
+                    if (searchState.hasMatches) {
+                        DebugSearchNavigation(
+                            searchState = searchState,
+                            onNextMatch = onNextMatch,
+                            onPreviousMatch = onPreviousMatch,
+                        )
+                    }
                 }
                 if (searchState.searchText.isNotEmpty()) {
                     IconButton(onClick = onClearSearch) {

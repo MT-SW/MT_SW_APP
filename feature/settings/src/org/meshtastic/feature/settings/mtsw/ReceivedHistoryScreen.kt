@@ -67,6 +67,7 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Message
@@ -115,28 +116,30 @@ fun ReceivedHistoryScreen(onBack: () -> Unit) {
                 .floatingBarEndPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (entries.isEmpty()) {
-                EmptyState(
-                    icon = MeshtasticIcons.Message,
-                    title = stringResource(Res.string.journal_empty),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            } else {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    for (option in JournalFilter.entries) {
-                        GlassChoiceChip(onClick = { filter = option }, selected = option == filter) {
-                            Text(stringResource(option.label))
+            Column(modifier = Modifier.popIn(entries.isEmpty()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (entries.isEmpty()) {
+                    EmptyState(
+                        icon = MeshtasticIcons.Message,
+                        title = stringResource(Res.string.journal_empty),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        for (option in JournalFilter.entries) {
+                            GlassChoiceChip(onClick = { filter = option }, selected = option == filter) {
+                                Text(stringResource(option.label))
+                            }
                         }
                     }
-                }
-                for (entry in shown) {
-                    EntryCard(entry, byId[entry.from])
-                }
-                OutlinedButton(onClick = graph.receivedJournal::clear, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(Res.string.journal_clear))
+                    for (entry in shown) {
+                        EntryCard(entry, byId[entry.from])
+                    }
+                    OutlinedButton(onClick = graph.receivedJournal::clear, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.journal_clear))
+                    }
                 }
             }
         }

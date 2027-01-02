@@ -90,6 +90,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -231,14 +232,16 @@ fun ChannelScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            if (enabled) {
-                MeshtasticImportFAB(
-                    onImport = { url ->
-                        viewModel.requestChannelUrl(url) { scope.launch { showToast(Res.string.channel_invalid) } }
-                    },
-                    isContactContext = false,
-                    showOnTv = true,
-                )
+            Box(modifier = Modifier.popIn(enabled)) {
+                if (enabled) {
+                    MeshtasticImportFAB(
+                        onImport = { url ->
+                            viewModel.requestChannelUrl(url) { scope.launch { showToast(Res.string.channel_invalid) } }
+                        },
+                        isContactContext = false,
+                        showOnTv = true,
+                    )
+                }
             }
         },
     ) { innerPadding ->

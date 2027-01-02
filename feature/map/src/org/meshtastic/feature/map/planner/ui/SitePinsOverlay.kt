@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.component.buttonsAlignment
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -110,24 +111,26 @@ fun SitePinsButton(nodeNum: Int?, onSearch: (() -> Unit)? = null) {
     val owner by SitePins.owner.collectAsState()
     val count = if (owner == nodeNum) allPins.size else 0
     if (count == 0 && onSearch == null) return
-    MapButton(
-        icon = MeshtasticIcons.PinDrop,
-        contentDescription =
-        if (count > 0) {
-            stringResource(Res.string.planner_sites_button, count)
-        } else {
-            stringResource(Res.string.planner_site_near_node)
-        },
-        onClick = {
+    Box(modifier = Modifier.popIn()) {
+        MapButton(
+            icon = MeshtasticIcons.PinDrop,
+            contentDescription =
             if (count > 0) {
-                Logger.i { "Miejsca: lista ${if (SitePins.listOpen.value) "zamknięta" else "otwarta"}" }
-                SitePins.listOpen.value = !SitePins.listOpen.value
+                stringResource(Res.string.planner_sites_button, count)
             } else {
-                onSearch?.invoke()
-            }
-        },
-        iconTint = if (count > 0) MaterialTheme.colorScheme.primary else null,
-    )
+                stringResource(Res.string.planner_site_near_node)
+            },
+            onClick = {
+                if (count > 0) {
+                    Logger.i { "Miejsca: lista ${if (SitePins.listOpen.value) "zamknięta" else "otwarta"}" }
+                    SitePins.listOpen.value = !SitePins.listOpen.value
+                } else {
+                    onSearch?.invoke()
+                }
+            },
+            iconTint = if (count > 0) MaterialTheme.colorScheme.primary else null,
+        )
+    }
 }
 
 /**

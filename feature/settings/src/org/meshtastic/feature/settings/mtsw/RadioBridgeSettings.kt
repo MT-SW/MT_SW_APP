@@ -95,6 +95,7 @@ import org.meshtastic.core.ui.component.SwitchListItem
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.utf8ByteLimit
 import org.meshtastic.core.ui.icon.AdminPanelSettings
 import org.meshtastic.core.ui.icon.Bluetooth
@@ -120,7 +121,7 @@ import org.meshtastic.proto.User
 fun RadioBridgeSettings(viewModel: RadioBridgeViewModel = metroViewModel()) {
     val devices by viewModel.devices.collectAsStateWithLifecycle()
     if (devices.isEmpty()) {
-        Text(stringResource(Res.string.radio_bridge_no_radio))
+        Text(stringResource(Res.string.radio_bridge_no_radio), modifier = Modifier.popIn())
         return
     }
     val clients by viewModel.bluetoothClients.collectAsStateWithLifecycle()

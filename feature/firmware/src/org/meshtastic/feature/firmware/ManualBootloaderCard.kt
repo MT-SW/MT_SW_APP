@@ -91,11 +91,13 @@ internal fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: (
     val ready = target != null && tag != null && riskAccepted && (!needsPlace || replacing != null)
     InfoWindow(title = stringResource(Res.string.firmware_bootloader_manual), onDismiss = onDismiss) {
         // Saved ones first: they work without internet.
-        state.saved.forEach { item ->
-            Choice("${item.name} ${item.version}", target == item.target && tag == item.version) {
-                actions.onLoadModelVersions(item.target)
-                model = item.target
-                version = item.version
+        ExpandMotion(visible = state.saved.isNotEmpty(), spacing = 12.dp) {
+            state.saved.forEach { item ->
+                Choice("${item.name} ${item.version}", target == item.target && tag == item.version) {
+                    actions.onLoadModelVersions(item.target)
+                    model = item.target
+                    version = item.version
+                }
             }
         }
         ModelAndVersion(actions, target, tag, { model = it }, { version = it })

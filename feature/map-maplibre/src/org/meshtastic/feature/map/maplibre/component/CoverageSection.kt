@@ -70,6 +70,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.map.component.LayerOpacitySlider
 import org.meshtastic.feature.map.coverage.COVERAGE_LEVELS_DB
 import org.meshtastic.feature.map.coverage.COVERAGE_RANGES_KM
@@ -114,7 +115,7 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
         if (!state.enabled) return@Column
 
         FlowRow(
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.popIn().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             PERIODS.forEach { (days, label) ->

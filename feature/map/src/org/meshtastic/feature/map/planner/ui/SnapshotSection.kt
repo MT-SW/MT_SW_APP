@@ -17,6 +17,7 @@
 package org.meshtastic.feature.map.planner.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import org.meshtastic.core.resources.planner_snapshot_title
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.map.planner.state.PlannerUiState
 import org.meshtastic.feature.map.planner.state.PlannerViewModel
 
@@ -46,36 +48,38 @@ private const val FREQUENCY_DECIMALS = 3
 @Composable
 internal fun SnapshotSection(state: PlannerUiState, vm: PlannerViewModel) {
     if (!state.isLinkReady || state.link == null) return
-    PlannerCard(title = stringResource(Res.string.planner_snapshot_title)) {
-        OutlinedButton(onClick = vm::saveSnapshot, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(Res.string.planner_snapshot_save))
-        }
-        state.snapshots.forEach { s ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text =
-                    stringResource(
-                        Res.string.planner_snapshot_row,
-                        s.label,
-                        fmt(s.distanceM / KM, 1),
-                        fmt(s.marginAToBDb, 1),
-                        fmt(s.marginBToADb, 1),
-                        s.spreadingFactor,
-                        fmt(s.frequencyMHz, FREQUENCY_DECIMALS),
-                        fmt(s.heightAM, 0),
-                        fmt(s.heightBM, 0),
-                    ),
-                    modifier = Modifier.weight(1f),
-                )
+    Box(modifier = Modifier.popIn()) {
+        PlannerCard(title = stringResource(Res.string.planner_snapshot_title)) {
+            OutlinedButton(onClick = vm::saveSnapshot, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.planner_snapshot_save))
             }
-        }
-        if (state.snapshots.isNotEmpty()) {
-            ButtonRow {
-                TextButton(onClick = vm::clearSnapshots) { Text(stringResource(Res.string.planner_snapshot_clear)) }
+            state.snapshots.forEach { s ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text =
+                        stringResource(
+                            Res.string.planner_snapshot_row,
+                            s.label,
+                            fmt(s.distanceM / KM, 1),
+                            fmt(s.marginAToBDb, 1),
+                            fmt(s.marginBToADb, 1),
+                            s.spreadingFactor,
+                            fmt(s.frequencyMHz, FREQUENCY_DECIMALS),
+                            fmt(s.heightAM, 0),
+                            fmt(s.heightBM, 0),
+                        ),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            if (state.snapshots.isNotEmpty()) {
+                ButtonRow {
+                    TextButton(onClick = vm::clearSnapshots) { Text(stringResource(Res.string.planner_snapshot_clear)) }
+                }
             }
         }
     }

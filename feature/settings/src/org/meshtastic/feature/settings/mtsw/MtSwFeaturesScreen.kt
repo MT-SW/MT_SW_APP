@@ -182,6 +182,7 @@ import org.meshtastic.core.resources.whats_new_open_desc
 import org.meshtastic.core.resources.whats_new_title
 import org.meshtastic.core.ui.assistant.SettingHighlight
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MainAppBar
@@ -681,7 +682,7 @@ fun MtSwOtherFeaturesScreen(onBack: () -> Unit, onNavigate: (Route) -> Unit) {
             OtherFeature(Res.string.mt_sw_other_compare_title, Res.string.mt_sw_other_compare_body)
             val hidden = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().hiddenFeaturesUnlock }
             val hiddenOn by hidden.unlocked.collectAsStateWithLifecycle()
-            if (hiddenOn) MapRendererRow()
+            ExpandMotion(visible = hiddenOn) { MapRendererRow() }
             ExpressiveSection(title = stringResource(Res.string.mt_sw_other_full_doc)) {
                 ListItem(text = stringResource(Res.string.mt_sw_other_full_doc), leadingIcon = MeshtasticIcons.Info) {
                     onNavigate(SettingsRoute.HelpDocPage("mt-sw-features"))

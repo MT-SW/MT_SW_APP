@@ -71,6 +71,7 @@ import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.floatingBarEndPadding
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Distance
@@ -172,28 +173,30 @@ fun SettingsScreen(
                     includeAppLocal = state.isLocal,
                 )
                 val searching = searchViewModel.query.collectAsStateWithLifecycle().value.isNotBlank()
-                if (searching) {
-                    SettingsSearchResultsInline(onNavigate = onNavigate)
-                } else {
-                    TvInfoRow()
-                    RadioConfigSection(
-                        state = state,
-                        isManaged = localConfig.security?.is_managed ?: false,
-                        connectionIdentity = connectionIdentity,
-                        isOtaCapable = isOtaCapable,
-                        databaseBackup = databaseBackup,
-                        profileTransfer = profileTransfer,
-                        onClearResponse = radioConfigViewModel::clearPacketResponse,
-                        onToggleSniffer = { radioConfigViewModel.setSnifferEnabled(it) },
-                        onNavigate = onNavigate,
-                    )
-                    ExpandMotion(visible = state.isLocal) {
-                        AppSettingsSections(
-                            ui = appSettingsUi(settingsViewModel, radioConfigViewModel),
+                Column(modifier = Modifier.popIn(searching), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    if (searching) {
+                        SettingsSearchResultsInline(onNavigate = onNavigate)
+                    } else {
+                        TvInfoRow()
+                        RadioConfigSection(
+                            state = state,
+                            isManaged = localConfig.security?.is_managed ?: false,
+                            connectionIdentity = connectionIdentity,
+                            isOtaCapable = isOtaCapable,
+                            databaseBackup = databaseBackup,
+                            profileTransfer = profileTransfer,
+                            onClearResponse = radioConfigViewModel::clearPacketResponse,
+                            onToggleSniffer = { radioConfigViewModel.setSnifferEnabled(it) },
                             onNavigate = onNavigate,
                         )
+                        ExpandMotion(visible = state.isLocal) {
+                            AppSettingsSections(
+                                ui = appSettingsUi(settingsViewModel, radioConfigViewModel),
+                                onNavigate = onNavigate,
+                            )
+                        }
+                        HelpSection(onNavigate = onNavigate)
                     }
-                    HelpSection(onNavigate = onNavigate)
                 }
             }
         }

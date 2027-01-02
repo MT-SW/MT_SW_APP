@@ -85,6 +85,7 @@ import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -142,7 +143,7 @@ internal fun PropagationSection(
         if (!state.enabled) return@Column
 
         FlowRow(
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.popIn().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             PropagationKind.entries.forEach { kind ->
