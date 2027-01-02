@@ -200,7 +200,7 @@ fun <T : Message<T, *>> RadioConfigScreenList(
                         keyIndex.reset()
                         val recording = FieldKeyRecordingScope(this, keyIndex, highlight)
                         if (showConnectPrompt) {
-                            recording.item {
+                            recording.item(key = "card:connect") {
                                 Text(
                                     text = stringResource(Res.string.connect_radio_to_change_settings),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -209,7 +209,7 @@ fun <T : Message<T, *>> RadioConfigScreenList(
                         }
                         recording.content()
 
-                        item {
+                        item(key = "card:footer") {
                             AnimatedVisibility(
                                 modifier = Modifier.fillMaxWidth(),
                                 visible = showFooterButtons,

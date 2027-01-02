@@ -41,6 +41,7 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.platform.InspectorInfo
 import org.jetbrains.compose.resources.StringResource
+import org.meshtastic.core.ui.component.motionItem
 
 /**
  * Marks the row that edits [fields], so a settings search result naming one of them scrolls this row into view and
@@ -210,7 +211,8 @@ internal class FieldKeyRecordingScope(
         index.recordFields(fieldKeys)
         val highlight = highlight
         delegate.item(key = fieldKeys.firstOrNull()) {
-            Tinted({ highlight.fallbackTintFor(fieldKeys) }) { content() }
+            // MT_SW: a card that comes, goes or moves does it smoothly; scrolling to it does not play anything.
+            Box(modifier = motionItem()) { Tinted({ highlight.fallbackTintFor(fieldKeys) }) { content() } }
         }
     }
 
@@ -218,7 +220,9 @@ internal class FieldKeyRecordingScope(
         index.recordItem(key)
         val highlight = highlight
         if (key is String) {
-            delegate.item(key, contentType) { Tinted({ highlight.tintFor(listOf(key)) }) { content() } }
+            delegate.item(key, contentType) {
+                Box(modifier = motionItem()) { Tinted({ highlight.tintFor(listOf(key)) }) { content() } }
+            }
         } else {
             delegate.item(key, contentType, content)
         }

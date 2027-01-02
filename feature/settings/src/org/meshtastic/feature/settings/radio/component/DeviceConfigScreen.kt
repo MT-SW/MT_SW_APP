@@ -323,7 +323,7 @@ fun DeviceConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Unit
         }
 
         if ((state.deviceUIConfig != null || state.fileManifest.isNotEmpty()) && IS_DEBUG) {
-            item {
+            item(key = "card:device1") {
                 TitledCard(title = stringResource(Res.string.device_storage_ui_title)) {
                     state.deviceUIConfig?.let { uiConfig ->
                         Text(

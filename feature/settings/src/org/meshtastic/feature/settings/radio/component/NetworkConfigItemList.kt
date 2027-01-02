@@ -192,7 +192,7 @@ fun NetworkConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, onO
             val ws = connectionStatus.wifi?.status
             val es = connectionStatus.ethernet?.status
             if (ws?.is_connected == true || es?.is_connected == true) {
-                item {
+                item(key = "card:network1") {
                     TitledCard(title = stringResource(Res.string.connection_status)) {
                         ws?.let { wifiStatus ->
                             if (wifiStatus.is_connected) {

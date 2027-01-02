@@ -131,7 +131,7 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
             onDismissPacketResponse = viewModel::clearPacketResponse,
             onSave = {},
         ) {
-            item {
+            item(key = "card:meshbeacon1") {
                 TitledCard(title = stringResource(Res.string.mesh_beacon)) {
                     Text(
                         text = stringResource(Res.string.mesh_beacon_region_required),
@@ -291,7 +291,7 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
             }
         }
         if (broadcastGate.sectionsVisible) {
-            item {
+            item(key = "card:meshbeacon2") {
                 TitledCard(title = stringResource(Res.string.mesh_beacon_offer_channel_name)) {
                     OfferChannelPreference(
                         offerChannel = formState.value.broadcast_offer_channel,
@@ -307,7 +307,7 @@ fun MeshBeaconConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, 
                     )
                 }
             }
-            item {
+            item(key = "card:meshbeacon3") {
                 BroadcastTargetsCard(
                     targets = formState.value.broadcast_targets,
                     enabled = broadcastGate.sectionsEnabled,
