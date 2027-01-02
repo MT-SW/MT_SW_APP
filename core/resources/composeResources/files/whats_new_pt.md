@@ -12,7 +12,7 @@
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
 - Cifra reforçada: Uma nova forma de cifrar o canal (use_aead): também deteta mensagens falsificadas e alteradas. Funcionalidade experimental, exige firmware 2.8.1 ou mais recente. Ligue-a em todos no canal, caso contrário não se conseguem ler.
-- **Suave também no resto da aplicação.** Campos e cartões nas definições e nos detalhes do nó, painéis no mapa, o alarme SOS, ecrãs de carregamento e listas de dispositivos já não aparecem de repente. Também desaparecem suavemente, os cartões nas longas listas de definições do rádio deslizam para o lugar e uma leitura alterada pisca brevemente. Isto inclui a atualização do rádio: escolher o dispositivo e a versão já não dá solavancos.
+- **Suave também no resto da aplicação.** Campos e cartões nas definições e nos detalhes do nó, painéis no mapa, o alarme SOS, ecrãs de carregamento e listas de dispositivos já não aparecem de repente. Também desaparecem suavemente, os cartões nas longas listas de definições do rádio deslizam para o lugar e uma leitura alterada pisca brevemente. Isto inclui a atualização do rádio: escolher o dispositivo e a versão já não dá solavancos. A imagem do dispositivo em ecrã inteiro e as suas descrições aparecem agora suavemente, à velocidade definida no aspeto.
 - Os mapas de vizinhos, de rota e de procura de redes deslizam de baixo para cima.
 - **Deslocamento de listas para cima e para baixo.** Demora sempre o mesmo e já não dá solavancos com cartões de alturas diferentes, também no Android.
 - **Aparecimento suave.** As respostas da rede (diagnóstico, quem recebeu, vizinhos, rotas) e as janelas em ecrã inteiro já não surgem de repente.

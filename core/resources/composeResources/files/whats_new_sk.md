@@ -12,7 +12,7 @@
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
 - Posilnené šifrovanie: Nový spôsob šifrovania kanála (use_aead): odhalí aj podvrhnuté a upravené správy. Experimentálna funkcia, vyžaduje firmvér 2.8.1 alebo novší. Zapnite ho všetkým na kanáli, inak si správy neprečítate.
-- **Plynulo aj vo zvyšku aplikácie.** Polia a karty v nastaveniach a podrobnostiach uzla, panely na mape, alarm SOS, načítacie obrazovky a zoznamy zariadení už nevyskakujú. Tiež plynule miznú, karty v dlhých zoznamoch nastavení rádia sa plynule posúvajú a zmenená hodnota krátko blikne. Platí to aj pre aktualizáciu rádia: výber zariadenia a verzie už nemyká.
+- **Plynulo aj vo zvyšku aplikácie.** Polia a karty v nastaveniach a podrobnostiach uzla, panely na mape, alarm SOS, načítacie obrazovky a zoznamy zariadení už nevyskakujú. Tiež plynule miznú, karty v dlhých zoznamoch nastavení rádia sa plynule posúvajú a zmenená hodnota krátko blikne. Platí to aj pre aktualizáciu rádia: výber zariadenia a verzie už nemyká. Obrázok zariadenia na celej obrazovke a jeho popisy sa teraz objavujú plynulo, rýchlosťou podľa nastavení vzhľadu.
 - Mapy susedov, trasy a hľadania sietí sa vysúvajú zdola.
 - **Posúvanie zoznamov hore a dole.** Trvá vždy rovnako dlho a netrhá pri kartách rôznej výšky, aj v Androide.
 - **Plynulé zobrazovanie.** Odpovede zo siete (diagnostika, kto prijal, susedia, trasy) a okná na celú obrazovku už nevyskakujú náhle.

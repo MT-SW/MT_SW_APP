@@ -12,7 +12,7 @@
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
 - Sustiprintas šifravimas: Naujas kanalo šifravimo būdas (use_aead): aptinka ir suklastotas bei pakeistas žinutes. Eksperimentinė funkcija, reikia 2.8.1 ar naujesnės programinės aparatinės įrangos. Įjunkite visiems kanale, kitaip neperskaitysite vieni kitų žinučių.
-- **Sklandu ir likusioje programėlėje.** Nustatymų ir mazgo informacijos laukai bei kortelės, žemėlapio skydeliai, SOS pavojaus signalas, įkėlimo ekranai ir įrenginių sąrašai nebeiššoka staiga. Jie taip pat sklandžiai išnyksta, ilguose radijo nustatymų sąrašuose kortelės nuslenka į vietą, o pasikeitęs rodmuo trumpai sumirksi. Tai galioja ir radijo atnaujinimui: įrenginio ir versijos pasirinkimas nebetrūkčioja.
+- **Sklandu ir likusioje programėlėje.** Nustatymų ir mazgo informacijos laukai bei kortelės, žemėlapio skydeliai, SOS pavojaus signalas, įkėlimo ekranai ir įrenginių sąrašai nebeiššoka staiga. Jie taip pat sklandžiai išnyksta, ilguose radijo nustatymų sąrašuose kortelės nuslenka į vietą, o pasikeitęs rodmuo trumpai sumirksi. Tai galioja ir radijo atnaujinimui: įrenginio ir versijos pasirinkimas nebetrūkčioja. Įrenginio paveikslėlis per visą ekraną ir jo aprašymai dabar pasirodo švelniai, išvaizdos nustatymų greičiu.
 - Kaimynų, maršruto ir tinklų paieškos žemėlapiai įslenka iš apačios.
 - **Sąrašų slinkimas aukštyn ir žemyn.** Visada trunka vienodai ir nebetrūkčioja su skirtingo aukščio kortelėmis, taip pat ir „Android“.
 - **Sklandus atsiradimas.** Tinklo atsakymai (diagnostika, kas gavo, kaimynai, maršrutai) ir viso ekrano langai nebeiššoka staiga.

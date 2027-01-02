@@ -12,7 +12,7 @@
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
 - Stärkere Verschlüsselung: Eine neue Art, den Kanal zu verschlüsseln (use_aead): Sie erkennt auch gefälschte und veränderte Nachrichten. Experimentelle Funktion, braucht Firmware 2.8.1 oder neuer. Bei allen im Kanal einschalten, sonst könnt ihr einander nicht lesen.
-- **Auch im Rest der App flüssig.** Felder und Karten in Einstellungen und Knotendetails, Leisten auf der Karte, SOS-Alarm, Ladebildschirme und Gerätelisten springen nicht mehr plötzlich auf. Sie verschwinden auch flüssig, Karten in den langen Listen der Funkeinstellungen gleiten an ihren Platz, und ein geänderter Messwert blinkt kurz auf. Das gilt auch für das Funkgeräte-Update: Die Wahl von Gerät und Version ruckelt nicht mehr.
+- **Auch im Rest der App flüssig.** Felder und Karten in Einstellungen und Knotendetails, Leisten auf der Karte, SOS-Alarm, Ladebildschirme und Gerätelisten springen nicht mehr plötzlich auf. Sie verschwinden auch flüssig, Karten in den langen Listen der Funkeinstellungen gleiten an ihren Platz, und ein geänderter Messwert blinkt kurz auf. Das gilt auch für das Funkgeräte-Update: Die Wahl von Gerät und Version ruckelt nicht mehr. Das Gerätebild im Vollbild und seine Beschriftungen erscheinen jetzt sanft, im Tempo aus den Darstellungseinstellungen.
 - Die Karten für Nachbarn, Route und Netzsuche gleiten von unten herein.
 - **Listen nach oben und unten scrollen.** Es dauert immer gleich lang und ruckelt nicht mehr bei unterschiedlich hohen Karten, auch unter Android.
 - **Sanftes Einblenden.** Antworten aus dem Netz (Diagnose, wer empfangen hat, Nachbarn, Routen) und Vollbildfenster erscheinen nicht mehr abrupt.

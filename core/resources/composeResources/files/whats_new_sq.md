@@ -12,7 +12,7 @@
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
 - Enkriptim i përforcuar: Një mënyrë e re për të enkriptuar kanalin (use_aead): zbulon edhe mesazhe të falsifikuara dhe të ndryshuara. Veçori eksperimentale, kërkon firmware 2.8.1 ose më të ri. Aktivizojeni te të gjithë në kanal, përndryshe nuk mund të lexoni njëri-tjetrin.
-- **Rrjedhshëm edhe në pjesën tjetër të aplikacionit.** Fushat dhe kartat te cilësimet dhe detajet e nyjës, panelet në hartë, alarmi SOS, ekranet e ngarkimit dhe listat e pajisjeve nuk shfaqen më papritur. Ato zhduken po ashtu butë, kartat në listat e gjata të cilësimeve të radios rrëshqasin në vend dhe një matje e ndryshuar pulson shkurt. Kjo vlen edhe për përditësimin e radios: zgjedhja e pajisjes dhe versionit nuk kërcen më.
+- **Rrjedhshëm edhe në pjesën tjetër të aplikacionit.** Fushat dhe kartat te cilësimet dhe detajet e nyjës, panelet në hartë, alarmi SOS, ekranet e ngarkimit dhe listat e pajisjeve nuk shfaqen më papritur. Ato zhduken po ashtu butë, kartat në listat e gjata të cilësimeve të radios rrëshqasin në vend dhe një matje e ndryshuar pulson shkurt. Kjo vlen edhe për përditësimin e radios: zgjedhja e pajisjes dhe versionit nuk kërcen më. Figura e pajisjes në ekran të plotë dhe përshkrimet e saj tani shfaqen butë, me shpejtësinë nga cilësimet e pamjes.
 - Hartat e fqinjëve, të rrugës dhe të kërkimit të rrjeteve rrëshqasin nga poshtë.
 - **Lëvizja e listave lart e poshtë.** Zgjat gjithmonë njësoj dhe nuk kërcen më me karta me lartësi të ndryshme, edhe në Android.
 - **Shfaqje e butë.** Përgjigjet nga rrjeti (diagnostikë, kush e mori, fqinjët, rrugët) dhe dritaret në ekran të plotë nuk shfaqen më papritur.

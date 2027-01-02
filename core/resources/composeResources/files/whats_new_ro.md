@@ -12,7 +12,7 @@
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
 - Criptare întărită: Un mod nou de a cripta canalul (use_aead): detectează și mesajele falsificate sau modificate. Funcție experimentală, necesită firmware 2.8.1 sau mai nou. Activați-o la toți de pe canal, altfel nu vă puteți citi mesajele.
-- **Fluid și în restul aplicației.** Câmpurile și cardurile din setări și detaliile nodului, panourile de pe hartă, alarma SOS, ecranele de încărcare și listele de dispozitive nu mai apar brusc. De asemenea, dispar lin, cardurile din listele lungi de setări ale radioului alunecă la locul lor, iar o valoare modificată clipește scurt. Asta include și actualizarea radioului: alegerea dispozitivului și a versiunii nu mai smucește.
+- **Fluid și în restul aplicației.** Câmpurile și cardurile din setări și detaliile nodului, panourile de pe hartă, alarma SOS, ecranele de încărcare și listele de dispozitive nu mai apar brusc. De asemenea, dispar lin, cardurile din listele lungi de setări ale radioului alunecă la locul lor, iar o valoare modificată clipește scurt. Asta include și actualizarea radioului: alegerea dispozitivului și a versiunii nu mai smucește. Imaginea dispozitivului pe tot ecranul și descrierile ei apar acum lin, la viteza din setările de aspect.
 - Hărțile vecinilor, ale traseului și ale căutării de rețele intră de jos.
 - **Derularea listelor în sus și în jos.** Durează mereu la fel și nu mai sacadează la carduri de înălțimi diferite, și pe Android.
 - **Apariție lină.** Răspunsurile din rețea (diagnostic, cine a primit, vecini, trasee) și ferestrele pe tot ecranul nu mai apar brusc.

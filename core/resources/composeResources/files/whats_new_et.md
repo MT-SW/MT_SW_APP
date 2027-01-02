@@ -12,7 +12,7 @@
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
 - Tugevdatud krüpteering: Uus viis kanali krüpteerimiseks (use_aead): tuvastab ka võltsitud ja muudetud sõnumid. Katseline funktsioon, vajab püsivara 2.8.1 või uuemat. Lülitage see sisse kõigil kanali kasutajatel, muidu te üksteise sõnumeid ei loe.
-- **Sujuv ka mujal rakenduses.** Seadete ja sõlme üksikasjade väljad ja kaardid, kaardi paneelid, SOS-häire, laadimisekraanid ja seadmete loendid ei hüppa enam järsku ette. Need ka kaovad sujuvalt, raadio seadete pikkade loendite kaardid libisevad paika ja muutunud näit vilgatab korraks. See kehtib ka raadio uuendamisel: seadme ja versiooni valik enam ei jõnksu.
+- **Sujuv ka mujal rakenduses.** Seadete ja sõlme üksikasjade väljad ja kaardid, kaardi paneelid, SOS-häire, laadimisekraanid ja seadmete loendid ei hüppa enam järsku ette. Need ka kaovad sujuvalt, raadio seadete pikkade loendite kaardid libisevad paika ja muutunud näit vilgatab korraks. See kehtib ka raadio uuendamisel: seadme ja versiooni valik enam ei jõnksu. Seadme täisekraanipilt ja selle kirjeldused ilmuvad nüüd sujuvalt, välimuse seadetes määratud kiirusega.
 - Naabrite, marsruudi ja võrguotsingu kaardid libisevad alt sisse.
 - **Loendite kerimine üles ja alla.** See kestab alati sama kaua ega hüple eri kõrgusega kaartide juures, ka Androidis.
 - **Sujuv ilmumine.** Võrgu vastused (diagnostika, kes sai kätte, naabrid, marsruudid) ja täisekraani aknad ei hüppa enam järsku ette.

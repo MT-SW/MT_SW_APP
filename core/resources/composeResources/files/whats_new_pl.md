@@ -12,7 +12,7 @@
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
 - Wzmocnione szyfrowanie: Nowy sposób szyfrowania kanału (use_aead): wykrywa też podrobione i zmienione wiadomości. Funkcja eksperymentalna, wymaga firmware 2.8.1 lub nowszego. Włącz go u wszystkich na tym kanale, inaczej nie odczytacie swoich wiadomości.
-- **Płynnie także w reszcie aplikacji.** Pola i karty w ustawieniach i szczegółach węzła, panele na mapie, alarm SOS, ekrany ładowania i listy urządzeń nie wskakują już nagle. Znikają też płynnie, karty na długich listach w ustawieniach radia płynnie się przesuwają, a zmienione odczyty krótko migają. Dotyczy to też aktualizacji radia: wybór urządzenia i wersji nie szarpie.
+- **Płynnie także w reszcie aplikacji.** Pola i karty w ustawieniach i szczegółach węzła, panele na mapie, alarm SOS, ekrany ładowania i listy urządzeń nie wskakują już nagle. Znikają też płynnie, karty na długich listach w ustawieniach radia płynnie się przesuwają, a zmienione odczyty krótko migają. Dotyczy to też aktualizacji radia: wybór urządzenia i wersji nie szarpie. Obrazek urządzenia na całym ekranie i jego opisy pojawiają się teraz łagodnie, w tempie z ustawień wyglądu.
 - Mapy sąsiadów, trasy i wyszukiwania sieci wjeżdżają od dołu.
 - **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
 - **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.

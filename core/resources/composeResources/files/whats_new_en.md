@@ -12,7 +12,7 @@
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
 - Stronger encryption: A new way to encrypt the channel (use_aead): it also detects forged and altered messages. Experimental feature, needs firmware 2.8.1 or newer. Turn it on for everyone on this channel, or you cannot read each other.
-- **Smooth in the rest of the app too.** Fields and cards in settings and node details, panels on the map, the SOS alarm, loading screens and device lists no longer pop in. They also disappear smoothly, cards in the long lists of radio settings glide into place, and a changed reading blinks briefly. This covers the radio update too: picking the device and the version no longer jerks.
+- **Smooth in the rest of the app too.** Fields and cards in settings and node details, panels on the map, the SOS alarm, loading screens and device lists no longer pop in. They also disappear smoothly, cards in the long lists of radio settings glide into place, and a changed reading blinks briefly. This covers the radio update too: picking the device and the version no longer jerks. The full-screen device picture and its descriptions now come in gently, at the speed set in the look settings.
 - The neighbour, route and network search maps slide in from the bottom.
 - **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
 - **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.
