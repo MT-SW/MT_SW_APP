@@ -191,6 +191,7 @@ import org.meshtastic.core.resources.wifi_drops_label
 import org.meshtastic.core.resources.wifi_rssi_signal
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ListItem
@@ -522,6 +523,7 @@ fun OnDemandLogScreen(viewModel: OnDemandLogViewModel, onNavigateUp: () -> Unit)
             }
 
             item(key = "presence") {
+                val note by viewModel.presenceNote.collectAsStateWithLifecycle()
                 QueryCard(
                     title = stringResource(Res.string.on_demand_presence),
                     description = stringResource(Res.string.on_demand_presence_desc),
@@ -529,8 +531,8 @@ fun OnDemandLogScreen(viewModel: OnDemandLogViewModel, onNavigateUp: () -> Unit)
                     accent = purple,
                     onRequest = viewModel::requestPresence,
                     receivedAtMillis = uiState.receivedAt[OnDemandType.RESPONSE_PRESENCE],
+                    hasAnswer = note != null || uiState.presence != null,
                 ) {
-                    val note by viewModel.presenceNote.collectAsStateWithLifecycle()
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         note?.let { current ->
                             Text(
@@ -725,6 +727,8 @@ private fun QueryCard(
     accent: Color,
     onRequest: () -> Unit,
     receivedAtMillis: Long?,
+    // MT_SW: the answer opens with our motion; a card with something to say before the answer passes its own.
+    hasAnswer: Boolean = receivedAtMillis != null,
     content: @Composable () -> Unit,
 ) {
     Card(
@@ -732,7 +736,11 @@ private fun QueryCard(
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val headerBottom = if (hasAnswer) 12.dp else 16.dp
+        Column(
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = headerBottom),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 IconBadge(icon = icon, accent = accent)
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -751,7 +759,10 @@ private fun QueryCard(
                 }
                 AnswerStamp(receivedAtMillis)
             }
-            content()
+        }
+        // Outside the spaced column, or its gap would stay under a card with no answer yet.
+        ExpandMotion(visible = hasAnswer) {
+            Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) { content() }
         }
     }
 }

@@ -128,6 +128,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.collapseThen
@@ -138,6 +139,7 @@ import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
+import org.meshtastic.core.ui.component.rememberWindowFade
 import org.meshtastic.core.ui.component.smartScrollToTop
 import org.meshtastic.core.ui.component.withShadowInset
 import org.meshtastic.core.ui.icon.BarChart
@@ -800,14 +802,15 @@ private fun NeighborReportDialog(
         Logger.i { "Okno sąsiadów: otwarte, raport=${message != null}, bez pozycji $missing z ${neighbors.size}" }
     }
     InfoWindow(title = header, onDismiss = onDismiss, compact = true) {
-        if (message == null) {
-            Text(stringResource(Res.string.neighbors_dialog_empty))
-        } else {
-            Column {
+        // MT_SW: a report that arrives while the window is open comes in with our motion.
+        SwapMotion(message, contentKey = { it == null }) { shown ->
+            if (shown == null) {
+                Text(stringResource(Res.string.neighbors_dialog_empty))
+            } else {
                 SelectionContainer {
                     Text(
                         annotateNeighborInfo(
-                            message,
+                            shown,
                             statusGreen = statusGreen,
                             statusYellow = statusYellow,
                             statusOrange = statusOrange,
@@ -859,11 +862,12 @@ internal fun NeighborMapDialog(
     val emptyText = if (centerKnown) Res.string.neighbors_map_none else Res.string.neighbors_map_center_unknown
     val neighborMap = LocalNeighborMapProvider.current
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        val fade = rememberWindowFade()
+        Surface(modifier = Modifier.fillMaxSize().then(fade.modifier), color = MaterialTheme.colorScheme.surface) {
             Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                 SidedRow(
                     control = {
-                        IconButton(onClick = onDismiss) {
+                        IconButton(onClick = { fade.close(onDismiss) }) {
                             Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
                         }
                     },

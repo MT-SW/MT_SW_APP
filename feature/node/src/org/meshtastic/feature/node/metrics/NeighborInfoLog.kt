@@ -42,6 +42,7 @@ import org.meshtastic.core.resources.routing_error_no_response
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.icon.Groups
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PersonOff
@@ -160,7 +161,8 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
                         }
                     var expanded by remember { mutableStateOf(false) }
 
-                    Box {
+                    // MT_SW: a new entry (an answer just received) comes in with the motion of our lists.
+                    Box(motionItem()) {
                         MetricLogItem(
                             icon = if (report != null) MeshtasticIcons.Groups else MeshtasticIcons.PersonOff,
                             text = "$time - $text",

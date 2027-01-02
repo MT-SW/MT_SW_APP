@@ -57,6 +57,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.LinkedNodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
@@ -152,6 +153,16 @@ private fun ColumnScope.Gateways(packetId: Int, asks: Int, onLeave: () -> Unit) 
                         .build(),
                 )
         }
+    // MT_SW: the spinner gives way to the answer in our motion, and the window grows with it instead of jumping.
+    SwapMotion(found, contentAlignment = Alignment.TopCenter, contentKey = { it == null }) { shown ->
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            HeardBy(shown, onLeave)
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.HeardBy(found: List<Node>?, onLeave: () -> Unit) {
     when {
         found == null -> ProgressSpinner()
 

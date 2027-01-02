@@ -93,6 +93,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.icon.Group
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -229,52 +230,55 @@ fun TracerouteLogScreen(
                 contentPadding = PaddingValues(bottom = LocalFloatingBarInset.current),
             ) {
                 itemsIndexed(points, key = { _, point -> point.log.uuid }) { _, point ->
-                    TracerouteCard(
-                        point = point,
-                        requestState =
-                        point
-                            .takeIf { it.kind == TracerouteKind.REQUESTED }
-                            ?.let { tracerouteRequestState(it, tracerouteNaks, now) },
-                        getUsername = ::getUsername,
-                        isSelected = point.timeSeconds == selectedX,
-                        onClick = { onCardClick(point.timeSeconds) },
-                        onLongClick = {
-                            // A requested entry's response goes too, or it would reappear as observed.
-                            viewModel.deleteLog(point.log.uuid)
-                            point.result?.uuid?.takeIf { point.request != null }?.let(viewModel::deleteLog)
-                        },
-                        onShowDetail = {
-                            if (point.kind == TracerouteKind.TRACED_BY) {
-                                showTracedByDetail(
-                                    point = point,
-                                    viewModel = viewModel,
-                                    getUsername = ::getUsername,
-                                    headerTowards = headerTowardsStr,
-                                    statusGreen = statusGreen,
-                                    statusYellow = statusYellow,
-                                    statusOrange = statusOrange,
-                                    statusRed = statusRed,
-                                    modemPreset = modemPreset,
-                                )
-                            } else {
-                                showTracerouteDetail(
-                                    point = point,
-                                    viewModel = viewModel,
-                                    getUsername = ::getUsername,
-                                    headerTowards = headerTowardsStr,
-                                    headerBack = headerBackStr,
-                                    probablyPrefix = probablyPrefix,
-                                    durationTemplate = durationFormatStr,
-                                    statusGreen = statusGreen,
-                                    statusYellow = statusYellow,
-                                    statusOrange = statusOrange,
-                                    statusRed = statusRed,
-                                    modemPreset = modemPreset,
-                                    onViewOnMap = onViewOnMap,
-                                )
-                            }
-                        },
-                    )
+                    // MT_SW: a new entry (an answer just received) comes in with the motion of our lists.
+                    Box(motionItem()) {
+                        TracerouteCard(
+                            point = point,
+                            requestState =
+                            point
+                                .takeIf { it.kind == TracerouteKind.REQUESTED }
+                                ?.let { tracerouteRequestState(it, tracerouteNaks, now) },
+                            getUsername = ::getUsername,
+                            isSelected = point.timeSeconds == selectedX,
+                            onClick = { onCardClick(point.timeSeconds) },
+                            onLongClick = {
+                                // A requested entry's response goes too, or it would reappear as observed.
+                                viewModel.deleteLog(point.log.uuid)
+                                point.result?.uuid?.takeIf { point.request != null }?.let(viewModel::deleteLog)
+                            },
+                            onShowDetail = {
+                                if (point.kind == TracerouteKind.TRACED_BY) {
+                                    showTracedByDetail(
+                                        point = point,
+                                        viewModel = viewModel,
+                                        getUsername = ::getUsername,
+                                        headerTowards = headerTowardsStr,
+                                        statusGreen = statusGreen,
+                                        statusYellow = statusYellow,
+                                        statusOrange = statusOrange,
+                                        statusRed = statusRed,
+                                        modemPreset = modemPreset,
+                                    )
+                                } else {
+                                    showTracerouteDetail(
+                                        point = point,
+                                        viewModel = viewModel,
+                                        getUsername = ::getUsername,
+                                        headerTowards = headerTowardsStr,
+                                        headerBack = headerBackStr,
+                                        probablyPrefix = probablyPrefix,
+                                        durationTemplate = durationFormatStr,
+                                        statusGreen = statusGreen,
+                                        statusYellow = statusYellow,
+                                        statusOrange = statusOrange,
+                                        statusRed = statusRed,
+                                        modemPreset = modemPreset,
+                                        onViewOnMap = onViewOnMap,
+                                    )
+                                }
+                            },
+                        )
+                    }
                 }
             }
         },
