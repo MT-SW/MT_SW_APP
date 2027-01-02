@@ -2,6 +2,7 @@
 # MT_SW: builds the web app (release) and copies the finished site to build/web.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+bash scripts/clean-build-logs.sh
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"
 unset JAVA_HOME
 base=$(sed -n 's/^VERSION_NAME_BASE=//p' config.properties)

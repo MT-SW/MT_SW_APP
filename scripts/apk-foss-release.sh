@@ -3,6 +3,7 @@
 # użycie: scripts/apk-foss-release.sh [folder z keystore.properties] [plik wynikowy]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+bash scripts/clean-build-logs.sh
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).
 export _JAVA_OPTIONS="${_JAVA_OPTIONS:--Xmx8g}"

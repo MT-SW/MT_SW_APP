@@ -3,6 +3,7 @@
 # helper, the jar, then the installers in build/desktop. An installer can only be built on its own system.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+bash scripts/clean-build-logs.sh
 . scripts/bledy-na-dole.sh desktopRelease
 # Kompilator Kotlina dostaje domyślnie za mało pamięci (OutOfMemoryError przy :resources).
 # The Kotlin compiler's default heap is too small (OutOfMemoryError on :resources).

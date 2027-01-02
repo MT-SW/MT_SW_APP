@@ -4,6 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+bash scripts/clean-build-logs.sh
 . scripts/bledy-na-dole.sh iosRelease
 # Ta sama Java co przy budowaniu w Xcode (narzędzie bierze własną). Android Studio podaje swoją w JAVA_HOME, a po zmianie
 # Javy duża część aplikacji budowała się od nowa.
