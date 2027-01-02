@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Computerul nu a furnizat nicio locație. Verificați dacă serviciile de localizare sunt pornite.</string>
+    <string name="terrain_horizon_observer_computer">Acest computer</string>
 </resources>

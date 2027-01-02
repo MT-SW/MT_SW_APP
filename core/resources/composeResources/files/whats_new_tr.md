@@ -69,6 +69,7 @@
 - Paket günlüğü daha az yer kaplar ve bağlanma daha az kayıt yazar.
 - Cihaz sıfırlama pencereleri, uygulandığı düğümün adını belirtir.
 ## fix | Düzeltilen hatalar
+- Arazi panoraması: düğmeler artık üst üste binmiyor, konum penceresinde X var ve bilgisayarda “Bu bilgisayar” yazıyor.
 - **Donanım yazılımı güncellemesi.** Yeni sürüm hemen en üstte görünür ve varsayılan olarak seçilir (MT_SW_FIRMWARE için de), bir yayındaki yeni kartlar da uygulama güncellenmeden listede belirir.
 - Bir konuşma açıldığında mesajlar ancak ekran göründükten sonra yükselir, yeniler de ardından gelir.
 - **Bir kanala girme.** Sohbet ekranı göründüğünde mesajlar yeniden yumuşakça yukarı kayar.

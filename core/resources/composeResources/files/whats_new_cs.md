@@ -69,6 +69,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- Panorama terénu: tlačítka se už nepřekrývají, okno s místem má X a na počítači je „Tento počítač“.
 - **Aktualizace firmwaru.** Novější verze je hned nahoře a vybraná jako výchozí, i u MT_SW_FIRMWARE, a nové desky z vydání se v seznamu objeví bez aktualizace aplikace.
 - Po otevření konverzace se zprávy vysunou až ve chvíli, kdy je obrazovka vidět, a nové následují po nich.
 - **Vstup do kanálu.** Zprávy opět jemně vjíždějí nahoru, jakmile je vidět obrazovka konverzace.

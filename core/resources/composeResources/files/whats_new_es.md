@@ -69,6 +69,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- Panorama del terreno: los botones ya no se solapan, la ventana de lugar tiene una X y en el ordenador pone «Este ordenador».
 - **Actualización de firmware.** Una versión más nueva aparece enseguida arriba y queda elegida por defecto, también en MT_SW_FIRMWARE, y las placas nuevas de una publicación salen en la lista sin actualizar la aplicación.
 - Al abrir una conversación, los mensajes suben solo cuando la pantalla ya se ve, y los nuevos llegan después.
 - **Entrar en un canal.** Los mensajes vuelven a subir suavemente cuando la pantalla de la conversación ya está visible.

@@ -69,6 +69,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Geländepanorama: Die Tasten überlappen nicht mehr, das Ortsfenster hat ein X, und am Computer steht „Dieser Computer“.
 - **Firmware-Update.** Eine neuere Version steht sofort oben und ist vorausgewählt, auch bei MT_SW_FIRMWARE, und neue Boards eines Releases erscheinen ohne App-Update in der Liste.
 - Beim Öffnen einer Unterhaltung steigen die Nachrichten erst auf, wenn der Bildschirm zu sehen ist, danach folgen die neuen.
 - **Beim Betreten eines Kanals.** Nachrichten gleiten wieder sanft nach oben, sobald der Gesprächsbildschirm zu sehen ist.

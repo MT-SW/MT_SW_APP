@@ -69,6 +69,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- Panorama du terrain : les boutons ne se chevauchent plus, la fenêtre du lieu a une croix et sur ordinateur elle indique « Cet ordinateur ».
 - **Mise à jour du micrologiciel.** Une version plus récente apparaît aussitôt en haut et est choisie par défaut, aussi pour MT_SW_FIRMWARE, et les nouvelles cartes d’une publication figurent dans la liste sans mise à jour de l’application.
 - À l’ouverture d’une conversation, les messages montent seulement quand l’écran est visible, puis les nouveaux suivent.
 - **Entrée dans un canal.** Les messages remontent à nouveau en douceur dès que l'écran de conversation est affiché.

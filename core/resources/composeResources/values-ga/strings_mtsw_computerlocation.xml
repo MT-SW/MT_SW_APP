@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Níor thug an ríomhaire aon suíomh. Seiceáil go bhfuil na seirbhísí suímh ar siúl.</string>
+    <string name="terrain_horizon_observer_computer">An ríomhaire seo</string>
 </resources>

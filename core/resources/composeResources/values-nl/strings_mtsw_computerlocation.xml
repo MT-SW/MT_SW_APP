@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">De computer gaf geen locatie. Controleer of de locatievoorzieningen aan staan.</string>
+    <string name="terrain_horizon_observer_computer">Deze computer</string>
 </resources>

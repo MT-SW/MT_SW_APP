@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Bilgisayar konum vermedi. Konum hizmetlerinin açık olduğunu kontrol edin.</string>
+    <string name="terrain_horizon_observer_computer">Bu bilgisayar</string>
 </resources>

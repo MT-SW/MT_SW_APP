@@ -69,6 +69,7 @@
 - El registre de paquets ocupa menys espai, i la connexió escriu menys entrades.
 - Els diàlegs de restabliment del dispositiu indiquen el node al qual s'apliquen.
 ## fix | Errors corregits
+- Panorama del terreny: els botons ja no se superposen, la finestra del lloc té una X i a l’ordinador diu «Aquest ordinador».
 - **Actualització del microprogramari.** Una versió més nova surt de seguida a dalt i queda triada per defecte, també a MT_SW_FIRMWARE, i les plaques noves d’una publicació apareixen a la llista sense actualitzar l’aplicació.
 - En obrir una conversa, els missatges pugen quan la pantalla ja es veu, i els nous arriben després.
 - **Entrar en un canal.** Els missatges tornen a pujar suaument quan la pantalla de la conversa ja es veu.

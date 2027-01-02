@@ -69,6 +69,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Terreinpanorama: de knoppen overlappen niet meer, het plaatsvenster heeft een X en op een computer staat „Deze computer”.
 - **Firmware-update.** Een nieuwere versie staat meteen bovenaan en is standaard gekozen, ook bij MT_SW_FIRMWARE, en nieuwe borden van een release verschijnen in de lijst zonder app-update.
 - Bij het openen van een gesprek schuiven de berichten pas omhoog als het scherm in beeld is, daarna volgen de nieuwe.
 - **Een kanaal openen.** Berichten schuiven weer zachtjes omhoog zodra het gespreksscherm zichtbaar is.

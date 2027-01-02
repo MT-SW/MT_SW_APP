@@ -69,6 +69,7 @@
 - Pakkeloggen tar mindre plass, og tilkobling skriver færre oppføringer.
 - Dialogene for tilbakestilling av enheten nevner noden de gjelder.
 ## fix | Rettede feil
+- Terrengpanorama: knappene overlapper ikke lenger, stedsvinduet har en X, og på datamaskin står det «Denne datamaskinen».
 - **Fastvareoppdatering.** En nyere versjon står straks øverst og er valgt som standard, også for MT_SW_FIRMWARE, og nye kort i en utgivelse vises i listen uten at appen oppdateres.
 - Når en samtale åpnes, stiger meldingene først når skjermen vises, og de nye kommer etterpå.
 - **Å gå inn i en kanal.** Meldinger glir igjen forsiktig opp når samtaleskjermen er synlig.

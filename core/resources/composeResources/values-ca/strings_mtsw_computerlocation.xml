@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">L’ordinador no ha donat cap ubicació. Comproveu que els serveis d’ubicació estiguin activats.</string>
+    <string name="terrain_horizon_observer_computer">Aquest ordinador</string>
 </resources>

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">لم يقدّم الحاسوب أي موقع. تأكد من تشغيل خدمات الموقع.</string>
+    <string name="terrain_horizon_observer_computer">هذا الحاسوب</string>
 </resources>

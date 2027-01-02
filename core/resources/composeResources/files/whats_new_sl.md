@@ -69,6 +69,7 @@
 - Dnevnik paketov zavzame manj prostora, povezovanje pa zapiše manj vnosov.
 - Pogovorna okna za ponastavitev naprave navajajo vozlišče, na katero se nanašajo.
 ## fix | Odpravljene napake
+- Panorama terena: gumbi se ne prekrivajo več, okno kraja ima X, na računalniku pa piše »Ta računalnik«.
 - **Posodobitev vdelane programske opreme.** Novejša različica je takoj na vrhu in privzeto izbrana, tudi pri MT_SW_FIRMWARE, nove plošče iz izdaje pa se na seznamu pojavijo brez posodobitve aplikacije.
 - Ob odprtju pogovora se sporočila dvignejo šele, ko je zaslon viden, nova pa sledijo za njimi.
 - **Vstop v kanal.** Sporočila se spet nežno dvignejo, ko je zaslon pogovora viden.

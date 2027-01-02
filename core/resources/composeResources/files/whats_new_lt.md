@@ -69,6 +69,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Reljefo panorama: mygtukai nebepersidengia, vietos lange yra X, o kompiuteryje rašoma „Šis kompiuteris“.
 - **Programinės įrangos naujinimas.** Naujesnė versija iškart yra viršuje ir pasirinkta pagal numatymą, taip pat ir MT_SW_FIRMWARE, o naujos leidimo plokštės sąraše atsiranda neatnaujinus programėlės.
 - Atvėrus pokalbį žinutės pakyla tik tada, kai ekranas jau matomas, o naujos pasirodo po jų.
 - **Įėjimas į kanalą.** Žinutės vėl švelniai pakyla, kai pokalbio ekranas jau matomas.

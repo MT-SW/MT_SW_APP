@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Der Computer hat keinen Standort geliefert. Prüfen Sie, ob die Ortungsdienste aktiviert sind.</string>
+    <string name="terrain_horizon_observer_computer">Dieser Computer</string>
 </resources>

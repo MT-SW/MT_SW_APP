@@ -69,6 +69,7 @@
 - Regjistri i paketave zë më pak hapësirë, dhe lidhja shkruan më pak hyrje.
 - Dialogët e rivendosjes së pajisjes tregojnë nyjen për të cilën zbatohen.
 ## fix | Gabimet e korrigjuara
+- Panorama e terrenit: butonat nuk mbivendosen më, dritarja e vendit ka një X dhe në kompjuter shkruan „Ky kompjuter”.
 - **Përditësimi i firmware-it.** Versioni më i ri del menjëherë në krye dhe zgjidhet si parazgjedhje, edhe te MT_SW_FIRMWARE, dhe pllakat e reja të një botimi shfaqen në listë pa përditësuar aplikacionin.
 - Kur hapet një bisedë, mesazhet ngrihen vetëm kur ekrani duket, dhe të rejat vijnë pas tyre.
 - **Hyrja në kanal.** Mesazhet ngrihen përsëri butësisht kur ekrani i bisedës është i dukshëm.

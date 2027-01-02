@@ -69,6 +69,7 @@
 - Jurnalul de pachete ocupă mai puțin spațiu, iar conectarea scrie mai puține intrări.
 - Dialogurile de resetare a dispozitivului indică nodul la care se aplică.
 ## fix | Erori remediate
+- Panorama terenului: butoanele nu se mai suprapun, fereastra locului are X, iar pe computer scrie „Acest computer”.
 - **Actualizarea firmware-ului.** O versiune mai nouă apare imediat sus și este aleasă implicit, și la MT_SW_FIRMWARE, iar plăcile noi dintr-o lansare apar în listă fără actualizarea aplicației.
 - La deschiderea unei conversații, mesajele urcă abia când ecranul este vizibil, iar cele noi le urmează.
 - **Intrarea într-un canal.** Mesajele urcă din nou ușor, odată ce ecranul conversației este vizibil.

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Datamaskinen ga ingen posisjon. Kontroller at stedstjenester er slått på.</string>
+    <string name="terrain_horizon_observer_computer">Denne datamaskinen</string>
 </resources>

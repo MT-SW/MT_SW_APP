@@ -69,6 +69,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Panorama terena: gumbi se više ne preklapaju, prozor mjesta ima X, a na računalu piše „Ovo računalo”.
 - **Ažuriranje firmvera.** Novija verzija odmah je na vrhu i zadano odabrana, i za MT_SW_FIRMWARE, a nove pločice iz izdanja pojavljuju se na popisu bez ažuriranja aplikacije.
 - Pri otvaranju razgovora poruke se podižu tek kad je zaslon vidljiv, a nove slijede za njima.
 - **Ulazak u kanal.** Poruke ponovno nježno klize prema gore kada je zaslon razgovora vidljiv.

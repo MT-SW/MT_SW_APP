@@ -69,6 +69,7 @@
 - O registo de pacotes ocupa menos espaço, e ligar escreve menos entradas.
 - As janelas de reposição do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- Panorama do terreno: os botões já não se sobrepõem, a janela do local tem um X e no computador diz «Este computador».
 - **Atualização de firmware.** Uma versão mais recente aparece logo no topo e fica escolhida por predefinição, também no MT_SW_FIRMWARE, e as placas novas de uma publicação surgem na lista sem atualizar a aplicação.
 - Ao abrir uma conversa, as mensagens sobem só quando o ecrã já está visível, e as novas chegam depois.
 - **Entrar num canal.** As mensagens voltam a subir suavemente assim que o ecrã da conversa está visível.

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Камп’ютар не падаў месцазнаходжанне. Праверце, ці ўключаны службы геалакацыі.</string>
+    <string name="terrain_horizon_observer_computer">Гэты камп’ютар</string>
 </resources>

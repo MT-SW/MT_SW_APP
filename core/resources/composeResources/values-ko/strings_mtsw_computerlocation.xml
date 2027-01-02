@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">컴퓨터에서 위치를 가져오지 못했습니다. 위치 서비스가 켜져 있는지 확인하세요.</string>
+    <string name="terrain_horizon_observer_computer">이 컴퓨터</string>
 </resources>

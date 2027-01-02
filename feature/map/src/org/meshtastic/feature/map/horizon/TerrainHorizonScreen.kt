@@ -71,6 +71,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageShader
@@ -101,14 +102,25 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.tan
+import kotlin.time.Clock
+import kotlin.time.TimeSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
+import org.meshtastic.core.common.util.isDesktopPlatform
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.latitude
 import org.meshtastic.core.resources.longitude
 import org.meshtastic.core.resources.mesh_hud_cardinal_east
@@ -150,6 +162,7 @@ import org.meshtastic.core.resources.terrain_horizon_network
 import org.meshtastic.core.resources.terrain_horizon_no_position
 import org.meshtastic.core.resources.terrain_horizon_node_range
 import org.meshtastic.core.resources.terrain_horizon_none
+import org.meshtastic.core.resources.terrain_horizon_observer_computer
 import org.meshtastic.core.resources.terrain_horizon_observer_my_node
 import org.meshtastic.core.resources.terrain_horizon_observer_node
 import org.meshtastic.core.resources.terrain_horizon_observer_phone
@@ -203,6 +216,7 @@ import org.meshtastic.core.ui.component.rememberViewStyle
 import org.meshtastic.core.ui.component.sharedDataDelete
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
+import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -213,16 +227,6 @@ import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 import org.meshtastic.feature.map.planner.Geodesy
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
-import kotlin.math.tan
-import kotlin.time.Clock
-import kotlin.time.TimeSource
-import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
 
 private val Visible = Color(0xFF66BB6A)
 private val Hidden = Color(0xFFEF5350)
@@ -327,6 +331,8 @@ private const val MIN_ANGLE_FLOOR = -15.0
 private const val MAX_ANGLE_CEIL = 30.0
 private const val TAP_RADIUS_PX = 48f
 private const val COLUMN_STEP_PX = 3
+/** Half of the room between two rows of chips, so they do not run into each other. */
+private const val CHIP_ROW_GAP_DP = 4
 private const val LIST_HEIGHT_DP = 220
 
 /** The options above the panorama scroll when they are taller than this. */
@@ -414,7 +420,7 @@ fun TerrainHorizonScreen(
             }
         }
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = CHIP_ROW_GAP_DP.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -641,7 +647,7 @@ private fun observerLabel(state: TerrainHorizonState): String {
         when (state.observer) {
             HorizonObserver.MyNode -> stringResource(Res.string.terrain_horizon_observer_my_node)
 
-            HorizonObserver.Phone -> stringResource(Res.string.terrain_horizon_observer_phone)
+            HorizonObserver.Phone -> thisDeviceLabel()
 
             is HorizonObserver.OtherNode ->
                 state.observerName.ifBlank { stringResource(Res.string.terrain_horizon_observer_node) }
@@ -657,6 +663,16 @@ private fun observerLabel(state: TerrainHorizonState): String {
     return stringResource(Res.string.terrain_horizon_from) + ": " + kind + name + " · " + state.usedAntennaM + " m"
 }
 
+/** The device the app runs on, by its kind. */
+@Composable
+private fun thisDeviceLabel(): String = stringResource(
+    if (isDesktopPlatform) {
+        Res.string.terrain_horizon_observer_computer
+    } else {
+        Res.string.terrain_horizon_observer_phone
+    },
+)
+
 @Suppress("ContentSlotReused") // only one of the two places is ever used
 @Composable
 private fun ChipRow(
@@ -667,7 +683,11 @@ private fun ChipRow(
 ) {
     val switchFirst = isSwitch && buttonsOnLeft()
     Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+        // The room above and below is inside the scroll, which cuts off what sticks out (the chips' shadows).
+        modifier =
+        Modifier.fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = CHIP_ROW_GAP_DP.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -695,7 +715,14 @@ private fun ObserverDialog(nodes: List<HorizonNodeChoice>, onPick: (HorizonObser
             }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.terrain_horizon_observer_title)) },
+        title = {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.terrain_horizon_observer_title), modifier = Modifier.weight(1f))
+                IconButton(onClick = onDismiss) {
+                    Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
+                }
+            }
+        },
         text = {
             Column {
                 @Composable
@@ -742,7 +769,7 @@ private fun ObserverDialog(nodes: List<HorizonNodeChoice>, onPick: (HorizonObser
                         Choice(stringResource(Res.string.terrain_horizon_observer_my_node)) {
                             onPick(HorizonObserver.MyNode)
                         }
-                        Choice(stringResource(Res.string.terrain_horizon_observer_phone)) {
+                        Choice(thisDeviceLabel()) {
                             onPick(HorizonObserver.Phone)
                         }
                         Choice(stringResource(Res.string.terrain_horizon_observer_node)) { step = 1 }

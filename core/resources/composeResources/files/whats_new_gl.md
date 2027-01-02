@@ -69,6 +69,7 @@
 - O rexistro de paquetes ocupa menos espazo e a conexión escribe menos entradas.
 - Os diálogos de restablecemento do dispositivo indican o nodo ao que se aplican.
 ## fix | Erros corrixidos
+- Panorama do terreo: os botóns xa non se solapan, a xanela do lugar ten unha X e no ordenador pon «Este ordenador».
 - **Actualización do firmware.** Unha versión máis nova aparece de contado arriba e queda escollida por defecto, tamén en MT_SW_FIRMWARE, e as placas novas dunha publicación saen na lista sen actualizar a aplicación.
 - Ao abrir unha conversa, as mensaxes soben só cando a pantalla xa se ve, e as novas chegan despois.
 - **Entrar nun canal.** As mensaxes volven subir suavemente cando a pantalla da conversa xa se ve.

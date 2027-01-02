@@ -69,6 +69,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- Panorama terenu: przyciski nie nachodzą na siebie, okno wyboru miejsca ma X do zamykania, a na komputerze jest „Ten komputer”.
 - **Aktualizacja firmware.** Nowsza wersja jest od razu na górze i wybrana domyślnie, także w MT_SW_FIRMWARE, a nowe płytki z wydania pojawiają się na liście bez aktualizacji aplikacji.
 - Po wejściu w rozmowę wiadomości wysuwają się dopiero, gdy ekran jest już widoczny, a nowe dołączają po nich.
 - **Wejście na kanał.** Wiadomości znów delikatnie unoszą się do góry, gdy ekran rozmowy już się pokaże.

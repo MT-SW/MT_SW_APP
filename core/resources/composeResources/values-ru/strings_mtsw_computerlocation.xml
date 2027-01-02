@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="position_location_unavailable_computer">Компьютер не сообщил местоположение. Проверьте, включены ли службы геолокации.</string>
+    <string name="terrain_horizon_observer_computer">Этот компьютер</string>
 </resources>

@@ -69,6 +69,7 @@
 - Záznam paketov zaberá menej miesta a pripájanie zapisuje menej záznamov.
 - Dialógy na reset zariadenia uvádzajú uzol, ku ktorému sa vzťahujú.
 ## fix | Opravené chyby
+- Panoráma terénu: tlačidlá sa už neprekrývajú, okno s miestom má X a na počítači je „Tento počítač“.
 - **Aktualizácia firmvéru.** Novšia verzia je hneď navrchu a vybraná ako predvolená, aj pri MT_SW_FIRMWARE, a nové dosky z vydania sa v zozname objavia bez aktualizácie aplikácie.
 - Po otvorení konverzácie sa správy vysunú až vtedy, keď je obrazovka viditeľná, a nové nasledujú po nich.
 - **Vstup do kanála.** Správy opäť jemne vyšinú nahor, keď je obrazovka konverzácie viditeľná.

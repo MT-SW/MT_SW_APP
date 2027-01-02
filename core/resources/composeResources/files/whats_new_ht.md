@@ -69,6 +69,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Panorama tèren: bouton yo pa youn sou lòt ankò, fenèt kote a gen yon X, epi sou òdinatè li di “Òdinatè sa a”.
 - **Mizajou firmware.** Vèsyon ki pi nouvo a parèt anwo touswit epi li chwazi pa default, nan MT_SW_FIRMWARE tou, epi nouvo kat yon piblikasyon parèt nan lis la san mete aplikasyon an ajou.
 - Lè ou louvri yon konvèsasyon, mesaj yo monte sèlman lè ekran an parèt, epi nouvo yo vini apre.
 - **Antre nan yon kanal.** Mesaj yo leve ankò dousman lè ekran konvèsasyon an parèt.

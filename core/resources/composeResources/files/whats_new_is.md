@@ -69,6 +69,7 @@
 - Pakkaskráin tekur minna pláss og tengingin skrifar færri færslur.
 - Staðfestingargluggar fyrir endurstillingu tækis nefna hnútinn sem þeir varða.
 ## fix | Lagfærðar villur
+- Landslagsvíðmynd: hnapparnir skarast ekki lengur, staðarglugginn er með X og á tölvu stendur „Þessi tölva“.
 - **Uppfærsla fastbúnaðar.** Nýrri útgáfa er strax efst og valin sjálfkrafa, líka fyrir MT_SW_FIRMWARE, og ný borð í útgáfu birtast á listanum án þess að uppfæra forritið.
 - Þegar samtal er opnað rísa skilaboðin fyrst þegar skjárinn sést og þau nýju koma á eftir.
 - **Innskráning á rás.** Skilaboð renna aftur mjúklega upp þegar samtalsskjárinn er sýnilegur.

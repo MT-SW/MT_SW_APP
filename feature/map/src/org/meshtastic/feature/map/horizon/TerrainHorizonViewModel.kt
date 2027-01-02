@@ -51,6 +51,7 @@ import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.util.precisionRadiusMetersOrNull
 import org.meshtastic.core.repository.HorizonPrefs
+import org.meshtastic.core.repository.LocationService
 import org.meshtastic.core.repository.MagneticFieldProvider
 import org.meshtastic.core.repository.MapPrefs
 import org.meshtastic.core.repository.NodeRepository
@@ -218,6 +219,7 @@ class TerrainHorizonViewModel(
     private val elevation: PlannerElevationSource,
     private val nodeRepository: NodeRepository,
     private val phoneLocationProvider: PhoneLocationProvider,
+    private val locationService: LocationService,
     private val terrainStore: TerrainStore,
     private val buildingStore: BuildingStore,
     private val clutter: PlannerClutterSource,
@@ -586,7 +588,7 @@ class TerrainHorizonViewModel(
 
     private suspend fun spot(observer: HorizonObserver): Spot? = when (observer) {
         HorizonObserver.MyNode -> nodeSpot(nodeRepository.ourNodeInfo.value) ?: phoneSpot()
-        HorizonObserver.Phone -> phoneSpot() ?: nodeSpot(nodeRepository.ourNodeInfo.value)
+        HorizonObserver.Phone -> phoneSpot(asked = true) ?: nodeSpot(nodeRepository.ourNodeInfo.value)
         is HorizonObserver.OtherNode -> nodeSpot(nodeRepository.nodeDBbyNum.value[observer.num])
         is HorizonObserver.Point -> Spot(GeoPoint(observer.lat, observer.lon), "", null)
     }
@@ -606,7 +608,13 @@ class TerrainHorizonViewModel(
      * This phone's fix, when the permission is given and there is one; null otherwise (it does not ask for the
      * permission).
      */
-    private suspend fun phoneSpot(): Spot? {
+    /** [asked] when the person picked this device: only then may a computer ask the system's permission. */
+    private suspend fun phoneSpot(asked: Boolean = false): Spot? {
+        // A computer has no location provider of its own; its place comes from the system.
+        if (!phoneLocationProvider.isAvailable) {
+            val place = if (asked) locationService.requestCurrentLocation() else locationService.getCurrentLocation()
+            return place?.let { Spot(GeoPoint(it.latitude, it.longitude), "", it.mslAltitudeMeters) }
+        }
         val fix =
             withTimeoutOrNull(LOCATION_WAIT_MS) {
                 phoneLocationProvider.locationUpdates().first { it.location != null || !it.permissionGranted }

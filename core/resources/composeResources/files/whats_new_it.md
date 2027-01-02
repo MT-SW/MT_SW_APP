@@ -69,6 +69,7 @@
 - Il registro dei pacchetti occupa meno spazio e la connessione scrive meno voci.
 - Le finestre di ripristino del dispositivo indicano il nodo a cui si applicano.
 ## fix | Errori corretti
+- Panorama del terreno: i pulsanti non si sovrappongono più, la finestra del luogo ha la X e sul computer c’è «Questo computer».
 - **Aggiornamento del firmware.** Una versione più nuova è subito in cima e scelta in modo predefinito, anche per MT_SW_FIRMWARE, e le nuove schede di un rilascio compaiono nell’elenco senza aggiornare l’app.
 - Aprendo una conversazione, i messaggi salgono solo quando lo schermo è visibile, e quelli nuovi li seguono.
 - **Entrata in un canale.** I messaggi tornano a salire dolcemente non appena la schermata della conversazione è visibile.
