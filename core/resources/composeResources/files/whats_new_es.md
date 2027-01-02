@@ -64,6 +64,7 @@
 - El registro de paquetes ocupa menos espacio y la conexión escribe menos entradas.
 - Los diálogos de reinicio del dispositivo indican el nodo al que se aplican.
 ## fix | Errores corregidos
+- Al abrir una conversación, los mensajes suben solo cuando la pantalla ya se ve, y los nuevos llegan después.
 - **Entrar en un canal.** Los mensajes vuelven a subir suavemente cuando la pantalla de la conversación ya está visible.
 - **Una página de nodo más ordenada.** Los botones de actualizar e historial están en columnas rectas, la elección de canal tiene nuestro estilo y los botones pequeños de elección proyectan una sombra más pequeña.
 - **Los mensajes leídos ya no vuelven a deslizarse.** Al volver a la aplicación, los mensajes que has leído están simplemente ahí.

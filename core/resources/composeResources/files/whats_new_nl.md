@@ -64,6 +64,7 @@
 - Het pakketlogboek neemt minder ruimte in beslag, en verbinden schrijft minder regels weg.
 - De dialogen voor het resetten van het apparaat noemen de node waarop ze van toepassing zijn.
 ## fix | Opgeloste fouten
+- Bij het openen van een gesprek schuiven de berichten pas omhoog als het scherm in beeld is, daarna volgen de nieuwe.
 - **Een kanaal openen.** Berichten schuiven weer zachtjes omhoog zodra het gespreksscherm zichtbaar is.
 - **Een netter knooppunt-scherm.** De knoppen voor verversen en geschiedenis staan in rechte kolommen, de kanaalkeuze heeft onze look en kleine keuzeknoppen werpen een kleinere schaduw.
 - **Gelezen berichten schuiven niet opnieuw binnen.** Terug in de app staan gelezen berichten gewoon op hun plek.

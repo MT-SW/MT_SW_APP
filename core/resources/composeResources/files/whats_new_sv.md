@@ -64,6 +64,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- När en konversation öppnas stiger meddelandena först när skärmen syns, och de nya kommer efter.
 - **Att gå in i en kanal.** Meddelanden glider åter mjukt uppåt när konversationsskärmen är synlig.
 - **En snyggare nodsida.** Knapparna för uppdatering och historik står i raka kolumner, kanalvalet har vårt utseende och små valknappar kastar en mindre skugga.
 - **Lästa meddelanden glider inte in igen.** När du är tillbaka i appen finns de lästa meddelandena helt enkelt kvar.

@@ -64,6 +64,7 @@
 - Paketilogi võtab vähem ruumi ja ühendamine kirjutab vähem kirjeid.
 - Seadme lähtestamise dialoogid nimetavad sõlme, millele need kehtivad.
 ## fix | Parandatud vead
+- Vestluse avamisel tõusevad sõnumid alles siis, kui ekraan on nähtav, ja uued tulevad pärast neid.
 - **Kanaliga liitumine.** Sõnumid kerkivad jälle õrnalt üles, kui vestluse ekraan on nähtaval.
 - **Korrapärasem sõlme leht.** Värskenda- ja ajaloonupud on sirgetes veergudes, kanali valik on meie välimusega ning väikesed valikunupud heidavad väiksemat varju.
 - **Loetud sõnumid ei libise enam uuesti sisse.** Rakendusse naastes on loetud sõnumid lihtsalt seal.

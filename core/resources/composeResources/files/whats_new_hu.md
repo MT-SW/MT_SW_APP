@@ -64,6 +64,7 @@
 - A csomagnapló kevesebb helyet foglal, a csatlakozás pedig kevesebb bejegyzést ír.
 - Az eszköz-visszaállítási párbeszédablakok megnevezik azt a csomópontot, amelyre vonatkoznak.
 ## fix | Javított hibák
+- Beszélgetés megnyitásakor az üzenetek csak akkor úsznak be, amikor a képernyő már látszik, az újak pedig utánuk jönnek.
 - **Belépés a csatornába.** Az üzenetek ismét finoman felúsznak, amint a beszélgetés képernyője látható.
 - **Rendezettebb csomóoldal.** A frissítés- és előzménygombok egyenes oszlopokban állnak, a csatornaválasztás a mi megjelenésünket kapta, a kis választógombok pedig kisebb árnyékot vetnek.
 - **Az elolvasott üzenetek nem csúsznak be újra.** Az alkalmazásba visszatérve az elolvasott üzenetek egyszerűen ott vannak.

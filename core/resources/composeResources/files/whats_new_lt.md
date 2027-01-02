@@ -64,6 +64,7 @@
 - Paketų žurnalas užima mažiau vietos, o jungiantis įrašoma mažiau įrašų.
 - Įrenginio atstatymo langai nurodo mazgą, kuriam taikomas veiksmas.
 ## fix | Ištaisytos klaidos
+- Atvėrus pokalbį žinutės pakyla tik tada, kai ekranas jau matomas, o naujos pasirodo po jų.
 - **Įėjimas į kanalą.** Žinutės vėl švelniai pakyla, kai pokalbio ekranas jau matomas.
 - **Tvarkingesnis mazgo puslapis.** Atnaujinimo ir istorijos mygtukai stovi tiesiuose stulpeliuose, kanalo pasirinkimas turi mūsų išvaizdą, o mažų pasirinkimo mygtukų šešėlis mažesnis.
 - **Perskaitytos žinutės nebeslysta vėl.** Grįžus į programėlę perskaitytos žinutės tiesiog yra savo vietoje.

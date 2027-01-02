@@ -64,6 +64,7 @@
 - Das Paketprotokoll braucht weniger Speicher, und beim Verbinden werden weniger Einträge geschrieben.
 - Die Dialoge zum Zurücksetzen des Geräts nennen den Knoten, auf den sie sich beziehen.
 ## fix | Behobene Fehler
+- Beim Öffnen einer Unterhaltung steigen die Nachrichten erst auf, wenn der Bildschirm zu sehen ist, danach folgen die neuen.
 - **Beim Betreten eines Kanals.** Nachrichten gleiten wieder sanft nach oben, sobald der Gesprächsbildschirm zu sehen ist.
 - **Übersichtlichere Knotenseite.** Die Schaltflächen für Aktualisieren und Verlauf stehen in geraden Spalten, die Kanalauswahl hat unser Aussehen und kleine Auswahlschaltflächen werfen einen kleineren Schatten.
 - **Gelesene Nachrichten gleiten nicht erneut ein.** Zurück in der App sind gelesene Nachrichten einfach da.

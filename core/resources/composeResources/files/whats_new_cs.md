@@ -64,6 +64,7 @@
 - Záznam paketů zabírá méně místa a připojování zapisuje méně záznamů.
 - Dialogy resetu zařízení uvádějí uzel, kterého se týkají.
 ## fix | Opravené chyby
+- Po otevření konverzace se zprávy vysunou až ve chvíli, kdy je obrazovka vidět, a nové následují po nich.
 - **Vstup do kanálu.** Zprávy opět jemně vjíždějí nahoru, jakmile je vidět obrazovka konverzace.
 - **Přehlednější stránka uzlu.** Tlačítka obnovení a historie stojí v rovných sloupcích, volba kanálu má náš vzhled a malá volicí tlačítka vrhají menší stín.
 - **Přečtené zprávy znovu nevjíždějí.** Po návratu do aplikace jsou přečtené zprávy prostě tam.

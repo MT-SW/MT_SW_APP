@@ -64,6 +64,7 @@
 - Zapisnik paketa zauzima manje prostora, a povezivanje upisuje manje unosa.
 - Dijalozi za resetiranje uređaja navode čvor na koji se odnose.
 ## fix | Ispravljene greške
+- Pri otvaranju razgovora poruke se podižu tek kad je zaslon vidljiv, a nove slijede za njima.
 - **Ulazak u kanal.** Poruke ponovno nježno klize prema gore kada je zaslon razgovora vidljiv.
 - **Urednija stranica čvora.** Gumbi za osvježavanje i povijest stoje u ravnim stupcima, odabir kanala ima naš izgled, a mali gumbi za odabir bacaju manju sjenu.
 - **Pročitane poruke ponovno ne klize.** Kad se vratite u aplikaciju, pročitane poruke jednostavno su tu.

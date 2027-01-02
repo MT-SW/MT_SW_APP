@@ -64,6 +64,7 @@
 - Jounal pakè a pran mwens plas, epi koneksyon an ekri mwens antre.
 - Dyalòg reyinisyalizasyon aparèy yo non nœud yo aplike a.
 ## fix | Bug ki fikse
+- Lè ou louvri yon konvèsasyon, mesaj yo monte sèlman lè ekran an parèt, epi nouvo yo vini apre.
 - **Antre nan yon kanal.** Mesaj yo leve ankò dousman lè ekran konvèsasyon an parèt.
 - **Yon paj nœud ki pi byen ranje.** Bouton pou rafrechi ak istwa yo kanpe nan kolòn dwat, chwa kanal la gen estil nou an, e ti bouton chwa yo jete yon onbraj ki pi piti.
 - **Mesaj ki li te li yo pa rantre ankò nan glisad.** Lè w tounen nan aplikasyon an, mesaj ki li te yo jis la.

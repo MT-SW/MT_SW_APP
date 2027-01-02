@@ -476,9 +476,10 @@ fun MessageScreen(
     // An empty conversation has nothing to scroll to, so the field does not wait for the fallback pause.
     val nothingToShow =
         screenSettled && pagedMessages.itemCount == 0 && pagedMessages.loadState.refresh is LoadState.NotLoading
-    // Only once the screen itself has slid in: the list can be ready at once (a conversation seen before), and the
-    // rise then ran unseen, behind the screen change.
-    val chatEntrance = rememberChatEntrance(contactKey, screenSettled && (listReady || nothingToShow))
+    // Only once the whole screen has slid in, not at the part of it where the list starts to be built: the rise
+    // then ran behind the screen change and the messages seemed to just appear.
+    val screenShown = rememberScreenSettled()
+    val chatEntrance = rememberChatEntrance(contactKey, screenShown && (listReady || nothingToShow))
 
     val gradualMessages = rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
     val reveal =
@@ -488,7 +489,8 @@ fun MessageScreen(
             listState = listState,
             messages = pagedMessages,
             hasUnread = hasUnreadMessages,
-            listReady = listReady,
+            // The waiting messages come in only after the conversation itself has risen.
+            listReady = listReady && chatEntrance.risen,
             emptyAtOpen = nothingToShow,
         )
     val pendingCount by remember(reveal) { derivedStateOf { reveal?.held(pagedMessages)?.size ?: 0 } }

@@ -23,6 +23,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -43,6 +44,9 @@ import kotlin.math.roundToInt
 @Stable
 internal class ChatEntrance(val progress: Animatable<Float, AnimationVector1D>) {
     var distance by mutableIntStateOf(0)
+
+    /** True once the conversation stands in its place. */
+    val risen by derivedStateOf { progress.value >= 1f }
 }
 
 @Composable

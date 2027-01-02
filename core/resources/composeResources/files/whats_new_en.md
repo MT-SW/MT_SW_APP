@@ -64,6 +64,7 @@
 - The packet log takes less space, and connecting writes fewer entries.
 - The device reset dialogs name the node they apply to.
 ## fix | Fixed bugs
+- Opening a conversation, the messages rise only once the screen is in view, and the new ones follow them.
 - **Entering a channel.** Messages again rise gently once the conversation screen is in view.
 - **A tidier node page.** Refresh and history buttons stand in straight columns, the channel choice has our look and small choice buttons cast a smaller shadow.
 - **Read messages do not slide in again.** Back in the app, messages you have read are simply there.
