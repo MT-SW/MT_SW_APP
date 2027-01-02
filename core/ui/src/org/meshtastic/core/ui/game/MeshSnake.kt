@@ -73,6 +73,7 @@ import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.resources.tv_game_hint
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.abs
 import kotlin.math.sin
@@ -274,7 +275,7 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
                     with(fx) { draw(measurer) }
                 }
             }
-            if (over) {
+            FadeMotion(visible = over) {
                 GameOverCard(stringResource(Res.string.game_score, score), onAgain = { snake = Snake() })
             }
         }

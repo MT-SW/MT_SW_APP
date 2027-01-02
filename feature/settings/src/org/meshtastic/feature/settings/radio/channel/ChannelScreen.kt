@@ -78,6 +78,7 @@ import org.meshtastic.core.ui.component.AdaptiveTwoPane
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ChannelSelection
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -90,7 +91,6 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SegmentedButton
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ChevronRight
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -232,16 +232,14 @@ fun ChannelScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            Box(modifier = Modifier.popIn(enabled)) {
-                if (enabled) {
-                    MeshtasticImportFAB(
-                        onImport = { url ->
-                            viewModel.requestChannelUrl(url) { scope.launch { showToast(Res.string.channel_invalid) } }
-                        },
-                        isContactContext = false,
-                        showOnTv = true,
-                    )
-                }
+            FadeMotion(visible = enabled) {
+                MeshtasticImportFAB(
+                    onImport = { url ->
+                        viewModel.requestChannelUrl(url) { scope.launch { showToast(Res.string.channel_invalid) } }
+                    },
+                    isContactContext = false,
+                    showOnTv = true,
+                )
             }
         },
     ) { innerPadding ->

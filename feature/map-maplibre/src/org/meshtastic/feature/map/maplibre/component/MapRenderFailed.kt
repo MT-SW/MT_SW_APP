@@ -70,7 +70,7 @@ internal fun BoxScope.MapRenderFailureOverlay(mapState: MapState) {
             MapRenderFailed(
                 cause = mapRenderFailureCause(it.error),
                 report = failureReport(it.error),
-                modifier = Modifier.popIn().matchParentSize().background(MaterialTheme.colorScheme.surface),
+                modifier = Modifier.popIn(it.serial).matchParentSize().background(MaterialTheme.colorScheme.surface),
             )
         }
 }

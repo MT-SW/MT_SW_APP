@@ -59,8 +59,8 @@ import org.meshtastic.core.resources.mt_sw_other_availability_body
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.drawChartBar
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberChartStyle
 import org.meshtastic.feature.node.di.FeatureNodeCommonMainMtswAccessors
 import kotlin.time.DurationUnit
@@ -124,73 +124,75 @@ fun AvailabilityHistorySection(nodeNum: Int, modifier: Modifier = Modifier) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Column(modifier = Modifier.popIn(times.isEmpty())) {
-                if (times.isEmpty()) {
-                    Text(
-                        text = stringResource(Res.string.availability_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    val barColor = MaterialTheme.colorScheme.primary
-                    val emptyColor = MaterialTheme.colorScheme.surfaceVariant
-                    val chartStyle = rememberChartStyle(UiOptions.CHART_STYLE_NODE)
-                    Canvas(modifier = Modifier.fillMaxWidth().height(56.dp)) {
-                        val slot = size.width / counts.size
-                        val gap = if (slot > 4f) 1f else 0f
-                        counts.forEachIndexed { index, count ->
-                            val fraction = if (count == 0 || maxCount == 0) 0f else 0.25f + 0.75f * count / maxCount
-                            val x = index * slot
-                            if (count == 0) {
-                                drawRoundRect(
-                                    color = emptyColor,
-                                    topLeft = Offset(x, size.height - 3f),
-                                    size = Size((slot - gap).coerceAtLeast(1f), 3f),
-                                    cornerRadius = CornerRadius(1f, 1f),
-                                )
-                            } else {
-                                val h = size.height * fraction
-                                drawChartBar(
-                                    style = chartStyle,
-                                    color = barColor,
-                                    topLeft = Offset(x, size.height - h),
-                                    size = Size((slot - gap).coerceAtLeast(1f), h),
-                                    corner = 2f,
-                                )
+            SwapMotion(times.isEmpty()) { empty ->
+                Column {
+                    if (empty) {
+                        Text(
+                            text = stringResource(Res.string.availability_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        val barColor = MaterialTheme.colorScheme.primary
+                        val emptyColor = MaterialTheme.colorScheme.surfaceVariant
+                        val chartStyle = rememberChartStyle(UiOptions.CHART_STYLE_NODE)
+                        Canvas(modifier = Modifier.fillMaxWidth().height(56.dp)) {
+                            val slot = size.width / counts.size
+                            val gap = if (slot > 4f) 1f else 0f
+                            counts.forEachIndexed { index, count ->
+                                val fraction = if (count == 0 || maxCount == 0) 0f else 0.25f + 0.75f * count / maxCount
+                                val x = index * slot
+                                if (count == 0) {
+                                    drawRoundRect(
+                                        color = emptyColor,
+                                        topLeft = Offset(x, size.height - 3f),
+                                        size = Size((slot - gap).coerceAtLeast(1f), 3f),
+                                        cornerRadius = CornerRadius(1f, 1f),
+                                    )
+                                } else {
+                                    val h = size.height * fraction
+                                    drawChartBar(
+                                        style = chartStyle,
+                                        color = barColor,
+                                        topLeft = Offset(x, size.height - h),
+                                        size = Size((slot - gap).coerceAtLeast(1f), h),
+                                        corner = 2f,
+                                    )
+                                }
                             }
                         }
-                    }
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(
+                                text = formatDuration(range.rangeSeconds, DurationUnit.DAYS),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = stringResource(Res.string.availability_now),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
                         Text(
-                            text = formatDuration(range.rangeSeconds, DurationUnit.DAYS),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text =
+                            stringResource(
+                                Res.string.availability_summary,
+                                heardBars,
+                                counts.size,
+                                heardBars * PERCENT / counts.size,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                         Text(
-                            text = stringResource(Res.string.availability_now),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text =
+                            stringResource(
+                                Res.string.availability_longest_silence,
+                                formatDuration(longestSilenceSeconds(times, nowMs), DurationUnit.MINUTES),
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text =
-                        stringResource(
-                            Res.string.availability_summary,
-                            heardBars,
-                            counts.size,
-                            heardBars * PERCENT / counts.size,
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        text =
-                        stringResource(
-                            Res.string.availability_longest_silence,
-                            formatDuration(longestSilenceSeconds(times, nowMs), DurationUnit.MINUTES),
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
                 }
             }
         }

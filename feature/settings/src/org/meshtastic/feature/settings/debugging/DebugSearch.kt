@@ -123,13 +123,11 @@ fun DebugSearchBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SideMotion(visible = searchState.hasMatches) {
-                    if (searchState.hasMatches) {
-                        DebugSearchNavigation(
-                            searchState = searchState,
-                            onNextMatch = onNextMatch,
-                            onPreviousMatch = onPreviousMatch,
-                        )
-                    }
+                    DebugSearchNavigation(
+                        searchState = searchState,
+                        onNextMatch = onNextMatch,
+                        onPreviousMatch = onPreviousMatch,
+                    )
                 }
                 if (searchState.searchText.isNotEmpty()) {
                     IconButton(onClick = onClearSearch) {

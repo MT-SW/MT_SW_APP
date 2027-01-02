@@ -132,6 +132,7 @@ import org.meshtastic.core.resources.undo
 import org.meshtastic.core.resources.unmute
 import org.meshtastic.core.resources.unmute_selected
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -146,7 +147,6 @@ import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
@@ -342,8 +342,8 @@ fun ContactsScreen(
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             // The list runs under the floating bar, so the button is lifted above it.
-            if (!importInTopBar && connectionState is ConnectionState.Connected) {
-                Box(modifier = Modifier.floatingBarEndPadding().popIn()) { importMenu(false) }
+            FadeMotion(visible = !importInTopBar && connectionState is ConnectionState.Connected) {
+                Box(modifier = Modifier.floatingBarEndPadding()) { importMenu(false) }
             }
         },
     ) { paddingValues ->

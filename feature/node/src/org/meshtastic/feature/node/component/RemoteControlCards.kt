@@ -146,7 +146,6 @@ import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.icon.CheckCircle
@@ -414,9 +413,8 @@ internal fun GpioPanel(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (!pins.isNullOrEmpty()) {
-            // MT_SW: the pins the node answered with come in with our motion.
-            Column(modifier = Modifier.popIn(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        // MT_SW: the pins the node answered with come in with our motion.
+        ExpandMotion(value = pins?.takeIf { it.isNotEmpty() }, spacing = 10.dp) { pins ->
                 Text(
                     text = stringResource(Res.string.gpio_pins_pick),
                     style = MaterialTheme.typography.labelMedium,
@@ -440,7 +438,6 @@ internal fun GpioPanel(
                         }
                     }
                 }
-            }
         }
     }
 }

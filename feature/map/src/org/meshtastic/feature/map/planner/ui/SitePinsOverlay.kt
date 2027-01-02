@@ -62,6 +62,7 @@ import org.meshtastic.core.resources.planner_sites_remove
 import org.meshtastic.core.resources.planner_sites_same
 import org.meshtastic.core.resources.planner_sites_searching
 import org.meshtastic.core.resources.planner_sites_title
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MapButton
@@ -70,7 +71,6 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledSurface
 import org.meshtastic.core.ui.component.buttonsAlignment
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -110,8 +110,7 @@ fun SitePinsButton(nodeNum: Int?, onSearch: (() -> Unit)? = null) {
     val allPins by SitePins.shown.collectAsState()
     val owner by SitePins.owner.collectAsState()
     val count = if (owner == nodeNum) allPins.size else 0
-    if (count == 0 && onSearch == null) return
-    Box(modifier = Modifier.popIn()) {
+    FadeMotion(visible = count > 0 || onSearch != null) {
         MapButton(
             icon = MeshtasticIcons.PinDrop,
             contentDescription =

@@ -43,7 +43,6 @@ import org.meshtastic.core.resources.game_again
 import org.meshtastic.core.resources.game_over
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.StyledCard
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.core.ui.util.requestFocusAfterLayout
 
@@ -73,7 +72,7 @@ internal fun GameStat(text: String, modifier: Modifier = Modifier) {
 /** The card over the board when a game ends. */
 @Composable
 internal fun GameOverCard(points: String, onAgain: () -> Unit, modifier: Modifier = Modifier) {
-    StyledCard(modifier = modifier.popIn()) {
+    StyledCard(modifier = modifier) {
         Column(
             Modifier.padding(horizontal = 32.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

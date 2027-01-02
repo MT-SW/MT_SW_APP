@@ -81,9 +81,9 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -168,25 +168,25 @@ internal fun Esp32UsbOptionsCard(modifier: Modifier = Modifier) {
                     set(options.copy(allowMerged = true))
                 }
             }
-            Column(modifier = Modifier.popIn(options.allowMerged), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (!options.allowMerged) {
-                    Hint(Res.string.firmware_esp_usb_app_only_hint)
-                } else {
-                    Text(
-                        stringResource(Res.string.firmware_esp_usb_merged_warning),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error,
-                    )
+            SwapMotion(options.allowMerged) { merged ->
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (!merged) {
+                        Hint(Res.string.firmware_esp_usb_app_only_hint)
+                    } else {
+                        Text(
+                            stringResource(Res.string.firmware_esp_usb_merged_warning),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                 }
             }
             ExpandMotion(visible = options.advanced) {
-                if (options.advanced) {
-                    Text(
-                        stringResource(Res.string.firmware_esp_usb_advanced_active),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                Text(
+                    stringResource(Res.string.firmware_esp_usb_advanced_active),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

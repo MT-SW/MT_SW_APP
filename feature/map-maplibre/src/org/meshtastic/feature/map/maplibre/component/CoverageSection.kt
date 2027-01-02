@@ -70,7 +70,6 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.map.component.LayerOpacitySlider
 import org.meshtastic.feature.map.coverage.COVERAGE_LEVELS_DB
 import org.meshtastic.feature.map.coverage.COVERAGE_RANGES_KM
@@ -112,100 +111,100 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
             )
             InfoButton(Res.string.coverage_title, Res.string.coverage_info_body)
         }
-        if (!state.enabled) return@Column
-
-        FlowRow(
-            modifier = Modifier.popIn().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            PERIODS.forEach { (days, label) ->
-                FilterChip(
-                    selected = state.days == days,
-                    onClick = { controller.setDays(days) },
-                    label = { Text(stringResource(label)) },
-                )
-            }
-        }
-        ExpandMotion(visible = state.sources.isNotEmpty()) {
-            var menuOpen by remember { mutableStateOf(false) }
-            val chosen = state.sources.firstOrNull { it.nodeNum == state.nodeFilter }
-            Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                OutlinedButton(onClick = { menuOpen = true }) {
-                    Text(chosen?.name ?: stringResource(Res.string.coverage_all_nodes))
-                }
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.coverage_all_nodes)) },
-                        onClick = {
-                            controller.setNode(null)
-                            menuOpen = false
-                        },
+        ExpandMotion(visible = state.enabled) {
+            FlowRow(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PERIODS.forEach { (days, label) ->
+                    FilterChip(
+                        selected = state.days == days,
+                        onClick = { controller.setDays(days) },
+                        label = { Text(stringResource(label)) },
                     )
-                    state.sources.forEach { source ->
+                }
+            }
+            ExpandMotion(visible = state.sources.isNotEmpty()) {
+                var menuOpen by remember { mutableStateOf(false) }
+                val chosen = state.sources.firstOrNull { it.nodeNum == state.nodeFilter }
+                Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                    OutlinedButton(onClick = { menuOpen = true }) {
+                        Text(chosen?.name ?: stringResource(Res.string.coverage_all_nodes))
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                         DropdownMenuItem(
-                            text = { Text(source.name) },
+                            text = { Text(stringResource(Res.string.coverage_all_nodes)) },
                             onClick = {
-                                controller.setNode(source.nodeNum)
+                                controller.setNode(null)
                                 menuOpen = false
                             },
                         )
+                        state.sources.forEach { source ->
+                            DropdownMenuItem(
+                                text = { Text(source.name) },
+                                onClick = {
+                                    controller.setNode(source.nodeNum)
+                                    menuOpen = false
+                                },
+                            )
+                        }
                     }
                 }
             }
-        }
 
-        Text(
-            text = stringResource(Res.string.coverage_range_title),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
-        )
-        FlowRow(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            COVERAGE_RANGES_KM.forEach { km ->
-                FilterChip(
-                    selected = state.rangeKm == km,
-                    enabled = !state.loading,
-                    onClick = {
-                        controller.setRangeKm(km)
-                        scope.launch { controller.refresh() }
-                    },
-                    label = { Text(stringResource(Res.string.coverage_range_km, km)) },
-                )
-            }
-        }
-
-        LayerOpacitySlider(
-            layerKey = COVERAGE_LAYER_ID,
-            opacity = opacity[COVERAGE_LAYER_ID] ?: COVERAGE_DEFAULT_OPACITY,
-            onOpacityChange = onOpacityChange,
-        )
-        CoverageLegend(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-        Text(
-            text =
-            when {
-                state.loading -> stringResource(Res.string.coverage_loading, state.done, state.toDo)
-
-                state.total == 0 -> stringResource(Res.string.coverage_none)
-
-                state.areas.isEmpty() -> stringResource(Res.string.coverage_none_filtered)
-
-                state.days == 0 && state.nodeFilter == null ->
-                    stringResource(Res.string.coverage_summary, state.areas.size)
-
-                else -> stringResource(Res.string.coverage_summary_filtered, state.areas.size, state.total)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
-        ButtonRow {
-            OutlinedButton(
-                onClick = { scope.launch { controller.refresh() } },
-                enabled = !state.loading,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            Text(
+                text = stringResource(Res.string.coverage_range_title),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+            )
+            FlowRow(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(stringResource(Res.string.coverage_refresh))
+                COVERAGE_RANGES_KM.forEach { km ->
+                    FilterChip(
+                        selected = state.rangeKm == km,
+                        enabled = !state.loading,
+                        onClick = {
+                            controller.setRangeKm(km)
+                            scope.launch { controller.refresh() }
+                        },
+                        label = { Text(stringResource(Res.string.coverage_range_km, km)) },
+                    )
+                }
+            }
+
+            LayerOpacitySlider(
+                layerKey = COVERAGE_LAYER_ID,
+                opacity = opacity[COVERAGE_LAYER_ID] ?: COVERAGE_DEFAULT_OPACITY,
+                onOpacityChange = onOpacityChange,
+            )
+            CoverageLegend(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            Text(
+                text =
+                when {
+                    state.loading -> stringResource(Res.string.coverage_loading, state.done, state.toDo)
+
+                    state.total == 0 -> stringResource(Res.string.coverage_none)
+
+                    state.areas.isEmpty() -> stringResource(Res.string.coverage_none_filtered)
+
+                    state.days == 0 && state.nodeFilter == null ->
+                        stringResource(Res.string.coverage_summary, state.areas.size)
+
+                    else -> stringResource(Res.string.coverage_summary_filtered, state.areas.size, state.total)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            ButtonRow {
+                OutlinedButton(
+                    onClick = { scope.launch { controller.refresh() } },
+                    enabled = !state.loading,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                ) {
+                    Text(stringResource(Res.string.coverage_refresh))
+                }
             }
         }
     }

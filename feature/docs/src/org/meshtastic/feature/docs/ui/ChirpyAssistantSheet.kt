@@ -77,6 +77,7 @@ import org.meshtastic.core.resources.img_chirpy
 import org.meshtastic.core.resources.send
 import org.meshtastic.core.ui.component.AssistChip
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.ProgressLine
@@ -85,7 +86,6 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Send
@@ -160,10 +160,8 @@ private fun ChirpyChatSheet(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
 
-                    Box(modifier = Modifier.popIn(state.isLoading)) {
-                        if (state.isLoading) {
-                            item { ThinkingBubble() }
-                        }
+                    FadeMotion(visible = state.isLoading) {
+                        item { ThinkingBubble() }
                     }
                 }
             }

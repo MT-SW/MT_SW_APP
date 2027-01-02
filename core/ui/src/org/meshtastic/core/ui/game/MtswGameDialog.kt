@@ -156,12 +156,10 @@ fun MtswGameDialog(
                         )
                     }
                 }
-                ExpandMotion(visible = status != null, spacing = 8.dp) {
-                    if (status != null) {
-                        Text(status, style = MaterialTheme.typography.bodySmall)
-                        if (progress != null) {
-                            ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
-                        }
+                ExpandMotion(value = status, spacing = 8.dp) { status ->
+                    Text(status, style = MaterialTheme.typography.bodySmall)
+                    if (progress != null) {
+                        ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
                     }
                 }
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {

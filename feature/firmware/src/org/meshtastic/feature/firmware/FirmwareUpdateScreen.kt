@@ -1144,28 +1144,28 @@ private fun ReadyState(
     // Without a connection the list stands next to the model; with one it is offered here. An own file has no choice
     // of model or version: it goes to the connected device, and another one is picked in "Other device".
     val fromRelease = !state.isRecovery && selectedReleaseType != FirmwareReleaseType.LOCAL
-    ExpandMotion(visible = fromRelease && actions.versions.isNotEmpty()) {
-        if (fromRelease && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
-            // The model (ours only) and the version: two small fields side by side.
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (selectedReleaseType == FirmwareReleaseType.MTSW) {
-                    ModelPicker(
-                        state.deviceHardware,
-                        actions.connectedModels,
-                        actions.onSelectModel,
-                        Modifier.weight(1f),
-                    )
-                }
-                VersionPicker(
-                    releases = actions.versions,
-                    selected = state.release,
-                    loading = false,
-                    onSelect = actions.onSelectRelease,
-                    modifier = Modifier.weight(1f),
+    ExpandMotion(
+        visible = fromRelease && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty(),
+    ) {
+        // The model (ours only) and the version: two small fields side by side.
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (selectedReleaseType == FirmwareReleaseType.MTSW) {
+                ModelPicker(
+                    state.deviceHardware,
+                    actions.connectedModels,
+                    actions.onSelectModel,
+                    Modifier.weight(1f),
                 )
             }
-            Spacer(Modifier.height(16.dp))
+            VersionPicker(
+                releases = actions.versions,
+                selected = state.release,
+                loading = false,
+                onSelect = actions.onSelectRelease,
+                modifier = Modifier.weight(1f),
+            )
         }
+        Spacer(Modifier.height(16.dp))
     }
 
     if (fromRelease) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)

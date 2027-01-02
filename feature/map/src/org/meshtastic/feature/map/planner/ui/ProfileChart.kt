@@ -71,7 +71,7 @@ import org.meshtastic.core.resources.planner_sight_blocked
 import org.meshtastic.core.resources.planner_sight_partial
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
-import org.meshtastic.core.ui.component.popIn
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
 import org.meshtastic.feature.map.planner.ProfileSeries
@@ -124,15 +124,18 @@ private class ChartScale(val series: ProfileSeries, val useKm: Boolean) {
 internal fun ProfileChartSection(state: PlannerUiState) {
     val series = state.series
     PlannerCard(title = stringResource(Res.string.planner_section_profile), info = PlannerInfoTopic.PROFILE) {
-        Column(modifier = Modifier.popIn(state.isLinkReady)) {
-            if (series == null || series.distancesM.size < 2 || !state.isLinkReady || state.link == null) {
-                Text(
-                    text = stringResource(Res.string.planner_profile_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                ProfileChart(series = series)
+        val drawable = series?.takeIf { state.isLinkReady && state.link != null && it.distancesM.size >= 2 }
+        SwapMotion(drawable, contentKey = { it == null }) { shown ->
+            Column {
+                if (shown == null) {
+                    Text(
+                        text = stringResource(Res.string.planner_profile_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    ProfileChart(series = shown)
+                }
             }
         }
     }

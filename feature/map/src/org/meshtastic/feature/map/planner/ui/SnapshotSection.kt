@@ -17,7 +17,6 @@
 package org.meshtastic.feature.map.planner.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
@@ -31,9 +30,9 @@ import org.meshtastic.core.resources.planner_snapshot_row
 import org.meshtastic.core.resources.planner_snapshot_save
 import org.meshtastic.core.resources.planner_snapshot_title
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.TextButton
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.feature.map.planner.state.PlannerUiState
 import org.meshtastic.feature.map.planner.state.PlannerViewModel
 
@@ -47,8 +46,7 @@ private const val FREQUENCY_DECIMALS = 3
  */
 @Composable
 internal fun SnapshotSection(state: PlannerUiState, vm: PlannerViewModel) {
-    if (!state.isLinkReady || state.link == null) return
-    Box(modifier = Modifier.popIn()) {
+    ExpandMotion(visible = state.isLinkReady && state.link != null) {
         PlannerCard(title = stringResource(Res.string.planner_snapshot_title)) {
             OutlinedButton(onClick = vm::saveSnapshot, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.planner_snapshot_save))

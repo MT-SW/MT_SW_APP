@@ -76,6 +76,7 @@ import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
 import org.meshtastic.core.resources.tv_game_hint
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.abs
 import kotlin.math.sin
@@ -275,7 +276,7 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
                     with(fx) { draw(measurer) }
                 }
             }
-            if (lives <= 0) {
+            FadeMotion(visible = lives <= 0) {
                 GameOverCard(stringResource(Res.string.game_score, score), onAgain = { field = CatchField() })
             }
         }

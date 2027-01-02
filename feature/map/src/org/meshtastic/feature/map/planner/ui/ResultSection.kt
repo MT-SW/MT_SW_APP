@@ -20,7 +20,6 @@ package org.meshtastic.feature.map.planner.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -94,7 +93,6 @@ import org.meshtastic.core.resources.planner_yes
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
 import org.meshtastic.core.ui.theme.StatusColors.StatusRed
@@ -124,19 +122,15 @@ internal fun ResultSection(state: PlannerUiState) {
         }
         val link = state.link
         // MT_SW: a result that has just been computed comes in with our motion.
-        if (link != null && state.isLinkReady) {
-            Column(modifier = Modifier.popIn(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                LinkDetails(state = state, link = link)
-            }
+        ExpandMotion(value = link.takeIf { state.isLinkReady }, spacing = 10.dp) { shown ->
+            LinkDetails(state = state, link = shown)
         }
         val basic = state.basic
-        if (link == null && basic != null && state.isLinkReady) {
-            Column(modifier = Modifier.popIn(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                BasicDetails(basic)
-            }
+        ExpandMotion(value = basic.takeIf { link == null && state.isLinkReady }, spacing = 10.dp) { shown ->
+            BasicDetails(shown)
         }
     }
-    state.comparison?.let { Box(Modifier.popIn()) { MeasuredCard(it) } }
+    ExpandMotion(value = state.comparison) { MeasuredCard(it) }
 }
 
 /** What is left when the terrain cannot be read: said so first, then the numbers that need none. */

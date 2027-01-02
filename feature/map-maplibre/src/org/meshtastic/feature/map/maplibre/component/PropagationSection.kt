@@ -85,7 +85,6 @@ import org.meshtastic.core.ui.component.Slider
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -140,174 +139,177 @@ internal fun PropagationSection(
                 modifier = Modifier.weight(1f),
             )
         }
-        if (!state.enabled) return@Column
-
-        FlowRow(
-            modifier = Modifier.popIn().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            PropagationKind.entries.forEach { kind ->
-                FilterChip(
-                    selected = state.kind == kind,
-                    onClick = { controller.setKind(kind) },
-                    label = { Text(stringResource(kind.label())) },
-                )
-            }
-        }
-
-        LayerOpacitySlider(
-            layerKey = PROPAGATION_LAYER_ID,
-            opacity = opacity[PROPAGATION_LAYER_ID] ?: PROPAGATION_DEFAULT_OPACITY,
-            onOpacityChange = onOpacityChange,
-        )
-
-        val grid = state.grid
-        ExpandMotion(value = grid) { grid ->
-            val ahead = state.hoursAhead
-            Text(
-                text =
-                if (ahead == 0) {
-                    stringResource(Res.string.propagation_hour_now)
-                } else {
-                    stringResource(Res.string.propagation_hour_ahead, ahead)
-                },
-                style = MaterialTheme.typography.labelMedium,
+        ExpandMotion(visible = state.enabled) {
+            FlowRow(
                 modifier = Modifier.padding(horizontal = 16.dp),
-            )
-            val last = state.hoursLeft.coerceAtLeast(1)
-            Slider(
-                value = ahead.toFloat(),
-                onValueChange = { controller.setHoursAhead(it.toInt()) },
-                valueRange = 0f..last.toFloat(),
-                steps = (last - 1).coerceAtLeast(0),
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-        }
-
-        Legend()
-
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Checkbox(checked = state.autoRefresh, onCheckedChange = controller::setAutoRefresh)
-            Text(stringResource(Res.string.propagation_auto), style = MaterialTheme.typography.bodyMedium)
-        }
-
-        Text(
-            text = stringResource(Res.string.propagation_regions_title),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
-        state.regions.forEachIndexed { index, region ->
-            SidedRow(
-                control = {
-                    IconButton(onClick = { controller.removeRegion(region.id) }) {
-                        Icon(
-                            imageVector = MeshtasticIcons.Delete,
-                            contentDescription = stringResource(Res.string.propagation_region_remove),
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                PropagationKind.entries.forEach { kind ->
+                    FilterChip(
+                        selected = state.kind == kind,
+                        onClick = { controller.setKind(kind) },
+                        label = { Text(stringResource(kind.label())) },
+                    )
+                }
+            }
+
+            LayerOpacitySlider(
+                layerKey = PROPAGATION_LAYER_ID,
+                opacity = opacity[PROPAGATION_LAYER_ID] ?: PROPAGATION_DEFAULT_OPACITY,
+                onOpacityChange = onOpacityChange,
+            )
+
+            val grid = state.grid
+            ExpandMotion(value = grid) { grid ->
+                val ahead = state.hoursAhead
                 Text(
                     text =
-                    stringResource(
-                        Res.string.propagation_region_item,
-                        region.name.ifBlank {
-                            stringResource(Res.string.propagation_region_default_name, index + 1)
-                        },
-                        region.widthKm,
-                        region.heightKm,
-                        stringResource(region.detail.label()),
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
+                    if (ahead == 0) {
+                        stringResource(Res.string.propagation_hour_now)
+                    } else {
+                        stringResource(Res.string.propagation_hour_ahead, ahead)
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                val last = state.hoursLeft.coerceAtLeast(1)
+                Slider(
+                    value = ahead.toFloat(),
+                    onValueChange = { controller.setHoursAhead(it.toInt()) },
+                    valueRange = 0f..last.toFloat(),
+                    steps = (last - 1).coerceAtLeast(0),
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
-        }
-        ExpandMotion(visible = state.regions.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.propagation_none),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-        }
 
-        FlowRow(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            PropagationDetail.entries.forEach { option ->
-                FilterChip(
-                    selected = detail == option,
-                    onClick = { detail = option },
-                    label = { Text(stringResource(option.label())) },
-                )
-            }
-        }
+            Legend()
 
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it.take(PropagationController.MAX_NAME) },
-            singleLine = true,
-            label = { Text(stringResource(Res.string.propagation_region_name_hint)) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = InputFieldShape,
-            colors = inputFieldColors(),
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = buttonsArrangement(12.dp),
-        ) {
-            OutlinedButton(
-                enabled = !state.loading && state.regions.size < PropagationController.MAX_REGIONS,
-                onClick = {
-                    target.bounds()?.let { controller.addRegion(it.toGeo(), detail, name) }
-                    name = ""
-                },
-            ) {
-                Text(stringResource(Res.string.propagation_add_region))
-            }
-            OutlinedButton(enabled = !state.loading && state.regions.isNotEmpty(), onClick = controller::refreshAll) {
-                Text(stringResource(Res.string.propagation_update_all))
-            }
-        }
-        ExpandMotion(visible = state.loading) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                ProgressSpinner(size = 20.dp)
-                Text(stringResource(Res.string.propagation_loading), style = MaterialTheme.typography.bodySmall)
+                Checkbox(checked = state.autoRefresh, onCheckedChange = controller::setAutoRefresh)
+                Text(stringResource(Res.string.propagation_auto), style = MaterialTheme.typography.bodyMedium)
             }
-        }
 
-        val oldest = state.regions.minOfOrNull { it.grid.fetchedAtMillis }
-        if (state.failed) {
             Text(
-                text = stringResource(Res.string.propagation_failed),
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(horizontal = 16.dp),
+                text = stringResource(Res.string.propagation_regions_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
-        } else if (oldest != null) {
-            Text(
-                text = stringResource(Res.string.propagation_age, ((nowMillis - oldest) / 60_000L).toInt()),
-                style = MaterialTheme.typography.bodySmall,
+            state.regions.forEachIndexed { index, region ->
+                SidedRow(
+                    control = {
+                        IconButton(onClick = { controller.removeRegion(region.id) }) {
+                            Icon(
+                                imageVector = MeshtasticIcons.Delete,
+                                contentDescription = stringResource(Res.string.propagation_region_remove),
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text =
+                        stringResource(
+                            Res.string.propagation_region_item,
+                            region.name.ifBlank {
+                                stringResource(Res.string.propagation_region_default_name, index + 1)
+                            },
+                            region.widthKm,
+                            region.heightKm,
+                            stringResource(region.detail.label()),
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            ExpandMotion(visible = state.regions.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.propagation_none),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
+
+            FlowRow(
                 modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                PropagationDetail.entries.forEach { option ->
+                    FilterChip(
+                        selected = detail == option,
+                        onClick = { detail = option },
+                        label = { Text(stringResource(option.label())) },
+                    )
+                }
+            }
+
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(PropagationController.MAX_NAME) },
+                singleLine = true,
+                label = { Text(stringResource(Res.string.propagation_region_name_hint)) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                shape = InputFieldShape,
+                colors = inputFieldColors(),
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = buttonsArrangement(12.dp),
+            ) {
+                OutlinedButton(
+                    enabled = !state.loading && state.regions.size < PropagationController.MAX_REGIONS,
+                    onClick = {
+                        target.bounds()?.let { controller.addRegion(it.toGeo(), detail, name) }
+                        name = ""
+                    },
+                ) {
+                    Text(stringResource(Res.string.propagation_add_region))
+                }
+                OutlinedButton(
+                    enabled = !state.loading && state.regions.isNotEmpty(),
+                    onClick = controller::refreshAll,
+                ) {
+                    Text(stringResource(Res.string.propagation_update_all))
+                }
+            }
+            ExpandMotion(visible = state.loading) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    ProgressSpinner(size = 20.dp)
+                    Text(stringResource(Res.string.propagation_loading), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+
+            val oldest = state.regions.minOfOrNull { it.grid.fetchedAtMillis }
+            if (state.failed) {
+                Text(
+                    text = stringResource(Res.string.propagation_failed),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            } else if (oldest != null) {
+                Text(
+                    text = stringResource(Res.string.propagation_age, ((nowMillis - oldest) / 60_000L).toInt()),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
+            Text(
+                text = stringResource(Res.string.propagation_source),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-        Text(
-            text = stringResource(Res.string.propagation_source),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        )
     }
 }
 

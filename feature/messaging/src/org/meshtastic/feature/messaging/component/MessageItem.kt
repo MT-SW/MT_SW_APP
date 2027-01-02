@@ -159,6 +159,7 @@ import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RelayedByLabel
 import org.meshtastic.core.ui.component.Rssi
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.Snr
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.TransportIcon
@@ -938,14 +939,12 @@ fun MessageItem(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Box(modifier = Modifier.popIn(showsTranslation)) {
-                            if (showsTranslation) {
-                                Text(
-                                    text = stringResource(Res.string.message_translated_label),
-                                    style = metadataStyle,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                        SideMotion(visible = showsTranslation) {
+                            Text(
+                                text = stringResource(Res.string.message_translated_label),
+                                style = metadataStyle,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         if (message.fromLocal) {
                             MessageStatusLabel(

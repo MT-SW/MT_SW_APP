@@ -17,7 +17,6 @@
 package org.meshtastic.feature.docs.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -59,6 +58,7 @@ import org.meshtastic.core.resources.doc_page_not_found_detail
 import org.meshtastic.core.resources.documentation
 import org.meshtastic.core.resources.navigate_back
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SosBarAction
@@ -187,10 +187,8 @@ fun DocsPageRouteScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            Box(modifier = Modifier.popIn(isAiSupported)) {
-                if (isAiSupported) {
-                    ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
-                }
+            FadeMotion(visible = isAiSupported) {
+                ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
             }
         },
         modifier = modifier,

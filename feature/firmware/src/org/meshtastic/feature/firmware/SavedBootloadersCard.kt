@@ -17,7 +17,6 @@
 package org.meshtastic.feature.firmware
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -59,6 +58,7 @@ import org.meshtastic.core.resources.firmware_saved_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -148,7 +148,7 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
                 tint = Color(HINT_INFO_YELLOW),
             )
         }
-        if (state.busy) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
+        FadeMotion(visible = state.busy) { ProgressSpinner() }
         ExpandMotion(visible = state.saved.isEmpty()) {
             Text(stringResource(Res.string.firmware_saved_bootloaders_empty))
         }
@@ -242,7 +242,7 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
             tint = Color(HINT_INFO_YELLOW),
         )
     }
-    if (state.busy) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
+    FadeMotion(visible = state.busy) { ProgressSpinner() }
     state.saved.forEach { item ->
         SidedRow(
             control = {
@@ -279,7 +279,7 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
         }
     } else {
         Text(model.displayName, style = MaterialTheme.typography.titleSmall)
-        if (state.releases.isEmpty()) Box(modifier = Modifier.popIn()) { ProgressSpinner() }
+        FadeMotion(visible = state.releases.isEmpty()) { ProgressSpinner() }
         state.releases.forEach { release ->
             ButtonRow {
                 TextButton(
@@ -299,19 +299,20 @@ private fun ColumnScope.SavedFirmwareSection(actions: FirmwareUpdateActions) {
 @Composable
 internal fun SavedFirmwareChoice(actions: FirmwareUpdateActions, target: String, selected: String?) {
     val fitting = actions.savedFirmware.saved.filter { it.target == target }
-    if (fitting.isEmpty()) return
-    Column(
-        modifier = Modifier.popIn().fillMaxWidth().padding(bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(stringResource(Res.string.firmware_saved_firmware), style = MaterialTheme.typography.titleSmall)
-        fitting.forEach { item ->
-            GlassChoiceChip(
-                onClick = { actions.onUseSavedFirmware(item) },
-                modifier = Modifier.fillMaxWidth(),
-                selected = item.version == selected,
-            ) {
-                Text(item.version.removePrefix("v"))
+    ExpandMotion(visible = fitting.isNotEmpty()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(Res.string.firmware_saved_firmware), style = MaterialTheme.typography.titleSmall)
+            fitting.forEach { item ->
+                GlassChoiceChip(
+                    onClick = { actions.onUseSavedFirmware(item) },
+                    modifier = Modifier.fillMaxWidth(),
+                    selected = item.version == selected,
+                ) {
+                    Text(item.version.removePrefix("v"))
+                }
             }
         }
     }

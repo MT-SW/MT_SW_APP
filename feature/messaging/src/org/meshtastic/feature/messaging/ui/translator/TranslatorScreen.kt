@@ -215,22 +215,20 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             }
         }
 
-        ExpandMotion(visible = state.error != null) {
-            state.error?.let { error ->
-                Text(
-                    text =
-                    stringResource(
-                        when (error) {
-                            TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
-                            TranslatorError.SameLanguage -> Res.string.translator_error_same
-                            TranslatorError.ModelMissing -> Res.string.translator_model_missing
-                            TranslatorError.Failed -> Res.string.translator_error_failed
-                        },
-                    ),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
+        ExpandMotion(value = state.error) { error ->
+            Text(
+                text =
+                stringResource(
+                    when (error) {
+                        TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
+                        TranslatorError.SameLanguage -> Res.string.translator_error_same
+                        TranslatorError.ModelMissing -> Res.string.translator_model_missing
+                        TranslatorError.Failed -> Res.string.translator_error_failed
+                    },
+                ),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
 
         AnimatedVisibility(
@@ -432,14 +430,12 @@ private fun TranslatorHistory(history: List<TranslatorHistoryEntry>, onClear: ()
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Box(modifier = Modifier.popIn(history.isEmpty())) {
-                if (history.isEmpty()) {
-                    Text(
-                        text = stringResource(Res.string.translator_history_empty),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            ExpandMotion(visible = history.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.translator_history_empty),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             history.takeLast(HISTORY_SHOWN).forEach { entry ->
                 Column {
@@ -451,11 +447,9 @@ private fun TranslatorHistory(history: List<TranslatorHistoryEntry>, onClear: ()
                     Text(text = entry.result, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Box(modifier = Modifier.popIn(history.isNotEmpty())) {
-                if (history.isNotEmpty()) {
-                    ButtonRow {
-                        TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
-                    }
+            ExpandMotion(visible = history.isNotEmpty()) {
+                ButtonRow {
+                    TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
                 }
             }
         }

@@ -178,12 +178,13 @@ import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollMomentum
 import org.meshtastic.core.ui.component.ShareContactDialog
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
@@ -1244,11 +1245,13 @@ internal fun ComposerOrNotice(
     sendBlockedByTransparentMode: Boolean,
     composer: @Composable () -> Unit,
 ) {
-    Box(modifier = Modifier.popIn(isRetiredChannel || sendBlockedByTransparentMode)) {
-        when {
-            isRetiredChannel -> RetiredChannelNotice()
-            sendBlockedByTransparentMode -> TransparentModeSendNotice()
-            else -> composer()
+    SwapMotion(isRetiredChannel to sendBlockedByTransparentMode) { (retired, blocked) ->
+        Column {
+            when {
+                retired -> RetiredChannelNotice()
+                blocked -> TransparentModeSendNotice()
+                else -> composer()
+            }
         }
     }
 }
@@ -1518,15 +1521,14 @@ internal fun MessageInput(
                     ScheduleChip(visible = textFieldState.text.isNotBlank(), onClick = onSchedule)
                 }
                 // MT_SW: the hint that the message will go out as several packets sits between the two.
-                if (isEnabled && splitChunkCount > 1) {
+                FadeMotion(visible = isEnabled && splitChunkCount > 1, modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(Res.string.message_split_pending, splitChunkCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier =
-                        Modifier.weight(1f)
-                            .popIn()
+                        Modifier.fillMaxWidth()
                             .padding(horizontal = 8.dp)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
                     )
@@ -1644,10 +1646,9 @@ internal fun MessageInput(
                 // than as waiting for input.
                 val sendEnabled = isEnabled && (canSend || mentionActive)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (showCounter) {
+                    SideMotion(visible = showCounter) {
                         Text(
                             text = "$currentByteLength/$maxByteSize",
-                            modifier = Modifier.popIn(),
                             style = MaterialTheme.typography.bodySmall,
                             color =
                             if (isOverLimit) {

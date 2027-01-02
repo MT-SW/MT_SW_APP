@@ -17,7 +17,6 @@
 package org.meshtastic.feature.docs.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,14 +52,15 @@ import org.meshtastic.core.resources.doc_section_developer
 import org.meshtastic.core.resources.doc_section_user
 import org.meshtastic.core.resources.help_and_documentation
 import org.meshtastic.core.resources.navigate_back
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.fabPosition
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
@@ -116,10 +116,8 @@ fun DocsBrowserScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            Box(modifier = Modifier.popIn(isAiSupported && showFab)) {
-                if (isAiSupported && showFab) {
-                    ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
-                }
+            FadeMotion(visible = isAiSupported && showFab) {
+                ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
             }
         },
         modifier = modifier.nestedScroll(searchScrollBehavior.nestedScrollConnection),
@@ -170,43 +168,45 @@ private fun DocsResultsContent(
     searchQuery: String,
     onSelectPage: (String) -> Unit,
 ) {
-    Box(modifier = Modifier.popIn(isLoading to pages.isEmpty())) {
-        when {
-            isLoading -> {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    ProgressSpinner()
-                    Text(
-                        text = stringResource(Res.string.doc_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(top = 16.dp),
-                    )
+    SwapMotion(isLoading to pages, contentKey = { it.first to it.second.isEmpty() }) { (loading, shownPages) ->
+        Column {
+            when {
+                loading -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        ProgressSpinner()
+                        Text(
+                            text = stringResource(Res.string.doc_loading),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(top = 16.dp),
+                        )
+                    }
                 }
-            }
 
-            pages.isEmpty() -> {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text =
-                        if (searchQuery.isNotBlank()) {
-                            stringResource(Res.string.doc_no_results)
-                        } else {
-                            stringResource(Res.string.doc_no_documentation)
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
+                shownPages.isEmpty() -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text =
+                            if (searchQuery.isNotBlank()) {
+                                stringResource(Res.string.doc_no_results)
+                            } else {
+                                stringResource(Res.string.doc_no_documentation)
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
                 }
-            }
 
-            else -> {
-                DocsTocList(pages = pages, isSearching = searchQuery.isNotBlank(), onSelectPage = onSelectPage)
+                else -> {
+                    DocsTocList(pages = shownPages, isSearching = searchQuery.isNotBlank(), onSelectPage = onSelectPage)
+                }
             }
         }
     }

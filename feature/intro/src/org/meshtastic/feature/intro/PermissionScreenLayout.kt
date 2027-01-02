@@ -35,12 +35,12 @@ import org.meshtastic.core.resources.next
 import org.meshtastic.core.resources.open_settings
 import org.meshtastic.core.resources.permission_blocked_in_browser_notice
 import org.meshtastic.core.resources.skip
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.OnboardingBottomBar
 import org.meshtastic.core.ui.component.OnboardingFeature
 import org.meshtastic.core.ui.component.OnboardingFeatureRow
 import org.meshtastic.core.ui.component.OnboardingNotice
 import org.meshtastic.core.ui.component.OnboardingPageHeader
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.AppSettingsAlt
 import org.meshtastic.core.ui.icon.Info
@@ -149,7 +149,7 @@ private fun PermissionNotice(
     deniedNoticeRes: StringResource,
     blockedNoticeRes: StringResource,
 ) {
-    val noticeRes =
+    val shownRes =
         when (status) {
             PermissionStatus.DENIED_CAN_RETRY -> deniedNoticeRes
 
@@ -157,15 +157,17 @@ private fun PermissionNotice(
 
             PermissionStatus.NOT_REQUESTED,
             PermissionStatus.GRANTED,
-            -> return
+            -> null
         }
     val icon =
         if (status == PermissionStatus.PERMANENTLY_DENIED) MeshtasticIcons.AppSettingsAlt else MeshtasticIcons.Info
 
     // Column rather than a bare Surface plus Spacer: the notice now sits mid-list, so it owns the gap below it, and a
     // composable may only emit from one source at its top level.
-    Column(modifier = Modifier.popIn(status).fillMaxWidth()) {
-        OnboardingNotice(text = stringResource(noticeRes), icon = icon)
-        Spacer(modifier = Modifier.height(16.dp))
+    ExpandMotion(value = shownRes) { noticeRes ->
+        Column(modifier = Modifier.fillMaxWidth()) {
+            OnboardingNotice(text = stringResource(noticeRes), icon = icon)
+            Spacer(modifier = Modifier.height(16.dp))
+        }
     }
 }

@@ -58,8 +58,8 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.inputFieldColors
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
@@ -98,51 +98,53 @@ fun ReturnGuardScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val running = plan
-            Column(modifier = Modifier.popIn(running == null), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (running == null) {
-                    Text(stringResource(Res.string.guard_until), style = MaterialTheme.typography.titleMedium)
-                    Text(DateFormatter.formatDateTime(until), style = MaterialTheme.typography.headlineMedium)
-                    Steps { change -> until = maxOf(until + change, nowMillis + STEP_MS) }
-                    OutlinedTextField(
-                        value = note,
-                        onValueChange = { note = it },
-                        label = { Text(stringResource(Res.string.guard_note)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = InputFieldShape,
-                        colors = inputFieldColors(),
-                    )
-                    Text(stringResource(Res.string.guard_who), style = MaterialTheme.typography.bodySmall)
-                    Button(
-                        onClick = {
-                            graph.fieldGuardPrefs.setPlan(ReturnPlan(maxOf(until, nowMillis + STEP_MS), note))
-                        },
-                        enabled = !noTargets,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(Res.string.guard_start))
-                    }
-                } else {
-                    Text(
-                        stringResource(
-                            if (running.sent) Res.string.guard_sent else Res.string.guard_armed,
-                            DateFormatter.formatDateTime(running.deadline),
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    if (!running.sent) {
-                        Steps { change ->
-                            val deadline = maxOf(running.deadline + change, nowMillis + STEP_MS)
-                            graph.fieldGuardPrefs.setPlan(running.copy(deadline = deadline, reminded = 0))
+            SwapMotion(running, contentKey = { it == null }) { shown ->
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (shown == null) {
+                        Text(stringResource(Res.string.guard_until), style = MaterialTheme.typography.titleMedium)
+                        Text(DateFormatter.formatDateTime(until), style = MaterialTheme.typography.headlineMedium)
+                        Steps { change -> until = maxOf(until + change, nowMillis + STEP_MS) }
+                        OutlinedTextField(
+                            value = note,
+                            onValueChange = { note = it },
+                            label = { Text(stringResource(Res.string.guard_note)) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = InputFieldShape,
+                            colors = inputFieldColors(),
+                        )
+                        Text(stringResource(Res.string.guard_who), style = MaterialTheme.typography.bodySmall)
+                        Button(
+                            onClick = {
+                                graph.fieldGuardPrefs.setPlan(ReturnPlan(maxOf(until, nowMillis + STEP_MS), note))
+                            },
+                            enabled = !noTargets,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(Res.string.guard_start))
                         }
-                    }
-                    Button(
-                        onClick = {
-                            if (running.sent) graph.sosController.cancel()
-                            graph.fieldGuardPrefs.setPlan(null)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(Res.string.guard_ok))
+                    } else {
+                        Text(
+                            stringResource(
+                                if (shown.sent) Res.string.guard_sent else Res.string.guard_armed,
+                                DateFormatter.formatDateTime(shown.deadline),
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        if (!shown.sent) {
+                            Steps { change ->
+                                val deadline = maxOf(shown.deadline + change, nowMillis + STEP_MS)
+                                graph.fieldGuardPrefs.setPlan(shown.copy(deadline = deadline, reminded = 0))
+                            }
+                        }
+                        Button(
+                            onClick = {
+                                if (shown.sent) graph.sosController.cancel()
+                                graph.fieldGuardPrefs.setPlan(null)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(Res.string.guard_ok))
+                        }
                     }
                 }
             }
