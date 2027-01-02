@@ -19,7 +19,7 @@ Mantenha o seu nó da rede mesh atualizado com o firmware mais recente, para nov
 
 1. Abra as **Definições** do nó ligado e, em **Avançado**, toque em **Atualização de firmware**. A entrada só aparece nos nós compatíveis com OTA.
 2. O ecrã abre com um cartão para o seu rádio: a imagem e o nome, o firmware que está a correr e a comparação com a versão escolhida: **Atualizado**, **A versão X está disponível** ou **A versão X é mais antiga do que este firmware** quando instalar a versão provocaria uma descida de versão no rádio. **Avançado** no cartão mostra o destino PlatformIO e a arquitetura, para apoio técnico.
-3. Por baixo do cartão, escolha um canal de versões. As notas da versão escolhida ficam por baixo do botão **Atualizar**.
+3. Por baixo do cartão, escolha um canal de versões. As notas da versão escolhida ficam por baixo do botão **Atualizar**. Uma versão mais recente aparece logo no topo e fica escolhida por predefinição, também no MT_SW_FIRMWARE, e as placas novas de uma publicação surgem na lista sem atualizar a aplicação.
 
 ![O cartão do rádio com uma atualização disponível](../../assets/screenshots/firmware_radio_card.png)
 

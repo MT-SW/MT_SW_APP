@@ -64,6 +64,7 @@
 - Pakettiloki vie vähemmän tilaa, ja yhdistäminen kirjoittaa vähemmän merkintöjä.
 - Laitteen nollauksen ikkunat nimeävät solmun, jota ne koskevat.
 ## fix | Korjatut virheet
+- **Laiteohjelmiston päivitys.** Uudempi versio on heti ylimpänä ja oletuksena valittuna, myös MT_SW_FIRMWAREssa, ja julkaisun uudet kortit näkyvät luettelossa ilman sovelluksen päivitystä.
 - Kun keskustelu avataan, viestit nousevat vasta näytön tultua näkyviin, ja uudet tulevat niiden jälkeen.
 - **Kanavalle siirtyminen.** Viestit nousevat taas pehmeästi esiin, kun keskusteluruutu on näkyvissä.
 - **Selkeämpi solusivu.** Päivitys- ja historianapit ovat suorissa sarakkeissa, kanavanvalinnalla on oma ulkoasumme ja pienet valintapainikkeet heittävät pienemmän varjon.

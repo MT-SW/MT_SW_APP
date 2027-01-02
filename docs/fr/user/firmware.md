@@ -19,7 +19,7 @@ Gardez votre nœud mesh à jour avec le dernier micrologiciel pour les nouvelles
 
 1. Ouvrez les **Paramètres** du nœud connecté et, sous **Avancé**, appuyez sur **Mise à jour du micrologiciel**. Cette entrée n'apparaît que pour les nœuds compatibles OTA.
 2. L'écran s'ouvre avec une carte pour votre radio : son image et son nom, le micrologiciel qu'elle exécute, et la comparaison avec la version choisie : **À jour**, **La version X est disponible**, ou **La version X est plus ancienne que ce micrologiciel** lorsque l'installation rétrograderait la radio. **Avancé** sur la carte affiche la cible PlatformIO et l'architecture, pour l'assistance.
-3. Sous la carte, choisissez un canal de version. Les notes de la version sélectionnée se trouvent sous le bouton **Mettre à jour**.
+3. Sous la carte, choisissez un canal de version. Les notes de la version sélectionnée se trouvent sous le bouton **Mettre à jour**. Une version plus récente apparaît aussitôt en haut et est choisie par défaut, aussi pour MT_SW_FIRMWARE, et les nouvelles cartes d’une publication figurent dans la liste sans mise à jour de l’application.
 
 ![La carte de la radio avec une mise à jour disponible](../../assets/screenshots/firmware_radio_card.png)
 

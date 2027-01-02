@@ -19,7 +19,7 @@ Pidä mesh-solmusi ajan tasalla uusimman laiteohjelmiston kanssa, jotta saat uud
 
 1. Avaa yhdistetyn solmun **Asetukset** ja napauta kohdassa **Lisäasetukset** kohtaa **Laiteohjelmiston päivitys**. Kohta näkyy vain solmuille, jotka tukevat OTA-päivitystä.
 2. Näyttö avautuu kortilla radiollesi: sen kuva ja nimi, laiteohjelmisto, jota se käyttää, sekä se, miten valittu julkaisu vertautuu: **Ajan tasalla**, **Versio X on saatavilla** tai **Versio X on vanhempi kuin tämä laiteohjelmisto**, jos asennus vaihtaisi radion vanhempaan versioon. **Lisäasetukset** kortissa näyttää PlatformIO-kohteen ja arkkitehtuurin tukea varten.
-3. Kortin alla valitse julkaisukanava. Valitun julkaisun muistiinpanot ovat **Päivitä**-painikkeen alla.
+3. Kortin alla valitse julkaisukanava. Valitun julkaisun muistiinpanot ovat **Päivitä**-painikkeen alla. Uudempi versio on heti ylimpänä ja oletuksena valittuna, myös MT_SW_FIRMWAREssa, ja julkaisun uudet kortit näkyvät luettelossa ilman sovelluksen päivitystä.
 
 ![Radiokortti, jossa päivitys on saatavilla](../../assets/screenshots/firmware_radio_card.png)
 

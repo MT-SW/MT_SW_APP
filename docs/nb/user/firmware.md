@@ -19,7 +19,7 @@ Hold mesh-noden din oppdatert med nyeste fastvare for nye funksjoner, feilrettin
 
 1. Åpne **Settings** for den tilkoblede noden, og trykk under **Advanced** på **Firmware Update**. Oppføringen vises bare for noder som støtter OTA.
 2. Skjermen åpnes med et kort for radioen din: bildet og navnet, fastvaren den kjører, og hvordan valgt utgave står seg: **Up to date**, **Version X is available** eller **Version X is older than this firmware** når installasjon ville nedgradere radioen. **Advanced** på kortet viser PlatformIO-målet og arkitekturen, til støtte.
-3. Under kortet velger du en utgivelseskanal. Notatene for valgt utgave ligger under knappen **Update**.
+3. Under kortet velger du en utgivelseskanal. Notatene for valgt utgave ligger under knappen **Update**. En nyere versjon står straks øverst og er valgt som standard, også for MT_SW_FIRMWARE, og nye kort i en utgivelse vises i listen uten at appen oppdateres.
 
 ![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
 

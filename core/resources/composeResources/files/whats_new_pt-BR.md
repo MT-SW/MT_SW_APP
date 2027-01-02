@@ -64,6 +64,7 @@
 - O log de pacotes ocupa menos espaço, e conectar grava menos entradas.
 - As janelas de reinicialização do dispositivo indicam o nó a que se aplicam.
 ## fix | Erros corrigidos
+- **Atualização de firmware.** Uma versão mais nova aparece logo no topo e já vem selecionada, também no MT_SW_FIRMWARE, e as placas novas de um lançamento entram na lista sem atualizar o app.
 - Ao abrir uma conversa, as mensagens sobem só quando a tela já está visível, e as novas chegam depois.
 - **Entrar em um canal.** As mensagens voltam a subir suavemente quando a tela da conversa já está visível.
 - **Uma página de nó mais organizada.** Os botões de atualizar e de histórico ficam em colunas retas, a escolha de canal tem o nosso visual e os botões pequenos de escolha projetam uma sombra menor.

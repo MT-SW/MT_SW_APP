@@ -19,7 +19,7 @@ Mantingueu el vostre node de la malla al dia amb el darrer firmware, per tenir f
 
 1. Obriu **Configuració** del node connectat i, a **Avançat**, toqueu **Actualització del firmware**. L'entrada apareix només per als nodes que admeten OTA.
 2. La pantalla s'obre amb una targeta per al vostre dispositiu: la seva imatge i el nom, el firmware que executa, i com es compara la versió escollida: **Al dia**, **La versió X està disponible**, o **La versió X és més antiga que aquest firmware** quan instal·lar-la faria tornar enrere el dispositiu. **Avançat** a la targeta mostra l'objectiu i l'arquitectura de PlatformIO, per a suport.
-3. Sota la targeta, trieu un canal de publicació. Les notes de la versió escollida són sota el botó **Actualitza**.
+3. Sota la targeta, trieu un canal de publicació. Les notes de la versió escollida són sota el botó **Actualitza**. Una versió més nova surt de seguida a dalt i queda triada per defecte, també a MT_SW_FIRMWARE, i les plaques noves d’una publicació apareixen a la llista sense actualitzar l’aplicació.
 
 ![La targeta del dispositiu amb una actualització disponible](../../assets/screenshots/firmware_radio_card.png)
 

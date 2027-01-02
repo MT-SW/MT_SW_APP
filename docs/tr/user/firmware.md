@@ -19,7 +19,7 @@ Yeni özellikler, hata düzeltmeleri ve güvenlik iyileştirmeleri için ağ dü
 
 1. Bağlı düğüm için **Ayarlar**'ı açın ve **Gelişmiş** altında **Firmware güncellemesi** öğesine dokunun. Bu öğe yalnızca OTA destekleyen düğümlerde görünür.
 2. Ekran, cihazınız için bir kartla açılır: resmi ve adı, çalıştırdığı firmware ve seçilen sürümün nasıl karşılaştırıldığı: **Güncel**, **Sürüm X mevcut** ya da kurulum cihazı eski bir sürüme düşürecekse **Sürüm X, bu firmware'den daha eski**. Karttaki **Gelişmiş**, destek için PlatformIO hedefini ve mimariyi gösterir.
-3. Kartın altından bir sürüm kanalı seçin. Seçilen sürümün notları **Güncelle** düğmesinin altında yer alır.
+3. Kartın altından bir sürüm kanalı seçin. Seçilen sürümün notları **Güncelle** düğmesinin altında yer alır. Yeni sürüm hemen en üstte görünür ve varsayılan olarak seçilir (MT_SW_FIRMWARE için de), bir yayındaki yeni kartlar da uygulama güncellenmeden listede belirir.
 
 ![Güncelleme mevcut olan cihaz kartı](../../assets/screenshots/firmware_radio_card.png)
 

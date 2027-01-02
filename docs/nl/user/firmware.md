@@ -19,7 +19,7 @@ Houd je mesh-knooppunt bijgewerkt met de nieuwste firmware voor nieuwe functies,
 
 1. Open **Instellingen** voor het verbonden knooppunt en tik onder **Geavanceerd** op **Firmware-update**. Het item verschijnt alleen voor knooppunten die OTA ondersteunen.
 2. Het scherm opent met een kaart voor je radio: de foto en naam, de firmware die hij draait, en hoe de gekozen release zich verhoudt: **Up-to-date**, **Versie X is beschikbaar**, of **Versie X is ouder dan deze firmware** wanneer installeren de radio zou terugzetten. **Geavanceerd** op de kaart toont het PlatformIO-doel en de architectuur, voor ondersteuning.
-3. Kies onder de kaart een releasekanaal. De releasenotities van de gekozen release staan onder de knop **Bijwerken**.
+3. Kies onder de kaart een releasekanaal. De releasenotities van de gekozen release staan onder de knop **Bijwerken**. Een nieuwere versie staat meteen bovenaan en is standaard gekozen, ook bij MT_SW_FIRMWARE, en nieuwe borden van een release verschijnen in de lijst zonder app-update.
 
 ![De radiokaart met een beschikbare update](../../assets/screenshots/firmware_radio_card.png)
 

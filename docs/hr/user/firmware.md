@@ -19,7 +19,7 @@ Držite svoj mesh čvor ažurnim s najnovijim firmverom za nove funkcije, isprav
 
 1. Otvorite **Postavke** za povezani čvor i pod **Napredno** dodirnite **Ažuriranje firmvera**. Stavka se pojavljuje samo za čvorove koji podržavaju OTA.
 2. Zaslon se otvara s karticom za vaš uređaj: slikom i imenom, firmverom koji radi, te usporedbom odabranog izdanja: **Ažurno**, **Verzija X je dostupna** ili **Verzija X je starija od ovog firmvera** kad bi instaliranje značilo vraćanje uređaja na stariju verziju. **Napredno** na kartici prikazuje PlatformIO cilj i arhitekturu, radi podrške.
-3. Ispod kartice odaberite kanal izdanja. Bilješke odabranog izdanja nalaze se ispod gumba **Ažuriraj**.
+3. Ispod kartice odaberite kanal izdanja. Bilješke odabranog izdanja nalaze se ispod gumba **Ažuriraj**. Novija verzija odmah je na vrhu i zadano odabrana, i za MT_SW_FIRMWARE, a nove pločice iz izdanja pojavljuju se na popisu bez ažuriranja aplikacije.
 
 ![Kartica uređaja s dostupnim ažuriranjem](../../assets/screenshots/firmware_radio_card.png)
 

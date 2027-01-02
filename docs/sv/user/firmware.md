@@ -19,7 +19,7 @@ Håll din mesh-nod uppdaterad med den senaste firmware för nya funktioner, felr
 
 1. Öppna **Inställningar** för den anslutna noden och tryck under **Avancerat** på **Firmware-uppdatering**. Posten visas bara för noder som klarar OTA.
 2. Skärmen öppnas med ett kort för din radio: dess bild och namn, firmware den kör och hur den valda versionen jämförs: **Uppdaterad**, **Version X finns tillgänglig** eller **Version X är äldre än denna firmware** om installationen skulle göra radion äldre. **Avancerat** på kortet visar PlatformIO-målet och arkitekturen, för support.
-3. Under kortet väljer du en utgivningskanal. Den valda versionens anteckningar visas under knappen **Uppdatera**.
+3. Under kortet väljer du en utgivningskanal. Den valda versionens anteckningar visas under knappen **Uppdatera**. En nyare version hamnar direkt överst och är förvald, även för MT_SW_FIRMWARE, och nya kort i en utgåva visas i listan utan att appen uppdateras.
 
 ![Radiokortet med en tillgänglig uppdatering](../../assets/screenshots/firmware_radio_card.png)
 

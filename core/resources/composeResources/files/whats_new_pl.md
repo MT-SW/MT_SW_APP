@@ -64,6 +64,7 @@
 - Mniej miejsca zajmuje log pakietów, a przy łączeniu zapisuje się mniej wpisów.
 - Okna resetu urządzenia podają nazwę węzła, którego dotyczą.
 ## fix | Naprawione błędy
+- **Aktualizacja firmware.** Nowsza wersja jest od razu na górze i wybrana domyślnie, także w MT_SW_FIRMWARE, a nowe płytki z wydania pojawiają się na liście bez aktualizacji aplikacji.
 - Po wejściu w rozmowę wiadomości wysuwają się dopiero, gdy ekran jest już widoczny, a nowe dołączają po nich.
 - **Wejście na kanał.** Wiadomości znów delikatnie unoszą się do góry, gdy ekran rozmowy już się pokaże.
 - **Równiejsza strona węzła.** Przyciski odświeżania i historii stoją w równych kolumnach, wybór kanału ma nasz wygląd, a małe przyciski wyboru mają mniejszy cień.

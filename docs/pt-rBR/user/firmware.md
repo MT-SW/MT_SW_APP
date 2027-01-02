@@ -19,7 +19,7 @@ Mantenha seu nó da malha atualizado com o firmware mais recente, para ter novos
 
 1. Abra as **Configurações** do nó conectado e, em **Avançado**, toque em **Atualização de firmware**. A opção aparece somente para nós compatíveis com OTA.
 2. A tela abre com um cartão do seu rádio: a imagem e o nome dele, o firmware que ele usa e como a versão selecionada se compara: **Atualizado**, **A versão X está disponível** ou **A versão X é mais antiga que este firmware**, quando instalá-la faria o rádio voltar a uma versão anterior. **Avançado** no cartão mostra o alvo do PlatformIO e a arquitetura, para suporte.
-3. Abaixo do cartão, escolha um canal de versão. As notas da versão selecionada ficam embaixo do botão **Atualizar**.
+3. Abaixo do cartão, escolha um canal de versão. As notas da versão selecionada ficam embaixo do botão **Atualizar**. Uma versão mais nova aparece logo no topo e já vem selecionada, também no MT_SW_FIRMWARE, e as placas novas de um lançamento entram na lista sem atualizar o app.
 
 ![O cartão do rádio com uma atualização disponível](../../assets/screenshots/firmware_radio_card.png)
 

@@ -64,6 +64,7 @@
 - Paketloggen tar mindre plats, och anslutning skriver färre poster.
 - Dialogrutorna för återställning av enheten anger vilken nod de gäller.
 ## fix | Åtgärdade fel
+- **Uppdatering av fast programvara.** En nyare version hamnar direkt överst och är förvald, även för MT_SW_FIRMWARE, och nya kort i en utgåva visas i listan utan att appen uppdateras.
 - När en konversation öppnas stiger meddelandena först när skärmen syns, och de nya kommer efter.
 - **Att gå in i en kanal.** Meddelanden glider åter mjukt uppåt när konversationsskärmen är synlig.
 - **En snyggare nodsida.** Knapparna för uppdatering och historik står i raka kolumner, kanalvalet har vårt utseende och små valknappar kastar en mindre skugga.

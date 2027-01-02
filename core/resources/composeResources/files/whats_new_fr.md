@@ -64,6 +64,7 @@
 - Le journal des paquets prend moins de place, et la connexion écrit moins d'entrées.
 - Les boîtes de dialogue de réinitialisation de l'appareil indiquent le nœud concerné.
 ## fix | Bogues corrigés
+- **Mise à jour du micrologiciel.** Une version plus récente apparaît aussitôt en haut et est choisie par défaut, aussi pour MT_SW_FIRMWARE, et les nouvelles cartes d’une publication figurent dans la liste sans mise à jour de l’application.
 - À l’ouverture d’une conversation, les messages montent seulement quand l’écran est visible, puis les nouveaux suivent.
 - **Entrée dans un canal.** Les messages remontent à nouveau en douceur dès que l'écran de conversation est affiché.
 - **Une page de nœud plus nette.** Les boutons d'actualisation et d'historique sont alignés en colonnes droites, le choix du canal a notre style et les petits boutons de choix projettent une ombre plus petite.

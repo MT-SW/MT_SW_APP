@@ -19,7 +19,7 @@ Halte deinen Mesh-Knoten mit der neuesten Firmware auf dem aktuellen Stand, für
 
 1. Öffne **Einstellungen** für den verbundenen Knoten und tippe unter **Erweitert** auf **Firmware-Update**. Der Eintrag erscheint nur bei Knoten, die OTA unterstützen.
 2. Der Bildschirm öffnet eine Karte für dein Funkgerät: sein Bild und sein Name, die Firmware, die es ausführt, und wie sich die gewählte Version vergleicht: **Aktuell**, **Version X ist verfügbar** oder **Version X ist älter als diese Firmware**, wenn die Installation das Funkgerät auf eine ältere Version zurücksetzen würde. **Erweitert** auf der Karte zeigt das PlatformIO-Ziel und die Architektur, für den Support.
-3. Wähle unter der Karte einen Versionskanal. Die Hinweise zur gewählten Version stehen unter der Schaltfläche **Aktualisieren**.
+3. Wähle unter der Karte einen Versionskanal. Die Hinweise zur gewählten Version stehen unter der Schaltfläche **Aktualisieren**. Eine neuere Version steht sofort oben und ist vorausgewählt, auch bei MT_SW_FIRMWARE, und neue Boards eines Releases erscheinen ohne App-Update in der Liste.
 
 ![Die Funkgerät-Karte mit einem verfügbaren Update](../../assets/screenshots/firmware_radio_card.png)
 
