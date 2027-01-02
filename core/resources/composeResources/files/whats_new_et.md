@@ -11,6 +11,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- Naabrite, marsruudi ja võrguotsingu kaardid libisevad alt sisse.
 - **Loendite kerimine üles ja alla.** See kestab alati sama kaua ega hüple eri kõrgusega kaartide juures, ka Androidis.
 - **Sujuv ilmumine.** Võrgu vastused (diagnostika, kes sai kätte, naabrid, marsruudid) ja täisekraani aknad ei hüppa enam järsku ette.
 - Windowsis ja macOS-is on sõnumite teavitused rühmitatud, iga vestlus eraldi.

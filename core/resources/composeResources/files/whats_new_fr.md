@@ -11,6 +11,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- Les cartes des voisins, de l’itinéraire et de la recherche de réseaux glissent depuis le bas.
 - **Défilement des listes vers le haut et le bas.** Il dure toujours autant et ne saccade plus avec des cartes de hauteurs différentes, aussi sur Android.
 - **Apparition en douceur.** Les réponses du réseau (diagnostic, qui a reçu, voisins, itinéraires) et les fenêtres plein écran n’apparaissent plus brusquement.
 - Sous Windows et macOS, les notifications de messages sont regroupées, un groupe par conversation.

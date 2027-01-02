@@ -60,6 +60,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* Mapy sąsiadów, trasy i wyszukiwania sieci wjeżdżają od dołu.
 * **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
 * **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.
 * **Urządzenia w podsumowaniu sieci.** U góry podsumowania wybierasz okres od doby do „Wszystko”. Dla niego widać ruch, ile urządzeń przybyło i ubyło, stałych bywalców, tych, którzy wpadają tylko na chwilę, jak długo zwykle są i na jak długo znikają oraz kiedy jest ich najwięcej (w przybliżeniu; także w raportach).
@@ -1505,6 +1506,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* The neighbour, route and network search maps slide in from the bottom.
 * **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
 * **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.
 * **Devices in the network summary.** At the top of the summary you choose a period from a day to "All". For it you see the traffic, how many devices arrived and left, the regulars, the short visitors, how long they usually stay and stay away, and when there are most of them (approximate; also in reports).

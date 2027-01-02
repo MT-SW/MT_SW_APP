@@ -11,6 +11,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- Die Karten für Nachbarn, Route und Netzsuche gleiten von unten herein.
 - **Listen nach oben und unten scrollen.** Es dauert immer gleich lang und ruckelt nicht mehr bei unterschiedlich hohen Karten, auch unter Android.
 - **Sanftes Einblenden.** Antworten aus dem Netz (Diagnose, wer empfangen hat, Nachbarn, Routen) und Vollbildfenster erscheinen nicht mehr abrupt.
 - Unter Windows und macOS sind Nachrichtenbenachrichtigungen gruppiert, eine Gruppe je Unterhaltung.

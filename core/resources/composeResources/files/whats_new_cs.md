@@ -11,6 +11,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Mapy sousedů, trasy a hledání sítí vyjíždějí zespodu.
 - **Posouvání seznamů nahoru a dolů.** Trvá vždy stejně dlouho a necuká u karet různé výšky, také na Androidu.
 - **Plynulé zobrazování.** Odpovědi ze sítě (diagnostika, kdo přijal, sousedé, trasy) a okna na celou obrazovku už nevyskakují náhle.
 - Ve Windows a macOS jsou oznámení o zprávách seskupena, každá konverzace má svou skupinu.

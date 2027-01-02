@@ -11,6 +11,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- Els mapes de veïns, de ruta i de cerca de xarxes entren des de baix.
 - **Desplaçament de llistes amunt i avall.** Sempre dura el mateix i ja no fa estrebades amb targetes d’alçades diferents, també a Android.
 - **Aparició suau.** Les respostes de la xarxa (diagnòstic, qui ho ha rebut, veïns, rutes) i les finestres a pantalla completa ja no apareixen de cop.
 - Al Windows i al macOS les notificacions de missatges s’agrupen, un grup per conversa.

@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Hartat e fqinjëve, të rrugës dhe të kërkimit të rrjeteve rrëshqasin nga poshtë.
 - **Lëvizja e listave lart e poshtë.** Zgjat gjithmonë njësoj dhe nuk kërcen më me karta me lartësi të ndryshme, edhe në Android.
 - **Shfaqje e butë.** Përgjigjet nga rrjeti (diagnostikë, kush e mori, fqinjët, rrugët) dhe dritaret në ekran të plotë nuk shfaqen më papritur.
 - Në Windows dhe macOS njoftimet e mesazheve grupohen, një grup për çdo bisedë.

@@ -11,6 +11,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- Os mapas de vizinhos, de rota e de procura de redes deslizam de baixo para cima.
 - **Deslocamento de listas para cima e para baixo.** Demora sempre o mesmo e já não dá solavancos com cartões de alturas diferentes, também no Android.
 - **Aparecimento suave.** As respostas da rede (diagnóstico, quem recebeu, vizinhos, rotas) e as janelas em ecrã inteiro já não surgem de repente.
 - No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.

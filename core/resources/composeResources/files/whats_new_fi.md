@@ -11,6 +11,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Naapurien, reitin ja verkkohaun kartat liukuvat esiin alhaalta.
 - **Luetteloiden vieritys ylös ja alas.** Se kestää aina yhtä kauan eikä nyi eri korkuisten korttien kohdalla, myös Androidissa.
 - **Pehmeä ilmestyminen.** Verkon vastaukset (diagnostiikka, kuka vastaanotti, naapurit, reitit) ja koko näytön ikkunat eivät enää pomppaa esiin äkisti.
 - Windowsissa ja macOS:ssä viesti-ilmoitukset ryhmitellään keskusteluittain.

@@ -11,6 +11,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- Komşu, rota ve ağ arama haritaları alttan kayarak açılır.
 - **Listeleri yukarı ve aşağı kaydırma.** Her zaman aynı sürüyor ve farklı yükseklikteki kartlarda artık takılmıyor, Android’de de.
 - **Akıcı görünme.** Ağdan gelen yanıtlar (tanılama, kim aldı, komşular, rotalar) ve tam ekran pencereler artık birden belirmiyor.
 - Windows ve macOS’ta mesaj bildirimleri konuşmaya göre gruplanır.

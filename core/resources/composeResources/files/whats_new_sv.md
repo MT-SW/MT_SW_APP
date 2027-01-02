@@ -11,6 +11,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Kartorna för grannar, rutt och nätsökning glider in nedifrån.
 - **Rullning i listor uppåt och nedåt.** Den tar alltid lika lång tid och rycker inte längre vid kort med olika höjd, även på Android.
 - **Mjuk visning.** Svar från nätet (diagnostik, vem som tog emot, grannar, rutter) och helskärmsfönster dyker inte längre upp abrupt.
 - I Windows och macOS grupperas meddelandeaviseringar, en grupp per konversation.

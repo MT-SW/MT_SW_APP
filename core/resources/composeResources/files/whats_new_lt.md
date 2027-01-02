@@ -11,6 +11,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Kaimynų, maršruto ir tinklų paieškos žemėlapiai įslenka iš apačios.
 - **Sąrašų slinkimas aukštyn ir žemyn.** Visada trunka vienodai ir nebetrūkčioja su skirtingo aukščio kortelėmis, taip pat ir „Android“.
 - **Sklandus atsiradimas.** Tinklo atsakymai (diagnostika, kas gavo, kaimynai, maršrutai) ir viso ekrano langai nebeiššoka staiga.
 - „Windows“ ir „macOS“ sistemose pranešimai apie žinutes sugrupuoti pagal pokalbius.

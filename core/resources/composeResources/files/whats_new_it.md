@@ -11,6 +11,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- Le mappe dei vicini, del percorso e della ricerca reti scorrono dal basso.
 - **Scorrimento degli elenchi su e giù.** Dura sempre lo stesso tempo e non va più a scatti con schede di altezze diverse, anche su Android.
 - **Comparsa fluida.** Le risposte dalla rete (diagnostica, chi ha ricevuto, vicini, percorsi) e le finestre a schermo intero non compaiono più di colpo.
 - Su Windows e macOS le notifiche dei messaggi sono raggruppate, un gruppo per conversazione.
