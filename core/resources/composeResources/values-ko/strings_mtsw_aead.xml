@@ -3,4 +3,5 @@
     <string name="channel_aead_title">강화된 암호화</string>
     <string name="channel_aead_description">채널을 암호화하는 새 방식(use_aead)입니다. 위조되거나 변조된 메시지도 감지합니다. 실험적 기능이며 펌웨어 2.8.1 이상이 필요합니다. 채널의 모두가 켜지 않으면 서로의 메시지를 읽을 수 없습니다.</string>
     <string name="channel_aead_warning">채널의 모두가 켜지 않으면 서로의 메시지를 읽을 수 없습니다. 실험적 기능이며 펌웨어 2.8.1 이상이 필요합니다.</string>
+    <string name="channel_aead_warning_title">켜기 전에 읽어 주세요!</string>
 </resources>

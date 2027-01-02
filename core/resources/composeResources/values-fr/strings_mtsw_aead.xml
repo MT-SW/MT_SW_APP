@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Chiffrement renforcé</string>
     <string name="channel_aead_description">Une nouvelle façon de chiffrer le canal (use_aead) : elle détecte aussi les messages falsifiés ou modifiés. Fonction expérimentale, nécessite le firmware 2.8.1 ou plus récent. Activez-la chez tous les membres du canal, sinon vous ne pourrez pas vous lire.</string>
     <string name="channel_aead_warning">Activez-la chez tous les membres du canal, sinon vous ne pourrez pas vous lire. Fonction expérimentale, nécessite le firmware 2.8.1 ou plus récent.</string>
+    <string name="channel_aead_warning_title">Lisez avant d’activer !</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Forsterket kryptering</string>
     <string name="channel_aead_description">En ny måte å kryptere kanalen på (use_aead): den oppdager også forfalskede og endrede meldinger. Eksperimentell funksjon, krever fastvare 2.8.1 eller nyere. Slå den på hos alle på kanalen, ellers kan dere ikke lese hverandre.</string>
     <string name="channel_aead_warning">Slå den på hos alle på kanalen, ellers kan dere ikke lese hverandre. Eksperimentell funksjon, krever fastvare 2.8.1 eller nyere.</string>
+    <string name="channel_aead_warning_title">Les før du slår på!</string>
 </resources>

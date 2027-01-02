@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Criptare întărită</string>
     <string name="channel_aead_description">Un mod nou de a cripta canalul (use_aead): detectează și mesajele falsificate sau modificate. Funcție experimentală, necesită firmware 2.8.1 sau mai nou. Activați-o la toți de pe canal, altfel nu vă puteți citi mesajele.</string>
     <string name="channel_aead_warning">Activați-o la toți de pe canal, altfel nu vă puteți citi mesajele. Funcție experimentală, necesită firmware 2.8.1 sau mai nou.</string>
+    <string name="channel_aead_warning_title">Citiți înainte de a activa!</string>
 </resources>

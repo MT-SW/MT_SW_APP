@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Enkriptim i përforcuar</string>
     <string name="channel_aead_description">Një mënyrë e re për të enkriptuar kanalin (use_aead): zbulon edhe mesazhe të falsifikuara dhe të ndryshuara. Veçori eksperimentale, kërkon firmware 2.8.1 ose më të ri. Aktivizojeni te të gjithë në kanal, përndryshe nuk mund të lexoni njëri-tjetrin.</string>
     <string name="channel_aead_warning">Aktivizojeni te të gjithë në kanal, përndryshe nuk mund të lexoni njëri-tjetrin. Veçori eksperimentale, kërkon firmware 2.8.1 ose më të ri.</string>
+    <string name="channel_aead_warning_title">Lexojeni para se ta aktivizoni!</string>
 </resources>

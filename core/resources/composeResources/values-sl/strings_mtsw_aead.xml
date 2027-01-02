@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Okrepljeno šifriranje</string>
     <string name="channel_aead_description">Nov način šifriranja kanala (use_aead): zazna tudi ponarejena in spremenjena sporočila. Poskusna funkcija, potrebuje vdelano programsko opremo 2.8.1 ali novejšo. Vklopite ga vsem na kanalu, sicer si sporočil ne morete brati.</string>
     <string name="channel_aead_warning">Vklopite ga vsem na kanalu, sicer si sporočil ne morete brati. Poskusna funkcija, potrebuje vdelano programsko opremo 2.8.1 ali novejšo.</string>
+    <string name="channel_aead_warning_title">Preberite pred vklopom!</string>
 </resources>

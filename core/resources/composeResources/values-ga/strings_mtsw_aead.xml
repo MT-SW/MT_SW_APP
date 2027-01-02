@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Criptiú níos láidre</string>
     <string name="channel_aead_description">Bealach nua chun an cainéal a chriptiú (use_aead): braitheann sé teachtaireachtaí bréige agus athraithe freisin. Gné thurgnamhach, teastaíonn dochtearraí 2.8.1 nó níos nuaí. Cuir ar siúl é ag gach duine ar an gcainéal, nó ní léifidh sibh teachtaireachtaí a chéile.</string>
     <string name="channel_aead_warning">Cuir ar siúl é ag gach duine ar an gcainéal, nó ní léifidh sibh teachtaireachtaí a chéile. Gné thurgnamhach, teastaíonn dochtearraí 2.8.1 nó níos nuaí.</string>
+    <string name="channel_aead_warning_title">Léigh sula gcuireann tú ar siúl é!</string>
 </resources>

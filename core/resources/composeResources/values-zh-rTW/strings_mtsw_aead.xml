@@ -3,4 +3,5 @@
     <string name="channel_aead_title">加強加密</string>
     <string name="channel_aead_description">一種新的頻道加密方式（use_aead）：還能發現偽造與遭竄改的訊息。實驗性功能，需要 2.8.1 或更新版本的韌體。請讓頻道上的所有人都開啟，否則無法讀取彼此的訊息。</string>
     <string name="channel_aead_warning">請讓頻道上的所有人都開啟，否則無法讀取彼此的訊息。實驗性功能，需要 2.8.1 或更新版本的韌體。</string>
+    <string name="channel_aead_warning_title">開啟前請先閱讀！</string>
 </resources>

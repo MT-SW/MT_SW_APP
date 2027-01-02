@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Pojačano šifriranje</string>
     <string name="channel_aead_description">Novi način šifriranja kanala (use_aead): otkriva i krivotvorene i izmijenjene poruke. Eksperimentalna značajka, potreban je firmware 2.8.1 ili noviji. Uključite ga svima na kanalu, inače nećete moći čitati jedni druge.</string>
     <string name="channel_aead_warning">Uključite ga svima na kanalu, inače nećete moći čitati jedni druge. Eksperimentalna značajka, potreban je firmware 2.8.1 ili noviji.</string>
+    <string name="channel_aead_warning_title">Pročitajte prije uključivanja!</string>
 </resources>

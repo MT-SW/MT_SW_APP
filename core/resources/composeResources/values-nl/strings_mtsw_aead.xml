@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Sterkere versleuteling</string>
     <string name="channel_aead_description">Een nieuwe manier om het kanaal te versleutelen (use_aead): herkent ook vervalste en gewijzigde berichten. Experimentele functie, vereist firmware 2.8.1 of nieuwer. Zet dit aan bij iedereen op het kanaal, anders kunnen jullie elkaar niet lezen.</string>
     <string name="channel_aead_warning">Zet dit aan bij iedereen op het kanaal, anders kunnen jullie elkaar niet lezen. Experimentele functie, vereist firmware 2.8.1 of nieuwer.</string>
+    <string name="channel_aead_warning_title">Lees dit voordat je het aanzet!</string>
 </resources>

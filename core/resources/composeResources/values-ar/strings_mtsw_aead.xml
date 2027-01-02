@@ -3,4 +3,5 @@
     <string name="channel_aead_title">تشفير مُعزَّز</string>
     <string name="channel_aead_description">طريقة جديدة لتشفير القناة (use_aead): تكتشف أيضًا الرسائل المزورة والمعدلة. ميزة تجريبية، تتطلب البرنامج الثابت 2.8.1 أو أحدث. فعّلها لدى كل من على القناة، وإلا فلن تقرأوا رسائل بعضكم.</string>
     <string name="channel_aead_warning">فعّلها لدى كل من على القناة، وإلا فلن تقرأوا رسائل بعضكم. ميزة تجريبية، تتطلب البرنامج الثابت 2.8.1 أو أحدث.</string>
+    <string name="channel_aead_warning_title">اقرأ قبل التشغيل!</string>
 </resources>

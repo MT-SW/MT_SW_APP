@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Cifra reforçada</string>
     <string name="channel_aead_description">Uma nova forma de cifrar o canal (use_aead): também deteta mensagens falsificadas e alteradas. Funcionalidade experimental, exige firmware 2.8.1 ou mais recente. Ligue-a em todos no canal, caso contrário não se conseguem ler.</string>
     <string name="channel_aead_warning">Ligue-a em todos no canal, caso contrário não se conseguem ler. Funcionalidade experimental, exige firmware 2.8.1 ou mais recente.</string>
+    <string name="channel_aead_warning_title">Leia antes de ligar!</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Vahvempi salaus</string>
     <string name="channel_aead_description">Uusi tapa salata kanava (use_aead): havaitsee myös väärennetyt ja muutetut viestit. Kokeellinen toiminto, vaatii laiteohjelmiston 2.8.1 tai uudemman. Ota käyttöön kaikilla kanavalla, muuten ette voi lukea toistenne viestejä.</string>
     <string name="channel_aead_warning">Ota käyttöön kaikilla kanavalla, muuten ette voi lukea toistenne viestejä. Kokeellinen toiminto, vaatii laiteohjelmiston 2.8.1 tai uudemman.</string>
+    <string name="channel_aead_warning_title">Lue ennen käyttöönottoa!</string>
 </resources>

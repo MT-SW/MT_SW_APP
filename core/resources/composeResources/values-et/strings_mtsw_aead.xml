@@ -3,4 +3,5 @@
     <string name="channel_aead_title">Tugevdatud krüpteering</string>
     <string name="channel_aead_description">Uus viis kanali krüpteerimiseks (use_aead): tuvastab ka võltsitud ja muudetud sõnumid. Katseline funktsioon, vajab püsivara 2.8.1 või uuemat. Lülitage see sisse kõigil kanali kasutajatel, muidu te üksteise sõnumeid ei loe.</string>
     <string name="channel_aead_warning">Lülitage see sisse kõigil kanali kasutajatel, muidu te üksteise sõnumeid ei loe. Katseline funktsioon, vajab püsivara 2.8.1 või uuemat.</string>
+    <string name="channel_aead_warning_title">Loe enne sisselülitamist!</string>
 </resources>
