@@ -24,8 +24,7 @@ import kotlin.test.assertEquals
 
 class ReleaseChoicesTest {
 
-    private val board =
-        DeviceHardware(displayName = "Paper", architecture = "esp32-s3", platformioTarget = "paper")
+    private val board = DeviceHardware(displayName = "Paper", architecture = "esp32-s3", platformioTarget = "paper")
 
     private fun ours(vararg files: String) = FirmwareRelease(
         id = "v2.8.3.abc",

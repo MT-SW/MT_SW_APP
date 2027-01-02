@@ -826,7 +826,12 @@ internal constructor(
         val spec =
             NotificationSpec(
                 channel = type,
-                tap = deepLink(NotificationDeepLinks.conversation(contactKey) + "?device=${android.net.Uri.encode(deviceAddress)}", id),
+                tap =
+                deepLink(
+                    NotificationDeepLinks.conversation(contactKey) +
+                        "?device=${android.net.Uri.encode(deviceAddress)}",
+                    id,
+                ),
                 category = Notification.CATEGORY_MESSAGE,
                 autoCancel = true,
                 title = title,

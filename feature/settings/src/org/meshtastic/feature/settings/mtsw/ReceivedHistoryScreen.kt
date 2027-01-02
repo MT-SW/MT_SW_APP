@@ -167,7 +167,9 @@ private fun EntryCard(entry: ReceivedJournalEntry, node: Node?) {
             InsetDivider(inset = 0.dp)
             Text(entry.text, style = MaterialTheme.typography.bodyLarge)
             OutlinedButton(
-                onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}") },
+                onClick = {
+                    AssistantLinks.open("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}")
+                },
                 modifier = Modifier.align(buttonsAlignment()),
             ) {
                 Text(stringResource(Res.string.sos_alarm_open))

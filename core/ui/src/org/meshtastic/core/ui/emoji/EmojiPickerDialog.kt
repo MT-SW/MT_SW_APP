@@ -637,7 +637,7 @@ private fun EmojiCellWithSkinTone(
         }
 
         SkinTonePopup(
-                visible = showSkinTonePopup,
+            visible = showSkinTonePopup,
             emoji = emoji,
             onSelect = { variant, toneIndex ->
                 showSkinTonePopup = false

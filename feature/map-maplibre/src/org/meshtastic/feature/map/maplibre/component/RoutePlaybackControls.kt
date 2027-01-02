@@ -60,8 +60,7 @@ internal fun RoutePlaybackControls(modifier: Modifier = Modifier) {
     FadeMotion(value = now.takeIf { state.active }, modifier = modifier) { now ->
         Column(
             modifier =
-            Modifier
-                .clip(RoundedCornerShape(12.dp))
+            Modifier.clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surface.copy(alpha = PANEL_ALPHA))
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         ) {

@@ -42,8 +42,8 @@ private const val SCROLL_TO_TOP_INDEX = 0
 const val SCROLL_GLIDE_MS = 1400
 
 /**
- * One length for every glide, up or down, near or far (at the default position of the slider). A time that grew with the
- * way made the two directions and the lists of the app move differently.
+ * One length for every glide, up or down, near or far (at the default position of the slider). A time that grew with
+ * the way made the two directions and the lists of the app move differently.
  */
 private const val GLIDE_MS = 4000
 

@@ -20,7 +20,6 @@ package org.meshtastic.feature.settings.console
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import kotlin.random.Random
 import okio.ByteString
 import okio.ByteString.Companion.decodeBase64
 import okio.ByteString.Companion.toByteString
@@ -167,6 +166,7 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.LocalModuleConfig
+import kotlin.random.Random
 
 /** What the console may do on the connected device; every call answers false when there is no connected device. */
 interface ConsoleDevice {
@@ -907,8 +907,7 @@ fun buildDeviceCommands(
                         CHANNEL_FIELD_DOWNLINK ->
                             flag?.let { current.newBuilder().also { b -> b.downlink_enabled = it }.build() }
 
-                        CHANNEL_FIELD_AEAD ->
-                            flag?.let { current.newBuilder().also { b -> b.use_aead = it }.build() }
+                        CHANNEL_FIELD_AEAD -> flag?.let { current.newBuilder().also { b -> b.use_aead = it }.build() }
 
                         else -> flag?.let { current }
                     }

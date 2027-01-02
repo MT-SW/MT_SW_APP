@@ -986,7 +986,13 @@ private fun SosHistoryList(entries: List<SosHistoryEntry>, onClear: () -> Unit, 
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             ButtonRow {
-                TextButton(onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}") }) {
+                TextButton(
+                    onClick = {
+                        AssistantLinks.open(
+                            "$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}",
+                        )
+                    },
+                ) {
                     Text(stringResource(Res.string.sos_alarm_open))
                 }
                 val sender = entry.senderNum

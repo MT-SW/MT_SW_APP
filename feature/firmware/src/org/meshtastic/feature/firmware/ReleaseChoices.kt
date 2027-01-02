@@ -53,35 +53,34 @@ internal fun List<DeviceHardware>.withReleaseTargets(
             .filter { it.key.lowercase() !in listed }
             .map { (target, family) ->
                 val guess = DeviceHardware(displayName = target, architecture = family, platformioTarget = target)
-                val base =
-                    filter {
-                        it.family == guess.family &&
-                            (
-                                target.startsWith("${it.platformioTarget}-", ignoreCase = true) ||
-                                    target.startsWith("${it.platformioTarget}_", ignoreCase = true)
-                                )
-                    }
-                        .maxByOrNull { it.platformioTarget.length }
+                val base = filter {
+                    it.family == guess.family &&
+                        (
+                            target.startsWith("${it.platformioTarget}-", ignoreCase = true) ||
+                                target.startsWith("${it.platformioTarget}_", ignoreCase = true)
+                            )
+                }
+                    .maxByOrNull { it.platformioTarget.length }
                 // The same board under a slightly other spelling: by its target, model name or display name.
                 val wanted = plainDeviceName(target)
-                val same =
-                    firstOrNull { board ->
-                        board.family == guess.family &&
-                            listOf(board.platformioTarget, board.hwModelSlug, board.displayName)
-                                .any { plainDeviceName(it) == wanted }
-                    }
+                val same = firstOrNull { board ->
+                    board.family == guess.family &&
+                        listOf(board.platformioTarget, board.hwModelSlug, board.displayName).any {
+                            plainDeviceName(it) == wanted
+                        }
+                }
                 if (same != null) {
                     same.copy(platformioTarget = target, softDeviceVariant = null)
                 } else if (base == null) {
-                    val connected =
-                        connectedArchitecture?.takeIf { guess.copy(architecture = it).family == guess.family }
+                    val connected = connectedArchitecture?.takeIf {
+                        guess.copy(architecture = it).family == guess.family
+                    }
                     guess.copy(architecture = connected ?: family)
                 } else {
                     val variant =
-                        target
-                            .substring(base.platformioTarget.length + 1)
-                            .split('-', '_')
-                            .joinToString(" ") { VARIANT_NAMES[it.lowercase()] ?: it }
+                        target.substring(base.platformioTarget.length + 1).split('-', '_').joinToString(" ") {
+                            VARIANT_NAMES[it.lowercase()] ?: it
+                        }
                     base.copy(
                         displayName = "${base.displayName} ($variant)",
                         platformioTarget = target,

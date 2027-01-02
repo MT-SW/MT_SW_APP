@@ -353,7 +353,9 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                                         WebMainScreen(uiViewModel, multiBackstack)
                                     }
                                     FirmwareDevicePickDialog()
-                                    if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
+                                    if (diagnosticsAnswer == null) {
+                                        DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
+                                    }
                                 }
                             }
                         }

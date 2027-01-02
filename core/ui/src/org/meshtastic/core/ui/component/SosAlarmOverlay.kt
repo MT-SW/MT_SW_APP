@@ -111,7 +111,9 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
 @Suppress("LongMethod", "UnnecessaryLaunchedEffect")
 private fun SosAlarm(uiViewModel: UIViewModel, center: SosAlarmCenter, current: SosAlert) {
     val openConversation = {
-        uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(current.contactKey)}"))
+        uiViewModel.handleDeepLink(
+            CommonUri.parse("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(current.contactKey)}"),
+        )
     }
     LaunchedEffect(current.id) { if (!current.test) openConversation() }
 

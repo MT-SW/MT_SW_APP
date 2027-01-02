@@ -215,7 +215,8 @@ fun DisplayMirrorContent(modifier: Modifier = Modifier, viewModel: DisplayMirror
                             renderedFrame,
                             enabled = active,
                             // MUI (the only RGB565 source) feeds taps to its own virtual pointer, touch panel or not
-                            hasTouch = displayInfo?.has_touch == true || currentFrame.format == DisplayFrame.Format.RGB565,
+                            hasTouch =
+                            displayInfo?.has_touch == true || currentFrame.format == DisplayFrame.Format.RGB565,
                             onEvent = viewModel::sendKey,
                             onTouch = viewModel::sendTouch,
                             onChar = viewModel::sendChar,

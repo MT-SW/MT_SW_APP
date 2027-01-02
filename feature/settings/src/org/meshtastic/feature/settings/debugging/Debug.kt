@@ -239,50 +239,57 @@ fun DebugScreen(onNavigateUp: () -> Unit, viewModel: DebugViewModel) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     when (tab) {
                         1 -> LogcatContent(modifier = Modifier.fillMaxSize())
+
                         2 -> DeviceLogsContent(logs = logs, modifier = Modifier.fillMaxSize())
+
                         3 -> DisplayMirrorContent(modifier = Modifier.fillMaxSize())
+
                         else -> {
-                        Box(modifier = Modifier.fillMaxSize()) {
-                            ScrollbarLazyColumn(
-                                modifier = Modifier.fillMaxSize(),
-                                state = listState,
-                                contentPadding =
-                                androidx.compose.foundation.layout.PaddingValues(bottom = LocalFloatingBarInset.current),
-                            ) {
-                                stickyHeader {
-                                    val animatedAlpha by
-                                        animateFloatAsState(
-                                            targetValue = if (!listState.isScrollInProgress) 1.0f else 0f,
-                                            label = "alpha",
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                ScrollbarLazyColumn(
+                                    modifier = Modifier.fillMaxSize(),
+                                    state = listState,
+                                    contentPadding =
+                                    androidx.compose.foundation.layout.PaddingValues(
+                                        bottom = LocalFloatingBarInset.current,
+                                    ),
+                                ) {
+                                    stickyHeader {
+                                        val animatedAlpha by
+                                            animateFloatAsState(
+                                                targetValue = if (!listState.isScrollInProgress) 1.0f else 0f,
+                                                label = "alpha",
+                                            )
+                                        DebugSearchStateWithViewModel(
+                                            viewModel = viewModel,
+                                            modifier = Modifier.graphicsLayer(alpha = animatedAlpha),
+                                            searchState = searchState,
+                                            filterTexts = filterTexts,
+                                            presetFilters = viewModel.presetFilters,
+                                            logs = logs,
+                                            filterMode = filterMode,
+                                            onFilterModeChange = { filterMode = it },
+                                            onExportLogs = { showExportWarning = true },
                                         )
-                                    DebugSearchStateWithViewModel(
-                                        viewModel = viewModel,
-                                        modifier = Modifier.graphicsLayer(alpha = animatedAlpha),
-                                        searchState = searchState,
-                                        filterTexts = filterTexts,
-                                        presetFilters = viewModel.presetFilters,
-                                        logs = logs,
-                                        filterMode = filterMode,
-                                        onFilterModeChange = { filterMode = it },
-                                        onExportLogs = { showExportWarning = true },
-                                    )
-                                    ExpandMotion(visible = showSettings) {
-                                        DebugLogSettings(viewModel = viewModel)
+                                        ExpandMotion(visible = showSettings) {
+                                            DebugLogSettings(viewModel = viewModel)
+                                        }
+                                    }
+                                    items(filteredLogs, key = { it.uuid }) { log ->
+                                        DebugItem(
+                                            modifier = Modifier.animateItem(),
+                                            log = log,
+                                            searchTerms = searchTerms,
+                                            isSelected = selectedLogId == log.uuid,
+                                            onLogClick = {
+                                                viewModel.setSelectedLogId(
+                                                    if (selectedLogId == log.uuid) null else log.uuid,
+                                                )
+                                            },
+                                        )
                                     }
                                 }
-                                items(filteredLogs, key = { it.uuid }) { log ->
-                                    DebugItem(
-                                        modifier = Modifier.animateItem(),
-                                        log = log,
-                                        searchTerms = searchTerms,
-                                        isSelected = selectedLogId == log.uuid,
-                                        onLogClick = {
-                                            viewModel.setSelectedLogId(if (selectedLogId == log.uuid) null else log.uuid)
-                                        },
-                                    )
-                                }
                             }
-                        }
                         }
                     }
                 }

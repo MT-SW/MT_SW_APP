@@ -61,8 +61,7 @@ internal fun PropagationOverlay(modifier: Modifier = Modifier) {
     FadeMotion(value = grid.takeIf { state.enabled }, modifier = modifier) { grid ->
         Column(
             modifier =
-            Modifier
-                .clip(RoundedCornerShape(12.dp))
+            Modifier.clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surface.copy(alpha = OVERLAY_BACKGROUND_ALPHA))
                 .padding(horizontal = 12.dp, vertical = 4.dp),
         ) {

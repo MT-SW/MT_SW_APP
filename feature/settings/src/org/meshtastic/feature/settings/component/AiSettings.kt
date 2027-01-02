@@ -682,7 +682,10 @@ private fun ModelRow(
                             is TranslatorModelState.Downloading -> {
                                 Text(
                                     text =
-                                    stringResource(Res.string.translator_downloading, (shownState.progress * 100).toInt()),
+                                    stringResource(
+                                        Res.string.translator_downloading,
+                                        (shownState.progress * 100).toInt(),
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                                 ProgressLine(progress = shownState.progress, modifier = Modifier.fillMaxWidth())

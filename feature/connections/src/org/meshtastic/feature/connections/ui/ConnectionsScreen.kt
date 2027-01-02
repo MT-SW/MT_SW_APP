@@ -999,13 +999,13 @@ fun ConnectionsScreen(
             ExpandMotion(
                 visible =
                 listShown &&
-                activeTransport == DeviceType.TCP &&
-                shouldShowWifiUnavailableBanner(
-                    isNetworkScanning = isNetworkScanning,
-                    localNetworkPermissionGranted = localNetworkPermission.isGranted,
-                    wifiUnavailable = wifiUnavailable,
-                    discoveredTcpDevicesEmpty = discoveredTcpDevices.isEmpty(),
-                ),
+                    activeTransport == DeviceType.TCP &&
+                    shouldShowWifiUnavailableBanner(
+                        isNetworkScanning = isNetworkScanning,
+                        localNetworkPermissionGranted = localNetworkPermission.isGranted,
+                        wifiUnavailable = wifiUnavailable,
+                        discoveredTcpDevicesEmpty = discoveredTcpDevices.isEmpty(),
+                    ),
             ) {
                 RecoveryCard(
                     message = stringResource(Res.string.wifi_unavailable),

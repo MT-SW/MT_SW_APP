@@ -727,11 +727,13 @@ internal fun UnheardNodesBanner(
         previousCount = count
     }
 
-
     ExpandMotion(value = count.takeIf { it > 0 && !removing }, modifier = modifier) { count ->
         Card {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Icon(
                         imageVector = MeshtasticIcons.SignalOff,
                         contentDescription = null,

@@ -49,7 +49,8 @@ private const val NETWORK_REPORT_NOTIFICATION_ID = 0x4D5454
 
 /** The same link Android uses: a tap opens the conversation the notification came from. */
 private fun openMessageLink(contactKey: String, deviceAddress: String? = null) =
-    "$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(contactKey)}" + (deviceAddress?.let { "?device=$it" } ?: "")
+    "$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(contactKey)}" +
+        (deviceAddress?.let { "?device=$it" } ?: "")
 
 private const val SOS_ALARM_ID = 3
 private const val SOS_REPEATS = 60

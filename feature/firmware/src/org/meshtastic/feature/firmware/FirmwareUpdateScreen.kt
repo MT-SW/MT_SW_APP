@@ -111,7 +111,6 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import co.touchlab.kermit.Logger
 import com.mikepenz.markdown.m3.Markdown
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import kotlin.math.abs
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -354,6 +353,7 @@ import org.meshtastic.feature.firmware.game.ChirpyHopPlayButton
 import org.meshtastic.feature.firmware.game.ChirpyHopUpdatePhase
 import org.meshtastic.feature.firmware.game.LocalOurGame
 import org.meshtastic.feature.firmware.game.toChirpyHopStatus
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -744,11 +744,7 @@ private fun shouldKeepFirmwareScreenOn(state: FirmwareUpdateState): Boolean = wh
 
 @Suppress("LongMethod")
 @Composable
-private fun FirmwareUpdateContent(
-    state: FirmwareUpdateState,
-    shown: ShownPage,
-    actions: FirmwareUpdateActions,
-) {
+private fun FirmwareUpdateContent(state: FirmwareUpdateState, shown: ShownPage, actions: FirmwareUpdateActions) {
     // Switching the channel or the source checks again. What was on the screen stays there, dimmed and not to be
     // touched, until the new one is ready: swapping everything for a spinner and back was two hard jumps.
     val held = remember { HeldReady() }
@@ -787,8 +783,7 @@ private fun offersChannels(state: FirmwareUpdateState): Boolean = (
     state is FirmwareUpdateState.Ready ||
         state is FirmwareUpdateState.Idle ||
         state is FirmwareUpdateState.Checking
-    ) &&
-    (state as? FirmwareUpdateState.Ready)?.isRecovery != true
+    ) && (state as? FirmwareUpdateState.Ready)?.isRecovery != true
 
 /** What is on the screen now, and how visible its three parts are. */
 private class ShownPage(
@@ -876,8 +871,7 @@ private fun Modifier.glideHeight(bleed: Dp = 0.dp): Modifier {
             if (isLookingAhead) {
                 return@layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
             }
-            val height =
-                holder.height ?: Animatable(placeable.height, Int.VectorConverter).also { holder.height = it }
+            val height = holder.height ?: Animatable(placeable.height, Int.VectorConverter).also { holder.height = it }
             if (height.targetValue != placeable.height) {
                 val small = abs(placeable.height - height.targetValue) < GLIDE_STEP.roundToPx()
                 scope.launch {
@@ -973,8 +967,7 @@ private fun FirmwareContentColumn(
                 ProgressContent(
                     stage = step.stage,
                     progressState = step.progressState,
-                    onCancel =
-                    actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
+                    onCancel = actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
                     onPlayChirpyHop = onPlayChirpyHop,
                     determinate = step.determinate,
                     detailsExpanded = detailsExpanded,
