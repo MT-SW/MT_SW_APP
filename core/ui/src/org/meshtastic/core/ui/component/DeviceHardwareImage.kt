@@ -284,7 +284,10 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
                             .padding(start = 16.dp, end = 16.dp, top = 64.dp, bottom = 16.dp),
                     )
                 }
-                IconButton(onClick = { fade.close(onDismiss) }, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                IconButton(
+                    onClick = { fade.close(onDismiss) },
+                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+                ) {
                     Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
                 }
                 // The very + and - of the maps, in the corner where the maps have them.

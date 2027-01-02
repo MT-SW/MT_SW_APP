@@ -664,7 +664,10 @@ private fun PickerWindow(
         val fade = rememberWindowFade()
         Surface(
             modifier =
-            Modifier.then(fade.modifier).padding(PICKER_MARGIN_DP.dp).elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
+            Modifier.then(fade.modifier)
+                .padding(PICKER_MARGIN_DP.dp)
+                .elementLook(UiOptions.GROUP_DIALOGS, shape)
+                .popupRim(shape),
             shape = shape,
             tonalElevation = PICKER_ELEVATION_DP.dp,
         ) {
