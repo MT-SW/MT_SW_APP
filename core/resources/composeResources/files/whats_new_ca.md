@@ -11,7 +11,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
-- A l’ordinador, un missatge més nou d’una conversa substitueix la notificació anterior en lloc d’afegir-ne una altra.
+- Al Windows i al macOS les notificacions de missatges s’agrupen, un grup per conversa.
 - **Notificacions de missatges.** A l’Android cada conversa té la seva notificació, i en tocar-la s’obre aquella.
 - **Posició des de l’ordinador.** El botó per definir la posició fixa des de la ubicació ara també funciona a l’ordinador.
 - **Posició fixa des del telèfon.** A Android, quan l’aplicació no té accés a la ubicació precisa, primer el demana i trieu precisa o aproximada.

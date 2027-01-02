@@ -28,7 +28,7 @@ class WindowsNotificationSenderTest {
 
     private val shown = mutableListOf<String>()
     private var accepted = true
-    private val sender = WindowsNotificationSender(WindowsToastBridge { xml, _ -> shown.add(xml) && accepted })
+    private val sender = WindowsNotificationSender(WindowsToastBridge { shown.add(it) && accepted })
 
     @Test
     fun `the toast carries the title, the message and the default sound`() {

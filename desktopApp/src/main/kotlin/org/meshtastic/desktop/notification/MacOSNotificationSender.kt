@@ -74,7 +74,7 @@ class MacOSNotificationSender internal constructor(private val bridge: MacNotifi
             subtitle = categorySubtitle(notification.category),
             playSound = !notification.isSilent,
             deepLink = notification.deepLink?.let(NotificationDeepLinks::toUri),
-            tag = notification.tag,
+            group = notification.tag,
         )
     }
 
@@ -112,14 +112,14 @@ internal interface MacNotificationBridge {
     fun post(title: String, message: String, subtitle: String, playSound: Boolean, deepLink: String?): Boolean =
         post(title, message, subtitle, playSound)
 
-    /** Same, with a [tag]: the notification takes the place of the delivered one with the same tag. */
+    /** Same, with a [group]: notifications of one group (a conversation) are stacked together. */
     fun post(
         title: String,
         message: String,
         subtitle: String,
         playSound: Boolean,
         deepLink: String?,
-        tag: String?,
+        group: String?,
     ): Boolean = post(title, message, subtitle, playSound, deepLink)
 
     /** Starts reporting taps on notifications to [onClick] with the link they carry. */
@@ -307,7 +307,7 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
         subtitle: String,
         playSound: Boolean,
         deepLink: String?,
-        tag: String?,
+        group: String?,
     ): Boolean = runCatching {
         val contentClass = classRef("UNMutableNotificationContent") ?: return false
         val requestClass = classRef("UNNotificationRequest") ?: return false
@@ -317,6 +317,7 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
         msg(content, selector("setTitle:"), nsString(title) ?: return false)
         msg(content, selector("setBody:"), nsString(message) ?: return false)
         msg(content, selector("setSubtitle:"), nsString(subtitle) ?: return false)
+        if (group != null) msg(content, selector("setThreadIdentifier:"), nsString(group) ?: return false)
 
         if (deepLink != null) {
             val dictionaryClass = classRef("NSDictionary")
@@ -343,14 +344,12 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
             msg(
                 requestClass,
                 selector("requestWithIdentifier:content:trigger:"),
-                nsString(tag ?: Uuid.random().toString()) ?: return false,
+                nsString(Uuid.random().toString()) ?: return false,
                 content,
                 Pointer.NULL,
             ) ?: return false
 
         val center = msg(centerClass, selector("currentNotificationCenter")) ?: return false
-        // Taken down first: a notification that only replaces a delivered one makes no sound.
-        if (tag != null) removeDelivered(center, tag)
         msg(center, selector("addNotificationRequest:withCompletionHandler:"), request, Pointer.NULL)
         true
     }
@@ -358,12 +357,6 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
             Logger.w(e) { "Failed to post macOS notification" }
             false
         }
-
-    private fun removeDelivered(center: Pointer, tag: String) {
-        val arrayClass = classRef("NSArray") ?: return
-        val identifiers = msg(arrayClass, selector("arrayWithObject:"), nsString(tag) ?: return) ?: return
-        msg(center, selector("removeDeliveredNotificationsWithIdentifiers:"), identifiers)
-    }
 
     private fun classRef(name: String): Pointer? = objcGetClass?.invoke(Pointer::class.java, arrayOf(name)) as? Pointer
 

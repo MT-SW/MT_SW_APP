@@ -11,7 +11,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
-- Na računalu novija poruka iz razgovora zamjenjuje stariju obavijest umjesto da dodaje novu.
+- U sustavima Windows i macOS obavijesti o porukama grupirane su, jedna grupa po razgovoru.
 - **Obavijesti o porukama.** Na Androidu svaki razgovor ima svoju obavijest, a dodir otvara upravo njega.
 - **Položaj s računala.** Gumb za postavljanje fiksnog položaja iz vaše lokacije sada radi i na računalu.
 - **Fiksni položaj s telefona.** Na Androidu, kad aplikacija nema pristup preciznoj lokaciji, prvo ga zatraži, a vi birate preciznu ili približnu.

@@ -28,7 +28,7 @@ class WindowsNotificationSender internal constructor(private val bridge: Windows
     NativeNotificationSender {
     constructor(appName: String = "MT_SW_APP") : this(JnaWindowsToastBridge(appName))
 
-    override fun send(notification: Notification): Boolean = bridge.show(toastXml(notification), notification.tag)
+    override fun send(notification: Notification): Boolean = bridge.show(toastXml(notification))
 
     /**
      * The toast's description. The link travels in `launch`: Windows hands that text back when the toast is tapped, so
@@ -37,7 +37,9 @@ class WindowsNotificationSender internal constructor(private val bridge: Windows
     internal fun toastXml(notification: Notification): String = buildString {
         append("<toast")
         notification.deepLink?.let(NotificationDeepLinks::toUri)?.let { append(" launch=\"${escapeXml(it)}\"") }
-        append("><visual><binding template=\"ToastGeneric\">")
+        append(">")
+        appendConversationHeader(notification)
+        append("<visual><binding template=\"ToastGeneric\">")
         append("<text>${escapeXml(notification.title)}</text>")
         append("<text>${escapeXml(notification.message)}</text>")
         append("</binding></visual>")
@@ -47,6 +49,14 @@ class WindowsNotificationSender internal constructor(private val bridge: Windows
             append("<audio src=\"ms-winsoundevent:Notification.Default\"/>")
         }
         append("</toast>")
+    }
+
+    /** Messages of one conversation sit together in the notification center, under a header with its name. */
+    private fun StringBuilder.appendConversationHeader(notification: Notification) {
+        val tag = notification.tag?.takeIf { notification.category == Notification.Category.Message } ?: return
+        val link = notification.deepLink?.let(NotificationDeepLinks::toUri).orEmpty()
+        append("<header id=\"${escapeXml(tag)}\" title=\"${escapeXml(notification.title)}\"")
+        append(" arguments=\"${escapeXml(link)}\"/>")
     }
 
     /** Escapes [text] for XML and drops the characters XML cannot hold at all (a radio message may carry any). */

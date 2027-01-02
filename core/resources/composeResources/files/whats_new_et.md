@@ -11,7 +11,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
-- Arvutis asendab vestluse uuem sõnum vanema teavituse, mitte ei lisa uut.
+- Windowsis ja macOS-is on sõnumite teavitused rühmitatud, iga vestlus eraldi.
 - **Sõnumite teavitused.** Androidis on igal vestlusel oma teavitus ja puudutus avab just selle.
 - **Asukoht arvutist.** Nupp, mis määrab fikseeritud asukoha teie asukoha järgi, töötab nüüd ka arvutis.
 - **Fikseeritud asukoht telefonist.** Androidis, kui rakendusel puudub täpse asukoha luba, küsib see kõigepealt luba ja te valite täpse või ligikaudse.

@@ -11,7 +11,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
-- No computador, uma mensagem mais recente de uma conversa substitui a notificação anterior em vez de acrescentar outra.
+- No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.
 - **Notificações de mensagens.** No Android cada conversa tem sua própria notificação, e um toque abre essa conversa.
 - **Posição a partir do computador.** O botão que define a posição fixa a partir da sua localização agora funciona também no computador.
 - **Posição fixa a partir do telefone.** No Android, quando o app não tem acesso à localização precisa, primeiro ele pede, e você escolhe precisa ou aproximada.

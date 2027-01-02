@@ -11,7 +11,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
-- Sul computer un messaggio più recente di una conversazione sostituisce la notifica precedente invece di aggiungerne un’altra.
+- Su Windows e macOS le notifiche dei messaggi sono raggruppate, un gruppo per conversazione.
 - **Notifiche dei messaggi.** Su Android ogni conversazione ha la propria notifica e un tocco apre proprio quella.
 - **Posizione dal computer.** Il pulsante che imposta la posizione fissa dalla tua posizione ora funziona anche sul computer.
 - **Posizione fissa dal telefono.** Su Android, quando l’app non ha accesso alla posizione precisa, prima lo chiede e tu scegli precisa o approssimativa.

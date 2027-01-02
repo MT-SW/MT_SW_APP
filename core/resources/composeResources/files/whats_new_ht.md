@@ -11,7 +11,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
-- Sou òdinatè, yon mesaj ki pi nouvo nan yon konvèsasyon ranplase ansyen notifikasyon an olye li ajoute yon lòt.
+- Sou Windows ak macOS notifikasyon mesaj yo gwoupe, yon gwoup pou chak konvèsasyon.
 - **Notifikasyon mesaj.** Sou Android chak konvèsasyon gen pwòp notifikasyon pa li, epi yon tape louvri sa a.
 - **Pozisyon soti nan òdinatè a.** Bouton ki mete pozisyon fiks la apati kote ou ye a mache kounye a sou òdinatè tou.
 - **Pozisyon fiks soti nan telefòn nan.** Sou Android, lè aplikasyon an pa gen aksè a kote egzak la, li mande l anvan, epi ou chwazi egzak oswa apwoksimatif.

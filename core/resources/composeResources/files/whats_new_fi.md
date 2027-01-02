@@ -11,7 +11,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
-- Tietokoneella keskustelun uudempi viesti korvaa vanhemman ilmoituksen eikä lisää uutta.
+- Windowsissa ja macOS:ssä viesti-ilmoitukset ryhmitellään keskusteluittain.
 - **Viesti-ilmoitukset.** Androidissa jokaisella keskustelulla on oma ilmoituksensa, ja napautus avaa juuri sen.
 - **Sijainti tietokoneelta.** Kiinteän sijainnin asettava painike toimii nyt myös tietokoneella.
 - **Kiinteä sijainti puhelimesta.** Androidissa, kun sovelluksella ei ole tarkan sijainnin käyttöoikeutta, se pyytää sitä ensin, ja valitset tarkan tai likimääräisen.

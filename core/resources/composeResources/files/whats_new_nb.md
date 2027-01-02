@@ -11,7 +11,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
-- På datamaskin erstatter en nyere melding i en samtale det eldre varselet i stedet for å legge til et nytt.
+- På Windows og macOS grupperes meldingsvarsler, én gruppe per samtale.
 - **Meldingsvarsler.** På Android har hver samtale sitt eget varsel, og et trykk åpner nettopp den.
 - **Posisjon fra datamaskinen.** Knappen som setter fast posisjon fra der du er, virker nå også på datamaskin.
 - **Fast posisjon fra telefonen.** På Android, når appen ikke har tilgang til nøyaktig posisjon, ber den først om det, og du velger nøyaktig eller omtrentlig.

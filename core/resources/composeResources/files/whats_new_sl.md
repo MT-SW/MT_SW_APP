@@ -11,7 +11,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
-- V računalniku novejše sporočilo pogovora zamenja starejše obvestilo, namesto da bi dodalo novo.
+- V sistemih Windows in macOS so obvestila o sporočilih združena v skupine po pogovorih.
 - **Obvestila o sporočilih.** V Androidu ima vsak pogovor svoje obvestilo, dotik pa odpre prav njega.
 - **Položaj iz računalnika.** Gumb za nastavitev stalnega položaja z vaše lokacije zdaj deluje tudi v računalniku.
 - **Stalni položaj s telefona.** V Androidu, kadar aplikacija nima dostopa do natančne lokacije, najprej zaprosi zanj, vi pa izberete natančno ali približno.

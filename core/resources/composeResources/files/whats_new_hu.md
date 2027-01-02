@@ -11,7 +11,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
-- Számítógépen egy beszélgetés újabb üzenete lecseréli a régebbi értesítést, nem ad hozzá újat.
+- Windowson és macOS-en az üzenetértesítések beszélgetésenként csoportosulnak.
 - **Üzenetértesítések.** Androidon minden beszélgetésnek saját értesítése van, és koppintásra az nyílik meg.
 - **Pozíció a számítógépről.** A rögzített pozíciót a helyzetéből beállító gomb mostantól számítógépen is működik.
 - **Rögzített pozíció a telefonról.** Androidon, ha az alkalmazásnak nincs hozzáférése a pontos helyhez, először engedélyt kér, és Ön választja a pontos vagy a hozzávetőleges helyet.
