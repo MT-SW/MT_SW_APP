@@ -11,6 +11,8 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Lijsten omhoog en omlaag scrollen.** Het duurt altijd even lang en hapert niet meer bij kaarten van verschillende hoogte, ook op Android.
+- **Vloeiend verschijnen.** Antwoorden van het netwerk (diagnostiek, wie ontving, buren, routes) en vensters op volledig scherm verschijnen niet meer abrupt.
 - Op Windows en macOS worden berichtmeldingen gegroepeerd, één groep per gesprek.
 - **Berichtmeldingen.** Op Android heeft elk gesprek een eigen melding, en een tik opent juist dat gesprek.
 - **Positie van de computer.** De knop die de vaste positie uit uw locatie overneemt, werkt nu ook op de computer.

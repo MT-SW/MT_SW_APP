@@ -11,6 +11,8 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Derularea listelor în sus și în jos.** Durează mereu la fel și nu mai sacadează la carduri de înălțimi diferite, și pe Android.
+- **Apariție lină.** Răspunsurile din rețea (diagnostic, cine a primit, vecini, trasee) și ferestrele pe tot ecranul nu mai apar brusc.
 - Pe Windows și macOS notificările de mesaje sunt grupate, câte un grup pentru fiecare conversație.
 - **Notificări pentru mesaje.** Pe Android fiecare conversație are propria notificare, iar o atingere o deschide pe aceea.
 - **Poziție de pe computer.** Butonul care stabilește poziția fixă din locația dumneavoastră funcționează acum și pe computer.

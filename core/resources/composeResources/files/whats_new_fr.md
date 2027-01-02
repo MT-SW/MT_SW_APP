@@ -11,6 +11,8 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
+- **Défilement des listes vers le haut et le bas.** Il dure toujours autant et ne saccade plus avec des cartes de hauteurs différentes, aussi sur Android.
+- **Apparition en douceur.** Les réponses du réseau (diagnostic, qui a reçu, voisins, itinéraires) et les fenêtres plein écran n’apparaissent plus brusquement.
 - Sous Windows et macOS, les notifications de messages sont regroupées, un groupe par conversation.
 - **Notifications de messages.** Sur Android, chaque conversation a sa propre notification, et un toucher ouvre celle-ci.
 - **Position depuis l’ordinateur.** Le bouton qui définit la position fixe à partir de votre position fonctionne désormais aussi sur ordinateur.

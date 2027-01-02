@@ -60,6 +60,8 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
+* **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.
 * **Urządzenia w podsumowaniu sieci.** U góry podsumowania wybierasz okres od doby do „Wszystko”. Dla niego widać ruch, ile urządzeń przybyło i ubyło, stałych bywalców, tych, którzy wpadają tylko na chwilę, jak długo zwykle są i na jak długo znikają oraz kiedy jest ich najwięcej (w przybliżeniu; także w raportach).
 * **Ruch w Zdrowiu sieci.** Zamiast rosnących liczników widać tempo: pakiety na minutę, godzinę albo dobę (do wyboru), a obok liczby z ostatniej godziny, z dzisiaj i z 24 godzin. Na długich zakresach i w podsumowaniu sieci pokazują się tendencje według pory dnia, dni tygodnia i godzin (średnie, w przybliżeniu).
 * **Klikalne plakietki węzłów.** Dotknięcie plakietki węzła prowadzi do szczegółów węzła: „przez…” na liście węzłów i przy wiadomościach, przekaźniki w oknie stanu wiadomości, bramki z „Sprawdź w sieci”, plakietka nad polem odpowiedzi i w historii odebranych z internetu. Gdy do końcówki numeru pasuje kilka węzłów, aplikacja pyta, który otworzyć.
@@ -1503,6 +1505,8 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
+* **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.
 * **Devices in the network summary.** At the top of the summary you choose a period from a day to "All". For it you see the traffic, how many devices arrived and left, the regulars, the short visitors, how long they usually stay and stay away, and when there are most of them (approximate; also in reports).
 * **Traffic in Network health.** Instead of ever-growing counters you see the rate: packets per minute, hour or day (your choice), next to the counts of the last hour, today and 24 hours. On long ranges and in the network summary, trends by time of day, day of the week and hour appear (averages, approximate).
 * **Tappable node plates.** A tap on a node plate leads to the node's details: "via…" on the node list and in messages, the relays in the message status window, the gateways from "Check on the internet", the plate above the reply field and in the history received from the internet. When several nodes match the end of the number, the app asks which one to open.

@@ -11,6 +11,8 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- **Rulling i lister opp og ned.** Den tar alltid like lang tid og hakker ikke lenger med kort i ulik høyde, heller ikke på Android.
+- **Myk visning.** Svar fra nettet (diagnostikk, hvem som mottok, naboer, ruter) og fullskjermvinduer spretter ikke lenger brått fram.
 - På Windows og macOS grupperes meldingsvarsler, én gruppe per samtale.
 - **Meldingsvarsler.** På Android har hver samtale sitt eget varsel, og et trykk åpner nettopp den.
 - **Posisjon fra datamaskinen.** Knappen som setter fast posisjon fra der du er, virker nå også på datamaskin.

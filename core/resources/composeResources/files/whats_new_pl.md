@@ -11,6 +11,8 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
+- **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
+- **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.
 - Na Windows i macOS powiadomienia o wiadomościach są zebrane w grupy, osobną dla każdej rozmowy.
 - **Powiadomienia o wiadomościach.** Na Androidzie każda rozmowa ma własne powiadomienie, a dotknięcie otwiera właśnie ją.
 - **Pozycja z komputera.** Przycisk ustawiania stałej pozycji z lokalizacji działa teraz także na komputerze.

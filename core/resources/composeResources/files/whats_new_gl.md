@@ -11,6 +11,8 @@
 - **Ordenador:** un ficheiro startup.log rexistra cada inicio; se un erro detén a aplicación, unha mensaxe indica a causa e ese ficheiro.
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
+- **Desprazamento de listas arriba e abaixo.** Sempre dura o mesmo e xa non dá tiróns con tarxetas de distinta altura, tamén en Android.
+- **Aparición suave.** As respostas da rede (diagnóstico, quen recibiu, veciños, rutas) e as xanelas a pantalla completa xa non aparecen de súpeto.
 - En Windows e macOS as notificacións de mensaxes agrúpanse, un grupo por conversa.
 - **Notificacións de mensaxes.** En Android cada conversa ten a súa notificación, e ao tocala ábrese esa.
 - **Posición desde o ordenador.** O botón para fixar a posición desde a súa localización funciona agora tamén no ordenador.

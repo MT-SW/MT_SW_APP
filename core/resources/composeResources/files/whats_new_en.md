@@ -11,6 +11,8 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
+- **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
+- **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.
 - On Windows and macOS message notifications are grouped, one group per conversation.
 - **Message notifications.** On Android every conversation has its own notification, and a tap opens that one.
 - **Position from the computer.** The button that sets the fixed position from your location now works on computers too.

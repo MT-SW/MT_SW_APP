@@ -11,6 +11,8 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
+- **Rolagem de listas para cima e para baixo.** Sempre leva o mesmo tempo e não engasga mais com cartões de alturas diferentes, também no Android.
+- **Aparecimento suave.** As respostas da rede (diagnóstico, quem recebeu, vizinhos, rotas) e as janelas em tela cheia não aparecem mais de repente.
 - No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.
 - **Notificações de mensagens.** No Android cada conversa tem sua própria notificação, e um toque abre essa conversa.
 - **Posição a partir do computador.** O botão que define a posição fixa a partir da sua localização agora funciona também no computador.

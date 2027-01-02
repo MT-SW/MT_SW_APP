@@ -11,6 +11,8 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- **Skrun lista upp og niður.** Hún tekur alltaf jafnlangan tíma og hökktir ekki lengur með misháum spjöldum, líka á Android.
+- **Mjúk birting.** Svör frá netinu (greining, hver móttók, nágrannar, leiðir) og gluggar á öllum skjánum spretta ekki lengur skyndilega fram.
 - Í Windows og macOS eru tilkynningar um skilaboð flokkaðar, einn hópur fyrir hvert samtal.
 - **Tilkynningar um skilaboð.** Á Android hefur hvert samtal sína eigin tilkynningu og snerting opnar það.
 - **Staðsetning úr tölvunni.** Hnappurinn sem stillir fasta staðsetningu eftir staðsetningu þinni virkar nú líka í tölvu.

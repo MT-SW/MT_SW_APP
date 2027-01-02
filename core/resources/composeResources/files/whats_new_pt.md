@@ -11,6 +11,8 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- **Deslocamento de listas para cima e para baixo.** Demora sempre o mesmo e já não dá solavancos com cartões de alturas diferentes, também no Android.
+- **Aparecimento suave.** As respostas da rede (diagnóstico, quem recebeu, vizinhos, rotas) e as janelas em ecrã inteiro já não surgem de repente.
 - No Windows e no macOS as notificações de mensagens são agrupadas, um grupo por conversa.
 - **Notificações de mensagens.** No Android cada conversa tem a sua própria notificação, e um toque abre essa conversa.
 - **Posição a partir do computador.** O botão que define a posição fixa a partir da sua localização funciona agora também no computador.
