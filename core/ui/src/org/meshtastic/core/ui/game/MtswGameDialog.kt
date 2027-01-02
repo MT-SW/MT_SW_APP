@@ -67,6 +67,7 @@ import org.meshtastic.core.resources.game_reset_ask
 import org.meshtastic.core.resources.game_snake
 import org.meshtastic.core.resources.game_snake_info
 import org.meshtastic.core.resources.ic_meshtastic
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
@@ -155,10 +156,12 @@ fun MtswGameDialog(
                         )
                     }
                 }
-                if (status != null) {
-                    Text(status, style = MaterialTheme.typography.bodySmall)
-                    if (progress != null) {
-                        ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
+                ExpandMotion(visible = status != null, spacing = 8.dp) {
+                    if (status != null) {
+                        Text(status, style = MaterialTheme.typography.bodySmall)
+                        if (progress != null) {
+                            ProgressLine(progress = progress, modifier = Modifier.fillMaxWidth())
+                        }
                     }
                 }
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {

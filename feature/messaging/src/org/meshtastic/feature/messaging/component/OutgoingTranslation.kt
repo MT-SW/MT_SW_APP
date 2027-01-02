@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Language
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -123,7 +124,7 @@ internal fun OutgoingTranslateAction(
         // No movement of its own on the way out: it leaves together with the row.
         exit = fadeOut(),
     ) {
-        Row(modifier = modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.Start) {
+        Row(modifier = modifier.popIn().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.Start) {
             // Our own chip: its shadow hugs the button, the Material one drew its touch area over it.
             GlassChoiceChip(
                 onClick = {

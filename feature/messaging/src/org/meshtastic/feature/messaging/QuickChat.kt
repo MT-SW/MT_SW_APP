@@ -68,6 +68,7 @@ import org.meshtastic.core.resources.quick_chat_instant
 import org.meshtastic.core.resources.quick_chat_new
 import org.meshtastic.core.resources.save
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingActionButton
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -313,11 +314,11 @@ private fun OutlinedTextFieldWithCounter(
         shape = InputFieldShape,
         colors = inputFieldColors(),
     )
-    if (isFocused) {
+    ExpandMotion(visible = isFocused, modifier = Modifier.align(Alignment.End)) {
         Text(
             text = "${getSize(value)}/$maxSize",
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.align(Alignment.End).padding(top = 4.dp, end = 16.dp),
+            modifier = Modifier.padding(top = 4.dp, end = 16.dp),
         )
     }
 }

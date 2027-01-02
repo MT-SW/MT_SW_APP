@@ -157,6 +157,7 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.smartScrollToIndex
@@ -235,7 +236,7 @@ fun BoxScope.ScrollToBottomFab(
 
     if (unreadCount > 0 && newestUnreadSender != null) {
         ExtendedFloatingActionButton(
-            modifier = fabModifier,
+            modifier = fabModifier.popIn(),
             onClick = onClick,
             icon = icon,
             text = {
@@ -252,9 +253,9 @@ fun BoxScope.ScrollToBottomFab(
             },
         )
     } else {
-        FloatingActionButton(modifier = fabModifier, onClick = onClick) {
+        FloatingActionButton(modifier = fabModifier.popIn(), onClick = onClick) {
             if (unreadCount > 0) {
-                BadgedBox(badge = { Badge { Text(unreadCount.toString()) } }) { icon() }
+                BadgedBox(badge = { Badge(modifier = Modifier.popIn()) { Text(unreadCount.toString()) } }) { icon() }
             } else {
                 icon()
             }

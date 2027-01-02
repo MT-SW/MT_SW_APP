@@ -19,7 +19,9 @@
 package org.meshtastic.desktop
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -117,6 +119,7 @@ import org.meshtastic.core.resources.desktop_tray_tooltip
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.logFolderMissing
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.image.CssInliningDecoderFactory
 import org.meshtastic.core.ui.navigation.startDestination
@@ -791,20 +794,26 @@ private fun ApplicationScope.MeshtasticWindow(
                     // First start: show the welcome screen once, then the app.
                     val introCompleted by uiViewModel.appIntroCompleted.collectAsState()
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
-                    if (dataNoticeAcceptedAt == null) {
-                        // Still reading the stored consent: show nothing rather than flash the notice.
-                    } else if (dataNoticeAcceptedAt == 0L) {
-                        DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
-                    } else if (logFolderMissing(AppLogControls.current)) {
-                        // The folder for the logs must be chosen first (every system).
-                        AppLogControls.current?.let { LogFolderScreen(it) }
-                    } else if (introCompleted || accessors.launchOptions.skipOnboarding) {
-                        DesktopMainScreen(uiViewModel, multiBackstack)
-                        AppUpdateDialog()
-                        BridgePairingDialog()
-                        StorageFolderFirstRunDialog()
-                    } else {
-                        DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+                    Box(
+                        modifier =
+                        Modifier.fillMaxSize()
+                            .popIn(Triple(dataNoticeAcceptedAt == null, dataNoticeAcceptedAt == 0L, introCompleted)),
+                    ) {
+                        if (dataNoticeAcceptedAt == null) {
+                            // Still reading the stored consent: show nothing rather than flash the notice.
+                        } else if (dataNoticeAcceptedAt == 0L) {
+                            DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+                        } else if (logFolderMissing(AppLogControls.current)) {
+                            // The folder for the logs must be chosen first (every system).
+                            AppLogControls.current?.let { LogFolderScreen(it) }
+                        } else if (introCompleted || accessors.launchOptions.skipOnboarding) {
+                            DesktopMainScreen(uiViewModel, multiBackstack)
+                            AppUpdateDialog()
+                            BridgePairingDialog()
+                            StorageFolderFirstRunDialog()
+                        } else {
+                            DesktopWelcomeScreen(onDone = { uiViewModel.onAppIntroCompleted() })
+                        }
                     }
                 }
             }

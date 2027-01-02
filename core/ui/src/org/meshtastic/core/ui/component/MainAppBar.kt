@@ -252,13 +252,15 @@ private fun RowScope.TopBarActions(
     val chipVisible = chipNode != null && showNodeChip && (ourNode != null || extras.connected)
     val openSos = extras.onOpenSos?.takeIf { sosScreen != null && sosScreen.key in extras.sosScreens }
 
-    if (openSos != null) {
-        SosBarChip(
-            onClick = openSos,
-            modifier = Modifier.padding(start = 8.dp),
-            holdSeconds = extras.sosHoldSeconds,
-            onHoldComplete = extras.onSendSos,
-        )
+    SideMotion(visible = openSos != null) {
+        if (openSos != null) {
+            SosBarChip(
+                onClick = openSos,
+                modifier = Modifier.padding(start = 8.dp),
+                holdSeconds = extras.sosHoldSeconds,
+                onHoldComplete = extras.onSendSos,
+            )
+        }
     }
     // With several cards side by side (desktop, tablet) the plate and the device list appear once, on the right bar.
     DeviceBarSlot {

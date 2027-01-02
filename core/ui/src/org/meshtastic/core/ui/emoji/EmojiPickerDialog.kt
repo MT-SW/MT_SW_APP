@@ -103,6 +103,7 @@ import org.meshtastic.core.ui.component.Popup
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.desktopScrollbar
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -654,7 +655,7 @@ private fun EmojiCellWithSkinTone(
 @Composable
 private fun SkinTonePopup(emoji: Emoji, onSelect: (String, Int) -> Unit, onDismiss: () -> Unit) {
     Popup(alignment = Alignment.TopCenter, onDismissRequest = onDismiss) {
-        SkinToneSurface(emoji = emoji, onSelect = onSelect)
+        Box(modifier = Modifier.popIn()) { SkinToneSurface(emoji = emoji, onSelect = onSelect) }
     }
 }
 

@@ -116,8 +116,10 @@ fun DocsBrowserScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            if (isAiSupported && showFab) {
-                ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
+            Box(modifier = Modifier.popIn(isAiSupported && showFab)) {
+                if (isAiSupported && showFab) {
+                    ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
+                }
             }
         },
         modifier = modifier.nestedScroll(searchScrollBehavior.nestedScrollConnection),

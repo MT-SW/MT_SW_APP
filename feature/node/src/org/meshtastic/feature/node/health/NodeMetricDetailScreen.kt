@@ -67,6 +67,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -290,7 +291,9 @@ private fun SeriesCard(series: MetricSeries, color: Color, rx: MetricSeries?, sc
                     }
                 }
             }
-            if (scale != null) TimeInStateStrip(points = series.points, scale = scale, palette = palette)
+            ExpandMotion(value = scale) { shownScale ->
+                TimeInStateStrip(points = series.points, scale = shownScale, palette = palette)
+            }
             // The axis is narrow, so a rate is written there without its unit.
             val format: (Float) -> String = { v ->
                 if (isRate) formatRateNumber(v, unit) else formatSeriesValue(series.label, v)

@@ -174,6 +174,7 @@ import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -475,6 +476,7 @@ internal fun ScanningBleContent(errorMessage: String? = null, onRetry: () -> Uni
             Spacer(Modifier.height(24.dp))
             Text(
                 errorMessage,
+                modifier = Modifier.popIn(errorMessage),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.error,
                 textAlign = TextAlign.Center,
@@ -812,7 +814,8 @@ internal fun ConnectedContent(
 
     Column(
         modifier =
-        Modifier.fillMaxSize()
+        Modifier.popIn()
+            .fillMaxSize()
             .verticalScrollWithBar(rememberScrollState(), sideMargin = 16.dp)
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),

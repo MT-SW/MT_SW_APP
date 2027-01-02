@@ -1526,6 +1526,7 @@ internal fun MessageInput(
                         textAlign = TextAlign.Center,
                         modifier =
                         Modifier.weight(1f)
+                            .popIn()
                             .padding(horizontal = 8.dp)
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
                     )
@@ -1646,6 +1647,7 @@ internal fun MessageInput(
                     if (showCounter) {
                         Text(
                             text = "$currentByteLength/$maxByteSize",
+                            modifier = Modifier.popIn(),
                             style = MaterialTheme.typography.bodySmall,
                             color =
                             if (isOverLimit) {

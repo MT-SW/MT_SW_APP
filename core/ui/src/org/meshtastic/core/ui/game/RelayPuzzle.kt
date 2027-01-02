@@ -21,6 +21,7 @@ package org.meshtastic.core.ui.game
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material3.MaterialTheme
@@ -75,6 +76,8 @@ import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.SideMotion
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.sin
 import kotlin.random.Random
@@ -141,11 +144,13 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
         val record = stringResource(Res.string.game_best, solved)
         GameStat(stringResource(Res.string.game_link_level, number + 1, level.name) + "  ·  " + record)
         Text(
-            if (won) {
-                stringResource(Res.string.game_link_won)
-            } else {
-                stringResource(Res.string.game_link_relays, level.relays - relays.size)
-            },
+            Box(modifier = Modifier.popIn(won)) {
+                if (won) {
+                    stringResource(Res.string.game_link_won)
+                } else {
+                    stringResource(Res.string.game_link_relays, level.relays - relays.size)
+                },
+            }
             style = MaterialTheme.typography.titleMedium,
         )
         Canvas(
@@ -289,8 +294,10 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
             with(fx) { draw(measurer) }
         }
         ButtonRow {
-            if (number > 0) {
-                OutlinedButton(onClick = { number-- }) { Text(stringResource(Res.string.game_link_previous)) }
+            SideMotion(visible = number > 0) {
+                if (number > 0) {
+                    OutlinedButton(onClick = { number-- }) { Text(stringResource(Res.string.game_link_previous)) }
+                }
             }
             OutlinedButton(onClick = { relays = emptySet() }) { Text(stringResource(Res.string.game_link_clear)) }
             if (number < RelayLevels.lastIndex) {

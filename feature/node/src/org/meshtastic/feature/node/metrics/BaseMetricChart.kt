@@ -83,6 +83,7 @@ import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.FullScreenLoading
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticDialog
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.popIn
@@ -237,7 +238,7 @@ fun MetricChartScaffold(
     onToggle: ((Int) -> Unit)? = null,
     content: @Composable ColumnScope.(CartesianChartModelProducer, Modifier) -> Unit,
 ) {
-    Column(modifier = modifier) {
+    Column(modifier = modifier.popIn(isEmpty)) {
         if (isEmpty) return@Column
         val modelProducer = remember { CartesianChartModelProducer() }
         val chartModifier = Modifier.weight(1f).padding(horizontal = 8.dp).padding(bottom = 0.dp)
@@ -354,7 +355,7 @@ fun <T> BaseMetricScreen(
                 actions = {
                     extraActions()
                     // MT_SW: one save button for every file this screen can write.
-                    if ((onExportCsv != null && data.isNotEmpty()) || moreExports.isNotEmpty()) {
+                    SideMotion(visible = (onExportCsv != null && data.isNotEmpty()) || moreExports.isNotEmpty()) {
                         IconButton(onClick = { chooseExport = true }) {
                             Icon(
                                 imageVector = MeshtasticIcons.Save,
@@ -376,7 +377,7 @@ fun <T> BaseMetricScreen(
                             ),
                         )
                     }
-                    if (infoData.isNotEmpty() || infoExtraContent != null) {
+                    SideMotion(visible = infoData.isNotEmpty() || infoExtraContent != null) {
                         IconButton(onClick = { displayInfoDialog = true }) {
                             Icon(
                                 imageVector = MeshtasticIcons.Info,

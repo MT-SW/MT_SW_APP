@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.camera_unavailable
 import org.meshtastic.core.ui.component.BarcodeScannerFrame
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.BarcodeScanner
 import org.meshtastic.core.ui.util.PermissionStatus
 import org.meshtastic.core.ui.util.rememberCameraPermissionState
@@ -110,7 +111,7 @@ fun rememberBarcodeScanner(analyzerFactory: BarcodeAnalyzerFactory, onResult: (S
 
     if (showPermissionRecovery) {
         Dialog(onDismissRequest = { showPermissionRecovery = false }) {
-            Surface(shape = MaterialTheme.shapes.extraLarge) {
+            Surface(modifier = Modifier.popIn(), shape = MaterialTheme.shapes.extraLarge) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Heading gives screen readers context for the standalone dialog (unlike the in-sheet Compass
                     // card).

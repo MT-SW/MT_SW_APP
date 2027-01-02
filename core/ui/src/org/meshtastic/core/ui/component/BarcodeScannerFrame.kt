@@ -18,6 +18,7 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -84,11 +85,13 @@ fun BarcodeScannerFrame(
     camera: @Composable BoxScope.(windowModifier: Modifier) -> Unit,
 ) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        BoxWithConstraints(modifier = Modifier.popIn().fillMaxSize()) {
             val window = min(maxWidth, maxHeight) * RETICLE_FRACTION - ReticleStroke
             camera(Modifier.align(Alignment.Center).size(window))
-            if (showReticle) {
-                ScannerReticule()
+            Box(modifier = Modifier.popIn(showReticle)) {
+                if (showReticle) {
+                    ScannerReticule()
+                }
             }
             if (errorMessage != null) {
                 ScannerErrorContent(

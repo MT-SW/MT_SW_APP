@@ -120,6 +120,7 @@ import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.Switch
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -385,7 +386,7 @@ private fun PrinterSection(state: LabelPrintState, onConnect: (BleDevice) -> Uni
                     Text(text = stringResource(hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 state.found.forEach { device ->
-                    OutlinedButton(onClick = { onConnect(device) }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { onConnect(device) }, modifier = Modifier.popIn().fillMaxWidth()) {
                         Text(text = device.name ?: stringResource(Res.string.label_print_printer))
                     }
                 }

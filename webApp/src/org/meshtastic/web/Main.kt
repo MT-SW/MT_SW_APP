@@ -18,6 +18,8 @@
 
 package org.meshtastic.web
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -53,6 +55,7 @@ import org.meshtastic.core.repository.SosAlarmSounds
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.web_database_unavailable
 import org.meshtastic.core.ui.component.DataNoticeScreen
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.di.MeshtasticDiRoot
 import org.meshtastic.core.ui.navigation.startDestination
 import org.meshtastic.core.ui.theme.AppTheme
@@ -331,19 +334,24 @@ private fun ThemeAndContent(uiViewModel: UIViewModel) {
                     val dataNoticeAcceptedAt by uiViewModel.dataNoticeAcceptedAt.collectAsState()
                     // Ahead of the notice, so the notice is read in the chosen language.
                     FirstRunLanguage(firstBrowserLanguage, uiViewModel::setLocale)
-                    when (dataNoticeAcceptedAt) {
-                        // Still reading the stored consent: show nothing rather than flash the notice.
-                        null -> Unit
+                    Box(
+                        modifier =
+                        Modifier.fillMaxSize().popIn(dataNoticeAcceptedAt == null to (dataNoticeAcceptedAt == 0L)),
+                    ) {
+                        when (dataNoticeAcceptedAt) {
+                            // Still reading the stored consent: show nothing rather than flash the notice.
+                            null -> Unit
 
-                        0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
+                            0L -> DataNoticeScreen(onAccept = { uiViewModel.onDataNoticeAccepted() })
 
-                        else -> {
-                            val introDone by uiViewModel.appIntroCompleted.collectAsState()
-                            AppIntroGate(introDone, uiViewModel::onAppIntroCompleted) {
-                                WebMainScreen(uiViewModel, multiBackstack)
+                            else -> {
+                                val introDone by uiViewModel.appIntroCompleted.collectAsState()
+                                AppIntroGate(introDone, uiViewModel::onAppIntroCompleted) {
+                                    WebMainScreen(uiViewModel, multiBackstack)
+                                }
+                                FirmwareDevicePickDialog()
+                                if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
                             }
-                            FirmwareDevicePickDialog()
-                            if (diagnosticsAnswer == null) DiagnosticsQuestion(onAnswer = WebDiagnostics::choose)
                         }
                     }
                 }

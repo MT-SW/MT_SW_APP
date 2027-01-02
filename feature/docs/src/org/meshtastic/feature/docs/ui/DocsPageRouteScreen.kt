@@ -17,6 +17,7 @@
 package org.meshtastic.feature.docs.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -186,8 +187,10 @@ fun DocsPageRouteScreen(
         },
         floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
-            if (isAiSupported) {
-                ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
+            Box(modifier = Modifier.popIn(isAiSupported)) {
+                if (isAiSupported) {
+                    ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
+                }
             }
         },
         modifier = modifier,

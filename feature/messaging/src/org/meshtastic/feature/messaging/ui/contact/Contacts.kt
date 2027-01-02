@@ -141,10 +141,12 @@ import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollToTopEvent
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
@@ -312,7 +314,9 @@ fun ContactsScreen(
                 canNavigateUp = false,
                 onNavigateUp = {},
                 actions = {
-                    if (importInTopBar && connectionState is ConnectionState.Connected) importMenu(true)
+                    SideMotion(visible = importInTopBar && connectionState is ConnectionState.Connected) {
+                        importMenu(true)
+                    }
                     IconButton(onClick = { showChatInfo = true }) {
                         Icon(MeshtasticIcons.Info, contentDescription = stringResource(Res.string.chat_info_title))
                     }
@@ -323,7 +327,7 @@ fun ContactsScreen(
                         )
                     }
                     val unreadCountTotal by viewModel.unreadCountTotal.collectAsStateWithLifecycle(0)
-                    if (unreadCountTotal > 0) {
+                    SideMotion(visible = unreadCountTotal > 0) {
                         IconButton(onClick = { viewModel.markAllAsRead() }) {
                             Icon(
                                 MeshtasticIcons.MarkChatRead,
@@ -339,7 +343,7 @@ fun ContactsScreen(
         floatingActionButton = {
             // The list runs under the floating bar, so the button is lifted above it.
             if (!importInTopBar && connectionState is ConnectionState.Connected) {
-                Box(modifier = Modifier.floatingBarEndPadding()) { importMenu(false) }
+                Box(modifier = Modifier.floatingBarEndPadding().popIn()) { importMenu(false) }
             }
         },
     ) { paddingValues ->

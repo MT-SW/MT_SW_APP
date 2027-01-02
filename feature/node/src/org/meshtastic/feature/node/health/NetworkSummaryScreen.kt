@@ -64,6 +64,7 @@ import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.BatteryEmpty
@@ -243,17 +244,19 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
 
             if (uiState.attentionItems.isNotEmpty()) {
                 item {
-                    SummarySection(title = tr("Wymaga uwagi"), icon = MeshtasticIcons.Warning, accent = purple) {
-                        uiState.attentionItems.forEach { item ->
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                HealthDot(color = purple)
-                                Text(
-                                    text = "${item.nodeName}: ${item.reason}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
+                    Box(modifier = motionItem()) {
+                        SummarySection(title = tr("Wymaga uwagi"), icon = MeshtasticIcons.Warning, accent = purple) {
+                            uiState.attentionItems.forEach { item ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    HealthDot(color = purple)
+                                    Text(
+                                        text = "${item.nodeName}: ${item.reason}",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
                             }
                         }
                     }
@@ -306,21 +309,23 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
 
             if (uiState.presenceActiveCount + uiState.presenceAwayCount > 0) {
                 item {
-                    SummarySection(title = tr("Aktywność"), icon = MeshtasticIcons.Person) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                            BigNumber("${uiState.presenceActiveCount}", "aktywnych")
-                            BigNumber("${uiState.presenceAwayCount}", "nieobecnych")
+                    Box(modifier = motionItem()) {
+                        SummarySection(title = tr("Aktywność"), icon = MeshtasticIcons.Person) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                BigNumber("${uiState.presenceActiveCount}", "aktywnych")
+                                BigNumber("${uiState.presenceAwayCount}", "nieobecnych")
+                            }
+                            Text(
+                                text =
+                                tr(
+                                    "Z %1\$s węzłów stan aktywności podaje %2\$s.",
+                                    uiState.totalCount,
+                                    uiState.presenceActiveCount + uiState.presenceAwayCount,
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
-                        Text(
-                            text =
-                            tr(
-                                "Z %1\$s węzłów stan aktywności podaje %2\$s.",
-                                uiState.totalCount,
-                                uiState.presenceActiveCount + uiState.presenceAwayCount,
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
                     }
                 }
             }

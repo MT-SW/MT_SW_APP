@@ -159,7 +159,10 @@ private fun RadioChooserIcon(
         Icon(MeshtasticIcons.MeshRadio, contentDescription = description, modifier = Modifier.size(22.dp))
         // The circle with the number of new messages on the devices that are not shown (nothing when zero).
         if (state.unreadTotal > 0) {
-            UnreadBadge(count = state.unreadTotal, modifier = Modifier.align(Alignment.TopEnd))
+            UnreadBadge(
+                count = state.unreadTotal,
+                modifier = Modifier.align(Alignment.TopEnd).popIn(state.unreadTotal > 0),
+            )
         }
         if (showCount) {
             Text(

@@ -85,6 +85,7 @@ import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.crossRoom
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.Send
@@ -159,8 +160,10 @@ private fun ChirpyChatSheet(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
 
-                    if (state.isLoading) {
-                        item { ThinkingBubble() }
+                    Box(modifier = Modifier.popIn(state.isLoading)) {
+                        if (state.isLoading) {
+                            item { ThinkingBubble() }
+                        }
                     }
                 }
             }

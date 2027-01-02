@@ -59,6 +59,7 @@ import org.meshtastic.core.ui.component.FilledTonalButton
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.CheckCircle
 import org.meshtastic.core.ui.icon.Icon
@@ -116,7 +117,7 @@ internal fun ChirpyHopContent(
     modifier: Modifier = Modifier,
 ) {
     val active = status.phase == ChirpyHopUpdatePhase.Active
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(modifier = modifier.popIn().fillMaxSize()) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             ChirpyStatusBand(status = status, onClose = onClose)
             Box(Modifier.weight(1f).fillMaxWidth().background(ChirpyPaper)) {
@@ -130,7 +131,7 @@ internal fun ChirpyHopContent(
                     ChirpyFinishedCard(
                         status = status,
                         onClose = onClose,
-                        modifier = Modifier.align(Alignment.Center),
+                        modifier = Modifier.align(Alignment.Center).popIn(),
                     )
                 }
             }

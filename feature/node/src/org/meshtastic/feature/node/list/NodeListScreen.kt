@@ -107,6 +107,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.Dialog
 import org.meshtastic.core.ui.component.EmptyState
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -650,7 +651,7 @@ fun NodeListScreen(
                             NodeListEmptyState(
                                 connectionState = connectionState,
                                 onNavigateToConnections = onNavigateToConnections,
-                                modifier = Modifier.fillParentMaxSize(),
+                                modifier = motionItem().fillParentMaxSize(),
                             )
                         }
                     }
@@ -726,48 +727,49 @@ internal fun UnheardNodesBanner(
         previousCount = count
     }
 
-    if (count == 0 || removing) return
 
-    Card(modifier = modifier) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(
-                    imageVector = MeshtasticIcons.SignalOff,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.StatusOrange,
-                    modifier = Modifier.size(20.dp),
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text =
-                        if (count == 1) {
-                            stringResource(Res.string.nodes_unheard_banner_one)
-                        } else {
-                            stringResource(Res.string.nodes_unheard_banner, count)
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
+    ExpandMotion(value = count.takeIf { it > 0 && !removing }, modifier = modifier) { count ->
+        Card {
+            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(
+                        imageVector = MeshtasticIcons.SignalOff,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.StatusOrange,
+                        modifier = Modifier.size(20.dp),
                     )
-                    Text(
-                        text =
-                        if (count == 1) {
-                            stringResource(Res.string.nodes_unheard_banner_detail_one)
-                        } else {
-                            stringResource(Res.string.nodes_unheard_banner_detail)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text =
+                            if (count == 1) {
+                                stringResource(Res.string.nodes_unheard_banner_one)
+                            } else {
+                                stringResource(Res.string.nodes_unheard_banner, count)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text =
+                            if (count == 1) {
+                                stringResource(Res.string.nodes_unheard_banner_detail_one)
+                            } else {
+                                stringResource(Res.string.nodes_unheard_banner_detail)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
-            }
-            ButtonRow {
-                TextButton(onClick = onKeep) { Text(stringResource(Res.string.nodes_unheard_keep)) }
-                TextButton(
-                    onClick = {
-                        onRemoveAll()
-                        removing = true
-                    },
-                ) {
-                    Text(stringResource(Res.string.nodes_unheard_remove))
+                ButtonRow {
+                    TextButton(onClick = onKeep) { Text(stringResource(Res.string.nodes_unheard_keep)) }
+                    TextButton(
+                        onClick = {
+                            onRemoveAll()
+                            removing = true
+                        },
+                    ) {
+                        Text(stringResource(Res.string.nodes_unheard_remove))
+                    }
                 }
             }
         }
@@ -822,7 +824,7 @@ private fun NeighborReportDialog(
                 }
             }
         }
-        if (message != null) {
+        ExpandMotion(visible = message != null, modifier = Modifier.fillMaxWidth(), spacing = 8.dp) {
             // Shown only when something cannot be drawn on the map.
             val note =
                 when {

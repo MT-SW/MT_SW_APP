@@ -40,6 +40,7 @@ import org.meshtastic.core.ui.component.OnboardingFeature
 import org.meshtastic.core.ui.component.OnboardingFeatureRow
 import org.meshtastic.core.ui.component.OnboardingNotice
 import org.meshtastic.core.ui.component.OnboardingPageHeader
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.AppSettingsAlt
 import org.meshtastic.core.ui.icon.Info
@@ -163,7 +164,7 @@ private fun PermissionNotice(
 
     // Column rather than a bare Surface plus Spacer: the notice now sits mid-list, so it owns the gap below it, and a
     // composable may only emit from one source at its top level.
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.popIn(status).fillMaxWidth()) {
         OnboardingNotice(text = stringResource(noticeRes), icon = icon)
         Spacer(modifier = Modifier.height(16.dp))
     }

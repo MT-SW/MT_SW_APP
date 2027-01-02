@@ -26,6 +26,7 @@
 package org.meshtastic.feature.messaging.component
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -167,6 +168,7 @@ import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.nodeBorderStroke
 import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.component.onRightClick
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.rememberWindowFade
@@ -793,6 +795,7 @@ fun MessageItem(
                                     },
                                     modifier =
                                     Modifier.padding(top = 8.dp)
+                                        .animateContentSize()
                                         .fillMaxWidth()
                                         .heightIn(max = 240.dp)
                                         .clickable {
@@ -935,12 +938,14 @@ fun MessageItem(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        if (showsTranslation) {
-                            Text(
-                                text = stringResource(Res.string.message_translated_label),
-                                style = metadataStyle,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                        Box(modifier = Modifier.popIn(showsTranslation)) {
+                            if (showsTranslation) {
+                                Text(
+                                    text = stringResource(Res.string.message_translated_label),
+                                    style = metadataStyle,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                         if (message.fromLocal) {
                             MessageStatusLabel(
@@ -1278,10 +1283,15 @@ private fun HikeLinkButton(url: String, senderNum: Int) {
                     Text(stringResource(Res.string.trips_import_button))
                 }
 
-            DONE -> Text(stringResource(Res.string.trips_import_done), style = MaterialTheme.typography.bodySmall)
+            DONE ->
+                Text(
+                    text = stringResource(Res.string.trips_import_done),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.popIn(),
+                )
 
             else -> {
-                ProgressSpinner(size = 14.dp)
+                Box(modifier = Modifier.popIn()) { ProgressSpinner(size = 14.dp) }
                 Text(
                     text = stringResource(Res.string.trips_import_progress, done, total),
                     style = MaterialTheme.typography.bodySmall,

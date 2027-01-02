@@ -17,6 +17,7 @@
 package org.meshtastic.core.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,7 +73,7 @@ fun SwitchPreference(
     val switch: @Composable () -> Unit = {
         SwitchMotion(targetState = loading) { loading ->
             if (loading) {
-                ProgressSpinner(size = 24.dp)
+                Box(modifier = Modifier.popIn()) { ProgressSpinner(size = 24.dp) }
             } else {
                 Switch(enabled = enabled, checked = checked, onCheckedChange = null)
             }

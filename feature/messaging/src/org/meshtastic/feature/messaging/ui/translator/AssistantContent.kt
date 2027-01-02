@@ -177,7 +177,7 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
             Text(
                 text = stringResource(if (!enabled) Res.string.assistant_off else Res.string.assistant_model_missing),
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(vertical = 16.dp),
+                modifier = Modifier.popIn().padding(vertical = 16.dp),
             )
             return@Column
         }
@@ -340,7 +340,9 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                         }
                     }
                 }
-                saveResult?.let { Text(text = it, style = MaterialTheme.typography.bodySmall) }
+                saveResult?.let {
+                    Text(text = it, modifier = Modifier.popIn(it), style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
 

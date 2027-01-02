@@ -92,7 +92,8 @@ internal fun SosHoldPopup(progress: () -> Float) {
     Popup(popupPositionProvider = position, properties = PopupProperties(focusable = false)) {
         Box(
             modifier =
-            Modifier.padding(24.dp)
+            Modifier.popIn()
+                .padding(24.dp)
                 .graphicsLayer {
                     scaleX = pulse
                     scaleY = pulse

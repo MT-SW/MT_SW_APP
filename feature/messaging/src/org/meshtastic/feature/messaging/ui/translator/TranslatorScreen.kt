@@ -92,12 +92,14 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.CopyIconButton
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.PickField
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
 import org.meshtastic.feature.messaging.DictationPhase
@@ -127,11 +129,19 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (!enabled) {
-            Text(stringResource(Res.string.translator_off), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(Res.string.translator_off),
+                modifier = Modifier.popIn(),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             return@Column
         }
         if (modelState != TranslatorModelState.Ready) {
-            Text(stringResource(Res.string.translator_model_missing), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(Res.string.translator_model_missing),
+                modifier = Modifier.popIn(),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             return@Column
         }
 
@@ -205,20 +215,22 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             }
         }
 
-        state.error?.let { error ->
-            Text(
-                text =
-                stringResource(
-                    when (error) {
-                        TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
-                        TranslatorError.SameLanguage -> Res.string.translator_error_same
-                        TranslatorError.ModelMissing -> Res.string.translator_model_missing
-                        TranslatorError.Failed -> Res.string.translator_error_failed
-                    },
-                ),
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium,
-            )
+        ExpandMotion(visible = state.error != null) {
+            state.error?.let { error ->
+                Text(
+                    text =
+                    stringResource(
+                        when (error) {
+                            TranslatorError.UnknownLanguage -> Res.string.translator_error_unknown
+                            TranslatorError.SameLanguage -> Res.string.translator_error_same
+                            TranslatorError.ModelMissing -> Res.string.translator_model_missing
+                            TranslatorError.Failed -> Res.string.translator_error_failed
+                        },
+                    ),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -420,12 +432,14 @@ private fun TranslatorHistory(history: List<TranslatorHistoryEntry>, onClear: ()
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            if (history.isEmpty()) {
-                Text(
-                    text = stringResource(Res.string.translator_history_empty),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Box(modifier = Modifier.popIn(history.isEmpty())) {
+                if (history.isEmpty()) {
+                    Text(
+                        text = stringResource(Res.string.translator_history_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             history.takeLast(HISTORY_SHOWN).forEach { entry ->
                 Column {
@@ -437,9 +451,11 @@ private fun TranslatorHistory(history: List<TranslatorHistoryEntry>, onClear: ()
                     Text(text = entry.result, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            if (history.isNotEmpty()) {
-                ButtonRow {
-                    TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
+            Box(modifier = Modifier.popIn(history.isNotEmpty())) {
+                if (history.isNotEmpty()) {
+                    ButtonRow {
+                        TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
+                    }
                 }
             }
         }
