@@ -54,6 +54,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.a11y_label_value
 import org.meshtastic.core.resources.copy
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.valueChange
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.core.ui.util.createClipEntry
@@ -167,7 +168,7 @@ internal fun InfoItem(
             )
         }
         Spacer(Modifier.height(4.dp))
-        Text(text = value, style = valueStyle, color = valueColor)
+        Text(text = value, modifier = Modifier.valueChange(value), style = valueStyle, color = valueColor)
     }
 }
 

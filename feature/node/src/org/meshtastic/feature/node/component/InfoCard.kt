@@ -46,6 +46,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.a11y_label_value
 import org.meshtastic.core.resources.copy
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.valueChange
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.util.createClipEntry
 import org.meshtastic.core.ui.util.thenIf
@@ -108,7 +109,12 @@ fun InfoCard(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(value, style = MaterialTheme.typography.labelLarge, color = valueColor)
+                Text(
+                    value,
+                    modifier = Modifier.valueChange(value),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = valueColor,
+                )
                 footer?.invoke()
             }
         }

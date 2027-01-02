@@ -83,6 +83,8 @@ private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
 private const val NUMBER_MS = 900
+private const val VALUE_MS = 250
+private const val VALUE_DIM = 0.35f
 private const val COLOR_MS = 600
 const val MESSAGE_ARRIVE_MS = 380
 private const val ARRIVE_RISE_DP = 40
@@ -195,6 +197,24 @@ fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
         graphicsLayer { alpha = progress }
     } else {
         drawWithContent { clipChartReveal(style, progress) { this@drawWithContent.drawContent() } }
+    }
+}
+
+/**
+ * MT_SW: a reading that has just changed comes back from a short dimming. The first value is drawn at once (so is a row
+ * scrolled into view), only the layer is redrawn, and a value changing faster than the fade simply stays a bit dim
+ * instead of flickering.
+ */
+@Composable
+fun Modifier.valueChange(value: Any?): Modifier {
+    val ms = rememberMotionMillis(VALUE_MS, UiOptions.POP_MOTION_SCALE)
+    val seen = remember { arrayOf(value) }
+    val shown = remember(value) { Animatable(if (seen[0] == value) 1f else VALUE_DIM).also { seen[0] = value } }
+    if (ms <= 0) return this
+    LaunchedEffect(shown) { shown.animateTo(1f, tween(ms)) }
+    return graphicsLayer {
+        alpha = shown.value
+        compositingStrategy = CompositingStrategy.ModulateAlpha
     }
 }
 

@@ -91,6 +91,7 @@ fun IconInfo(
                 text?.let {
                     Text(
                         text = it,
+                        modifier = Modifier.valueChange(it),
                         style = style,
                         color = contentColor,
                         maxLines = 1,

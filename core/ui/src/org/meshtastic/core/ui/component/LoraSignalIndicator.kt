@@ -180,7 +180,7 @@ fun Snr(snr: Float?, modifier: Modifier = Modifier, modemPreset: ModemPreset? = 
     val color: Color = rememberAnimatedColor(determineSignalQuality(snr, modemPreset).color.invoke())
 
     Text(
-        modifier = modifier,
+        modifier = modifier.valueChange(snr),
         text = "${stringResource(Res.string.snr)} ${MetricFormatter.snr(snr, decimalPlaces = 2)}",
         color = color,
         style = MaterialTheme.typography.labelSmall,
@@ -217,7 +217,7 @@ fun Rssi(
     val shown = rssi - displayOffset
     val color: Color = determineRssiQuality(shown).color.invoke()
     Text(
-        modifier = modifier,
+        modifier = modifier.valueChange(shown),
         text = "$label ${MetricFormatter.rssi(shown)}",
         color = color,
         style = MaterialTheme.typography.labelSmall,

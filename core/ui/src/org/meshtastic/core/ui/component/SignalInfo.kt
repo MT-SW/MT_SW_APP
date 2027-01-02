@@ -88,6 +88,7 @@ fun SignalInfo(
             val rssiColor = correctedRssi?.let { determineRssiQuality(it).color.invoke() } ?: signalColor
             val qualityName = stringResource(quality.nameRes)
             Text(
+                modifier = Modifier.valueChange(snr to correctedRssi),
                 text =
                 buildAnnotatedString {
                     withStyle(SpanStyle(color = snrColor)) { append(MetricFormatter.snr(snr)) }
