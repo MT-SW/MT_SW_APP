@@ -11,7 +11,7 @@
 - **Computador:** um arquivo startup.log registra cada inicialização; se um erro parar o app, uma mensagem informa a causa e esse arquivo.
 - **TV:** o mapa na versão FOSS funciona com o controle remoto.
 ## better | Melhorias
-- **Suave também no resto do aplicativo.** Campos e cartões nas configurações e nos detalhes do nó, painéis no mapa, o alarme SOS, telas de carregamento e listas de dispositivos não aparecem mais de repente.
+- **Suave também no resto do aplicativo.** Campos e cartões nas configurações e nos detalhes do nó, painéis no mapa, o alarme SOS, telas de carregamento e listas de dispositivos não aparecem mais de repente. Eles também somem suavemente, os cartões nas listas longas de configurações do rádio deslizam para o lugar e uma leitura alterada pisca rapidamente.
 - Os mapas de vizinhos, de rota e de busca de redes deslizam de baixo para cima.
 - **Rolagem de listas para cima e para baixo.** Sempre leva o mesmo tempo e não engasga mais com cartões de alturas diferentes, também no Android.
 - **Aparecimento suave.** As respostas da rede (diagnóstico, quem recebeu, vizinhos, rotas) e as janelas em tela cheia não aparecem mais de repente.

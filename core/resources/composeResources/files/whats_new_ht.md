@@ -11,7 +11,7 @@
 - **Òdinatè:** yon fichye startup.log anrejistre chak demarraj; si yon erè awrete aplikasyon an, yon mesaj montre kòz la ak fichye sa a.
 - **TV:** kat la nan vèsyon FOSS la mache ak telekòmand lan.
 ## better | Amelyorasyon
-- **Dous tou nan rès aplikasyon an.** Chan ak kat nan paramèt yo ak detay nœud la, panèl sou kat la, alam SOS, ekran chajman ak lis aparèy yo pa parèt sibitman ankò.
+- **Dous tou nan rès aplikasyon an.** Chan ak kat nan paramèt yo ak detay nœud la, panèl sou kat la, alam SOS, ekran chajman ak lis aparèy yo pa parèt sibitman ankò. Yo disparèt dousman tou, kat yo nan lis long paramèt radyo yo glise nan plas yo, epi yon lekti ki chanje bat yon ti moman.
 - Kat vwazen yo, wout la ak rechèch rezo a glise soti anba.
 - **Defile lis yo anlè ak anba.** Li toujou pran menm tan epi li pa sakade ankò ak kat ki gen wotè diferan, sou Android tou.
 - **Aparisyon dou.** Repons rezo a (dyagnostik, ki moun ki resevwa, vwazen, wout) ak fenèt plen ekran yo pa parèt sibitman ankò.

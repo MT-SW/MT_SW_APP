@@ -11,7 +11,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
-- **Uygulamanın geri kalanında da akıcı.** Ayarlar ve düğüm ayrıntılarındaki alanlar ve kartlar, haritadaki paneller, SOS alarmı, yükleme ekranları ve cihaz listeleri artık aniden belirmiyor.
+- **Uygulamanın geri kalanında da akıcı.** Ayarlar ve düğüm ayrıntılarındaki alanlar ve kartlar, haritadaki paneller, SOS alarmı, yükleme ekranları ve cihaz listeleri artık aniden belirmiyor. Ayrıca yumuşakça kayboluyorlar, telsiz ayarlarının uzun listelerindeki kartlar yerine kayıyor ve değişen bir değer kısaca yanıp sönüyor.
 - Komşu, rota ve ağ arama haritaları alttan kayarak açılır.
 - **Listeleri yukarı ve aşağı kaydırma.** Her zaman aynı sürüyor ve farklı yükseklikteki kartlarda artık takılmıyor, Android’de de.
 - **Akıcı görünme.** Ağdan gelen yanıtlar (tanılama, kim aldı, komşular, rotalar) ve tam ekran pencereler artık birden belirmiyor.

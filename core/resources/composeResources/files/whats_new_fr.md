@@ -11,7 +11,7 @@
 - **Ordinateur :** un fichier startup.log enregistre chaque lancement ; si une erreur arrête l'application, un message indique la cause et ce fichier.
 - **TV :** la carte de la version FOSS fonctionne avec la télécommande.
 ## better | Améliorations
-- **Fluide aussi dans le reste de l'application.** Les champs et cartes des réglages et des détails du nœud, les panneaux de la carte, l'alarme SOS, les écrans de chargement et les listes d'appareils n'apparaissent plus brusquement.
+- **Fluide aussi dans le reste de l'application.** Les champs et cartes des réglages et des détails du nœud, les panneaux de la carte, l'alarme SOS, les écrans de chargement et les listes d'appareils n'apparaissent plus brusquement. Ils disparaissent aussi en douceur, les cartes des longues listes de réglages radio glissent à leur place et une mesure qui change clignote brièvement.
 - Les cartes des voisins, de l’itinéraire et de la recherche de réseaux glissent depuis le bas.
 - **Défilement des listes vers le haut et le bas.** Il dure toujours autant et ne saccade plus avec des cartes de hauteurs différentes, aussi sur Android.
 - **Apparition en douceur.** Les réponses du réseau (diagnostic, qui a reçu, voisins, itinéraires) et les fenêtres plein écran n’apparaissent plus brusquement.

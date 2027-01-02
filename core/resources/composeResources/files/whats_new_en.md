@@ -11,7 +11,7 @@
 - **Computer:** a startup.log file records each launch; if an error stops the app, a message names the cause and that file.
 - **TV:** the map in the FOSS version works with the remote.
 ## better | Improvements
-- **Smooth in the rest of the app too.** Fields and cards in settings and node details, panels on the map, the SOS alarm, loading screens and device lists no longer pop in.
+- **Smooth in the rest of the app too.** Fields and cards in settings and node details, panels on the map, the SOS alarm, loading screens and device lists no longer pop in. They also disappear smoothly, cards in the long lists of radio settings glide into place, and a changed reading blinks briefly.
 - The neighbour, route and network search maps slide in from the bottom.
 - **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
 - **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.

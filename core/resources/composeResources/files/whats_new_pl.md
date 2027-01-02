@@ -11,7 +11,7 @@
 - **Komputer:** plik startup.log z przebiegiem uruchamiania; gdy błąd zatrzyma aplikację, komunikat podaje przyczynę i ten plik.
 - **Telewizor:** mapę w wersji FOSS obsłużysz pilotem.
 ## better | Ulepszenia
-- **Płynnie także w reszcie aplikacji.** Pola i karty w ustawieniach i szczegółach węzła, panele na mapie, alarm SOS, ekrany ładowania i listy urządzeń nie wskakują już nagle.
+- **Płynnie także w reszcie aplikacji.** Pola i karty w ustawieniach i szczegółach węzła, panele na mapie, alarm SOS, ekrany ładowania i listy urządzeń nie wskakują już nagle. Znikają też płynnie, karty na długich listach w ustawieniach radia płynnie się przesuwają, a zmienione odczyty krótko migają.
 - Mapy sąsiadów, trasy i wyszukiwania sieci wjeżdżają od dołu.
 - **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
 - **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.

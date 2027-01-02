@@ -11,7 +11,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
-- **Az alkalmazás többi részén is folyamatos.** A beállítások és a csomópont részleteinek mezői és kártyái, a térkép paneljei, az SOS-riasztás, a betöltőképernyők és az eszközlisták már nem ugranak elő.
+- **Az alkalmazás többi részén is folyamatos.** A beállítások és a csomópont részleteinek mezői és kártyái, a térkép paneljei, az SOS-riasztás, a betöltőképernyők és az eszközlisták már nem ugranak elő. Simán el is tűnnek, a rádióbeállítások hosszú listáin a kártyák a helyükre siklanak, a megváltozott érték pedig röviden felvillan.
 - A szomszédok, az útvonal és a hálózatkeresés térképe alulról csúszik be.
 - **Listák görgetése fel és le.** Mindig ugyanannyi ideig tart, és nem rángat az eltérő magasságú kártyáknál, Androidon sem.
 - **Finom megjelenés.** A hálózat válaszai (diagnosztika, ki kapta meg, szomszédok, útvonalak) és a teljes képernyős ablakok már nem ugranak elő hirtelen.
