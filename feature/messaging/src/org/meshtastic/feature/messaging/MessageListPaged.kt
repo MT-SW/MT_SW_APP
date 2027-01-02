@@ -94,6 +94,7 @@ import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
 import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
+import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.steerToIndex
 import org.meshtastic.feature.messaging.component.DateSeparator
@@ -324,10 +325,11 @@ private fun MessageListPagedContent(
     // A message just planned is shown at once. The ones planned earlier are read a moment after the conversation opens;
     // they must not pull the list away from the first unread message.
     val openedAt = remember(state.contactKey) { TimeSource.Monotonic.markNow() }
+    val glideMs by rememberUpdatedState(rememberScrollGlideMillis())
     var waitingCount by remember { mutableIntStateOf(state.waiting.size) }
     LaunchedEffect(state.waiting.size) {
         if (state.waiting.size > waitingCount && openedAt.elapsedNow().inWholeMilliseconds > WAITING_LOAD_MS) {
-            listState.animateScrollToItem(0)
+            listState.smartScrollToIndex(this, 0, glideMs)
         }
         waitingCount = state.waiting.size
     }
