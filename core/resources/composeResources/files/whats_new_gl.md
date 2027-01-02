@@ -12,7 +12,7 @@
 - **TV:** o mapa da versión FOSS funciona co mando a distancia.
 ## better | Melloras
 - Cifrado reforzado: Un novo xeito de cifrar a canle (use_aead): tamén detecta mensaxes falsificadas e alteradas. Función experimental, require firmware 2.8.1 ou máis novo. Actívao en todos os da canle ou non poderedes lervos.
-- **Fluidez tamén no resto da aplicación.** Os campos e tarxetas dos axustes e detalles do nodo, os paneis do mapa, a alarma SOS, as pantallas de carga e as listas de dispositivos xa non aparecen de súpeto. Tamén desaparecen con suavidade, as tarxetas das listas longas de axustes da radio esvaran ata o seu sitio e unha lectura que cambia palpebrea brevemente.
+- **Fluidez tamén no resto da aplicación.** Os campos e tarxetas dos axustes e detalles do nodo, os paneis do mapa, a alarma SOS, as pantallas de carga e as listas de dispositivos xa non aparecen de súpeto. Tamén desaparecen con suavidade, as tarxetas das listas longas de axustes da radio esvaran ata o seu sitio e unha lectura que cambia palpebrea brevemente. Isto inclúe a actualización da radio: escoller o dispositivo e a versión xa non dá saltos.
 - Os mapas de veciños, de ruta e de busca de redes entran desde abaixo.
 - **Desprazamento de listas arriba e abaixo.** Sempre dura o mesmo e xa non dá tiróns con tarxetas de distinta altura, tamén en Android.
 - **Aparición suave.** As respostas da rede (diagnóstico, quen recibiu, veciños, rutas) e as xanelas a pantalla completa xa non aparecen de súpeto.

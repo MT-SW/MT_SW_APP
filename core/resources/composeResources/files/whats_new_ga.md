@@ -12,7 +12,7 @@
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
 - Criptiú níos láidre: Bealach nua chun an cainéal a chriptiú (use_aead): braitheann sé teachtaireachtaí bréige agus athraithe freisin. Gné thurgnamhach, teastaíonn dochtearraí 2.8.1 nó níos nuaí. Cuir ar siúl é ag gach duine ar an gcainéal, nó ní léifidh sibh teachtaireachtaí a chéile.
-- **Go réidh sa chuid eile den aip freisin.** Ní phreabann réimsí agus cártaí sna socruithe ná i sonraí an nóid, painéil ar an léarscáil, an t-aláram SOS, scáileáin lódála ná liostaí gléasanna isteach go tobann a thuilleadh. Imíonn siad go réidh freisin, sleamhnaíonn na cártaí sna liostaí fada de shocruithe raidió isteach ina n-áit, agus caochann léamh a athraíodh go gairid.
+- **Go réidh sa chuid eile den aip freisin.** Ní phreabann réimsí agus cártaí sna socruithe ná i sonraí an nóid, painéil ar an léarscáil, an t-aláram SOS, scáileáin lódála ná liostaí gléasanna isteach go tobann a thuilleadh. Imíonn siad go réidh freisin, sleamhnaíonn na cártaí sna liostaí fada de shocruithe raidió isteach ina n-áit, agus caochann léamh a athraíodh go gairid. Baineann sé seo le nuashonrú an raidió freisin: níl preab ann a thuilleadh agus gléas nó leagan á roghnú.
 - Sleamhnaíonn léarscáileanna na gcomharsan, an bhealaigh agus chuardach líonraí aníos ó bhun.
 - **Scrollú liostaí suas agus síos.** Tógann sé an méid céanna ama i gcónaí agus ní phreabann sé le cártaí d’airde éagsúil, ar Android freisin.
 - **Teacht isteach go réidh.** Ní phreabann freagraí ón líonra (diagnóisic, cé a fuair, comharsana, bealaí) ná fuinneoga lánscáileáin aníos go tobann níos mó.

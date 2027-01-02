@@ -12,7 +12,7 @@
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
 - Förstärkt kryptering: Ett nytt sätt att kryptera kanalen (use_aead): upptäcker även förfalskade och ändrade meddelanden. Experimentell funktion, kräver firmware 2.8.1 eller nyare. Slå på det hos alla på kanalen, annars kan ni inte läsa varandra.
-- **Mjukt även i resten av appen.** Fält och kort i inställningar och noddetaljer, paneler på kartan, SOS-larmet, laddningsskärmar och enhetslistor dyker inte längre upp plötsligt. De försvinner också mjukt, kort i de långa listorna med radioinställningar glider på plats och ett ändrat mätvärde blinkar till.
+- **Mjukt även i resten av appen.** Fält och kort i inställningar och noddetaljer, paneler på kartan, SOS-larmet, laddningsskärmar och enhetslistor dyker inte längre upp plötsligt. De försvinner också mjukt, kort i de långa listorna med radioinställningar glider på plats och ett ändrat mätvärde blinkar till. Det gäller även radiouppdateringen: val av enhet och version rycker inte längre.
 - Kartorna för grannar, rutt och nätsökning glider in nedifrån.
 - **Rullning i listor uppåt och nedåt.** Den tar alltid lika lång tid och rycker inte längre vid kort med olika höjd, även på Android.
 - **Mjuk visning.** Svar från nätet (diagnostik, vem som tog emot, grannar, rutter) och helskärmsfönster dyker inte längre upp abrupt.

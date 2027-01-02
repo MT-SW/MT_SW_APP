@@ -12,7 +12,7 @@
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
 - Güçlendirilmiş şifreleme: Kanalı şifrelemenin yeni yolu (use_aead): sahte ve değiştirilmiş mesajları da algılar. Deneysel özellik, 2.8.1 veya daha yeni yazılım gerektirir. Kanaldaki herkeste açın, yoksa birbirinizi okuyamazsınız.
-- **Uygulamanın geri kalanında da akıcı.** Ayarlar ve düğüm ayrıntılarındaki alanlar ve kartlar, haritadaki paneller, SOS alarmı, yükleme ekranları ve cihaz listeleri artık aniden belirmiyor. Ayrıca yumuşakça kayboluyorlar, telsiz ayarlarının uzun listelerindeki kartlar yerine kayıyor ve değişen bir değer kısaca yanıp sönüyor.
+- **Uygulamanın geri kalanında da akıcı.** Ayarlar ve düğüm ayrıntılarındaki alanlar ve kartlar, haritadaki paneller, SOS alarmı, yükleme ekranları ve cihaz listeleri artık aniden belirmiyor. Ayrıca yumuşakça kayboluyorlar, telsiz ayarlarının uzun listelerindeki kartlar yerine kayıyor ve değişen bir değer kısaca yanıp sönüyor. Bu, telsiz güncellemesi için de geçerli: cihaz ve sürüm seçimi artık sıçramıyor.
 - Komşu, rota ve ağ arama haritaları alttan kayarak açılır.
 - **Listeleri yukarı ve aşağı kaydırma.** Her zaman aynı sürüyor ve farklı yükseklikteki kartlarda artık takılmıyor, Android’de de.
 - **Akıcı görünme.** Ağdan gelen yanıtlar (tanılama, kim aldı, komşular, rotalar) ve tam ekran pencereler artık birden belirmiyor.

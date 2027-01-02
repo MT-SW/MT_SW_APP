@@ -12,7 +12,7 @@
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
 - Vahvempi salaus: Uusi tapa salata kanava (use_aead): havaitsee myös väärennetyt ja muutetut viestit. Kokeellinen toiminto, vaatii laiteohjelmiston 2.8.1 tai uudemman. Ota käyttöön kaikilla kanavalla, muuten ette voi lukea toistenne viestejä.
-- **Sujuvuutta myös muualla sovelluksessa.** Asetusten ja solmun tietojen kentät ja kortit, kartan paneelit, SOS-hälytys, latausnäytöt ja laiteluettelot eivät enää ponnahda esiin. Ne myös katoavat sulavasti, radion asetusten pitkien luetteloiden kortit liukuvat paikalleen ja muuttunut lukema välähtää hetkeksi.
+- **Sujuvuutta myös muualla sovelluksessa.** Asetusten ja solmun tietojen kentät ja kortit, kartan paneelit, SOS-hälytys, latausnäytöt ja laiteluettelot eivät enää ponnahda esiin. Ne myös katoavat sulavasti, radion asetusten pitkien luetteloiden kortit liukuvat paikalleen ja muuttunut lukema välähtää hetkeksi. Tämä koskee myös radion päivitystä: laitteen ja version valinta ei enää nytkähtele.
 - Naapurien, reitin ja verkkohaun kartat liukuvat esiin alhaalta.
 - **Luetteloiden vieritys ylös ja alas.** Se kestää aina yhtä kauan eikä nyi eri korkuisten korttien kohdalla, myös Androidissa.
 - **Pehmeä ilmestyminen.** Verkon vastaukset (diagnostiikka, kuka vastaanotti, naapurit, reitit) ja koko näytön ikkunat eivät enää pomppaa esiin äkisti.

@@ -12,7 +12,7 @@
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
 - Okrepljeno šifriranje: Nov način šifriranja kanala (use_aead): zazna tudi ponarejena in spremenjena sporočila. Poskusna funkcija, potrebuje vdelano programsko opremo 2.8.1 ali novejšo. Vklopite ga vsem na kanalu, sicer si sporočil ne morete brati.
-- **Gladko tudi v preostalem delu aplikacije.** Polja in kartice v nastavitvah in podrobnostih vozlišča, plošče na zemljevidu, alarm SOS, nalagalni zasloni in seznami naprav ne skačejo več na zaslon. Prav tako gladko izginejo, kartice na dolgih seznamih nastavitev radia zdrsnejo na svoje mesto, spremenjen odčitek pa na kratko utripne.
+- **Gladko tudi v preostalem delu aplikacije.** Polja in kartice v nastavitvah in podrobnostih vozlišča, plošče na zemljevidu, alarm SOS, nalagalni zasloni in seznami naprav ne skačejo več na zaslon. Prav tako gladko izginejo, kartice na dolgih seznamih nastavitev radia zdrsnejo na svoje mesto, spremenjen odčitek pa na kratko utripne. To velja tudi za posodobitev radia: izbira naprave in različice ne trza več.
 - Zemljevidi sosedov, poti in iskanja omrežij pridrsijo od spodaj.
 - **Drsenje po seznamih gor in dol.** Vedno traja enako in se ne trza več pri karticah različnih višin, tudi v Androidu.
 - **Gladko prikazovanje.** Odgovori iz omrežja (diagnostika, kdo je prejel, sosedje, poti) in celozaslonska okna ne skočijo več nenadoma.

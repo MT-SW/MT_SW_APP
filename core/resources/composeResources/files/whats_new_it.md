@@ -12,7 +12,7 @@
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
 - Cifratura rafforzata: Un nuovo modo di cifrare il canale (use_aead): rileva anche i messaggi falsificati e alterati. Funzione sperimentale, richiede il firmware 2.8.1 o più recente. Attivala per tutti sul canale, altrimenti non potrete leggervi.
-- **Fluidità anche nel resto dell'app.** Campi e schede nelle impostazioni e nei dettagli del nodo, pannelli sulla mappa, allarme SOS, schermate di caricamento ed elenchi dei dispositivi non compaiono più di colpo. Scompaiono anche in modo fluido, le schede nelle lunghe liste delle impostazioni radio scivolano al loro posto e una lettura che cambia lampeggia brevemente.
+- **Fluidità anche nel resto dell'app.** Campi e schede nelle impostazioni e nei dettagli del nodo, pannelli sulla mappa, allarme SOS, schermate di caricamento ed elenchi dei dispositivi non compaiono più di colpo. Scompaiono anche in modo fluido, le schede nelle lunghe liste delle impostazioni radio scivolano al loro posto e una lettura che cambia lampeggia brevemente. Vale anche per l'aggiornamento della radio: la scelta del dispositivo e della versione non scatta più.
 - Le mappe dei vicini, del percorso e della ricerca reti scorrono dal basso.
 - **Scorrimento degli elenchi su e giù.** Dura sempre lo stesso tempo e non va più a scatti con schede di altezze diverse, anche su Android.
 - **Comparsa fluida.** Le risposte dalla rete (diagnostica, chi ha ricevuto, vicini, percorsi) e le finestre a schermo intero non compaiono più di colpo.

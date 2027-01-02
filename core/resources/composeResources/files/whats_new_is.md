@@ -12,7 +12,7 @@
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
 - Styrkt dulkóðun: Ný leið til að dulkóða rásina (use_aead): greinir líka fölsuð og breytt skilaboð. Tilraunaeiginleiki, krefst fastbúnaðar 2.8.1 eða nýrri. Kveiktu á henni hjá öllum á rásinni, annars getið þið ekki lesið hvert annað.
-- **Mjúkt líka annars staðar í forritinu.** Reitir og spjöld í stillingum og upplýsingum um hnút, stikur á korti, SOS-viðvörun, hleðsluskjáir og tækjalistar birtast ekki lengur snögglega. Þau hverfa líka mjúklega, spjöld í löngum listum útvarpsstillinga renna á sinn stað og breytt mæling blikkar stutta stund.
+- **Mjúkt líka annars staðar í forritinu.** Reitir og spjöld í stillingum og upplýsingum um hnút, stikur á korti, SOS-viðvörun, hleðsluskjáir og tækjalistar birtast ekki lengur snögglega. Þau hverfa líka mjúklega, spjöld í löngum listum útvarpsstillinga renna á sinn stað og breytt mæling blikkar stutta stund. Þetta á líka við um uppfærslu talstöðvarinnar: val á tæki og útgáfu kippist ekki lengur.
 - Kort yfir nágranna, leið og netleit renna inn að neðan.
 - **Skrun lista upp og niður.** Hún tekur alltaf jafnlangan tíma og hökktir ekki lengur með misháum spjöldum, líka á Android.
 - **Mjúk birting.** Svör frá netinu (greining, hver móttók, nágrannar, leiðir) og gluggar á öllum skjánum spretta ekki lengur skyndilega fram.
