@@ -49,6 +49,7 @@ import org.meshtastic.core.resources.firmware_esp_tools_summary
 import org.meshtastic.core.resources.firmware_esp_tools_title
 import org.meshtastic.core.resources.firmware_esp_usb_failed
 import org.meshtastic.core.resources.firmware_esp_usb_wiped
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -115,20 +116,20 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: St
                 onCheckedChange = viewModel::setAutoBackup,
                 icon = MeshtasticIcons.History,
             )
-            if (state.busy) {
+            ExpandMotion(visible = state.busy) {
                 if (state.progress > 0f) {
                     ProgressLine(progress = state.progress, modifier = Modifier.fillMaxWidth())
                 } else {
                     IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
                 }
             }
-            if (state.failed) {
+            ExpandMotion(visible = state.failed) {
                 Text(stringResource(Res.string.firmware_esp_usb_failed), color = MaterialTheme.colorScheme.error)
             }
             if (state.erased) {
                 Text(stringResource(Res.string.firmware_esp_usb_wiped))
             }
-            lastFlash?.let {
+            ExpandMotion(value = lastFlash) { it ->
                 Text(stringResource(Res.string.firmware_esp_tools_summary, it.files, it.kilobytes, it.seconds.toInt()))
             }
             state.chip?.let { Text(it) }

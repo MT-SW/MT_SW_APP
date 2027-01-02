@@ -64,6 +64,7 @@ import org.meshtastic.core.resources.coverage_summary_filtered
 import org.meshtastic.core.resources.coverage_title
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -124,7 +125,7 @@ internal fun CoverageSection(opacity: Map<String, Float>, onOpacityChange: (Stri
                 )
             }
         }
-        if (state.sources.isNotEmpty()) {
+        ExpandMotion(visible = state.sources.isNotEmpty()) {
             var menuOpen by remember { mutableStateOf(false) }
             val chosen = state.sources.firstOrNull { it.nodeNum == state.nodeFilter }
             Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {

@@ -93,6 +93,7 @@ import org.meshtastic.core.resources.traceroute_outgoing_route
 import org.meshtastic.core.resources.traceroute_return_route
 import org.meshtastic.core.resources.traceroute_showing_nodes
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.PermissionRecoveryCard
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -216,7 +217,7 @@ internal fun HudBottomPanel(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (notices.walking) HudLabel(stringResource(Res.string.mesh_hud_watch_step))
+        ExpandMotion(visible = notices.walking) { HudLabel(stringResource(Res.string.mesh_hud_watch_step)) }
         targets.finding?.let {
             HudLabel(
                 stringResource(Res.string.mesh_hud_finding, it.subject.spokenName(), it.distanceText),
@@ -224,10 +225,12 @@ internal fun HudBottomPanel(
             )
         }
         hint?.let { FinderHintLabel(it, Modifier.align(Alignment.CenterHorizontally)) }
-        route?.let { RouteLegend(it) }
-        track?.let { TrackLegend(it) }
+        ExpandMotion(value = route) { RouteLegend(it) }
+        ExpandMotion(value = track) { TrackLegend(it) }
         cameraContent()
-        if (notices.cameraUnavailable) HudLabel(stringResource(Res.string.mesh_hud_camera_unavailable))
+        ExpandMotion(visible = notices.cameraUnavailable) {
+            HudLabel(stringResource(Res.string.mesh_hud_camera_unavailable))
+        }
         LocationWarnings(targets.warnings, location, onOpenLocationSettings)
         targets.fences
             .filter { it.inside }
@@ -240,13 +243,13 @@ internal fun HudBottomPanel(
                     },
                 )
             }
-        if (targets.ready && route == null && track == null && targets.showsNothing) {
+        ExpandMotion(visible = targets.ready && route == null && track == null && targets.showsNothing) {
             HudLabel(stringResource(Res.string.mesh_hud_no_nodes))
         }
-        if (targets.elevationApproximate && targets.targets.isNotEmpty()) {
+        ExpandMotion(visible = targets.elevationApproximate && targets.targets.isNotEmpty()) {
             HudLabel(stringResource(Res.string.mesh_hud_elevation_approximate))
         }
-        if (targets.directionUnknown.isNotEmpty()) {
+        ExpandMotion(visible = targets.directionUnknown.isNotEmpty()) {
             HudLabel(stringResource(Res.string.mesh_hud_nearby))
             radar()
         }

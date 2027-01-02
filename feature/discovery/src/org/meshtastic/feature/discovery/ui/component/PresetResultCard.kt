@@ -46,6 +46,7 @@ import org.meshtastic.core.resources.discovery_stat_sensor_pkts
 import org.meshtastic.core.resources.discovery_stat_unique_nodes
 import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.theme.primaryText
 import org.meshtastic.feature.discovery.ui.StatRow
 import kotlin.time.DurationUnit
@@ -74,7 +75,7 @@ fun PresetResultCard(
 
             // Per-preset AI summary
             val summaryText = aiSummary ?: result.aiSummary
-            if (!summaryText.isNullOrBlank()) {
+            ExpandMotion(visible = !summaryText.isNullOrBlank()) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                 Text(
                     text = summaryText,
@@ -83,7 +84,7 @@ fun PresetResultCard(
                 )
             }
 
-            if (result.numPacketsTx > 0) {
+            ExpandMotion(visible = result.numPacketsTx > 0) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                 RfHealthSection(result = result)
             }

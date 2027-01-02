@@ -200,7 +200,7 @@ internal fun CoverageSection(
             onValueChange = { vm.setCoverageOpacity(it.toDouble()) },
             valueRange = 0.15f..1f,
         )
-        if (!state.end(side).isComplete) {
+        ExpandMotion(visible = !state.end(side).isComplete) {
             PlannerNotice(text = stringResource(Res.string.planner_coverage_need_point, sideName(side)))
         }
         ButtonRow {
@@ -232,7 +232,7 @@ internal fun CoverageSection(
         }
         state.coverageError?.let { PlannerNotice(text = errorText(it), isError = true) }
         val coverage = state.coverage
-        if (coverage != null && !state.coverageComputing) {
+        ExpandMotion(value = coverage.takeIf { !state.coverageComputing }, spacing = 10.dp) { coverage ->
             CoveragePlan(coverage = coverage)
             CoverageLegend()
             ShowOnMapButton(vm = vm, bridge = bridge, onShownOnMap = onShownOnMap)

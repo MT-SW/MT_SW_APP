@@ -74,6 +74,7 @@ import org.meshtastic.core.resources.planner_unit_db
 import org.meshtastic.core.resources.planner_unit_db_per_m
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.icon.Add
 import org.meshtastic.core.ui.icon.Icon
@@ -119,7 +120,7 @@ internal fun FeederSection(side: PlannerSide, end: PlannerEnd, vm: PlannerViewMo
             )
             PlannerInfoButton(PlannerInfoTopic.FEEDER_PRECISE)
         }
-        if (end.feederPrecise) FeederBuilderUi(side = side, end = end, vm = vm)
+        ExpandMotion(visible = end.feederPrecise) { FeederBuilderUi(side = side, end = end, vm = vm) }
     }
 }
 

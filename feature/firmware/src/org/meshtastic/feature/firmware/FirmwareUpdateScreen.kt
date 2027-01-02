@@ -1089,7 +1089,7 @@ private fun ReadyState(
         )
     }
 
-    if (state.showBootloaderWarning) {
+    ExpandMotion(visible = state.showBootloaderWarning) {
         BootloaderWarningCard(deviceHardware = device, onDismissForDevice = actions.onDismissBootloaderWarning)
         Spacer(Modifier.height(16.dp))
     }
@@ -1119,7 +1119,7 @@ private fun ReadyState(
             !state.isRecovery &&
             !state.blePairingNeedsPin &&
             (state.updateMethod is FirmwareUpdateMethod.Ble || state.updateMethod is FirmwareUpdateMethod.Usb)
-    if (manualPossible) {
+    ExpandMotion(visible = manualPossible) {
         ManualBootloaderCard(actions)
         Spacer(Modifier.height(16.dp))
     }
@@ -1177,7 +1177,7 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (wipeOffer.offered) {
+    ExpandMotion(visible = wipeOffer.offered) {
         WipeDeviceToggle(
             updateMethod = state.updateMethod,
             refusal = wipeOffer.refusal,
@@ -1197,7 +1197,8 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (device.isEsp32Arc && standaloneDfuAddress(state.address) != null && !standaloneInUpdateMode(state.address)) {
+    val otaAddress = standaloneDfuAddress(state.address)
+    ExpandMotion(visible = device.isEsp32Arc && otaAddress != null && !standaloneInUpdateMode(state.address)) {
         EspStandaloneOtaWarning()
         Spacer(Modifier.height(16.dp))
     }
@@ -1220,7 +1221,7 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    if (state.updateMethod !is FirmwareUpdateMethod.Unknown) {
+    ExpandMotion(visible = state.updateMethod !is FirmwareUpdateMethod.Unknown) {
         DeviceBackupCard()
         Spacer(Modifier.height(16.dp))
     }
@@ -1229,7 +1230,7 @@ private fun ReadyState(
         LocalFirmwareDfuSettings.current()
     }
 
-    if (state.updateMethod is FirmwareUpdateMethod.EspUsb) {
+    ExpandMotion(visible = state.updateMethod is FirmwareUpdateMethod.EspUsb) {
         Esp32UsbOptionsCard()
         Spacer(Modifier.height(16.dp))
         Esp32ToolsCard(standalonePortKey = standalonePortKey(state.address))
@@ -3145,7 +3146,7 @@ internal fun AwaitingFileSaveState(
                 Button(onClick = onPickVolume) { Text(stringResource(Res.string.firmware_usb_choose_drive)) }
             }
         }
-        if (state.step == UsbFileSaveStep.BootloaderUpgrade) {
+        ExpandMotion(visible = state.step == UsbFileSaveStep.BootloaderUpgrade) {
             UsbStepCard(
                 number = 3,
                 title = stringResource(Res.string.firmware_usb_step_install_bootloader),
@@ -3243,7 +3244,7 @@ internal fun ErrorState(
     if (advice) {
         TextButton(onClick = { openUrl(BOOTLOADER_UPDATE_DOCS_URL) }) { Text(stringResource(Res.string.learn_more)) }
     }
-    if (state.factoryResetNotApplied) {
+    ExpandMotion(visible = state.factoryResetNotApplied) {
         Spacer(Modifier.height(12.dp))
         Text(
             text = stringResource(Res.string.firmware_update_reset_not_applied),
@@ -3253,7 +3254,7 @@ internal fun ErrorState(
         )
     }
     // The advice replaces the failure's own text, which then moves under Details.
-    (if (advice) state.details ?: state.error else state.details)?.let { details ->
+    ExpandMotion(value = if (advice) state.details ?: state.error else state.details) { details ->
         Spacer(Modifier.height(8.dp))
         DetailsSection(details.asString(), expanded = detailsExpanded, onExpandedChange = onDetailsExpandedChange)
     }

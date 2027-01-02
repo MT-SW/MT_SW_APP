@@ -160,7 +160,7 @@ private fun TerrainDownloadControls(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            if (overLimit) {
+            ExpandMotion(visible = overLimit) {
                 Text(
                     text = stringResource(Res.string.map_tile_limit_reached, TerrainRegionExtractor.MAX_TILES),
                     style = MaterialTheme.typography.bodySmall,

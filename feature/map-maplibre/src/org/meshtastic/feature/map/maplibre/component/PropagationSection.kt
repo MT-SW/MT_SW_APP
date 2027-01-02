@@ -161,7 +161,7 @@ internal fun PropagationSection(
         )
 
         val grid = state.grid
-        if (grid != null) {
+        ExpandMotion(value = grid) { grid ->
             val ahead = state.hoursAhead
             Text(
                 text =
@@ -227,7 +227,7 @@ internal fun PropagationSection(
                 )
             }
         }
-        if (state.regions.isEmpty()) {
+        ExpandMotion(visible = state.regions.isEmpty()) {
             Text(
                 text = stringResource(Res.string.propagation_none),
                 style = MaterialTheme.typography.bodySmall,

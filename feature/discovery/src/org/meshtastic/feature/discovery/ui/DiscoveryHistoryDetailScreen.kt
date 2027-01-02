@@ -53,6 +53,7 @@ import org.meshtastic.core.resources.discovery_stat_unique_nodes
 import org.meshtastic.core.resources.discovery_view_map
 import org.meshtastic.core.resources.formatDuration
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.floatingBarEndPadding
@@ -118,7 +119,7 @@ fun DiscoveryHistoryDetailScreen(
         ) {
             session?.let { s -> SessionMetadataCard(s) }
 
-            if (presetResults.isNotEmpty()) {
+            ExpandMotion(visible = presetResults.isNotEmpty(), spacing = 16.dp) {
                 Text(
                     text = stringResource(Res.string.discovery_stat_preset_results),
                     style = MaterialTheme.typography.titleMedium,
@@ -152,7 +153,7 @@ private fun SessionMetadataCard(session: DiscoverySessionEntity) {
                 stringResource(Res.string.discovery_stat_total_dwell_time),
                 formatDuration(session.totalDwellSeconds, smallest = DurationUnit.MINUTES),
             )
-            session.aiSummary?.let { summary ->
+            ExpandMotion(value = session.aiSummary) { summary ->
                 Spacer(Modifier.height(8.dp))
                 HorizontalDivider()
                 Spacer(Modifier.height(8.dp))

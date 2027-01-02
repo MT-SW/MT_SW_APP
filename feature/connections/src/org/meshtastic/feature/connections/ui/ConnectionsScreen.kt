@@ -833,7 +833,7 @@ fun ConnectionsScreen(
                 ?.takeIf { !it.hasEnded() }
                 ?.let { edition -> EventFirmwareCard(edition = edition) }
 
-            firmwareUpdateNotice?.let { notice ->
+            ExpandMotion(value = firmwareUpdateNotice) { notice ->
                 FirmwareUpdateNoticeCard(
                     notice = notice,
                     onAction = {
@@ -851,36 +851,37 @@ fun ConnectionsScreen(
             // reconnecting first. Shown only while disconnected so the Firmware screen enters its recovery
             // path (it uses the live connection when connected); cleared automatically once the device
             // returns on its own.
-            pendingRecovery
-                ?.takeIf { connectionState !is ConnectionState.Connected && scanModel.bluetoothSupported }
-                ?.let { recovery ->
-                    RecoveryCard(
-                        message = stringResource(Res.string.firmware_recovery_banner, recovery.deviceName),
-                        actionLabel = stringResource(Res.string.firmware_recovery_button),
-                        onAction = { onConfigNavigate(FirmwareRoute.FirmwareUpdate) },
-                        actionIcon = MeshtasticIcons.Bluetooth,
-                        // Let the user dismiss a recovery that can't succeed (e.g. an unflashable stock
-                        // bootloader) so it doesn't nag forever; it otherwise only clears on
-                        // reconnect/success.
-                        onDismiss = { scanModel.dismissRecovery() },
-                        dismissContentDescription = stringResource(Res.string.firmware_recovery_dismiss),
-                    )
-                }
+            ExpandMotion(
+                value =
+                pendingRecovery?.takeIf {
+                    connectionState !is ConnectionState.Connected && scanModel.bluetoothSupported
+                },
+            ) { recovery ->
+                RecoveryCard(
+                    message = stringResource(Res.string.firmware_recovery_banner, recovery.deviceName),
+                    actionLabel = stringResource(Res.string.firmware_recovery_button),
+                    onAction = { onConfigNavigate(FirmwareRoute.FirmwareUpdate) },
+                    actionIcon = MeshtasticIcons.Bluetooth,
+                    // Let the user dismiss a recovery that can't succeed (e.g. an unflashable stock
+                    // bootloader) so it doesn't nag forever; it otherwise only clears on
+                    // reconnect/success.
+                    onDismiss = { scanModel.dismissRecovery() },
+                    dismissContentDescription = stringResource(Res.string.firmware_recovery_dismiss),
+                )
+            }
 
             // Once an event is over, nudge users still on that event's firmware back to standard
             // firmware. Driven purely by the metadata end date (LocalEventBranding is only populated
             // while connected to event firmware), so it appears whenever an ended-event device is
             // connected and disappears on its own once the device is re-flashed to vanilla. Not
             // dismissable — it stays until the underlying condition is actually resolved.
-            LocalEventBranding.current
-                ?.takeIf { it.hasEnded() }
-                ?.let { endedEvent ->
-                    RecoveryCard(
-                        message = stringResource(Res.string.firmware_event_ended_banner, endedEvent.displayName),
-                        actionLabel = stringResource(Res.string.firmware_event_ended_button),
-                        onAction = { onConfigNavigate(FirmwareRoute.FirmwareUpdate) },
-                    )
-                }
+            ExpandMotion(value = LocalEventBranding.current?.takeIf { it.hasEnded() }) { endedEvent ->
+                RecoveryCard(
+                    message = stringResource(Res.string.firmware_event_ended_banner, endedEvent.displayName),
+                    actionLabel = stringResource(Res.string.firmware_event_ended_button),
+                    onAction = { onConfigNavigate(FirmwareRoute.FirmwareUpdate) },
+                )
+            }
 
             // Config warnings sit outside the animated card so they do not affect the
             // CONNECTED ↔ CONNECTING ↔ NO_DEVICE size transition. Same policy as RadioSetupOfferEffect above.
@@ -903,7 +904,7 @@ fun ConnectionsScreen(
             // Transport selector sits between the connection card and device list; it controls only the
             // visible discovery pane, not the globally selected/connected device shown above.
             // With one pane left, a one-segment control would select nothing.
-            if (listShown && scanModel.availableTransports.size > 1) {
+            ExpandMotion(visible = listShown && scanModel.availableTransports.size > 1) {
                 TransportSelector(
                     activeTransport = activeTransport,
                     onSelectTransport = scanModel::selectTransport,
@@ -912,8 +913,12 @@ fun ConnectionsScreen(
                     showNetwork = scanModel.networkSupported,
                 )
             }
-            scanModel.unsupportedTransportNotice?.let { TransportUnsupportedCard(message = stringResource(it)) }
-            scanModel.unsupportedTransportHint?.let { TransportUnsupportedCard(message = stringResource(it)) }
+            ExpandMotion(value = scanModel.unsupportedTransportNotice) {
+                TransportUnsupportedCard(message = stringResource(it))
+            }
+            ExpandMotion(value = scanModel.unsupportedTransportHint) {
+                TransportUnsupportedCard(message = stringResource(it))
+            }
 
             // Adapter-off hints: shown only when the relevant permission is granted but the radio/network
             // is unavailable, so they don't overlap the permission-recovery flow on the scan toggles.
@@ -924,7 +929,7 @@ fun ConnectionsScreen(
             // fix will produce a scan result while it is absent, and an empty list with a "check you're in
             // range" hint blames the radio for the app's own missing grant. The card's action follows the
             // status — request while the system will still prompt, app settings once it won't.
-            if (listShown && activeTransport == DeviceType.BLE && !bluetoothPermission.isGranted) {
+            ExpandMotion(visible = listShown && activeTransport == DeviceType.BLE && !bluetoothPermission.isGranted) {
                 PermissionRecoveryCard(
                     state = bluetoothPermission,
                     rationale =
@@ -938,9 +943,8 @@ fun ConnectionsScreen(
             // The platform refused a bond or scan while the app holds the grant — a partial grant, or an
             // OEM quirk. Only shown when the two disagree: the card above already covers a plain missing
             // permission, and with a better action than "go look in settings".
-            if (
-                listShown && activeTransport == DeviceType.BLE && blePermissionRefusal && bluetoothPermission.isGranted
-            ) {
+            val refused = blePermissionRefusal && bluetoothPermission.isGranted
+            ExpandMotion(visible = listShown && activeTransport == DeviceType.BLE && refused) {
                 RecoveryCard(
                     message = stringResource(Res.string.bonding_failed_permissions),
                     actionLabel = stringResource(Res.string.open_settings),
@@ -953,7 +957,8 @@ fun ConnectionsScreen(
                     dismissContentDescription = stringResource(Res.string.close),
                 )
             }
-            if (listShown && activeTransport == DeviceType.BLE && bluetoothPermission.isGranted && bluetoothDisabled) {
+            val adapterOff = bluetoothPermission.isGranted && bluetoothDisabled
+            ExpandMotion(visible = listShown && activeTransport == DeviceType.BLE && adapterOff) {
                 RecoveryCard(
                     message = stringResource(Res.string.bluetooth_disabled),
                     actionLabel = stringResource(Res.string.open_bluetooth_settings),
@@ -964,7 +969,8 @@ fun ConnectionsScreen(
             // Android 11 and lower only. Shown after the adapter check so a device with both problems is
             // told about the radio first — turning location on would not help while Bluetooth is off.
             val bluetoothReady = bluetoothPermission.isGranted && !bluetoothDisabled
-            if (listShown && activeTransport == DeviceType.BLE && bluetoothReady && bleBlockedByLocationServices) {
+            val locationBlocks = bluetoothReady && bleBlockedByLocationServices
+            ExpandMotion(visible = listShown && activeTransport == DeviceType.BLE && locationBlocks) {
                 RecoveryCard(
                     message = stringResource(Res.string.ble_scan_needs_location_services),
                     actionLabel = stringResource(Res.string.open_location_settings),
@@ -976,7 +982,8 @@ fun ConnectionsScreen(
             // the network, when the app was never allowed to look. The gate is on the socket, not just
             // discovery, so manual entry is no workaround for a radio on this Wi-Fi — only one reached
             // over a public address or a VPN is unaffected, which is what the copy now says.
-            if (listShown && activeTransport == DeviceType.TCP && !localNetworkPermission.isGranted) {
+            val networkRefused = !localNetworkPermission.isGranted
+            ExpandMotion(visible = listShown && activeTransport == DeviceType.TCP && networkRefused) {
                 PermissionRecoveryCard(
                     state = localNetworkPermission,
                     rationale =
@@ -989,7 +996,8 @@ fun ConnectionsScreen(
                     ),
                 )
             }
-            if (
+            ExpandMotion(
+                visible =
                 listShown &&
                 activeTransport == DeviceType.TCP &&
                 shouldShowWifiUnavailableBanner(
@@ -997,7 +1005,7 @@ fun ConnectionsScreen(
                     localNetworkPermissionGranted = localNetworkPermission.isGranted,
                     wifiUnavailable = wifiUnavailable,
                     discoveredTcpDevicesEmpty = discoveredTcpDevices.isEmpty(),
-                )
+                ),
             ) {
                 RecoveryCard(
                     message = stringResource(Res.string.wifi_unavailable),

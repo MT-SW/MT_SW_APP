@@ -50,6 +50,7 @@ import org.meshtastic.core.resources.planner_export_saved
 import org.meshtastic.core.resources.planner_export_unavailable
 import org.meshtastic.core.resources.planner_section_export
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.di.CoreUiCommonAccessors
 import org.meshtastic.core.ui.util.rememberSaveFileLauncher
@@ -126,7 +127,7 @@ internal fun ExportSection(
     val hasProfile = hasLink && state.series != null
 
     PlannerCard(title = stringResource(Res.string.planner_section_export), info = PlannerInfoTopic.EXPORT) {
-        if (hasAnything) ShowOnMapButton(vm = vm, bridge = bridge, onShownOnMap = onShownOnMap)
+        ExpandMotion(visible = hasAnything) { ShowOnMapButton(vm = vm, bridge = bridge, onShownOnMap = onShownOnMap) }
         ButtonRow {
             OutlinedButton(onClick = { export(".pdf", MIME_PDF) { vm.exportPdf(it) } }, enabled = hasAnything) {
                 Text(stringResource(Res.string.planner_export_pdf))

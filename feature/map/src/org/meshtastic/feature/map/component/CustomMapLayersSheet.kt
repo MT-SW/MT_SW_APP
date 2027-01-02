@@ -66,6 +66,7 @@ import org.meshtastic.core.resources.url_cannot_be_empty
 import org.meshtastic.core.resources.url_http_localhost_only
 import org.meshtastic.core.resources.url_must_be_http
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -224,7 +225,7 @@ private fun MapLayerRow(
         // Keyed by URI, not id: a file-backed layer is handed a fresh random id on every load, so an id key would
         // lose the setting at the next start. hiddenLayerUrls keys visibility the same way.
         val opacityKey = layer.uri
-        if (layer.isVisible && opacityKey != null) {
+        ExpandMotion(value = opacityKey?.takeIf { layer.isVisible }) { opacityKey ->
             LayerOpacitySlider(
                 layerKey = opacityKey,
                 opacity = opacity.opacityOf(opacityKey),

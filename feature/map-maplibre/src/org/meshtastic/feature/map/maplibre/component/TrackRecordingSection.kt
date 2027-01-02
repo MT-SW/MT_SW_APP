@@ -87,6 +87,7 @@ import org.meshtastic.core.resources.trips_signal_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.InputFieldShape
@@ -128,7 +129,7 @@ internal fun TrackRecordingSection() {
             )
         }
         val camera = rememberCameraLauncher { bytes, _ -> recorder.addPhoto(bytes) }
-        if (state.recording && camera != null) {
+        ExpandMotion(value = camera?.takeIf { state.recording }) { camera ->
             ButtonRow {
                 OutlinedButton(onClick = camera) {
                     Icon(imageVector = MeshtasticIcons.PhotoCamera, contentDescription = null)
@@ -182,7 +183,7 @@ internal fun TrackRecordingSection() {
             Text(text = stringResource(Res.string.trips_health_auto_hint), style = MaterialTheme.typography.bodySmall)
             val live by recorder.liveHealth.collectAsStateWithLifecycle()
             live?.steps?.let {
-                if (state.recording) {
+                ExpandMotion(visible = state.recording) {
                     Text(
                         text = stringResource(Res.string.trips_health_live, it),
                         style = MaterialTheme.typography.bodySmall,
@@ -202,7 +203,7 @@ internal fun TrackRecordingSection() {
             }
         }
         Text(text = stringResource(Res.string.trips_signal_hint), style = MaterialTheme.typography.bodySmall)
-        if (state.recording && signalEvery > 0) {
+        ExpandMotion(visible = state.recording && signalEvery > 0) {
             Text(
                 text = stringResource(Res.string.trips_signal_live, state.signals.size),
                 style = MaterialTheme.typography.bodySmall,
@@ -233,7 +234,7 @@ internal fun TrackRecordingSection() {
                     modifier = Modifier.weight(1f),
                 )
             }
-            if (testOn) {
+            ExpandMotion(visible = testOn) {
                 val testEvery = UiOptions(options)[UiOptions.HIKE_RANGE_TEST_EVERY]
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     listOf(60 to "1 min", 120 to "2 min", 300 to "5 min", 600 to "10 min").forEach { (seconds, label) ->

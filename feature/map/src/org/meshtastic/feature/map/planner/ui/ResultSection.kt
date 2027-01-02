@@ -116,7 +116,7 @@ internal fun ResultSection(state: PlannerUiState) {
     PlannerCard(title = stringResource(Res.string.planner_section_result), info = PlannerInfoTopic.LINK_RESULT) {
         state.error?.let { PlannerNotice(text = errorText(it), isError = true) }
         ExpandMotion(visible = state.computing) { IndeterminateProgressLine(modifier = Modifier.fillMaxWidth()) }
-        if (!state.isLinkReady) {
+        ExpandMotion(visible = !state.isLinkReady, spacing = 10.dp) {
             PlannerNotice(text = stringResource(Res.string.planner_result_need_points))
             PlannerSide.entries.forEach { side ->
                 state.hintsBySide[side].orEmpty().forEach { hint -> PlannerNotice(text = hintText(side, hint)) }

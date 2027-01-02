@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.rowSlots
 import org.meshtastic.feature.map.layers.opacityOf
 import org.meshtastic.feature.map.tiles.RasterOverlaySource
@@ -74,7 +75,7 @@ fun RasterOverlayToggles(
                 trailingContent = slots.trailing,
             )
             // Only for an overlay that is actually drawing: a slider under an unchecked row controls nothing.
-            if (enabled) {
+            ExpandMotion(visible = enabled) {
                 LayerOpacitySlider(
                     layerKey = overlay.id,
                     opacity = opacity.opacityOf(overlay.id),

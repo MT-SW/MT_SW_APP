@@ -98,6 +98,7 @@ import org.meshtastic.core.resources.firmware_dfu_title
 import org.meshtastic.core.resources.firmware_dfu_use_nordic
 import org.meshtastic.core.resources.firmware_dfu_wait
 import org.meshtastic.core.resources.firmware_dfu_weak_signal
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -202,7 +203,7 @@ internal fun FirmwareDfuSettingsCard(viewModel: FirmwareDfuSettingsViewModel = m
             Presets(tuning, viewModel::change)
             if (viewModel.hasLibrary) MethodChoice(tuning, viewModel::change)
             val rssi = weakRssi
-            if (rssi != null && !tuning.smallPackets) {
+            ExpandMotion(value = rssi.takeIf { !tuning.smallPackets }) { rssi ->
                 Text(
                     text = stringResource(Res.string.firmware_dfu_weak_signal, rssi),
                     style = MaterialTheme.typography.bodyMedium,

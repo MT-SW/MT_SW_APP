@@ -53,6 +53,7 @@ import org.meshtastic.core.resources.planner_pattern_tilt
 import org.meshtastic.core.resources.planner_pattern_title
 import org.meshtastic.core.ui.component.AntennaPatternPlot
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
@@ -88,7 +89,7 @@ internal fun AntennaPatternSection(side: PlannerSide, end: PlannerEnd, vm: Plann
             )
         }
     }
-    if (AntennaPatterns.hasElements(end.patternKind)) {
+    ExpandMotion(visible = AntennaPatterns.hasElements(end.patternKind)) {
         PlannerNumberField(
             label = stringResource(Res.string.planner_pattern_elements),
             value = end.patternElements.toDouble(),
@@ -98,7 +99,7 @@ internal fun AntennaPatternSection(side: PlannerSide, end: PlannerEnd, vm: Plann
             max = AntennaPatterns.MAX_ELEMENTS.toDouble(),
         )
     }
-    if (end.patternKind.directional) {
+    ExpandMotion(visible = end.patternKind.directional, spacing = 10.dp) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
             verticalAlignment = Alignment.CenterVertically,

@@ -133,6 +133,7 @@ import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.SHEET_CROSS_INSET_DP
@@ -698,7 +699,7 @@ private fun ShareSection(trip: Trip, onClose: () -> Unit) {
             }
         }
     }
-    link?.let { url ->
+    ExpandMotion(value = link, spacing = 8.dp) { url ->
         Text(text = url, style = MaterialTheme.typography.bodySmall)
         ButtonRow {
             TextButton(onClick = { scope.launch { clipboard.setClipEntry(createClipEntry(url, "hike")) } }) {
@@ -732,7 +733,7 @@ private fun HealthSection(trip: Trip, store: TripStore) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         HorizontalDivider()
         Text(stringResource(Res.string.trips_health_title), style = MaterialTheme.typography.titleSmall)
-        trip.health?.let { h ->
+        ExpandMotion(value = trip.health) { h ->
             h.steps?.let {
                 Text(stringResource(Res.string.trips_health_steps, it), style = MaterialTheme.typography.bodySmall)
             }

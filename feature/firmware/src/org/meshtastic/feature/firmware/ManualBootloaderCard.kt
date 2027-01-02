@@ -44,6 +44,7 @@ import org.meshtastic.core.resources.firmware_bootloader_risk
 import org.meshtastic.core.resources.firmware_bootloader_risk_accept
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -98,7 +99,7 @@ internal fun ManualBootloaderDialog(actions: FirmwareUpdateActions, onDismiss: (
             }
         }
         ModelAndVersion(actions, target, tag, { model = it }, { version = it })
-        if (target != null && tag != null) {
+        ExpandMotion(visible = target != null && tag != null, spacing = 12.dp) {
             Choice(stringResource(Res.string.firmware_bootloader_manual_once), !save) { save = false }
             Choice(stringResource(Res.string.firmware_bootloader_manual_save), save) { save = true }
             if (needsPlace) {
@@ -161,7 +162,7 @@ private fun ModelAndVersion(
             onModel(null)
             onVersion(null)
         }
-        if (state.versionsFor == model) {
+        ExpandMotion(visible = state.versionsFor == model) {
             state.versions.forEach { tag -> Choice(tag, tag == version) { onVersion(tag) } }
         }
     }

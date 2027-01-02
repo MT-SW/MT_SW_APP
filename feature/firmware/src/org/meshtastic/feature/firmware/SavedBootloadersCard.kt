@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.firmware_saved_firmware_info
 import org.meshtastic.core.resources.firmware_saved_title
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.GlassChoiceChip
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
@@ -187,13 +188,13 @@ private fun SavedBootloadersDialog(actions: FirmwareUpdateActions, onDismiss: ()
             }
             if (place == item.target && !state.busy) picker()
         }
-        if (state.saved.size >= MAX_SAVED_BOOTLOADERS) {
+        ExpandMotion(visible = state.saved.size >= MAX_SAVED_BOOTLOADERS) {
             Text(
                 stringResource(Res.string.firmware_saved_bootloaders_full),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
-        if (state.outdated.isNotEmpty() && !state.busy) {
+        ExpandMotion(visible = state.outdated.isNotEmpty() && !state.busy) {
             Button(onClick = { actions.onUpdateSavedBootloaders(null) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.firmware_saved_bootloaders_update))
             }

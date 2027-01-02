@@ -322,7 +322,7 @@ internal fun WifiProvisionScreenContent(
 
                 MpwrdDisclaimerBanner()
 
-                if (uiState.linkAddressIgnored && uiState.phase.isChoosingDevice) {
+                ExpandMotion(visible = uiState.linkAddressIgnored && uiState.phase.isChoosingDevice) {
                     LinkAddressNotice()
                 }
 

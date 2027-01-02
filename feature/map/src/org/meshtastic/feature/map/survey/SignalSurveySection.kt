@@ -83,6 +83,7 @@ import org.meshtastic.core.resources.signal_survey_summary
 import org.meshtastic.core.resources.signal_survey_title
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
@@ -228,7 +229,7 @@ internal fun SignalSurveyContent(
             content = { Text(stringResource(Res.string.signal_survey_import)) },
             supportingContent = { Text(stringResource(Res.string.signal_survey_import_hint)) },
         )
-        fixLabel(blocker)?.let { label ->
+        ExpandMotion(value = fixLabel(blocker)) { label ->
             Button(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag(SIGNAL_SURVEY_FIX_TAG),
                 onClick = { blocker?.let(actions.onFixBlocker) },

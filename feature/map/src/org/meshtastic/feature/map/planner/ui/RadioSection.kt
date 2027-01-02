@@ -252,7 +252,7 @@ private fun EnvironmentCard(state: PlannerUiState, vm: PlannerViewModel) {
             label = stringResource(Res.string.planner_refractivity),
             value = fmt(state.surfaceRefractivity, 1),
         )
-        if (state.atmosphericLossDb > 0.0) {
+        ExpandMotion(visible = state.atmosphericLossDb > 0.0) {
             PlannerValueRow(
                 label = stringResource(Res.string.planner_atmospheric_loss),
                 value = fmt(state.atmosphericLossDb, 2) + " " + stringResource(Res.string.planner_unit_db),
@@ -349,7 +349,10 @@ private fun EnvironmentCard(state: PlannerUiState, vm: PlannerViewModel) {
             )
         }
         // The preset stays as the default and as the fallback when the map data cannot be loaded.
-        if (!state.preciseTerrain || state.clutter is PlannerClutterStatus.Failed) {
+        ExpandMotion(
+            visible = !state.preciseTerrain || state.clutter is PlannerClutterStatus.Failed,
+            spacing = 10.dp,
+        ) {
             PlannerDropdown(
                 label = stringResource(Res.string.planner_clutter),
                 selectedLabel = clutterLabel(state.clutterPreset),
@@ -474,7 +477,7 @@ private fun WeatherStatusBlock(state: PlannerUiState, vm: PlannerViewModel) {
         }
     }
     val ready = state.weather as? PlannerWeatherStatus.Ready
-    if (ready != null && ready.conditions.level == DuctingLevel.POSSIBLE_DUCT) {
+    ExpandMotion(visible = ready != null && ready.conditions.level == DuctingLevel.POSSIBLE_DUCT) {
         PlannerNotice(text = stringResource(Res.string.planner_ducting_warning), isError = true)
     }
 }
