@@ -24,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,8 @@ import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.discovery_map
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SosBarAction
+import org.meshtastic.core.ui.component.WindowKind
+import org.meshtastic.core.ui.component.rememberWindowMotion
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -51,6 +54,9 @@ fun DiscoveryMapScreen(viewModel: DiscoveryMapViewModel, onNavigateUp: () -> Uni
     val session by viewModel.session.collectAsStateWithLifecycle()
     val allNodes by viewModel.allNodes.collectAsStateWithLifecycle()
     val discoveryMap = LocalDiscoveryMapProvider.current
+    // MT_SW: the map slides in from the bottom, like the other maps opened from a result.
+    val motion = rememberWindowMotion(WindowKind.BOTTOM)
+    LaunchedEffect(motion) { motion.open() }
 
     Scaffold(
         modifier = modifier,
@@ -100,7 +106,7 @@ fun DiscoveryMapScreen(viewModel: DiscoveryMapViewModel, onNavigateUp: () -> Uni
             currentSession.userLatitude,
             currentSession.userLongitude,
             mapNodes,
-            Modifier.fillMaxSize().padding(padding),
+            Modifier.fillMaxSize().padding(padding).then(motion.modifier),
         )
     }
 }

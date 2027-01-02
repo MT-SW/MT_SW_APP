@@ -51,6 +51,8 @@ import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.Quality
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.WindowKind
+import org.meshtastic.core.ui.component.rememberWindowMotion
 import org.meshtastic.core.ui.icon.CenterFocusStrong
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -113,6 +115,9 @@ private fun TracerouteMapScaffold(
     var tracerouteNodesShown by remember { mutableStateOf(0) }
     var tracerouteNodesTotal by remember { mutableStateOf(0) }
     val insets = LocalTracerouteMapOverlayInsetsProvider.current
+    // MT_SW: the map with its legend slides in from the bottom instead of appearing at once.
+    val motion = rememberWindowMotion(WindowKind.BOTTOM)
+    LaunchedEffect(motion) { motion.open() }
     Scaffold(
         topBar = {
             MainAppBar(
@@ -136,7 +141,7 @@ private fun TracerouteMapScaffold(
             )
         },
     ) { paddingValues ->
-        Box(modifier = modifier.fillMaxSize().padding(paddingValues)) {
+        Box(modifier = modifier.fillMaxSize().padding(paddingValues).then(motion.modifier)) {
             LocalTracerouteMapProvider.current(
                 overlay,
                 snapshotPositions,

@@ -61,6 +61,7 @@ import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.navigation.TopLevelDestination
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.FullScreenLoading
@@ -263,7 +264,7 @@ fun NetworkHealthScreen(
                 modifier = foldDrag.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             )
 
-            if (uiState.activeMetric == NetworkHealthMetric.TRAFFIC) {
+            ExpandMotion(visible = uiState.activeMetric == NetworkHealthMetric.TRAFFIC) {
                 TrafficUnitChips(
                     onSelect = viewModel::setTrafficUnit,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),

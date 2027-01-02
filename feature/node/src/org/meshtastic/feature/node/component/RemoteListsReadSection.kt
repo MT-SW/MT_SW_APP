@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -84,6 +85,7 @@ import org.meshtastic.core.resources.remote_read_update
 import org.meshtastic.core.resources.remote_read_waiting
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.NodeChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.styledControl
@@ -244,67 +246,69 @@ internal fun RemoteListsReadSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (lists == null) return@Column
-
-        fun numsOf(list: ReadList) = if (list == ReadList.FAVORITES) lists.favorites else lists.ignored
-        val compact = view == UiOptions.REMOTE_LISTS_VIEW_COMPACT
-        if (!compact) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                ReadList.entries.forEach { list ->
-                    CountTile(
-                        list = list,
-                        count = numsOf(list).size,
-                        selected = shownList == list,
-                        onClick = { shownList = list },
-                        modifier = Modifier.weight(1f),
-                    )
+        // MT_SW: the lists read from the node open with our motion. The empty first item is the gap above them.
+        ExpandMotion(value = lists, spacing = 10.dp) { read ->
+            Spacer(Modifier)
+            fun numsOf(list: ReadList) = if (list == ReadList.FAVORITES) read.favorites else read.ignored
+            val compact = view == UiOptions.REMOTE_LISTS_VIEW_COMPACT
+            if (!compact) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    ReadList.entries.forEach { list ->
+                        CountTile(
+                            list = list,
+                            count = numsOf(list).size,
+                            selected = shownList == list,
+                            onClick = { shownList = list },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
-        }
-        val visible = if (compact) ReadList.entries else listOf(shownList)
-        visible.forEach { list ->
-            val nums = numsOf(list)
-            if (compact) {
-                Text(
-                    text = "${stringResource(list.label)} (${nums.size})",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = list.color(),
-                )
-            }
-            if (nums.isEmpty()) {
-                Text(
-                    text = stringResource(list.empty),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            nums.forEach { num ->
-                val key = list to num
-                ReadRow(
-                    num = num,
-                    node = nodeDb[num],
-                    list = list,
-                    alsoOn = ReadList.entries.filter { it != list && num in numsOf(it) },
-                    checked = key in marked,
-                    compact = compact,
-                    onToggle = { if (!marked.remove(key)) marked.add(key) },
-                )
-            }
-            val chosen = marked.filter { it.first == list }
-            if (chosen.isNotEmpty()) {
-                Button(
-                    onClick = {
-                        Logger.i { "Zdalne listy: usuwam ${chosen.size} węzłów z listy ${list.name}" }
-                        chosen.forEach { onRemove(it.second, list == ReadList.FAVORITES) }
-                        marked.removeAll(chosen)
-                        ownChanges++
-                    },
-                    enabled = enabled,
-                    colors = ButtonDefaults.buttonColors(containerColor = list.color(), contentColor = Color.Black),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(list.remove, chosen.size))
+            val visible = if (compact) ReadList.entries else listOf(shownList)
+            visible.forEach { list ->
+                val nums = numsOf(list)
+                if (compact) {
+                    Text(
+                        text = "${stringResource(list.label)} (${nums.size})",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = list.color(),
+                    )
+                }
+                if (nums.isEmpty()) {
+                    Text(
+                        text = stringResource(list.empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                nums.forEach { num ->
+                    val key = list to num
+                    ReadRow(
+                        num = num,
+                        node = nodeDb[num],
+                        list = list,
+                        alsoOn = ReadList.entries.filter { it != list && num in numsOf(it) },
+                        checked = key in marked,
+                        compact = compact,
+                        onToggle = { if (!marked.remove(key)) marked.add(key) },
+                    )
+                }
+                val chosen = marked.filter { it.first == list }
+                if (chosen.isNotEmpty()) {
+                    Button(
+                        onClick = {
+                            Logger.i { "Zdalne listy: usuwam ${chosen.size} węzłów z listy ${list.name}" }
+                            chosen.forEach { onRemove(it.second, list == ReadList.FAVORITES) }
+                            marked.removeAll(chosen)
+                            ownChanges++
+                        },
+                        enabled = enabled,
+                        colors = ButtonDefaults.buttonColors(containerColor = list.color(), contentColor = Color.Black),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(list.remove, chosen.size))
+                    }
                 }
             }
         }

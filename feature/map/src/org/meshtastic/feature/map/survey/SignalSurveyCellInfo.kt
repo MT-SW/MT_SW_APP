@@ -71,6 +71,7 @@ import org.meshtastic.core.resources.snr
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.ExpandLess
@@ -117,6 +118,7 @@ internal fun SignalSurveyCellCard(
     Card(
         modifier =
         modifier
+            .popIn(cell.id)
             // The wide end margin keeps the map's zoom buttons, at the bottom end on both maps, reachable.
             .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = MAP_CONTROLS_INSET_DP.dp)
             .widthIn(max = CARD_MAX_WIDTH_DP.dp)

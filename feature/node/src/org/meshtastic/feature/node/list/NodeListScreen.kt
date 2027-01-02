@@ -130,6 +130,7 @@ import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.WindowKind
 import org.meshtastic.core.ui.component.buttonsAlignment
 import org.meshtastic.core.ui.component.collapseThen
 import org.meshtastic.core.ui.component.fabPosition
@@ -139,7 +140,7 @@ import org.meshtastic.core.ui.component.rememberCalmFlingBehavior
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.component.rememberScrollGlideMillis
 import org.meshtastic.core.ui.component.rememberShadowInset
-import org.meshtastic.core.ui.component.rememberWindowFade
+import org.meshtastic.core.ui.component.rememberWindowMotion
 import org.meshtastic.core.ui.component.smartScrollToTop
 import org.meshtastic.core.ui.component.withShadowInset
 import org.meshtastic.core.ui.icon.BarChart
@@ -862,12 +863,14 @@ internal fun NeighborMapDialog(
     val emptyText = if (centerKnown) Res.string.neighbors_map_none else Res.string.neighbors_map_center_unknown
     val neighborMap = LocalNeighborMapProvider.current
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        val fade = rememberWindowFade()
-        Surface(modifier = Modifier.fillMaxSize().then(fade.modifier), color = MaterialTheme.colorScheme.surface) {
+        // MT_SW: the map slides in from the bottom, as our large windows do, and leaves the same way.
+        val motion = rememberWindowMotion(WindowKind.BOTTOM)
+        LaunchedEffect(motion) { motion.open() }
+        Surface(modifier = Modifier.fillMaxSize().then(motion.modifier), color = MaterialTheme.colorScheme.surface) {
             Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                 SidedRow(
                     control = {
-                        IconButton(onClick = { fade.close(onDismiss) }) {
+                        IconButton(onClick = { motion.close(onDismiss) }) {
                             Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
                         }
                     },

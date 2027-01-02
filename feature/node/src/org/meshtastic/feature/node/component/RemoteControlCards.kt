@@ -146,6 +146,7 @@ import org.meshtastic.core.ui.component.SidedRow
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
+import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.pressSpring
 import org.meshtastic.core.ui.component.sideInset
 import org.meshtastic.core.ui.icon.CheckCircle
@@ -414,26 +415,29 @@ internal fun GpioPanel(
             )
         }
         if (!pins.isNullOrEmpty()) {
-            Text(
-                text = stringResource(Res.string.gpio_pins_pick),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                pins.forEach { pin ->
-                    TileCard(
-                        onClick = { pinState.setTextAndPlaceCursorAtEnd(pin.gpio_pin.toString()) },
-                        enabled = true,
-                        modifier = Modifier.weight(1f),
-                        container = pinsAccent.copy(alpha = TINT_ALPHA).compositeOver(pinsBase),
-                        border = BorderStroke(1.dp, pinsAccent.copy(alpha = 0.5f)),
-                    ) {
-                        Text(
-                            text = if (pin.name.isBlank()) "${pin.gpio_pin}" else "${pin.name} · ${pin.gpio_pin}",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
-                        )
+            // MT_SW: the pins the node answered with come in with our motion.
+            Column(modifier = Modifier.popIn(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = stringResource(Res.string.gpio_pins_pick),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    pins.forEach { pin ->
+                        TileCard(
+                            onClick = { pinState.setTextAndPlaceCursorAtEnd(pin.gpio_pin.toString()) },
+                            enabled = true,
+                            modifier = Modifier.weight(1f),
+                            container = pinsAccent.copy(alpha = TINT_ALPHA).compositeOver(pinsBase),
+                            border = BorderStroke(1.dp, pinsAccent.copy(alpha = 0.5f)),
+                        ) {
+                            Text(
+                                text = if (pin.name.isBlank()) "${pin.gpio_pin}" else "${pin.name} · ${pin.gpio_pin}",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
+                            )
+                        }
                     }
                 }
             }
