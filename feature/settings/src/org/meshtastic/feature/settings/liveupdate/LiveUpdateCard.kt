@@ -75,6 +75,7 @@ import org.meshtastic.core.resources.widget_adaptive_tracking_shown
 import org.meshtastic.core.ui.component.BasicListItem
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.ModalBottomSheet
 import org.meshtastic.core.ui.component.RadioButton
@@ -189,7 +190,7 @@ fun LiveUpdateCard(
             },
             onClick = onClick,
         )
-        if (turnedOffInSettings && mode != LiveUpdateMode.Off) {
+        ExpandMotion(visible = turnedOffInSettings && mode != LiveUpdateMode.Off) {
             SidedRow(
                 control = {
                     TextButton(onClick = onOpenSettings) { Text(stringResource(Res.string.open_settings)) }
@@ -272,7 +273,7 @@ fun LiveUpdateChooserSheet(
                     onSelect = { choice = LiveUpdateChoice.TrackNode },
                 )
             }
-            if (choice == LiveUpdateChoice.TrackNode) {
+            ExpandMotion(visible = choice == LiveUpdateChoice.TrackNode) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },

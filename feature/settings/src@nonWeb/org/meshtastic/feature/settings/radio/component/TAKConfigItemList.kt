@@ -94,6 +94,7 @@ import org.meshtastic.core.takserver.TakProtocol
 import org.meshtastic.core.takserver.TakTestResult
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropDownPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SidedRow
@@ -275,7 +276,7 @@ internal fun TakServerSection(
             HorizontalDivider()
             TakClientRejectedNotice()
         }
-        if (isTakServerEnabled) {
+        ExpandMotion(visible = isTakServerEnabled) {
             HorizontalDivider()
             SwitchPreference(
                 title = stringResource(Res.string.tak_server_mesh_to_cot),

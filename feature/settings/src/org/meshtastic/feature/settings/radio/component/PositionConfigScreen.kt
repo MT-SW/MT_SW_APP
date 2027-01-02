@@ -16,6 +16,8 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
@@ -64,6 +66,8 @@ import org.meshtastic.core.resources.schema_position_tx_gpio_description
 import org.meshtastic.core.ui.component.BitwisePreference
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
@@ -212,7 +216,7 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                             formState.value.newBuilder().also { wb -> wb.position_broadcast_smart_enabled = it }.build()
                     },
                 )
-                if (formState.value.position_broadcast_smart_enabled) {
+                ExpandMotion(visible = formState.value.position_broadcast_smart_enabled) {
                     HorizontalDivider()
                     IntervalPreference(
                         title = stringResource(Res.string.schema_position_broadcast_smart_minimum_interval_secs),
@@ -270,72 +274,77 @@ fun PositionConfigScreenCommon(viewModel: RadioConfigViewModel, onBack: () -> Un
                         formState.value = formState.value.newBuilder().also { wb -> wb.fixed_position = it }.build()
                     },
                 )
-                if (formState.value.fixed_position) {
-                    HorizontalDivider()
-                    EditTextPreference(
-                        title = stringResource(Res.string.latitude),
-                        value = locationInput.latitude,
-                        enabled = state.connected,
-                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                        onValueChanged = { lat: Double ->
-                            if (lat >= -90 && lat <= 90.0) {
-                                locationInput = locationInput.copy(latitude = lat)
+                SwapMotion(formState.value.fixed_position, modifier = Modifier.fillMaxWidth()) { on ->
+                    Column {
+                        if (on) {
+                            HorizontalDivider()
+                            EditTextPreference(
+                                title = stringResource(Res.string.latitude),
+                                value = locationInput.latitude,
+                                enabled = state.connected,
+                                keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                                onValueChanged = { lat: Double ->
+                                    if (lat >= -90 && lat <= 90.0) {
+                                        locationInput = locationInput.copy(latitude = lat)
+                                    }
+                                },
+                            )
+                            HorizontalDivider()
+                            EditTextPreference(
+                                title = stringResource(Res.string.longitude),
+                                value = locationInput.longitude,
+                                enabled = state.connected,
+                                keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                                onValueChanged = { lon: Double ->
+                                    if (lon >= -180 && lon <= 180.0) {
+                                        locationInput = locationInput.copy(longitude = lon)
+                                    }
+                                },
+                            )
+                            HorizontalDivider()
+                            EditTextPreference(
+                                title = stringResource(Res.string.altitude),
+                                value = locationInput.altitude ?: 0,
+                                enabled = state.connected,
+                                keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                                onValueChanged = { alt: Int -> locationInput = locationInput.copy(altitude = alt) },
+                            )
+                            HorizontalDivider()
+                            if (settingsPlatform.deviceLocation) {
+                                DeviceLocationButton(
+                                    viewModel = viewModel,
+                                    enabled = state.connected,
+                                    onLocationReceived = { locationInput = it },
+                                )
                             }
-                        },
-                    )
-                    HorizontalDivider()
-                    EditTextPreference(
-                        title = stringResource(Res.string.longitude),
-                        value = locationInput.longitude,
-                        enabled = state.connected,
-                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                        onValueChanged = { lon: Double ->
-                            if (lon >= -180 && lon <= 180.0) {
-                                locationInput = locationInput.copy(longitude = lon)
-                            }
-                        },
-                    )
-                    HorizontalDivider()
-                    EditTextPreference(
-                        title = stringResource(Res.string.altitude),
-                        value = locationInput.altitude ?: 0,
-                        enabled = state.connected,
-                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                        onValueChanged = { alt: Int -> locationInput = locationInput.copy(altitude = alt) },
-                    )
-                    HorizontalDivider()
-                    if (settingsPlatform.deviceLocation) {
-                        DeviceLocationButton(
-                            viewModel = viewModel,
-                            enabled = state.connected,
-                            onLocationReceived = { locationInput = it },
-                        )
+                        } else {
+                            HorizontalDivider()
+                            DropDownPreference(
+                                title = stringResource(Res.string.schema_position_gps_mode),
+                                modifier = Modifier.settingsField(Res.string.schema_position_gps_mode),
+                                enabled = state.connected,
+                                selectedItem = formState.value.gps_mode,
+                                onItemSelected = {
+                                    formState.value =
+                                        formState.value.newBuilder().also { wb -> wb.gps_mode = it }.build()
+                                },
+                            )
+                            HorizontalDivider()
+                            IntervalPreference(
+                                title = stringResource(Res.string.schema_position_gps_update_interval),
+                                modifier = Modifier.settingsField(Res.string.schema_position_gps_update_interval),
+                                summary = stringResource(Res.string.schema_position_gps_update_interval_description),
+                                enabled = state.connected,
+                                configuration = IntervalConfiguration.GPS_UPDATE,
+                                metadata = Config.PositionConfig.gps_update_interval,
+                                selectedValue = formState.value.gps_update_interval,
+                                onValueSelect = {
+                                    formState.value =
+                                        formState.value.newBuilder().also { wb -> wb.gps_update_interval = it }.build()
+                                },
+                            )
+                        }
                     }
-                } else {
-                    HorizontalDivider()
-                    DropDownPreference(
-                        title = stringResource(Res.string.schema_position_gps_mode),
-                        modifier = Modifier.settingsField(Res.string.schema_position_gps_mode),
-                        enabled = state.connected,
-                        selectedItem = formState.value.gps_mode,
-                        onItemSelected = {
-                            formState.value = formState.value.newBuilder().also { wb -> wb.gps_mode = it }.build()
-                        },
-                    )
-                    HorizontalDivider()
-                    IntervalPreference(
-                        title = stringResource(Res.string.schema_position_gps_update_interval),
-                        modifier = Modifier.settingsField(Res.string.schema_position_gps_update_interval),
-                        summary = stringResource(Res.string.schema_position_gps_update_interval_description),
-                        enabled = state.connected,
-                        configuration = IntervalConfiguration.GPS_UPDATE,
-                        metadata = Config.PositionConfig.gps_update_interval,
-                        selectedValue = formState.value.gps_update_interval,
-                        onValueSelect = {
-                            formState.value =
-                                formState.value.newBuilder().also { wb -> wb.gps_update_interval = it }.build()
-                        },
-                    )
                 }
             }
         }

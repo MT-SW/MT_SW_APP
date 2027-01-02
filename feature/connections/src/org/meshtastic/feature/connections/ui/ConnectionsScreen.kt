@@ -251,12 +251,12 @@ internal fun ConfigurationWarningCards(
             isPhysicalDevice = isPhysicalDevice,
         )
 
-    // Emitted only when there is a card to show: an empty column would still take a gap in the caller's spacing.
-    if (!showWarnings || (!regionUnset && !txDisabled)) return
-    Column(verticalArrangement = Arrangement.spacedBy(HeaderItemSpacing)) {
+    // Nothing is emitted while there is no card to show: an empty column would still take a gap in the caller's
+    // spacing. MT_SW: the cards open and close smoothly.
+    ExpandMotion(visible = showWarnings && (regionUnset || txDisabled), spacing = HeaderItemSpacing) {
         // The radio setup row is only offered while the radio is not configured yet (no region); afterwards it just
         // takes room, and the setup stays reachable from Settings.
-        if (regionUnset) {
+        ExpandMotion(visible = regionUnset) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 ListItem(
                     leadingIcon = MeshtasticIcons.Language,
@@ -267,7 +267,7 @@ internal fun ConfigurationWarningCards(
         }
 
         // An unset region already disables transmit and has its own card, so do not blame one root cause twice.
-        if (txDisabled && !regionUnset) {
+        ExpandMotion(visible = txDisabled && !regionUnset) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 ListItem(
                     leadingIcon = MeshtasticIcons.CellTower,

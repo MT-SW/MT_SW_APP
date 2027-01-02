@@ -41,6 +41,7 @@ import org.meshtastic.core.resources.schema_power_sds_secs
 import org.meshtastic.core.resources.schema_power_sds_secs_description
 import org.meshtastic.core.resources.schema_power_wait_bluetooth_secs
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.feature.settings.navigation.ConfigRoute
@@ -112,7 +113,7 @@ fun PowerConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
                                 .build()
                     },
                 )
-                if (formState.value.adc_multiplier_override > 0f) {
+                ExpandMotion(visible = formState.value.adc_multiplier_override > 0f) {
                     HorizontalDivider()
                     EditTextPreference(
                         title = stringResource(Res.string.schema_power_adc_multiplier_override),

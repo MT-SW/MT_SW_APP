@@ -82,6 +82,7 @@ import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditIPv4Preference
 import org.meshtastic.core.ui.component.EditPasswordPreference
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ListItem
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.SwitchPreference
@@ -234,7 +235,7 @@ fun NetworkConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit, onO
                     },
                     enabled = state.connected,
                 )
-                if (formState.value.wifi_enabled) {
+                ExpandMotion(visible = formState.value.wifi_enabled) {
                     HorizontalDivider()
                     EditTextPreference(
                         title = stringResource(Res.string.schema_network_wifi_ssid),

@@ -82,6 +82,7 @@ import org.meshtastic.core.resources.translator_cancel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.OutlinedButton
@@ -199,20 +200,22 @@ internal fun AiStorageRow() {
                 }
             Text(text = summary, style = small, color = muted)
         }
-        when (val m = move) {
-            is AiStorageMove.Moving -> {
-                Text(stringResource(Res.string.ai_storage_moving), style = MaterialTheme.typography.bodySmall)
-                ProgressLine(progress = m.fraction, modifier = Modifier.fillMaxWidth())
+        ExpandMotion(value = move.takeIf { it is AiStorageMove.Moving || it is AiStorageMove.Failed }) { m ->
+            when (m) {
+                is AiStorageMove.Moving -> {
+                    Text(stringResource(Res.string.ai_storage_moving), style = MaterialTheme.typography.bodySmall)
+                    ProgressLine(progress = m.fraction, modifier = Modifier.fillMaxWidth())
+                }
+
+                is AiStorageMove.Failed ->
+                    Text(
+                        text = stringResource(Res.string.ai_storage_failed, reasonText(m.reason)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+
+                else -> Unit
             }
-
-            is AiStorageMove.Failed ->
-                Text(
-                    text = stringResource(Res.string.ai_storage_failed, reasonText(m.reason)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-
-            else -> Unit
         }
         if (computer && i.canChange) {
             ButtonRow {

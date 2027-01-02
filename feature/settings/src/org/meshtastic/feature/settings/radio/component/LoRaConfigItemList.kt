@@ -18,6 +18,8 @@
 
 package org.meshtastic.feature.settings.radio.component
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
@@ -100,6 +102,7 @@ import org.meshtastic.core.ui.component.DropDownItem
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
 import org.meshtastic.core.ui.component.SignedIntegerEditTextPreference
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
 import org.meshtastic.core.ui.util.formatFrequencyMhz
@@ -318,72 +321,78 @@ fun LoRaConfigScreen(
                     },
                 )
                 HorizontalDivider()
-                if (formState.value.use_preset) {
-                    // Restrict the preset list to those legal in the selected region (R7); a null constraint means
-                    // unconstrained, so show every preset. Licensed-only regions disable their presets unless the
-                    // device is flagged as a licensed operator (R8).
-                    val selectedPreset = formState.value.modem_preset
-                    val labels = presetLabels()
-                    val presetItems =
-                        remember(
-                            presetConstraint,
-                            presetsGated,
-                            selectedPreset,
-                            capabilities,
-                            labels,
-                            regionPresetMap,
-                            formState.value.region,
-                        ) {
-                            buildPresetItems(
-                                presetConstraint,
-                                presetsGated,
-                                selectedPreset,
-                                capabilities,
-                                labels,
-                                unmappedRegion = formState.value.region.takeIf { regionPresetMap == null },
+                SwapMotion(formState.value.use_preset, modifier = Modifier.fillMaxWidth()) { on ->
+                    Column {
+                        if (on) {
+                            // Restrict the preset list to those legal in the selected region (R7); a null constraint
+                            // means
+                            // unconstrained, so show every preset. Licensed-only regions disable their presets unless
+                            // the
+                            // device is flagged as a licensed operator (R8).
+                            val selectedPreset = formState.value.modem_preset
+                            val labels = presetLabels()
+                            val presetItems =
+                                remember(
+                                    presetConstraint,
+                                    presetsGated,
+                                    selectedPreset,
+                                    capabilities,
+                                    labels,
+                                    regionPresetMap,
+                                    formState.value.region,
+                                ) {
+                                    buildPresetItems(
+                                        presetConstraint,
+                                        presetsGated,
+                                        selectedPreset,
+                                        capabilities,
+                                        labels,
+                                        unmappedRegion = formState.value.region.takeIf { regionPresetMap == null },
+                                    )
+                                }
+                            DropDownPreference(
+                                title = stringResource(Res.string.schema_lora_modem_preset),
+                                modifier = Modifier.settingsField(Res.string.schema_lora_modem_preset),
+                                summary =
+                                if (presetsGated) {
+                                    stringResource(Res.string.config_lora_modem_preset_licensed_summary)
+                                } else {
+                                    stringResource(Res.string.config_lora_modem_preset_summary)
+                                },
+                                enabled = state.connected,
+                                items = presetItems,
+                                selectedItem = formState.value.modem_preset,
+                                onItemSelected = {
+                                    formState.value =
+                                        formState.value
+                                            .withoutStoredPresetDefaultCodingRate()
+                                            .newBuilder()
+                                            .also { wb -> wb.modem_preset = it }
+                                            .build()
+                                            .withCodingRateOverrideFor(capabilities)
+                                            .withSlotAfter(before = formState.value, radio = loraConfig)
+                                },
+                            )
+                            if (capabilities.supportsCodingRateOverride) {
+                                HorizontalDivider()
+                                CodingRateOverridePreference(
+                                    config = formState.value,
+                                    enabled = state.connected,
+                                    onConfigChange = { formState.value = it },
+                                )
+                            }
+                        } else {
+                            ManualModemSettings(
+                                config = formState.value,
+                                bandwidthSelection = bandwidthSelection,
+                                enabled = state.connected,
+                                focusManager = focusManager,
+                                onConfigChange = {
+                                    formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
+                                },
                             )
                         }
-                    DropDownPreference(
-                        title = stringResource(Res.string.schema_lora_modem_preset),
-                        modifier = Modifier.settingsField(Res.string.schema_lora_modem_preset),
-                        summary =
-                        if (presetsGated) {
-                            stringResource(Res.string.config_lora_modem_preset_licensed_summary)
-                        } else {
-                            stringResource(Res.string.config_lora_modem_preset_summary)
-                        },
-                        enabled = state.connected,
-                        items = presetItems,
-                        selectedItem = formState.value.modem_preset,
-                        onItemSelected = {
-                            formState.value =
-                                formState.value
-                                    .withoutStoredPresetDefaultCodingRate()
-                                    .newBuilder()
-                                    .also { wb -> wb.modem_preset = it }
-                                    .build()
-                                    .withCodingRateOverrideFor(capabilities)
-                                    .withSlotAfter(before = formState.value, radio = loraConfig)
-                        },
-                    )
-                    if (capabilities.supportsCodingRateOverride) {
-                        HorizontalDivider()
-                        CodingRateOverridePreference(
-                            config = formState.value,
-                            enabled = state.connected,
-                            onConfigChange = { formState.value = it },
-                        )
                     }
-                } else {
-                    ManualModemSettings(
-                        config = formState.value,
-                        bandwidthSelection = bandwidthSelection,
-                        enabled = state.connected,
-                        focusManager = focusManager,
-                        onConfigChange = {
-                            formState.value = it.withSlotAfter(before = formState.value, radio = loraConfig)
-                        },
-                    )
                 }
             }
         }

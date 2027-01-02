@@ -205,6 +205,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SidedRow
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.Switch
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsOnLeft
@@ -735,45 +736,49 @@ private fun ObserverDialog(nodes: List<HorizonNodeChoice>, onPick: (HorizonObser
                         Text(text)
                     }
                 }
-                when (step) {
-                    1 ->
-                        ScrollbarLazyColumn(Modifier.heightIn(max = LIST_HEIGHT_DP.dp)) {
-                            items(nodes, key = { it.num }) { node ->
-                                Choice(node.name) { onPick(HorizonObserver.OtherNode(node.num)) }
+                SwapMotion(step, modifier = Modifier.fillMaxWidth()) { shownStep ->
+                    Column {
+                        when (shownStep) {
+                            1 ->
+                                ScrollbarLazyColumn(Modifier.heightIn(max = LIST_HEIGHT_DP.dp)) {
+                                    items(nodes, key = { it.num }) { node ->
+                                        Choice(node.name) { onPick(HorizonObserver.OtherNode(node.num)) }
+                                    }
+                                }
+
+                            2 -> {
+                                OutlinedTextField(
+                                    value = lat,
+                                    onValueChange = { lat = it },
+                                    label = { Text(stringResource(Res.string.latitude)) },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                    shape = InputFieldShape,
+                                    colors = inputFieldColors(),
+                                )
+                                OutlinedTextField(
+                                    value = lon,
+                                    onValueChange = { lon = it },
+                                    label = { Text(stringResource(Res.string.longitude)) },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                    modifier = Modifier.padding(top = 8.dp),
+                                    shape = InputFieldShape,
+                                    colors = inputFieldColors(),
+                                )
+                            }
+
+                            else -> {
+                                Choice(stringResource(Res.string.terrain_horizon_observer_my_node)) {
+                                    onPick(HorizonObserver.MyNode)
+                                }
+                                Choice(thisDeviceLabel()) {
+                                    onPick(HorizonObserver.Phone)
+                                }
+                                Choice(stringResource(Res.string.terrain_horizon_observer_node)) { step = 1 }
+                                Choice(stringResource(Res.string.terrain_horizon_observer_point)) { step = 2 }
                             }
                         }
-
-                    2 -> {
-                        OutlinedTextField(
-                            value = lat,
-                            onValueChange = { lat = it },
-                            label = { Text(stringResource(Res.string.latitude)) },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            shape = InputFieldShape,
-                            colors = inputFieldColors(),
-                        )
-                        OutlinedTextField(
-                            value = lon,
-                            onValueChange = { lon = it },
-                            label = { Text(stringResource(Res.string.longitude)) },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier.padding(top = 8.dp),
-                            shape = InputFieldShape,
-                            colors = inputFieldColors(),
-                        )
-                    }
-
-                    else -> {
-                        Choice(stringResource(Res.string.terrain_horizon_observer_my_node)) {
-                            onPick(HorizonObserver.MyNode)
-                        }
-                        Choice(thisDeviceLabel()) {
-                            onPick(HorizonObserver.Phone)
-                        }
-                        Choice(stringResource(Res.string.terrain_horizon_observer_node)) { step = 1 }
-                        Choice(stringResource(Res.string.terrain_horizon_observer_point)) { step = 2 }
                     }
                 }
             }

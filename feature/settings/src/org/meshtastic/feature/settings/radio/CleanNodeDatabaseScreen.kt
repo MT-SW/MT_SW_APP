@@ -147,7 +147,7 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            if (!onlyMismatchedKeys) {
+            ExpandMotion(visible = !onlyMismatchedKeys) {
                 if (!(onlyUnknownNodes && ignoreDate)) {
                     DaysThresholdFilter(
                         olderThanDays = olderThanDays,
@@ -163,7 +163,7 @@ fun CleanNodeDatabaseScreen(viewModel: CleanNodeDatabaseViewModel, onBack: () ->
                     onCheckedChanged = viewModel::onOnlyUnknownNodesChanged,
                 )
 
-                if (onlyUnknownNodes) {
+                ExpandMotion(visible = onlyUnknownNodes) {
                     Spacer(modifier = Modifier.height(8.dp))
                     SidedRow(
                         control = {

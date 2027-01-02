@@ -60,6 +60,7 @@ import org.meshtastic.core.resources.translator_sessions_empty
 import org.meshtastic.core.resources.translator_sessions_new
 import org.meshtastic.core.resources.translator_sessions_title
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoWindow
 import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.SidedRow
@@ -155,7 +156,7 @@ fun AiHomeScreen(
                         )
                     }
                 }
-                if (modelReady) {
+                ExpandMotion(visible = modelReady) {
                     ButtonRow {
                         TextButton(
                             onClick = {

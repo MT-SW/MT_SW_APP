@@ -84,6 +84,7 @@ import org.meshtastic.core.resources.schema_externalnotification_use_pwm
 import org.meshtastic.core.resources.schema_externalnotification_use_pwm_description
 import org.meshtastic.core.ui.component.DropDownPreference
 import org.meshtastic.core.ui.component.EditTextPreference
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.RegularPreference
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TitledCard
@@ -311,7 +312,7 @@ fun ExternalNotificationConfigScreenCommon(
                         formState.value = formState.value.newBuilder().also { wb -> wb.output = it.toInt() }.build()
                     },
                 )
-                if (formState.value.output != 0) {
+                ExpandMotion(visible = formState.value.output != 0) {
                     HorizontalDivider()
                     SwitchPreference(
                         title = stringResource(Res.string.schema_externalnotification_active),
@@ -337,7 +338,7 @@ fun ExternalNotificationConfigScreenCommon(
                             formState.value.newBuilder().also { wb -> wb.output_buzzer = it.toInt() }.build()
                     },
                 )
-                if (formState.value.output_buzzer != 0) {
+                ExpandMotion(visible = formState.value.output_buzzer != 0) {
                     HorizontalDivider()
                     SwitchPreference(
                         title = stringResource(Res.string.schema_externalnotification_use_pwm),

@@ -147,6 +147,7 @@ import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.RadioButton
 import org.meshtastic.core.ui.component.ReportIssuesDialog
+import org.meshtastic.core.ui.component.SwapMotion
 import org.meshtastic.core.ui.component.SwitchPreference
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.sharedDataDelete
@@ -668,34 +669,49 @@ private fun ModelRow(
                 Text(stringResource(Res.string.ai_model_soon), style = MaterialTheme.typography.bodySmall)
 
             else ->
-                when (state) {
-                    TranslatorModelState.NotDownloaded ->
-                        ButtonRow {
-                            TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
-                        }
+                SwapMotion(state, modifier = Modifier.fillMaxWidth(), contentKey = { it::class }) { shownState ->
+                    Column {
+                        when (shownState) {
+                            TranslatorModelState.NotDownloaded ->
+                                ButtonRow {
+                                    TextButton(onClick = onDownload) {
+                                        Text(stringResource(Res.string.ai_model_download))
+                                    }
+                                }
 
-                    is TranslatorModelState.Downloading -> {
-                        Text(
-                            text = stringResource(Res.string.translator_downloading, (state.progress * 100).toInt()),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        ProgressLine(progress = state.progress, modifier = Modifier.fillMaxWidth())
-                        ButtonRow {
-                            TextButton(onClick = onCancel) { Text(stringResource(Res.string.ai_model_cancel)) }
-                        }
-                    }
+                            is TranslatorModelState.Downloading -> {
+                                Text(
+                                    text =
+                                    stringResource(Res.string.translator_downloading, (shownState.progress * 100).toInt()),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                ProgressLine(progress = shownState.progress, modifier = Modifier.fillMaxWidth())
+                                ButtonRow {
+                                    TextButton(onClick = onCancel) { Text(stringResource(Res.string.ai_model_cancel)) }
+                                }
+                            }
 
-                    TranslatorModelState.Ready -> {
-                        Text(stringResource(Res.string.translator_ready), style = MaterialTheme.typography.bodySmall)
-                        ButtonRow {
-                            TextButton(onClick = onDelete) { Text(stringResource(Res.string.ai_model_delete)) }
-                        }
-                    }
+                            TranslatorModelState.Ready -> {
+                                Text(
+                                    stringResource(Res.string.translator_ready),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                ButtonRow {
+                                    TextButton(onClick = onDelete) { Text(stringResource(Res.string.ai_model_delete)) }
+                                }
+                            }
 
-                    is TranslatorModelState.Failed -> {
-                        Text(stringResource(Res.string.ai_model_failed), style = MaterialTheme.typography.bodySmall)
-                        ButtonRow {
-                            TextButton(onClick = onDownload) { Text(stringResource(Res.string.ai_model_download)) }
+                            is TranslatorModelState.Failed -> {
+                                Text(
+                                    stringResource(Res.string.ai_model_failed),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                ButtonRow {
+                                    TextButton(onClick = onDownload) {
+                                        Text(stringResource(Res.string.ai_model_download))
+                                    }
+                                }
+                            }
                         }
                     }
                 }

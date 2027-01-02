@@ -256,7 +256,7 @@ internal fun TrackRecordingSection() {
         val nodeDb by nodeRepository.nodeDBbyNum.collectAsStateWithLifecycle()
         val myInfo by nodeRepository.myNodeInfo.collectAsStateWithLifecycle()
         var pickingQuietNodes by remember { mutableStateOf(false) }
-        if (pickingQuietNodes) {
+        ExpandMotion(visible = pickingQuietNodes) {
             QuietNodePicker(
                 nodes = nodeDb.values.filter { it.num != myInfo?.myNodeNum },
                 selected = exceptNodes,

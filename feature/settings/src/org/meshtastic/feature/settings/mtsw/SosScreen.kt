@@ -501,7 +501,7 @@ fun SosScreen(onBack: () -> Unit) {
                         )
                     }
                 }
-                if (config.repeatMinutes > 0) {
+                ExpandMotion(visible = config.repeatMinutes > 0) {
                     Text(
                         text = stringResource(Res.string.sos_repeat_count),
                         style = MaterialTheme.typography.bodyMedium,
@@ -526,7 +526,7 @@ fun SosScreen(onBack: () -> Unit) {
                             label = { Text(stringResource(Res.string.sos_repeat_unlimited)) },
                         )
                     }
-                    if (config.repeatCount == SosConfig.UNLIMITED_REPEATS) {
+                    ExpandMotion(visible = config.repeatCount == SosConfig.UNLIMITED_REPEATS) {
                         Text(
                             text = stringResource(Res.string.sos_repeat_unlimited_note),
                             style = MaterialTheme.typography.bodySmall,
