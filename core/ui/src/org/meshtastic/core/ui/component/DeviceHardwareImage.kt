@@ -16,6 +16,9 @@
  */
 package org.meshtastic.core.ui.component
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -36,7 +39,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -61,6 +66,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.size.Size
 import coil3.svg.SvgDecoder
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.DeviceHardware
 import org.meshtastic.core.model.UiOptions
@@ -92,7 +98,10 @@ private const val WHEEL_STEP = 1.2f
 /** MT_SW: drawings whose fuller version is only front and back, with nothing described; it is shown at once. */
 private val FRONT_AND_BACK = setOf("heltec-t096", "heltec-wireless-paper-v1_0", "tlora-t3s3-epaper")
 
-private const val LABELS_ANIMATION_MS = 350
+/** The picture arrives and the descriptions come and go in this time, by the card and window slider in Look. */
+private const val PICTURE_ANIMATION_MS = 900
+private const val PICTURE_GROW = 0.12f
+private const val PICTURE_PREPARE_FRAMES = 2
 private const val LABELS_GROW = 0.15f
 private val NOTE_SIDE = 64.dp
 
@@ -205,6 +214,7 @@ fun DeviceHardwareImage(
     contentDescription: String? = null,
     full: Boolean = false,
     sharpWhenZoomed: Boolean = false,
+    onLoaded: () -> Unit = {},
 ) {
     val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
     val name =
@@ -218,6 +228,8 @@ fun DeviceHardwareImage(
         contentScale = contentScale,
         contentDescription = contentDescription,
         modifier = modifier,
+        onSuccess = { onLoaded() },
+        onError = { onLoaded() },
     )
 }
 
@@ -238,10 +250,20 @@ fun DeviceImageViewer(deviceHardware: DeviceHardware, onDismiss: () -> Unit) {
     val described = name?.let { chosenDeviceDrawing(it, boardOnly = true) }
     val hasLabels = described != null && "$described-duzy" in DEVICE_IMAGE_NAMES && described !in FRONT_AND_BACK
 
+    val scope = rememberCoroutineScope()
+    val resetMs = rememberMotionMillis(PICTURE_ANIMATION_MS, UiOptions.POP_MOTION_SCALE)
+
     fun toggleLabels() {
         labels = !labels
-        zoom = 1f
-        shift = Offset.Zero
+        // An enlarged or moved picture goes back to its place on the way, not in a jump.
+        val fromZoom = zoom
+        val fromShift = shift
+        scope.launch {
+            animate(0f, 1f, animationSpec = tween(resetMs, easing = FastOutSlowInEasing)) { t, _ ->
+                zoom = fromZoom + (1f - fromZoom) * t
+                shift = fromShift * (1f - t)
+            }
+        }
         Logger.i { "Device picture: descriptions ${if (labels) "shown" else "hidden"}" }
     }
 
@@ -325,8 +347,24 @@ private fun ViewedPicture(
     labels: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val shown by animateFloatAsState(if (labels) 1f else 0f, tween(LABELS_ANIMATION_MS))
-    Box(modifier) {
+    val ms = rememberMotionMillis(PICTURE_ANIMATION_MS, UiOptions.POP_MOTION_SCALE)
+    val shown by animateFloatAsState(if (labels) 1f else 0f, tween(ms, easing = FastOutSlowInEasing))
+    // The picture is read and drawn after the window is already there: it grows in then, instead of popping up.
+    var ready by remember { mutableStateOf(false) }
+    val arrival = remember { Animatable(0f) }
+    LaunchedEffect(ready) {
+        if (ready) {
+            repeat(PICTURE_PREPARE_FRAMES) { withFrameNanos {} }
+            arrival.animateTo(1f, tween(ms, easing = FastOutSlowInEasing))
+        }
+    }
+    Box(
+        modifier.graphicsLayer {
+            alpha = arrival.value
+            scaleX = 1f - PICTURE_GROW * (1f - arrival.value)
+            scaleY = scaleX
+        },
+    ) {
         DeviceHardwareImage(
             deviceHardware,
             Modifier.fillMaxSize().graphicsLayer {
@@ -337,6 +375,7 @@ private fun ViewedPicture(
             contentDescription = deviceHardware.displayName,
             full = described == null,
             sharpWhenZoomed = true,
+            onLoaded = { ready = true },
         )
         if (described != null) {
             // The note stands under the described drawing and grows with it.
