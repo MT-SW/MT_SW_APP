@@ -28,7 +28,7 @@ class WindowsNotificationSender internal constructor(private val bridge: Windows
     NativeNotificationSender {
     constructor(appName: String = "MT_SW_APP") : this(JnaWindowsToastBridge(appName))
 
-    override fun send(notification: Notification): Boolean = bridge.show(toastXml(notification))
+    override fun send(notification: Notification): Boolean = bridge.show(toastXml(notification), notification.tag)
 
     /**
      * The toast's description. The link travels in `launch`: Windows hands that text back when the toast is tapped, so

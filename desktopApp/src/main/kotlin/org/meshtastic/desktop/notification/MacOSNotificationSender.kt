@@ -74,6 +74,7 @@ class MacOSNotificationSender internal constructor(private val bridge: MacNotifi
             subtitle = categorySubtitle(notification.category),
             playSound = !notification.isSilent,
             deepLink = notification.deepLink?.let(NotificationDeepLinks::toUri),
+            tag = notification.tag,
         )
     }
 
@@ -110,6 +111,16 @@ internal interface MacNotificationBridge {
     /** Same as [post], with a link the notification carries (reported to the click handler when it is tapped). */
     fun post(title: String, message: String, subtitle: String, playSound: Boolean, deepLink: String?): Boolean =
         post(title, message, subtitle, playSound)
+
+    /** Same, with a [tag]: the notification takes the place of the delivered one with the same tag. */
+    fun post(
+        title: String,
+        message: String,
+        subtitle: String,
+        playSound: Boolean,
+        deepLink: String?,
+        tag: String?,
+    ): Boolean = post(title, message, subtitle, playSound, deepLink)
 
     /** Starts reporting taps on notifications to [onClick] with the link they carry. */
     fun installClickHandler(onClick: (String) -> Unit) {}
@@ -287,12 +298,16 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
     override fun post(title: String, message: String, subtitle: String, playSound: Boolean): Boolean =
         post(title, message, subtitle, playSound, null)
 
+    override fun post(title: String, message: String, subtitle: String, playSound: Boolean, deepLink: String?) =
+        post(title, message, subtitle, playSound, deepLink, null)
+
     override fun post(
         title: String,
         message: String,
         subtitle: String,
         playSound: Boolean,
         deepLink: String?,
+        tag: String?,
     ): Boolean = runCatching {
         val contentClass = classRef("UNMutableNotificationContent") ?: return false
         val requestClass = classRef("UNNotificationRequest") ?: return false
@@ -328,12 +343,14 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
             msg(
                 requestClass,
                 selector("requestWithIdentifier:content:trigger:"),
-                nsString(Uuid.random().toString()) ?: return false,
+                nsString(tag ?: Uuid.random().toString()) ?: return false,
                 content,
                 Pointer.NULL,
             ) ?: return false
 
         val center = msg(centerClass, selector("currentNotificationCenter")) ?: return false
+        // Taken down first: a notification that only replaces a delivered one makes no sound.
+        if (tag != null) removeDelivered(center, tag)
         msg(center, selector("addNotificationRequest:withCompletionHandler:"), request, Pointer.NULL)
         true
     }
@@ -341,6 +358,12 @@ private class JnaMacNotificationBridge : MacNotificationBridge {
             Logger.w(e) { "Failed to post macOS notification" }
             false
         }
+
+    private fun removeDelivered(center: Pointer, tag: String) {
+        val arrayClass = classRef("NSArray") ?: return
+        val identifiers = msg(arrayClass, selector("arrayWithObject:"), nsString(tag) ?: return) ?: return
+        msg(center, selector("removeDeliveredNotificationsWithIdentifiers:"), identifiers)
+    }
 
     private fun classRef(name: String): Pointer? = objcGetClass?.invoke(Pointer::class.java, arrayOf(name)) as? Pointer
 

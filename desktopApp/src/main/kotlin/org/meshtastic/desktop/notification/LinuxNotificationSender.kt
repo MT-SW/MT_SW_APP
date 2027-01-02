@@ -25,6 +25,7 @@ import com.sun.jna.ptr.PointerByReference
 import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.Notification
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -185,6 +186,10 @@ class LinuxNotificationSender(
 
     private val tapWaiters = AtomicInteger(0)
 
+    /** What the daemon calls the shown notification of each tag, and the process waiting for its tap. */
+    private val shownIds = ConcurrentHashMap<String, Int>()
+    private val waiting = ConcurrentHashMap<String, Process>()
+
     @Volatile private var tapActionSupported = true
 
     private val notifySend: String? by lazy {
@@ -216,14 +221,18 @@ class LinuxNotificationSender(
                 Notification.Type.Warning -> "normal"
                 else -> "low"
             }
+        val tag = notification.tag
+        val replaced = tag?.let(shownIds::get)
         val command =
-            listOf(
+            listOfNotNull(
                 exe,
                 "--app-name=$appName",
                 "--urgency=$urgency",
                 "--hint=string:desktop-entry:$desktopEntry",
                 "--action=default=Open",
                 "--wait",
+                "--print-id",
+                replaced?.let { "--replace-id=$it" },
                 "--",
                 notification.title,
                 notification.message,
@@ -235,13 +244,22 @@ class LinuxNotificationSender(
                 Logger.w(e) { "notify-send could not be started" }
                 return false
             }
+        // The one it replaces has nothing left to wait for.
+        tag?.let { waiting.put(it, process) }?.destroy()
         tapWaiters.incrementAndGet()
         Thread {
             try {
                 process.inputStream.bufferedReader().useLines { lines ->
-                    lines.forEach { line -> if (line.trim() == "default") NotificationClicks.clicked(link) }
+                    lines.forEach { line ->
+                        val text = line.trim()
+                        if (text == "default") NotificationClicks.clicked(link)
+                        if (tag != null) text.toIntOrNull()?.let { shownIds[tag] = it }
+                    }
                 }
+            } catch (e: java.io.IOException) {
+                Logger.d(e) { "notify-send: the replaced notification's waiter ended" }
             } finally {
+                tag?.let { waiting.remove(it, process) }
                 tapWaiters.decrementAndGet()
                 process.destroyForcibly()
             }

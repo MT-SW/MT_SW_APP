@@ -43,9 +43,12 @@ import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
-/** Shows a toast described by its XML; `false` when Windows did not take it. */
+/**
+ * Shows a toast described by its XML; `false` when Windows did not take it. A toast with the [tag] of one already shown
+ * takes its place, so a conversation keeps one.
+ */
 internal fun interface WindowsToastBridge {
-    fun show(xml: String): Boolean
+    fun show(xml: String, tag: String?): Boolean
 }
 
 /**
@@ -64,6 +67,7 @@ private const val IID_XML_DOCUMENT = "f7f3a506-1e87-42d6-bcfb-b8c809fa5494"
 private const val IID_XML_DOCUMENT_IO = "6cd0e74e-ee65-4489-9ebf-ca43e87ba637"
 private const val IID_TOAST_MANAGER_STATICS = "50ac103f-d235-4598-bbef-98fe4d1a3ad4"
 private const val IID_TOAST_FACTORY = "04124b20-82c6-4229-b109-fd9ed4662b53"
+private const val IID_TOAST_2 = "9dfb9fd1-143a-490e-90bf-b9fba7132de7"
 private const val IID_TOAST_ACTIVATED_ARGS = "e3bf92f3-c197-436f-8265-0625824f8dac"
 
 /** `TypedEventHandler<ToastNotification, IInspectable>`, derived from that signature by the WinRT rule. */
@@ -75,6 +79,7 @@ private const val SLOT_RELEASE = 2
 private const val SLOT_LOAD_XML = 6
 private const val SLOT_CREATE_NOTIFIER_WITH_ID = 7
 private const val SLOT_CREATE_TOAST = 6
+private const val SLOT_PUT_TAG = 6
 private const val SLOT_ADD_ACTIVATED = 11
 private const val SLOT_SHOW = 6
 private const val SLOT_GET_SETTING = 8
@@ -93,6 +98,9 @@ private const val GUID_BYTES = 16
 /** A toast's events are only delivered while the app holds it, so the latest ones are kept. */
 private const val KEPT_TOASTS = 20
 private const val SHOW_TIMEOUT_SECONDS = 5L
+
+/** The longest tag Windows takes. */
+private const val MAX_TAG_LENGTH = 64
 
 @Suppress("unused")
 private interface CombaseLibrary : Library {
@@ -179,8 +187,8 @@ internal class JnaWindowsToastBridge(private val appName: String) : WindowsToast
     /** Only touched on [thread]. */
     private var session: Session? = null
 
-    override fun show(xml: String): Boolean = try {
-        thread.submit<Boolean> { showOnThread(xml) }.get(SHOW_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+    override fun show(xml: String, tag: String?): Boolean = try {
+        thread.submit<Boolean> { showOnThread(xml, tag) }.get(SHOW_TIMEOUT_SECONDS, TimeUnit.SECONDS)
     } catch (e: TimeoutException) {
         warn(e, "Windows did not answer in ${SHOW_TIMEOUT_SECONDS}s")
     } catch (e: ExecutionException) {
@@ -197,9 +205,9 @@ internal class JnaWindowsToastBridge(private val appName: String) : WindowsToast
         return false
     }
 
-    private fun showOnThread(xml: String): Boolean {
+    private fun showOnThread(xml: String, tag: String?): Boolean {
         val current = session ?: Session(appName).also { session = it }
-        return current.show(xml)
+        return current.show(xml, tag)
     }
 
     /** What is set up once: the libraries, the app's registration, the notifier and the tap handler. */
@@ -226,7 +234,7 @@ internal class JnaWindowsToastBridge(private val appName: String) : WindowsToast
             Logger.i { "Toast: ready (in process, id $APP_USER_MODEL_ID)" }
         }
 
-        fun show(xml: String): Boolean {
+        fun show(xml: String, tag: String?): Boolean {
             // Windows may not know a just registered app until its first toast, so a failed question is not a "no".
             val setting = IntByReference()
             val asked = call(notifier, SLOT_GET_SETTING, setting)
@@ -237,6 +245,7 @@ internal class JnaWindowsToastBridge(private val appName: String) : WindowsToast
             val toast = create(xml)
             var kept = false
             try {
+                if (tag != null) putTag(toast, tag.take(MAX_TAG_LENGTH))
                 val token = LongByReference()
                 val added = call(toast, SLOT_ADD_ACTIVATED, handler.pointer, token)
                 if (added < 0) Logger.w { "Toast: taps will not be seen (0x${Integer.toHexString(added)})" }
@@ -248,6 +257,15 @@ internal class JnaWindowsToastBridge(private val appName: String) : WindowsToast
                 return true
             } finally {
                 if (!kept) release(toast)
+            }
+        }
+
+        private fun putTag(toast: Pointer, tag: String) {
+            val slotted = query(toast, IID_TOAST_2, "IToastNotification2")
+            try {
+                withString(tag) { text -> requireOk("put_Tag", call(slotted, SLOT_PUT_TAG, text)) }
+            } finally {
+                release(slotted)
             }
         }
 
