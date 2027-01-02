@@ -27,6 +27,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.common.util.safeCatching
+import kotlin.coroutines.EmptyCoroutineContext
 
 /** How often the main thread is asked, and how often the answer is looked for. */
 private const val ASK_EVERY_MS = 500L
@@ -66,6 +68,12 @@ internal suspend fun watchThread(watched: CoroutineDispatcher, report: (String) 
 internal fun MainThreadWatch() {
     LaunchedEffect(Unit) {
         val log = Logger.withTag("Hang")
+        // Asked first, without starting anything: a refusal thrown from a started coroutine would also be reported as
+        // unhandled, and in the tests it fails whichever test runs next.
+        if (safeCatching { Dispatchers.Main.isDispatchNeeded(EmptyCoroutineContext) }.isFailure) {
+            log.d { "Czujnik zawieszeń: brak wątku głównego, wyłączony" }
+            return@LaunchedEffect
+        }
         // A test, or a place without a main thread, has nothing to watch: say so and stop instead of failing.
         // The coroutine library wraps that refusal in an exception of its own, so any failure is caught here.
         @Suppress("TooGenericExceptionCaught")

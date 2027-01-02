@@ -547,7 +547,11 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                         colors = inputFieldColors(),
                         modifier =
                         Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent {
-                            sendOnEnter(it, canSend = !state.busy && state.input.isNotBlank(), onSend = viewModel::send)
+                            sendOnEnter(
+                                it,
+                                canSend = !state.busy && state.input.isNotBlank(),
+                                onSend = viewModel::send,
+                            )
                         },
                     )
                     // The buttons start from the right edge: "send" is the last one, right under the thumb.
