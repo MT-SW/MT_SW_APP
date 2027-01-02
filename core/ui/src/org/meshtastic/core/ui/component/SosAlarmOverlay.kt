@@ -58,6 +58,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.SosReply
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.sos_alarm_confirm
@@ -103,7 +104,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     val alert by center.alert.collectAsStateWithLifecycle()
     val current = alert ?: return
     val openConversation = {
-        uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/messages/${current.contactKey}"))
+        uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(current.contactKey)}"))
     }
     LaunchedEffect(current.id) { if (!current.test) openConversation() }
 

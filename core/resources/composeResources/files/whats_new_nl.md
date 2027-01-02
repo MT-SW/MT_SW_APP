@@ -11,6 +11,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Berichtmeldingen.** Op Android heeft elk gesprek een eigen melding, en een tik opent juist dat gesprek.
 - **Positie van de computer.** De knop die de vaste positie uit uw locatie overneemt, werkt nu ook op de computer.
 - **Vaste positie vanaf de telefoon.** Op Android vraagt de app, als ze geen toegang tot de precieze locatie heeft, er eerst om, en u kiest precies of bij benadering.
 - **Verkeer in Netwerkstatus.** In plaats van steeds groeiende tellers zie je het tempo: pakketten per minuut, uur of dag (jouw keuze), naast de aantallen van het laatste uur, vandaag en 24 uur. Bij lange bereiken en in het netwerkoverzicht verschijnen trends per dagdeel, dag van de week en uur (gemiddelden, benaderd).

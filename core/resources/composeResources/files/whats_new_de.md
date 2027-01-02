@@ -11,6 +11,7 @@
 - **Computer:** Eine Datei startup.log protokolliert jeden Start; stoppt ein Fehler die App, nennt eine Meldung die Ursache und diese Datei.
 - **TV:** Die Karte in der FOSS-Version funktioniert mit der Fernbedienung.
 ## better | Verbesserungen
+- **Nachrichtenbenachrichtigungen.** Unter Android hat jede Unterhaltung ihre eigene Benachrichtigung, und Antippen öffnet genau diese.
 - **Position vom Computer.** Die Schaltfläche, die die feste Position aus dem Standort übernimmt, funktioniert jetzt auch am Computer.
 - **Feste Position vom Telefon.** Unter Android fragt die App, wenn sie keinen genauen Standortzugriff hat, zuerst danach, und Sie wählen genau oder ungefähr.
 - **Verkehr im Netzzustand.** Statt immer größer werdender Zähler sehen Sie die Rate: Pakete pro Minute, Stunde oder Tag (Sie wählen), neben den Zählwerten der letzten Stunde, von heute und der letzten 24 Stunden. Bei langen Zeiträumen und in der Netzübersicht erscheinen Trends nach Tageszeit, Wochentag und Stunde (Durchschnitte, ungefähr).

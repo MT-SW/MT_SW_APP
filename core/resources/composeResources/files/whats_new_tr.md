@@ -11,6 +11,7 @@
 - **Bilgisayar:** her açılışı bir startup.log dosyası kaydeder; bir hata uygulamayı durdurursa, bir mesaj nedeni ve bu dosyayı belirtir.
 - **TV:** FOSS sürümündeki harita kumandayla çalışır.
 ## better | İyileştirmeler
+- **Mesaj bildirimleri.** Android’de her konuşmanın kendi bildirimi var ve dokununca o konuşma açılır.
 - **Bilgisayardan konum.** Sabit konumu bulunduğunuz yerden ayarlayan düğme artık bilgisayarda da çalışıyor.
 - **Telefondan sabit konum.** Android’de uygulamanın kesin konum erişimi yoksa önce izin ister; kesin veya yaklaşık konumu siz seçersiniz.
 **Ağ sağlığında trafik.** Sürekli büyüyen sayaçlar yerine hızı görürsünüz: dakika, saat veya gün başına paket (seçiminize göre), son bir saat, bugün ve 24 saat sayılarının yanında. Uzun aralıklarda ve ağ özetinde gün içindeki zamana, haftanın gününe ve saate göre eğilimler görünür (ortalamalar, yaklaşık).

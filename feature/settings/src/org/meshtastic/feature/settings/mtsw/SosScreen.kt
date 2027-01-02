@@ -55,6 +55,7 @@ import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.SosAck
 import org.meshtastic.core.repository.SosAckEntry
 import org.meshtastic.core.repository.SosAckExport
@@ -984,7 +985,7 @@ private fun SosHistoryList(entries: List<SosHistoryEntry>, onClear: () -> Unit, 
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             ButtonRow {
-                TextButton(onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") }) {
+                TextButton(onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}") }) {
                     Text(stringResource(Res.string.sos_alarm_open))
                 }
                 val sender = entry.senderNum

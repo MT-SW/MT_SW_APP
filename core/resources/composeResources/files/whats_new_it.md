@@ -11,6 +11,7 @@
 - **Computer:** un file startup.log registra ogni avvio; se un errore ferma l'app, un messaggio indica la causa e questo file.
 - **TV:** la mappa nella versione FOSS funziona con il telecomando.
 ## better | Miglioramenti
+- **Notifiche dei messaggi.** Su Android ogni conversazione ha la propria notifica e un tocco apre proprio quella.
 - **Posizione dal computer.** Il pulsante che imposta la posizione fissa dalla tua posizione ora funziona anche sul computer.
 - **Posizione fissa dal telefono.** Su Android, quando l’app non ha accesso alla posizione precisa, prima lo chiede e tu scegli precisa o approssimativa.
 - **Traffico in Condizione della rete.** Invece di contatori che crescono sempre vedi la velocità: pacchetti al minuto, all’ora o al giorno (a tua scelta), accanto ai conteggi dell’ultima ora, di oggi e delle ultime 24 ore. Sugli intervalli lunghi e nel riepilogo della rete compaiono le tendenze per momento della giornata, giorno della settimana e ora (medie, approssimative).

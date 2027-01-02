@@ -11,6 +11,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- **Oznámení o zprávách.** V Androidu má každá konverzace vlastní oznámení a klepnutí otevře právě ji.
 - **Poloha z počítače.** Tlačítko pro nastavení pevné polohy podle vaší polohy nyní funguje i na počítači.
 - **Pevná poloha z telefonu.** Na Androidu, když aplikace nemá přístup k přesné poloze, o něj nejprve požádá a vy zvolíte přesnou nebo přibližnou.
 - **Provoz v „Stavu sítě“.** Místo stále rostoucích počítadel vidíte rychlost: pakety za minutu, hodinu nebo den (podle vaší volby), vedle počtů za poslední hodinu, dnes a za 24 hodin. U dlouhých rozsahů a v přehledu sítě se objevují trendy podle denní doby, dne v týdnu a hodiny (průměry, přibližně).

@@ -43,6 +43,7 @@ import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.ReceivedJournalEntry
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.journal_channel
@@ -161,7 +162,7 @@ private fun EntryCard(entry: ReceivedJournalEntry, node: Node?) {
             InsetDivider(inset = 0.dp)
             Text(entry.text, style = MaterialTheme.typography.bodyLarge)
             OutlinedButton(
-                onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/messages/${entry.contactKey}") },
+                onClick = { AssistantLinks.open("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(entry.contactKey)}") },
                 modifier = Modifier.align(buttonsAlignment()),
             ) {
                 Text(stringResource(Res.string.sos_alarm_open))

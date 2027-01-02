@@ -11,6 +11,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- **Obavijesti o porukama.** Na Androidu svaki razgovor ima svoju obavijest, a dodir otvara upravo njega.
 - **Položaj s računala.** Gumb za postavljanje fiksnog položaja iz vaše lokacije sada radi i na računalu.
 - **Fiksni položaj s telefona.** Na Androidu, kad aplikacija nema pristup preciznoj lokaciji, prvo ga zatraži, a vi birate preciznu ili približnu.
 - **Promet u Stanju mreže.** Umjesto brojila koja samo rastu vidite brzinu: paketi po minuti, satu ili danu (po izboru), uz brojke za zadnji sat, danas i 24 sata. Na dugim rasponima i u sažetku mreže pojavljuju se trendovi po dobu dana, danu u tjednu i satu (prosjeci, približno).

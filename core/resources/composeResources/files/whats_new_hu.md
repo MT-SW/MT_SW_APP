@@ -11,6 +11,7 @@
 - **Számítógép:** a startup.log fájl minden indítást rögzít; ha hiba leállítja az alkalmazást, egy üzenet megnevezi az okot és ezt a fájlt.
 - **TV:** a térkép a FOSS verzióban működik a távirányítóval.
 ## better | Fejlesztések
+- **Üzenetértesítések.** Androidon minden beszélgetésnek saját értesítése van, és koppintásra az nyílik meg.
 - **Pozíció a számítógépről.** A rögzített pozíciót a helyzetéből beállító gomb mostantól számítógépen is működik.
 - **Rögzített pozíció a telefonról.** Androidon, ha az alkalmazásnak nincs hozzáférése a pontos helyhez, először engedélyt kér, és Ön választja a pontos vagy a hozzávetőleges helyet.
 - **Forgalom a Hálózati állapot részben.** A folyamatosan nőtő számlálók helyett a sebességet látod: csomag percenként, óránként vagy naponta (ahogy szeretnéd), az utolsó óra, a mai nap és az utolsó 24 óra számai mellett. Hosszú tartományokban és a hálózati összefoglalóban megjelennek a napszak, a hét napja és az óra szerinti tendenciák (átlagok, közelítőleg).

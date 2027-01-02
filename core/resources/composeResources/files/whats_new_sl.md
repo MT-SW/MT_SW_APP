@@ -11,6 +11,7 @@
 - **Računalnik:** datoteka startup.log beleži vsak zagon; če napaka ustavi aplikacijo, sporočilo navede vzrok in to datoteko.
 - **TV:** zemljevid v različici FOSS deluje z daljincem.
 ## better | Izboljšave
+- **Obvestila o sporočilih.** V Androidu ima vsak pogovor svoje obvestilo, dotik pa odpre prav njega.
 - **Položaj iz računalnika.** Gumb za nastavitev stalnega položaja z vaše lokacije zdaj deluje tudi v računalniku.
 - **Stalni položaj s telefona.** V Androidu, kadar aplikacija nima dostopa do natančne lokacije, najprej zaprosi zanj, vi pa izberete natančno ali približno.
 **Promet v Zdravju omrežja.** Namesto vedno naraščajočih števcev vidite hitrost: paketi na minuto, uro ali dan (po vaši izbiri), poleg števila za zadnjo uro, danes in 24 ur. Pri dolgih obdobjih in v povzetku omrežja se prikažejo trendi po delu dneva, dnevu v tednu in uri (povprečja, približno).

@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- **Njoftimet e mesazheve.** Në Android çdo bisedë ka njoftimin e vet dhe prekja hap pikërisht atë.
 - **Pozicion nga kompjuteri.** Butoni që cakton pozicionin fiks nga vendndodhja juaj tani punon edhe në kompjuter.
 - **Pozicion fiks nga telefoni.** Në Android, kur aplikacioni nuk ka qasje në vendndodhjen e saktë, së pari e kërkon atë dhe ju zgjidhni të saktë ose të përafërt.
 **Trafiku në Shëndeti i rrjetit.** Në vend të numëruesve që rriten vazhdimisht, shihni shpejtësinë: paketa për minutë, orë ose ditë (sipas zgjedhjes suaj), pranë numrave të orës së fundit, sot dhe 24 orëve. Në intervale të gjata dhe në përmbledhjen e rrjetit shfaqen tendencat sipas pjesës së ditës, ditës së javës dhe orës (mesatare, përafërsisht).

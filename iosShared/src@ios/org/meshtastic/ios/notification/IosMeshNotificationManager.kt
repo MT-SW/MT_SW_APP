@@ -21,6 +21,7 @@ import org.meshtastic.core.model.MeshBeaconOffer
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.effectiveLongName
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.Notification
 import org.meshtastic.core.repository.NotificationManager
@@ -48,7 +49,7 @@ private const val NETWORK_REPORT_NOTIFICATION_ID = 0x4D5454
 
 /** The same link Android uses: a tap opens the conversation the notification came from. */
 private fun openMessageLink(contactKey: String, deviceAddress: String? = null) =
-    "$DEEP_LINK_BASE_URI/messages/$contactKey" + (deviceAddress?.let { "?device=$it" } ?: "")
+    "$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(contactKey)}" + (deviceAddress?.let { "?device=$it" } ?: "")
 
 private const val SOS_ALARM_ID = 3
 private const val SOS_REPEATS = 60

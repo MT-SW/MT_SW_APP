@@ -11,6 +11,7 @@
 - **Computador:** um ficheiro startup.log regista cada arranque; se um erro parar a aplicação, uma mensagem indica a causa e esse ficheiro.
 - **TV:** o mapa na versão FOSS funciona com o comando.
 ## better | Melhorias
+- **Notificações de mensagens.** No Android cada conversa tem a sua própria notificação, e um toque abre essa conversa.
 - **Posição a partir do computador.** O botão que define a posição fixa a partir da sua localização funciona agora também no computador.
 - **Posição fixa a partir do telefone.** No Android, quando a aplicação não tem acesso à localização precisa, primeiro pede-o e escolhe precisa ou aproximada.
 - **Tráfego em Estado da rede.** Em vez de contadores que não param de subir, vê o ritmo: pacotes por minuto, hora ou dia (à sua escolha), ao lado das contagens da última hora, de hoje e de 24 horas. Em intervalos longos e no resumo da rede aparecem tendências por período do dia, dia da semana e hora (médias, aproximadas).

@@ -11,6 +11,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Notificări pentru mesaje.** Pe Android fiecare conversație are propria notificare, iar o atingere o deschide pe aceea.
 - **Poziție de pe computer.** Butonul care stabilește poziția fixă din locația dumneavoastră funcționează acum și pe computer.
 - **Poziție fixă de pe telefon.** Pe Android, când aplicația nu are acces la locația precisă, mai întâi îl cere, iar dumneavoastră alegeți precisă sau aproximativă.
 - **Trafic în Starea rețelei.** În loc de contoare care tot cresc, vezi ritmul: pachete pe minut, oră sau zi (alegi tu), lângă numărul din ultima oră, de azi și din ultimele 24 de ore. La intervale lungi și în sumarul rețelei apar tendințele pe moment al zilei, zi a săptămânii și oră (medii, aproximative).
