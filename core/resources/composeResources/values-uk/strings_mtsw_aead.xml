@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Посилене шифрування</string>
+    <string name="channel_aead_description">Новий спосіб шифрування каналу (use_aead): виявляє також підроблені та змінені повідомлення. Потрібна новіша прошивка. Увімкніть у всіх на каналі, інакше не прочитаєте повідомлення одне одного.</string>
+</resources>

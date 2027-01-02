@@ -11,6 +11,7 @@
 - **Dator:** en fil startup.log registrerar varje start; om ett fel stoppar appen visar ett meddelande orsaken och den här filen.
 - **TV:** kartan i FOSS-versionen fungerar med fjärrkontrollen.
 ## better | Förbättringar
+- Förstärkt kryptering: Ett nytt sätt att kryptera kanalen (use_aead): upptäcker även förfalskade och ändrade meddelanden. Kräver nyare firmware. Slå på det hos alla på kanalen, annars kan ni inte läsa varandra.
 - **Mjukt även i resten av appen.** Fält och kort i inställningar och noddetaljer, paneler på kartan, SOS-larmet, laddningsskärmar och enhetslistor dyker inte längre upp plötsligt. De försvinner också mjukt, kort i de långa listorna med radioinställningar glider på plats och ett ändrat mätvärde blinkar till.
 - Kartorna för grannar, rutt och nätsökning glider in nedifrån.
 - **Rullning i listor uppåt och nedåt.** Den tar alltid lika lång tid och rycker inte längre vid kort med olika höjd, även på Android.

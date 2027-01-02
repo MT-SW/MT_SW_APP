@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- Enkriptim i përforcuar: Një mënyrë e re për të enkriptuar kanalin (use_aead): zbulon edhe mesazhe të falsifikuara dhe të ndryshuara. Kërkon firmware më të ri. Aktivizojeni te të gjithë në kanal, përndryshe nuk mund të lexoni njëri-tjetrin.
 - **Rrjedhshëm edhe në pjesën tjetër të aplikacionit.** Fushat dhe kartat te cilësimet dhe detajet e nyjës, panelet në hartë, alarmi SOS, ekranet e ngarkimit dhe listat e pajisjeve nuk shfaqen më papritur. Ato zhduken po ashtu butë, kartat në listat e gjata të cilësimeve të radios rrëshqasin në vend dhe një matje e ndryshuar pulson shkurt.
 - Hartat e fqinjëve, të rrugës dhe të kërkimit të rrjeteve rrëshqasin nga poshtë.
 - **Lëvizja e listave lart e poshtë.** Zgjat gjithmonë njësoj dhe nuk kërcen më me karta me lartësi të ndryshme, edhe në Android.

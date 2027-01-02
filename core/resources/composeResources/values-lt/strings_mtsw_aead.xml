@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Sustiprintas šifravimas</string>
+    <string name="channel_aead_description">Naujas kanalo šifravimo būdas (use_aead): aptinka ir suklastotas bei pakeistas žinutes. Reikia naujesnės programinės aparatinės įrangos. Įjunkite visiems kanale, kitaip neperskaitysite vieni kitų žinučių.</string>
+</resources>

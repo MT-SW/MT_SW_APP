@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Chifraj ranfòse</string>
+    <string name="channel_aead_description">Yon nouvo fason pou chifre kanal la (use_aead): li detekte tou mesaj fo ak mesaj ki chanje. Li mande yon firmware ki pi nouvo. Aktive li pou tout moun sou kanal la, sinon nou p ap ka li mesaj youn lòt.</string>
+</resources>

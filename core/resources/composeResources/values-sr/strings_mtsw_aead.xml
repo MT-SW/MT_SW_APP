@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Појачано шифровање</string>
+    <string name="channel_aead_description">Нови начин шифровања канала (use_aead): открива и кривотворене и измењене поруке. Потребан је новији фирмвер. Укључите га свима на каналу, иначе нећете моћи да читате једни друге.</string>
+</resources>

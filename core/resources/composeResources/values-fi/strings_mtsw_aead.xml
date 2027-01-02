@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Vahvempi salaus</string>
+    <string name="channel_aead_description">Uusi tapa salata kanava (use_aead): havaitsee myös väärennetyt ja muutetut viestit. Vaatii uudemman laiteohjelmiston. Ota käyttöön kaikilla kanavalla, muuten ette voi lukea toistenne viestejä.</string>
+</resources>

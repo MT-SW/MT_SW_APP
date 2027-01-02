@@ -11,6 +11,7 @@
 - **Tietokone:** tiedosto startup.log kirjaa jokaisen käynnistyksen; jos virhe pysäyttää sovelluksen, viesti kertoo syyn ja tämän tiedoston.
 - **TV:** kartta FOSS-versiossa toimii kaukosäätimellä.
 ## better | Parannukset
+- Vahvempi salaus: Uusi tapa salata kanava (use_aead): havaitsee myös väärennetyt ja muutetut viestit. Vaatii uudemman laiteohjelmiston. Ota käyttöön kaikilla kanavalla, muuten ette voi lukea toistenne viestejä.
 - **Sujuvuutta myös muualla sovelluksessa.** Asetusten ja solmun tietojen kentät ja kortit, kartan paneelit, SOS-hälytys, latausnäytöt ja laiteluettelot eivät enää ponnahda esiin. Ne myös katoavat sulavasti, radion asetusten pitkien luetteloiden kortit liukuvat paikalleen ja muuttunut lukema välähtää hetkeksi.
 - Naapurien, reitin ja verkkohaun kartat liukuvat esiin alhaalta.
 - **Luetteloiden vieritys ylös ja alas.** Se kestää aina yhtä kauan eikä nyi eri korkuisten korttien kohdalla, myös Androidissa.

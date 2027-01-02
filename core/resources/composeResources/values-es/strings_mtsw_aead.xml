@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Cifrado reforzado</string>
+    <string name="channel_aead_description">Una nueva forma de cifrar el canal (use_aead): también detecta mensajes falsificados y alterados. Requiere firmware más nuevo. Actívalo en todos los del canal o no podréis leeros.</string>
+</resources>

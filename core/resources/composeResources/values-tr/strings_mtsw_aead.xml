@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Güçlendirilmiş şifreleme</string>
+    <string name="channel_aead_description">Kanalı şifrelemenin yeni yolu (use_aead): sahte ve değiştirilmiş mesajları da algılar. Daha yeni yazılım gerektirir. Kanaldaki herkeste açın, yoksa birbirinizi okuyamazsınız.</string>
+</resources>

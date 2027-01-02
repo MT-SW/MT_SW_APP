@@ -436,7 +436,7 @@ fun rememberConsoleDeviceLabels(): ConsoleDeviceLabels {
             Res.string.console_cmd_notify_usage,
         )
     val argStop = stringResource(Res.string.console_arg_stop)
-    val channelFields = stringResource(Res.string.console_arg_channel_fields)
+    val channelFields = stringResource(Res.string.console_arg_channel_fields) + ",$FIELD_USE_AEAD"
     val argChannel = stringResource(Res.string.console_arg_channel)
     val argTo = stringResource(Res.string.console_arg_to)
     val argConfirm = stringResource(Res.string.console_arg_confirm)
@@ -850,6 +850,7 @@ fun buildDeviceCommands(
                             line(CHANNEL_FIELD_PSK, "base64:${channel.psk.base64()}"),
                             line(CHANNEL_FIELD_UPLINK, "${channel.uplink_enabled}"),
                             line(CHANNEL_FIELD_DOWNLINK, "${channel.downlink_enabled}"),
+                            line(CHANNEL_FIELD_AEAD, "${channel.use_aead}"),
                         )
                     }
                 ConsoleResult(setLines + channelLines)
@@ -903,6 +904,9 @@ fun buildDeviceCommands(
 
                         CHANNEL_FIELD_DOWNLINK ->
                             flag?.let { current.newBuilder().also { b -> b.downlink_enabled = it }.build() }
+
+                        CHANNEL_FIELD_AEAD ->
+                            flag?.let { current.newBuilder().also { b -> b.use_aead = it }.build() }
 
                         else -> flag?.let { current }
                     }
@@ -1107,6 +1111,10 @@ private const val CHANNEL_FIELD_PSK = 1
 private const val CHANNEL_FIELD_UPLINK = 2
 private const val CHANNEL_FIELD_DOWNLINK = 3
 private const val CHANNEL_FIELD_ENABLED = 4
+private const val CHANNEL_FIELD_AEAD = 5
+
+/** The name in the protocol, the same in every language (as typed in other tools). */
+private const val FIELD_USE_AEAD = "use_aead"
 private const val PSK_RANDOM_BYTES = 32
 
 private fun quote(text: String) = if (text.isEmpty() || text.any { it.isWhitespace() }) "\"$text\"" else text

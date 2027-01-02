@@ -11,6 +11,7 @@
 - **Kompiuteris:** startup.log faile įrašomas kiekvienas paleidimas; jei klaida sustabdo programą, pranešime nurodoma priežastis ir šis failas.
 - **TV:** žemėlapis FOSS versijoje veikia su pultu.
 ## better | Patobulinimai
+- Sustiprintas šifravimas: Naujas kanalo šifravimo būdas (use_aead): aptinka ir suklastotas bei pakeistas žinutes. Reikia naujesnės programinės aparatinės įrangos. Įjunkite visiems kanale, kitaip neperskaitysite vieni kitų žinučių.
 - **Sklandu ir likusioje programėlėje.** Nustatymų ir mazgo informacijos laukai bei kortelės, žemėlapio skydeliai, SOS pavojaus signalas, įkėlimo ekranai ir įrenginių sąrašai nebeiššoka staiga. Jie taip pat sklandžiai išnyksta, ilguose radijo nustatymų sąrašuose kortelės nuslenka į vietą, o pasikeitęs rodmuo trumpai sumirksi.
 - Kaimynų, maršruto ir tinklų paieškos žemėlapiai įslenka iš apačios.
 - **Sąrašų slinkimas aukštyn ir žemyn.** Visada trunka vienodai ir nebetrūkčioja su skirtingo aukščio kortelėmis, taip pat ir „Android“.

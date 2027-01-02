@@ -11,6 +11,7 @@
 - **Ordenador:** un archivo startup.log registra cada inicio; si un error detiene la app, un mensaje indica la causa y ese archivo.
 - **TV:** el mapa de la versión FOSS funciona con el mando.
 ## better | Mejoras
+- Cifrado reforzado: Una nueva forma de cifrar el canal (use_aead): también detecta mensajes falsificados y alterados. Requiere firmware más nuevo. Actívalo en todos los del canal o no podréis leeros.
 - **Fluidez también en el resto de la aplicación.** Los campos y tarjetas de ajustes y detalles del nodo, los paneles del mapa, la alarma SOS, las pantallas de carga y las listas de dispositivos ya no aparecen de golpe. También desaparecen con suavidad, las tarjetas de las listas largas de ajustes de la radio se deslizan a su sitio y una lectura que cambia parpadea brevemente.
 - Los mapas de vecinos, de ruta y de búsqueda de redes entran desde abajo.
 - **Desplazamiento de listas arriba y abajo.** Siempre dura lo mismo y ya no da tirones con tarjetas de distinta altura, también en Android.

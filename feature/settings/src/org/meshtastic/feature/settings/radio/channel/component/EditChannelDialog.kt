@@ -40,6 +40,8 @@ import org.meshtastic.core.model.util.isRadioMuted
 import org.meshtastic.core.model.util.withRadioMute
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
+import org.meshtastic.core.resources.channel_aead_description
+import org.meshtastic.core.resources.channel_aead_title
 import org.meshtastic.core.resources.channel_description
 import org.meshtastic.core.resources.channel_description_summary
 import org.meshtastic.core.resources.channel_name
@@ -146,6 +148,15 @@ fun EditChannelDialog(
                         pskEditState = pskEditState.copy(generatedPskForName = false, pskExplicitlyEdited = true)
                         channelInput = channelInput.newBuilder().also { wb -> wb.psk = Channel.getRandomKey() }.build()
                     },
+                )
+
+                SwitchPreference(
+                    title = stringResource(Res.string.channel_aead_title),
+                    summary = stringResource(Res.string.channel_aead_description),
+                    checked = channelInput.use_aead,
+                    enabled = true,
+                    onCheckedChange = { channelInput = channelInput.newBuilder().also { wb -> wb.use_aead = it }.build() },
+                    padding = PaddingValues(0.dp),
                 )
 
                 SwitchPreference(

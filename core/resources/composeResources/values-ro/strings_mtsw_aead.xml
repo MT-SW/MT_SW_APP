@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Criptare întărită</string>
+    <string name="channel_aead_description">Un mod nou de a cripta canalul (use_aead): detectează și mesajele falsificate sau modificate. Necesită firmware mai nou. Activați-o la toți de pe canal, altfel nu vă puteți citi mesajele.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Forsterket kryptering</string>
+    <string name="channel_aead_description">En ny måte å kryptere kanalen på (use_aead): den oppdager også forfalskede og endrede meldinger. Krever nyere fastvare. Slå den på hos alle på kanalen, ellers kan dere ikke lese hverandre.</string>
+</resources>

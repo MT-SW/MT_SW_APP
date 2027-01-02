@@ -11,6 +11,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- Criptare întărită: Un mod nou de a cripta canalul (use_aead): detectează și mesajele falsificate sau modificate. Necesită firmware mai nou. Activați-o la toți de pe canal, altfel nu vă puteți citi mesajele.
 - **Fluid și în restul aplicației.** Câmpurile și cardurile din setări și detaliile nodului, panourile de pe hartă, alarma SOS, ecranele de încărcare și listele de dispozitive nu mai apar brusc. De asemenea, dispar lin, cardurile din listele lungi de setări ale radioului alunecă la locul lor, iar o valoare modificată clipește scurt.
 - Hărțile vecinilor, ale traseului și ale căutării de rețele intră de jos.
 - **Derularea listelor în sus și în jos.** Durează mereu la fel și nu mai sacadează la carduri de înălțimi diferite, și pe Android.

@@ -11,6 +11,7 @@
 - **Počítač:** soubor startup.log zapisuje každé spuštění; pokud chyba aplikaci zastaví, zpráva uvede příčinu a tento soubor.
 - **TV:** mapa ve verzi FOSS funguje s dálkovým ovladačem.
 ## better | Vylepšení
+- Posílené šifrování: Nový způsob šifrování kanálu (use_aead): odhalí i podvržené a upravené zprávy. Vyžaduje novější firmware. Zapněte ho všem na kanálu, jinak si zprávy nepřečtete.
 - **Plynule i ve zbytku aplikace.** Pole a karty v nastavení a podrobnostech uzlu, panely na mapě, alarm SOS, načítací obrazovky a seznamy zařízení už nevyskakují. Také plynule mizí, karty v dlouhých seznamech nastavení rádia se plynule posouvají a změněná hodnota krátce blikne.
 - Mapy sousedů, trasy a hledání sítí vyjíždějí zespodu.
 - **Posouvání seznamů nahoru a dolů.** Trvá vždy stejně dlouho a necuká u karet různé výšky, také na Androidu.

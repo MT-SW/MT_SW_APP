@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Sterkere versleuteling</string>
+    <string name="channel_aead_description">Een nieuwe manier om het kanaal te versleutelen (use_aead): herkent ook vervalste en gewijzigde berichten. Vereist nieuwere firmware. Zet dit aan bij iedereen op het kanaal, anders kunnen jullie elkaar niet lezen.</string>
+</resources>

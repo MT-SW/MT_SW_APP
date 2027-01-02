@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Styrkt dulkóðun</string>
+    <string name="channel_aead_description">Ný leið til að dulkóða rásina (use_aead): greinir líka fölsuð og breytt skilaboð. Krefst nýrri fastbúnaðar. Kveiktu á henni hjá öllum á rásinni, annars getið þið ekki lesið hvert annað.</string>
+</resources>

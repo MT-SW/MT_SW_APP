@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Tugevdatud krüpteering</string>
+    <string name="channel_aead_description">Uus viis kanali krüpteerimiseks (use_aead): tuvastab ka võltsitud ja muudetud sõnumid. Vajab uuemat püsivara. Lülitage see sisse kõigil kanali kasutajatel, muidu te üksteise sõnumeid ei loe.</string>
+</resources>

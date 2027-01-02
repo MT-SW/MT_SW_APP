@@ -11,6 +11,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- Pojačano šifriranje: Novi način šifriranja kanala (use_aead): otkriva i krivotvorene i izmijenjene poruke. Potreban je noviji firmware. Uključite ga svima na kanalu, inače nećete moći čitati jedni druge.
 - **Glatko i u ostatku aplikacije.** Polja i kartice u postavkama i detaljima čvora, ploče na karti, SOS alarm, zasloni učitavanja i popisi uređaja više ne iskaču naglo. Također glatko nestaju, kartice u dugim popisima postavki radija klize na svoje mjesto, a promijenjeno očitanje kratko zatreperi.
 - Karte susjeda, rute i pretraživanja mreža klize odozdo.
 - **Pomicanje popisa gore i dolje.** Uvijek traje jednako i više ne trza kod kartica različite visine, također na Androidu.

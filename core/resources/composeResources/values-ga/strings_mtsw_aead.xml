@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">Criptiú níos láidre</string>
+    <string name="channel_aead_description">Bealach nua chun an cainéal a chriptiú (use_aead): braitheann sé teachtaireachtaí bréige agus athraithe freisin. Teastaíonn dochtearraí níos nuaí. Cuir ar siúl é ag gach duine ar an gcainéal, nó ní léifidh sibh teachtaireachtaí a chéile.</string>
+</resources>

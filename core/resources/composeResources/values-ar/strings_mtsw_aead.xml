@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_aead_title">تشفير مُعزَّز</string>
+    <string name="channel_aead_description">طريقة جديدة لتشفير القناة (use_aead): تكتشف أيضًا الرسائل المزورة والمعدلة. تتطلب برنامجًا ثابتًا أحدث. فعّلها لدى كل من على القناة، وإلا فلن تقرأوا رسائل بعضكم.</string>
+</resources>

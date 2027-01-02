@@ -99,6 +99,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Powiadomienia o wiadomościach (z oryginału).** Na Androidzie każda rozmowa ma własne powiadomienie, a dotknięcie otwiera właśnie ją.
 * **Powiadomienia na komputerze.** Na Windows i macOS powiadomienia o wiadomościach są zebrane w grupy, osobną dla każdej rozmowy.
 * **Wejście w rozmowę (poprawka).** Po wejściu w rozmowę wiadomości wysuwają się dopiero, gdy ekran jest już widoczny, a nowe dołączają po nich.
+* **Wzmocnione szyfrowanie kanału (use_aead).** Przełącznik w ustawieniach kanału i pole `use_aead` w Konsoli. Muszą je mieć włączone wszyscy na kanale, inaczej nie odczytają swoich wiadomości.
 * **Pozycja z komputera.** Przycisk „Ustaw z bieżącej lokalizacji” działa także na komputerze (macOS, Windows, Linux z usługą lokalizacji).
 * **Stała pozycja z lokalizacji telefonu (z oryginału).** Na Androidzie bez dostępu do dokładnej lokalizacji aplikacja najpierw o nią pyta: dokładna albo przybliżona.
 * **Wejście na kanał.** Delikatne uniesienie wiadomości przy wejściu na kanał zaczyna się dopiero, gdy ekran już się pokaże, więc je widać.
@@ -1547,6 +1548,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Message notifications (from upstream).** On Android every conversation has its own notification, and a tap opens that one.
 * **Notifications on computers.** On Windows and macOS message notifications are grouped, one group per conversation.
 * **Opening a conversation (fix).** Opening a conversation, the messages rise only once the screen is in view, and the new ones follow them.
+* **Stronger channel encryption (use_aead).** A switch in the channel settings and a `use_aead` field in the console. Everyone on the channel needs it, or they cannot read each other.
 * **Position from the computer.** “Set from this device’s location” now works on computers too (macOS, Windows, Linux with a location service).
 * **Fixed position from the phone (from upstream).** On Android without precise location access the app first asks for it: precise or approximate.
 * **Entering a channel.** The gentle rise of the messages starts only once the screen is in view, so it can be seen.
