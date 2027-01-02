@@ -697,7 +697,7 @@ private fun FirmwareUpdateScaffold(
                     // Only Ready's release is the selected channel's; a channel switch checks again first.
                     showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
                     keepUpdateStatus = showReleaseSelector,
-                    contentModifier = Modifier.graphicsLayer { alpha = shown.card.value },
+                    contentAlpha = { shown.card.value },
                 )
                 Spacer(Modifier.height(16.dp))
                 Box(Modifier.fillMaxWidth().glideHeight(bleed = 8.dp)) {
@@ -2413,12 +2413,12 @@ internal fun DeviceInfoCard(
     bootloader: BootloaderStatus? = null,
     showUpdateStatus: Boolean = true,
     keepUpdateStatus: Boolean = false,
-    contentModifier: Modifier = Modifier,
+    contentAlpha: () -> Float = { 1f },
 ) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             // The card itself follows the height, so its edges and shadow are always whole.
-            modifier = Modifier.fillMaxWidth().glideHeight().then(contentModifier).padding(24.dp),
+            modifier = Modifier.fillMaxWidth().glideHeight().graphicsLayer { alpha = contentAlpha() }.padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // The card names the radio right below the picture.

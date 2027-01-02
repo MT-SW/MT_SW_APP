@@ -214,7 +214,7 @@ fun DeviceHardwareImage(
     contentDescription: String? = null,
     full: Boolean = false,
     sharpWhenZoomed: Boolean = false,
-    onLoaded: () -> Unit = {},
+    onLoad: () -> Unit = {},
 ) {
     val boardOnly = rememberUiOptions()[UiOptions.DEVICE_PICTURE] == UiOptions.DEVICE_PICTURE_BOARD
     val name =
@@ -228,8 +228,8 @@ fun DeviceHardwareImage(
         contentScale = contentScale,
         contentDescription = contentDescription,
         modifier = modifier,
-        onSuccess = { onLoaded() },
-        onError = { onLoaded() },
+        onSuccess = { onLoad() },
+        onError = { onLoad() },
     )
 }
 
@@ -375,7 +375,7 @@ private fun ViewedPicture(
             contentDescription = deviceHardware.displayName,
             full = described == null,
             sharpWhenZoomed = true,
-            onLoaded = { ready = true },
+            onLoad = { ready = true },
         )
         if (described != null) {
             // The note stands under the described drawing and grows with it.

@@ -104,14 +104,16 @@ private const val PULSE_MIN = 0.7f
 fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     val center = remember { graphAccessor<CoreUiCommonMainMtswAccessors>().sosAlarmCenter }
     val alert by center.alert.collectAsStateWithLifecycle()
-    FadeMotion(value = alert) { current -> SosAlarm(uiViewModel, center, current) }
+    FadeMotion(value = alert) { current ->
+        SosAlarm(center, current, onOpenLink = { uiViewModel.handleDeepLink(it) })
+    }
 }
 
 @Composable
 @Suppress("LongMethod", "UnnecessaryLaunchedEffect")
-private fun SosAlarm(uiViewModel: UIViewModel, center: SosAlarmCenter, current: SosAlert) {
+private fun SosAlarm(center: SosAlarmCenter, current: SosAlert, onOpenLink: (CommonUri) -> Unit) {
     val openConversation = {
-        uiViewModel.handleDeepLink(
+        onOpenLink(
             CommonUri.parse("$DEEP_LINK_BASE_URI/${NotificationDeepLinks.conversation(current.contactKey)}"),
         )
     }
@@ -211,7 +213,7 @@ private fun SosAlarm(uiViewModel: UIViewModel, center: SosAlarmCenter, current: 
                         TextButton(
                             onClick = {
                                 center.acknowledge()
-                                uiViewModel.handleDeepLink(CommonUri.parse("$DEEP_LINK_BASE_URI/map/focus/$sender"))
+                                onOpenLink(CommonUri.parse("$DEEP_LINK_BASE_URI/map/focus/$sender"))
                             },
                         ) {
                             Text(text = stringResource(Res.string.sos_alarm_map), color = Color.White)

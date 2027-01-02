@@ -70,6 +70,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
@@ -545,20 +546,9 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                         shape = BubbleShape,
                         colors = inputFieldColors(),
                         modifier =
-                        Modifier.fillMaxWidth()
-                            .elementLook(UiOptions.GROUP_INPUT, BubbleShape)
-                            .onPreviewKeyEvent { event ->
-                                // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal
-                                // behaviour.
-                                if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
-                                    if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
-                                        viewModel.send()
-                                    }
-                                    true
-                                } else {
-                                    false
-                                }
-                            },
+                        Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent {
+                            sendOnEnter(it, canSend = !state.busy && state.input.isNotBlank(), onSend = viewModel::send)
+                        },
                     )
                     // The buttons start from the right edge: "send" is the last one, right under the thumb.
                     Row(
@@ -748,3 +738,10 @@ private fun SuggestionTile(text: String, onClick: () -> Unit) {
 }
 
 private const val SUGGESTION_TILE_CORNER_DP = 8
+
+/** Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal behaviour. */
+private fun sendOnEnter(event: KeyEvent, canSend: Boolean, onSend: () -> Unit): Boolean {
+    if (!isDesktopPlatform || event.key != Key.Enter || event.isShiftPressed) return false
+    if (event.type == KeyEventType.KeyDown && canSend) onSend()
+    return true
+}

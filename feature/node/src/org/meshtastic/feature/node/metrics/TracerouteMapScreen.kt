@@ -119,6 +119,7 @@ private fun TracerouteMapScaffold(
     val motion = rememberWindowMotion(WindowKind.BOTTOM)
     LaunchedEffect(motion) { motion.open() }
     Scaffold(
+        modifier = modifier,
         topBar = {
             MainAppBar(
                 sosScreen = SosBarScreen.NODES,
@@ -141,7 +142,7 @@ private fun TracerouteMapScaffold(
             )
         },
     ) { paddingValues ->
-        Box(modifier = modifier.fillMaxSize().padding(paddingValues).then(motion.modifier)) {
+        Box(modifier = Modifier.fillMaxSize().padding(paddingValues).then(motion.modifier)) {
             LocalTracerouteMapProvider.current(
                 overlay,
                 snapshotPositions,
