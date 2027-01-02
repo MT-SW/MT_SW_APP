@@ -74,9 +74,9 @@ import org.meshtastic.core.resources.game_link_won
 import org.meshtastic.core.resources.ic_meshtastic
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
-import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.SideMotion
+import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.util.LocalTvMode
 import kotlin.math.sin
 import kotlin.random.Random
@@ -142,14 +142,16 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val record = stringResource(Res.string.game_best, solved)
         GameStat(stringResource(Res.string.game_link_level, number + 1, level.name) + "  ·  " + record)
-        Text(
-            FadeMotion(visible = won) {
-                stringResource(Res.string.game_link_won)
-            } else {
-                stringResource(Res.string.game_link_relays, level.relays - relays.size)
-            }
-            style = MaterialTheme.typography.titleMedium,
-        )
+        SwitchMotion(targetState = won) { solvedNow ->
+            Text(
+                if (solvedNow) {
+                    stringResource(Res.string.game_link_won)
+                } else {
+                    stringResource(Res.string.game_link_relays, level.relays - relays.size)
+                },
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
         Canvas(
             Modifier.weight(1f, fill = false)
                 .aspectRatio(level.columns.toFloat() / level.lines, matchHeightConstraintsFirst = true)
