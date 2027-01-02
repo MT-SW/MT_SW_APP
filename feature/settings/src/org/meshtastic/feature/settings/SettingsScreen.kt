@@ -118,6 +118,7 @@ import org.meshtastic.feature.settings.search.SettingsSearchViewModel
  * The Settings tab on every platform: radio configuration, then this app's own settings while the local node is
  * selected. [settingsPlatform] decides which rows the shell can serve.
  */
+@Suppress("LongMethod") // one screen laid out from top to bottom
 @Composable
 fun SettingsScreen(
     settingsViewModel: SettingsViewModel,

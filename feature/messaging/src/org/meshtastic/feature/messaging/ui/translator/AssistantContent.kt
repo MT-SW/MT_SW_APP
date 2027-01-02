@@ -545,20 +545,20 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                         shape = BubbleShape,
                         colors = inputFieldColors(),
                         modifier =
-                        Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, BubbleShape).onPreviewKeyEvent {
-                                event,
-                            ->
-                            // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal
-                            // behaviour.
-                            if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
-                                if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
-                                    viewModel.send()
+                        Modifier.fillMaxWidth()
+                            .elementLook(UiOptions.GROUP_INPUT, BubbleShape)
+                            .onPreviewKeyEvent { event ->
+                                // Computers: Enter sends, Shift+Enter makes a new line. The phone keeps its normal
+                                // behaviour.
+                                if (isDesktopPlatform && event.key == Key.Enter && !event.isShiftPressed) {
+                                    if (event.type == KeyEventType.KeyDown && !state.busy && state.input.isNotBlank()) {
+                                        viewModel.send()
+                                    }
+                                    true
+                                } else {
+                                    false
                                 }
-                                true
-                            } else {
-                                false
-                            }
-                        },
+                            },
                     )
                     // The buttons start from the right edge: "send" is the last one, right under the thumb.
                     Row(

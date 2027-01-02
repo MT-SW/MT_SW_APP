@@ -223,7 +223,7 @@ class FirmwareUpdateViewModel(
                         listOf(type)
                     }
                 types
-                    .flatMap { safeCatching { firmwareReleaseRepository.listReleases(it) }.getOrDefault(emptyList()) }
+                    .flatMap { safeCatching { firmwareReleaseRepository.listReleases(it) }.getOrNull().orEmpty() }
                     .distinctBy { it.id }
                     // Ours stay as GitHub lists them, newest first: V3 may be built on the same base as V2.
                     .let { all ->
@@ -354,7 +354,8 @@ class FirmwareUpdateViewModel(
             .distinctUntilChanged()
             .mapLatest { (architecture, ours) ->
                 safeCatching { deviceHardwareRepository.listAll() }
-                    .getOrDefault(emptyList())
+                    .getOrNull()
+                    .orEmpty()
                     .withReleaseTargets(ours, connectedArchitecture = architecture)
                     .filter { it.architecture == architecture && it.displayName.isNotBlank() }
             }

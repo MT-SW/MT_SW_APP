@@ -605,11 +605,9 @@ class TerrainHorizonViewModel(
         }
 
     /**
-     * This phone's fix, when the permission is given and there is one; null otherwise (it does not ask for the
-     * permission).
+     * This device's fix, when the permission is given and there is one; null otherwise. [asked] when the person picked
+     * this device: only then may a computer ask the system's permission (a phone is never asked from here).
      */
-
-    /** [asked] when the person picked this device: only then may a computer ask the system's permission. */
     private suspend fun phoneSpot(asked: Boolean = false): Spot? {
         // A computer has no location provider of its own; its place comes from the system.
         if (!phoneLocationProvider.isAvailable) {

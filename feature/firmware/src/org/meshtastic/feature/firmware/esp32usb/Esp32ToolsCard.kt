@@ -129,8 +129,15 @@ internal fun Esp32ToolsCard(modifier: Modifier = Modifier, standalonePortKey: St
             if (state.erased) {
                 Text(stringResource(Res.string.firmware_esp_usb_wiped))
             }
-            ExpandMotion(value = lastFlash) { it ->
-                Text(stringResource(Res.string.firmware_esp_tools_summary, it.files, it.kilobytes, it.seconds.toInt()))
+            ExpandMotion(value = lastFlash) { flash ->
+                Text(
+                    stringResource(
+                        Res.string.firmware_esp_tools_summary,
+                        flash.files,
+                        flash.kilobytes,
+                        flash.seconds.toInt(),
+                    ),
+                )
             }
             state.chip?.let { Text(it) }
             state.flashMegabytes?.let { Text(stringResource(Res.string.firmware_esp_tools_flash_size, it.toInt())) }
