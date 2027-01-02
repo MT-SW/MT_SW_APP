@@ -22,7 +22,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -71,18 +75,22 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -94,6 +102,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -102,7 +111,10 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import co.touchlab.kermit.Logger
 import com.mikepenz.markdown.m3.Markdown
 import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlin.math.abs
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.CommonUri
@@ -278,7 +290,6 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ExpandMotion
-import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.component.InfoButton
@@ -304,7 +315,6 @@ import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.mainActionShadow
 import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.component.rememberMotionScale
-import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.game.MtswGame
 import org.meshtastic.core.ui.game.MtswGameDialog
@@ -668,44 +678,31 @@ private fun FirmwareUpdateScaffold(
                 .floatingBarEndPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // MT_SW: the card, the pickers and the page below change in one step (see rememberShownPage): everything
+            // fades out, takes its new place with one movement and fades in.
+            val shown = rememberShownPage(state, selectedReleaseType)
             // While the port of another device is being chosen, the card must not show the connected one.
-            val choosingOther = state is FirmwareUpdateState.ChoosePort
+            val choosingOther = shown.page.state is FirmwareUpdateState.ChoosePort
             val unknownDevice = DeviceHardware(displayName = stringResource(Res.string.unknown_device))
             val shownHardware = if (choosingOther) unknownDevice else deviceHardware
             if (shownHardware != null) {
                 Spacer(Modifier.height(16.dp))
-                // Recovery flashes the stored channel's current release, so the channel picker would mislead.
-                val showReleaseSelector =
-                    (
-                        state is FirmwareUpdateState.Ready ||
-                            state is FirmwareUpdateState.Idle ||
-                            state is FirmwareUpdateState.Checking
-                        ) &&
-                        (state as? FirmwareUpdateState.Ready)?.isRecovery != true
-                // MT_SW: the card of the connected device and that of another one fade into each other, and the
-                // height follows what the card shows.
-                SwapMotion(
-                    shownHardware to choosingOther,
-                    modifier = Modifier.fillMaxWidth().smoothHeight(anchorBottom = false),
-                    contentAlignment = Alignment.TopCenter,
-                    contentKey = { it.second to it.first.platformioTarget },
-                ) { (hardware, other) ->
-                    DeviceInfoCard(
-                        deviceHardware = hardware,
-                        release = if (other) null else selectedRelease,
-                        currentFirmwareVersion = if (other) null else currentVersion,
-                        selectedReleaseType = selectedReleaseType,
-                        bootloader = (state as? FirmwareUpdateState.Ready)?.bootloader,
-                        // Only Ready's release is the selected channel's; a channel switch checks again first.
-                        showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
-                        keepUpdateStatus = showReleaseSelector,
-                    )
-                }
+                val showReleaseSelector = offersChannels(shown.page.state)
+                DeviceInfoCard(
+                    deviceHardware = shownHardware,
+                    release = if (choosingOther) null else selectedRelease,
+                    currentFirmwareVersion = if (choosingOther) null else currentVersion,
+                    selectedReleaseType = selectedReleaseType,
+                    bootloader = (shown.page.state as? FirmwareUpdateState.Ready)?.bootloader,
+                    // Only Ready's release is the selected channel's; a channel switch checks again first.
+                    showUpdateStatus = showReleaseSelector && state is FirmwareUpdateState.Ready,
+                    keepUpdateStatus = showReleaseSelector,
+                    contentModifier = Modifier.graphicsLayer { alpha = shown.card.value },
+                )
                 Spacer(Modifier.height(16.dp))
-                // MT_SW: fading and a height that follows, not an expanding part: that one clips the shadow.
-                Box(Modifier.fillMaxWidth().smoothHeight(anchorBottom = false)) {
-                    FadeMotion(visible = showReleaseSelector) {
-                        Column {
+                Box(Modifier.fillMaxWidth().glideHeight(bleed = 8.dp)) {
+                    if (showReleaseSelector) {
+                        Column(Modifier.graphicsLayer { alpha = shown.selector.value }) {
                             ReleaseTypeSelector(selectedReleaseType, showNightly, actions.onReleaseTypeSelect)
                             Spacer(Modifier.height(16.dp))
                         }
@@ -714,7 +711,7 @@ private fun FirmwareUpdateScaffold(
             }
 
             Box(contentAlignment = Alignment.TopCenter) {
-                FirmwareUpdateContent(state = state, selectedReleaseType = selectedReleaseType, actions = actions)
+                FirmwareUpdateContent(state = state, shown = shown, actions = actions)
             }
             bootloaderFault
                 ?.takeUnless {
@@ -749,7 +746,7 @@ private fun shouldKeepFirmwareScreenOn(state: FirmwareUpdateState): Boolean = wh
 @Composable
 private fun FirmwareUpdateContent(
     state: FirmwareUpdateState,
-    selectedReleaseType: FirmwareReleaseType,
+    shown: ShownPage,
     actions: FirmwareUpdateActions,
 ) {
     // Switching the channel or the source checks again. What was on the screen stays there, dimmed and not to be
@@ -758,7 +755,6 @@ private fun FirmwareUpdateContent(
     val checking = state is FirmwareUpdateState.Checking || state is FirmwareUpdateState.Idle
     if (state is FirmwareUpdateState.Ready) {
         held.ready = state
-        held.type = selectedReleaseType
     } else if (!checking) {
         held.ready = null
     }
@@ -776,59 +772,133 @@ private fun FirmwareUpdateContent(
         }
     }
 
-    // One change at a time: what is on the screen fades out whole, only then the new content takes its place and
-    // fades in. The steps in between (the channel already switched, the check still running) do not restart it.
+    FirmwareContentColumn(
+        state = shown.page.state,
+        selectedReleaseType = shown.page.type,
+        actions = actions,
+        waiting = shown.waiting,
+        // Only what changes fades; the two tabs and the download hint above it stay where they are.
+        changing = Modifier.graphicsLayer { alpha = shown.body.value },
+    )
+}
+
+/** The channels and the source are offered before a run; recovery takes the stored channel, so not there. */
+private fun offersChannels(state: FirmwareUpdateState): Boolean = (
+    state is FirmwareUpdateState.Ready ||
+        state is FirmwareUpdateState.Idle ||
+        state is FirmwareUpdateState.Checking
+    ) &&
+    (state as? FirmwareUpdateState.Ready)?.isRecovery != true
+
+/** What is on the screen now, and how visible its three parts are. */
+private class ShownPage(
+    val page: FirmwarePage,
+    val waiting: Boolean,
+    val card: Animatable<Float, AnimationVector1D>,
+    val selector: Animatable<Float, AnimationVector1D>,
+    val body: Animatable<Float, AnimationVector1D>,
+)
+
+/**
+ * MT_SW: one change at a time. What is on the screen fades out whole, only then the new content takes its place and
+ * fades in: the card, the pickers and the page below at the same moment, so nothing moves on its own. The steps in
+ * between (the channel already switched, the check still running) do not restart it.
+ */
+@Composable
+private fun rememberShownPage(state: FirmwareUpdateState, selectedReleaseType: FirmwareReleaseType): ShownPage {
+    val checking = state is FirmwareUpdateState.Checking || state is FirmwareUpdateState.Idle
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val latest = FirmwarePage(state, selectedReleaseType)
     val current by rememberUpdatedState(latest)
     var shown by remember { mutableStateOf(latest) }
-    val alpha = remember { Animatable(1f) }
+    val card = remember { Animatable(1f) }
+    val selector = remember { Animatable(1f) }
+    val body = remember { Animatable(1f) }
     val key = latest.key()
     LaunchedEffect(key, scale) {
         fun millis(base: Int) = (base * scale).roundToInt()
+        suspend fun fade(target: Float, ms: Int, parts: List<Animatable<Float, AnimationVector1D>>) = coroutineScope {
+            parts.forEach { launch { it.animateTo(target, tween(millis(ms))) } }
+        }
         when {
-            key == shown.key() -> alpha.animateTo(1f, tween(millis(FADE_IN_MS)))
+            key == shown.key() -> fade(1f, FADE_IN_MS, listOf(card, selector, body))
 
             // Only ever down: a page already half gone does not come back while the check runs.
-            checking -> alpha.animateTo(minOf(alpha.value, WAITING_ALPHA), tween(millis(FADE_OUT_MS)))
+            checking -> fade(minOf(body.value, WAITING_ALPHA), FADE_OUT_MS, listOf(body))
 
             else -> {
-                alpha.animateTo(0f, tween(millis(FADE_OUT_MS)))
+                val leaving =
+                    listOfNotNull(
+                        body,
+                        card.takeIf {
+                            (current.state is FirmwareUpdateState.ChoosePort) !=
+                                (shown.state is FirmwareUpdateState.ChoosePort)
+                        },
+                        selector.takeIf { offersChannels(current.state) != offersChannels(shown.state) },
+                    )
+                fade(0f, FADE_OUT_MS, leaving)
                 delay(SETTLE_MILLIS)
                 shown = current
                 // The new content is built unseen first, so the time of building it is not taken from the fade.
                 withFrameNanos {}
                 withFrameNanos {}
-                alpha.animateTo(1f, tween(millis(FADE_IN_MS)))
+                fade(1f, FADE_IN_MS, listOf(card, selector, body))
             }
         }
     }
     // The same page keeps showing what is new on it (progress); another one waits for its turn.
     val page = if (key == shown.key()) latest else shown
     SideEffect { if (key == shown.key()) shown = latest }
-    FirmwareContentColumn(
-        state = page.state,
-        selectedReleaseType = page.type,
-        actions = actions,
-        waiting = key != shown.key(),
-        // Only what changes fades; the two tabs and the download hint above it stay where they are.
-        changing = Modifier.smoothHeight(anchorBottom = false).graphicsLayer { this.alpha = alpha.value },
-    )
+    return ShownPage(page, key != shown.key(), card, selector, body)
 }
 
-private fun FirmwareUpdateState.stepKey(): Any = when {
-    this is FirmwareUpdateState.Ready ||
-        this is FirmwareUpdateState.ChoosePort ||
-        this is FirmwareUpdateState.Idle ||
-        this is FirmwareUpdateState.Checking -> "page"
-
-    runningStep() != null -> "progress"
-
-    else -> this::class
+private class GlideHolder {
+    var height: Animatable<Int, AnimationVector1D>? = null
 }
+
+/**
+ * MT_SW: a change of height happens gradually, and what does not fit yet is not drawn: what is below moves by exactly
+ * the same steps and nothing is drawn over it. Used for the card and the pickers, so they move as one. A part that
+ * already opens by itself (small steps) is followed at once. [bleed] leaves room for shadows.
+ */
+@Composable
+private fun Modifier.glideHeight(bleed: Dp = 0.dp): Modifier {
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    val scope = rememberCoroutineScope()
+    val holder = remember { GlideHolder() }
+    if (scale <= 0f) return this
+    return drawWithContent {
+        val room = bleed.toPx()
+        clipRect(-room, -room, size.width + room, size.height + room) { this@drawWithContent.drawContent() }
+    }
+        .layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            if (isLookingAhead) {
+                return@layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
+            val height =
+                holder.height ?: Animatable(placeable.height, Int.VectorConverter).also { holder.height = it }
+            if (height.targetValue != placeable.height) {
+                val small = abs(placeable.height - height.targetValue) < GLIDE_STEP.roundToPx()
+                scope.launch {
+                    if (small && !height.isRunning) {
+                        height.snapTo(placeable.height)
+                    } else {
+                        height.animateTo(
+                            placeable.height,
+                            tween((FADE_IN_MS * scale).roundToInt(), easing = FastOutSlowInEasing),
+                        )
+                    }
+                }
+            }
+            layout(placeable.width, height.value) { placeable.place(0, 0) }
+        }
+}
+
+private val GLIDE_STEP = 12.dp
 
 private class HeldReady {
     var ready: FirmwareUpdateState.Ready? = null
-    var type = FirmwareReleaseType.STABLE
 }
 
 private data class FirmwarePage(val state: FirmwareUpdateState, val type: FirmwareReleaseType) {
@@ -842,7 +912,8 @@ private data class FirmwarePage(val state: FirmwareUpdateState, val type: Firmwa
         FirmwareUpdateState.Checking,
         -> "checking"
 
-        else -> "run"
+        // The steps of a run share a page; how it ends is another one.
+        else -> if (state.runningStep() != null) "run" else state::class
     }
 }
 
@@ -897,37 +968,26 @@ private fun FirmwareContentColumn(
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }
         Column(modifier = changing.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            // MT_SW: another kind of step of a run fades in. The pages before a run change as one above, so they share
-            // a key here.
-            SwapMotion(
-                state,
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.TopCenter,
-                contentKey = { it.stepKey() },
-            ) { page ->
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val step = page.runningStep()
-                    if (step != null) {
-                        ProgressContent(
-                            stage = step.stage,
-                            progressState = step.progressState,
-                            onCancel =
-                            actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
-                            onPlayChirpyHop = onPlayChirpyHop,
-                            determinate = step.determinate,
-                            detailsExpanded = detailsExpanded,
-                            onDetailsExpandedChange = { detailsExpanded = it },
-                        )
-                    } else {
-                        OtherStateContent(
-                            state = page,
-                            selectedReleaseType = selectedReleaseType,
-                            actions = actions,
-                            detailsExpanded = detailsExpanded,
-                            onDetailsExpandedChange = { detailsExpanded = it },
-                        )
-                    }
-                }
+            val step = state.runningStep()
+            if (step != null) {
+                ProgressContent(
+                    stage = step.stage,
+                    progressState = step.progressState,
+                    onCancel =
+                    actions.onCancel.takeIf { step.progressState != null && step.stage.isUpdateStep },
+                    onPlayChirpyHop = onPlayChirpyHop,
+                    determinate = step.determinate,
+                    detailsExpanded = detailsExpanded,
+                    onDetailsExpandedChange = { detailsExpanded = it },
+                )
+            } else {
+                OtherStateContent(
+                    state = state,
+                    selectedReleaseType = selectedReleaseType,
+                    actions = actions,
+                    detailsExpanded = detailsExpanded,
+                    onDetailsExpandedChange = { detailsExpanded = it },
+                )
             }
         }
     }
@@ -2360,10 +2420,12 @@ internal fun DeviceInfoCard(
     bootloader: BootloaderStatus? = null,
     showUpdateStatus: Boolean = true,
     keepUpdateStatus: Boolean = false,
+    contentModifier: Modifier = Modifier,
 ) {
     StyledCard(modifier = Modifier.fillMaxWidth()) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(24.dp),
+            // The card itself follows the height, so its edges and shadow are always whole.
+            modifier = Modifier.fillMaxWidth().glideHeight().then(contentModifier).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // The card names the radio right below the picture.
@@ -2404,7 +2466,7 @@ internal fun DeviceInfoCard(
                 targetState = shown,
                 transitionSpec = {
                     (fadeIn(tween((STATUS_IN_MS * pace).roundToInt(), out)) togetherWith fadeOut(tween(out))) using
-                        SizeTransform(clip = false) { _, _ -> tween(out * 2) }
+                        SizeTransform(clip = false) { _, _ -> snap() }
                 },
                 contentAlignment = Alignment.TopCenter,
                 label = "firmwareStatusLine",
@@ -2430,7 +2492,7 @@ internal fun DeviceInfoCard(
                     )
                 }
             }
-            ExpandMotion(value = bootloader) { BootloaderVersionLines(it) }
+            bootloader?.let { BootloaderVersionLines(it) }
             AdvancedDetails(deviceHardware)
         }
     }
