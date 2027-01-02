@@ -1521,19 +1521,19 @@ internal fun MessageInput(
                     ScheduleChip(visible = textFieldState.text.isNotBlank(), onClick = onSchedule)
                 }
                 // MT_SW: the hint that the message will go out as several packets sits between the two.
-                FadeMotion(visible = isEnabled && splitChunkCount > 1, modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(Res.string.message_split_pending, splitChunkCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier =
-                        Modifier.fillMaxWidth()
-                            .padding(horizontal = 8.dp)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
-                    )
-                } else {
-                    Spacer(modifier = Modifier.weight(1f))
+                Box(modifier = Modifier.weight(1f)) {
+                    FadeMotion(visible = isEnabled && splitChunkCount > 1, modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(Res.string.message_split_pending, splitChunkCount),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier =
+                            Modifier.fillMaxWidth()
+                                .padding(horizontal = 8.dp)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                        )
+                    }
                 }
                 // Markdown formatting toolbar — shown once the field is focused and holds enough text to format.
                 AnimatedVisibility(
