@@ -11,6 +11,7 @@
 - **Computer:** een startup.log-bestand registreert elke start; als een fout de app stopt, noemt een melding de oorzaak en dat bestand.
 - **TV:** de kaart in de FOSS-versie werkt met de afstandsbediening.
 ## better | Verbeteringen
+- **Ook vloeiend in de rest van de app.** Velden en kaarten in instellingen en knooppuntdetails, panelen op de kaart, het SOS-alarm, laadschermen en apparaatlijsten verschijnen niet meer plotseling.
 - De kaarten van buren, route en netwerkzoektocht schuiven van onderaf in beeld.
 - **Lijsten omhoog en omlaag scrollen.** Het duurt altijd even lang en hapert niet meer bij kaarten van verschillende hoogte, ook op Android.
 - **Vloeiend verschijnen.** Antwoorden van het netwerk (diagnostiek, wie ontving, buren, routes) en vensters op volledig scherm verschijnen niet meer abrupt.

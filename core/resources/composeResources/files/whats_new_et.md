@@ -11,6 +11,7 @@
 - **Arvuti:** fail startup.log salvestab iga käivituse; kui viga rakenduse peatab, nimetab teade põhjust ja seda faili.
 - **TV:** kaart FOSS versioonis töötab kaugjuhtimispuldiga.
 ## better | Täiustused
+- **Sujuv ka mujal rakenduses.** Seadete ja sõlme üksikasjade väljad ja kaardid, kaardi paneelid, SOS-häire, laadimisekraanid ja seadmete loendid ei hüppa enam järsku ette.
 - Naabrite, marsruudi ja võrguotsingu kaardid libisevad alt sisse.
 - **Loendite kerimine üles ja alla.** See kestab alati sama kaua ega hüple eri kõrgusega kaartide juures, ka Androidis.
 - **Sujuv ilmumine.** Võrgu vastused (diagnostika, kes sai kätte, naabrid, marsruudid) ja täisekraani aknad ei hüppa enam järsku ette.

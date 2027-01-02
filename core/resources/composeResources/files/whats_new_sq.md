@@ -11,6 +11,7 @@
 - **Kompjuteri:** një skedar startup.log regjistron çdo nisje; nëse një gabim ndalon aplikacionin, një mesazh tregon shkakun dhe këtë skedar.
 - **TV:** harta në versionin FOSS funksionon me telekomandën.
 ## better | Përmirësime
+- **Rrjedhshëm edhe në pjesën tjetër të aplikacionit.** Fushat dhe kartat te cilësimet dhe detajet e nyjës, panelet në hartë, alarmi SOS, ekranet e ngarkimit dhe listat e pajisjeve nuk shfaqen më papritur.
 - Hartat e fqinjëve, të rrugës dhe të kërkimit të rrjeteve rrëshqasin nga poshtë.
 - **Lëvizja e listave lart e poshtë.** Zgjat gjithmonë njësoj dhe nuk kërcen më me karta me lartësi të ndryshme, edhe në Android.
 - **Shfaqje e butë.** Përgjigjet nga rrjeti (diagnostikë, kush e mori, fqinjët, rrugët) dhe dritaret në ekran të plotë nuk shfaqen më papritur.

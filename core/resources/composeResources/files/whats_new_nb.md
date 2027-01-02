@@ -11,6 +11,7 @@
 - **Datamaskin:** en startup.log-fil registrerer hver oppstart; hvis en feil stopper appen, nevner en melding årsaken og denne filen.
 - **TV:** kartet i FOSS-versjonen fungerer med fjernkontrollen.
 ## better | Forbedringer
+- **Jevnt også i resten av appen.** Felt og kort i innstillinger og nodedetaljer, paneler på kartet, SOS-alarmen, lasteskjermer og enhetslister spretter ikke lenger plutselig frem.
 - Kartene for naboer, rute og nettverkssøk glir inn nedenfra.
 - **Rulling i lister opp og ned.** Den tar alltid like lang tid og hakker ikke lenger med kort i ulik høyde, heller ikke på Android.
 - **Myk visning.** Svar fra nettet (diagnostikk, hvem som mottok, naboer, ruter) og fullskjermvinduer spretter ikke lenger brått fram.

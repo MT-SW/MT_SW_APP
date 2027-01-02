@@ -11,6 +11,7 @@
 - **Počítač:** súbor startup.log zaznamenáva každé spustenie; ak chyba zastaví aplikáciu, správa uvedie príčinu a tento súbor.
 - **TV:** mapa vo verzii FOSS funguje s diaľkovým ovládaním.
 ## better | Vylepšenia
+- **Plynulo aj vo zvyšku aplikácie.** Polia a karty v nastaveniach a podrobnostiach uzla, panely na mape, alarm SOS, načítacie obrazovky a zoznamy zariadení už nevyskakujú.
 - Mapy susedov, trasy a hľadania sietí sa vysúvajú zdola.
 - **Posúvanie zoznamov hore a dole.** Trvá vždy rovnako dlho a netrhá pri kartách rôznej výšky, aj v Androide.
 - **Plynulé zobrazovanie.** Odpovede zo siete (diagnostika, kto prijal, susedia, trasy) a okná na celú obrazovku už nevyskakujú náhle.

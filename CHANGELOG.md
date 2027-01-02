@@ -60,6 +60,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Płynnie także w reszcie aplikacji.** Pola i karty w ustawieniach i szczegółach węzła, panele na mapie, alarm SOS, ekrany ładowania i listy urządzeń nie wskakują już nagle.
 * Mapy sąsiadów, trasy i wyszukiwania sieci wjeżdżają od dołu.
 * **Przewijanie list w górę i w dół.** Trwa zawsze tyle samo i nie szarpie przy kartach różnej wysokości, także na Androidzie.
 * **Płynne pojawianie się.** Odpowiedzi z sieci (diagnostyka, kto odebrał, sąsiedzi, trasy) i okna na cały ekran nie wyskakują już nagle.
@@ -1507,6 +1508,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **Smooth in the rest of the app too.** Fields and cards in settings and node details, panels on the map, the SOS alarm, loading screens and device lists no longer pop in.
 * The neighbour, route and network search maps slide in from the bottom.
 * **Scrolling lists up and down.** It always takes the same time and no longer jerks with cards of different heights, also on Android.
 * **Smooth appearing.** Answers from the mesh (diagnostics, who received, neighbours, routes) and full-screen windows no longer pop up abruptly.

@@ -11,6 +11,7 @@
 - **Calculator:** un fișier startup.log înregistrează fiecare pornire; dacă o eroare oprește aplicația, un mesaj indică cauza și acest fișier.
 - **TV:** harta din versiunea FOSS funcționează cu telecomanda.
 ## better | Îmbunătățiri
+- **Fluid și în restul aplicației.** Câmpurile și cardurile din setări și detaliile nodului, panourile de pe hartă, alarma SOS, ecranele de încărcare și listele de dispozitive nu mai apar brusc.
 - Hărțile vecinilor, ale traseului și ale căutării de rețele intră de jos.
 - **Derularea listelor în sus și în jos.** Durează mereu la fel și nu mai sacadează la carduri de înălțimi diferite, și pe Android.
 - **Apariție lină.** Răspunsurile din rețea (diagnostic, cine a primit, vecini, trasee) și ferestrele pe tot ecranul nu mai apar brusc.

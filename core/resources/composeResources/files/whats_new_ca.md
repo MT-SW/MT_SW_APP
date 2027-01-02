@@ -11,6 +11,7 @@
 - **Ordinador:** un fitxer startup.log registra cada inici; si un error atura l'aplicació, un missatge n'indica la causa i aquest fitxer.
 - **TV:** el mapa de la versió FOSS funciona amb el comandament.
 ## better | Millores
+- **Fluïdesa també a la resta de l'aplicació.** Els camps i targetes de la configuració i del detall del node, els plafons del mapa, l'alarma SOS, les pantalles de càrrega i les llistes de dispositius ja no apareixen de cop.
 - Els mapes de veïns, de ruta i de cerca de xarxes entren des de baix.
 - **Desplaçament de llistes amunt i avall.** Sempre dura el mateix i ja no fa estrebades amb targetes d’alçades diferents, també a Android.
 - **Aparició suau.** Les respostes de la xarxa (diagnòstic, qui ho ha rebut, veïns, rutes) i les finestres a pantalla completa ja no apareixen de cop.

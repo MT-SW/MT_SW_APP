@@ -11,6 +11,7 @@
 - **Tölva:** skráin startup.log skráir hverja ræsingu; ef villa stöðvar forritið nefnir skilaboð orsökina og þessa skrá.
 - **Sjónvarp:** kortið í FOSS útgáfunni virkar með fjarstýringunni.
 ## better | Endurbætur
+- **Mjúkt líka annars staðar í forritinu.** Reitir og spjöld í stillingum og upplýsingum um hnút, stikur á korti, SOS-viðvörun, hleðsluskjáir og tækjalistar birtast ekki lengur snögglega.
 - Kort yfir nágranna, leið og netleit renna inn að neðan.
 - **Skrun lista upp og niður.** Hún tekur alltaf jafnlangan tíma og hökktir ekki lengur með misháum spjöldum, líka á Android.
 - **Mjúk birting.** Svör frá netinu (greining, hver móttók, nágrannar, leiðir) og gluggar á öllum skjánum spretta ekki lengur skyndilega fram.

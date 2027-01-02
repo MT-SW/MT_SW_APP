@@ -11,6 +11,7 @@
 - **Ríomhaire:** taifeadann comhad startup.log gach tosú; má stopann earráid an aip, luann teachtaireacht an chúis agus an comhad sin.
 - **TV:** oibríonn an léarscáil sa leagan FOSS leis an gcianrialtán.
 ## better | Feabhsuithe
+- **Go réidh sa chuid eile den aip freisin.** Ní phreabann réimsí agus cártaí sna socruithe ná i sonraí an nóid, painéil ar an léarscáil, an t-aláram SOS, scáileáin lódála ná liostaí gléasanna isteach go tobann a thuilleadh.
 - Sleamhnaíonn léarscáileanna na gcomharsan, an bhealaigh agus chuardach líonraí aníos ó bhun.
 - **Scrollú liostaí suas agus síos.** Tógann sé an méid céanna ama i gcónaí agus ní phreabann sé le cártaí d’airde éagsúil, ar Android freisin.
 - **Teacht isteach go réidh.** Ní phreabann freagraí ón líonra (diagnóisic, cé a fuair, comharsana, bealaí) ná fuinneoga lánscáileáin aníos go tobann níos mó.

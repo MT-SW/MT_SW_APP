@@ -11,6 +11,7 @@
 - **Računalo:** datoteka startup.log bilježi svako pokretanje; ako greška zaustavi aplikaciju, poruka navodi uzrok i tu datoteku.
 - **TV:** karta u FOSS verziji radi s daljinskim upravljačem.
 ## better | Poboljšanja
+- **Glatko i u ostatku aplikacije.** Polja i kartice u postavkama i detaljima čvora, ploče na karti, SOS alarm, zasloni učitavanja i popisi uređaja više ne iskaču naglo.
 - Karte susjeda, rute i pretraživanja mreža klize odozdo.
 - **Pomicanje popisa gore i dolje.** Uvijek traje jednako i više ne trza kod kartica različite visine, također na Androidu.
 - **Glatko pojavljivanje.** Odgovori iz mreže (dijagnostika, tko je primio, susjedi, rute) i prozori preko cijelog zaslona više ne iskaču naglo.
