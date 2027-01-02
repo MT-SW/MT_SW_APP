@@ -77,6 +77,7 @@ fun EditChannelDialog(
     description: String = "",
     onDescriptionSave: (String) -> Unit = {},
     canMuteOnRadio: Boolean = false,
+    canUseAead: Boolean = false,
     legacyPrimary: Boolean = false,
 ) {
     val focusManager = LocalFocusManager.current
@@ -173,7 +174,8 @@ fun EditChannelDialog(
                     title = stringResource(Res.string.channel_aead_title),
                     summary = stringResource(Res.string.channel_aead_description),
                     checked = channelInput.use_aead,
-                    enabled = true,
+                    // Greyed out on firmware that does not know it; one that is on can always be turned off.
+                    enabled = canUseAead || channelInput.use_aead,
                     onCheckedChange = { on ->
                         if (on) {
                             askAead = true

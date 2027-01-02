@@ -199,6 +199,7 @@ private fun ChannelConfigScreen(
                 pendingDescription = old to text
             },
             canMuteOnRadio = capabilities.canMuteChannel,
+            canUseAead = capabilities.canUseAead,
             legacyPrimary = index == 0 && !capabilities.failsClosedWithoutModuleSettings,
             onAddClick = { settings, pskEditState ->
                 pendingDescription?.let { (old, text) -> onDescriptionSave(old, settings.descriptionKey(), text) }

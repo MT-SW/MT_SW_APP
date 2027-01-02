@@ -20,11 +20,13 @@ package org.meshtastic.feature.settings.console
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import kotlin.random.Random
 import okio.ByteString
 import okio.ByteString.Companion.decodeBase64
 import okio.ByteString.Companion.toByteString
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.model.Capabilities
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
@@ -165,7 +167,6 @@ import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.proto.LocalConfig
 import org.meshtastic.proto.LocalModuleConfig
-import kotlin.random.Random
 
 /** What the console may do on the connected device; every call answers false when there is no connected device. */
 interface ConsoleDevice {
@@ -912,7 +913,16 @@ fun buildDeviceCommands(
                         else -> flag?.let { current }
                     }
                 val enabled = if (field == CHANNEL_FIELD_ENABLED) flag == true else true
-                if (updated == null || (index == 0 && !enabled)) {
+                // Unknown firmware is not blocked, only one known to be older than the option.
+                val firmware = device.ownNode()?.metadata?.firmware_version
+                val tooOld =
+                    field == CHANNEL_FIELD_AEAD &&
+                        flag == true &&
+                        !firmware.isNullOrBlank() &&
+                        !Capabilities(firmware).canUseAead
+                if (tooOld) {
+                    ConsoleResult(listOf(getStringSuspend(Res.string.channel_aead_warning)))
+                } else if (updated == null || (index == 0 && !enabled)) {
                     ConsoleResult(listOf(getStringSuspend(Res.string.console_out_channel_bad, labels.channelSet.usage)))
                 } else {
                     val sent = done(device.setChannel(index, updated, enabled))

@@ -60,6 +60,9 @@ data class Capabilities(val firmwareVersion: String?, internal val forceEnableAl
     /** Whether the node honors a channel's `module_settings.is_muted`; firmware 2.7.13 is the first to read it. */
     val canMuteChannel = atLeast(V2_7_13)
 
+    /** The experimental `use_aead` channel encryption; firmware 2.8.1 is the first to know it. */
+    val canUseAead = atLeast(V2_8_1)
+
     /**
      * Whether a channel with no `module_settings` shares no position, as from firmware 2.7.24. Older firmware sends
      * full precision for a primary without them (firmware#10513), so creating them must not turn its sharing off.
