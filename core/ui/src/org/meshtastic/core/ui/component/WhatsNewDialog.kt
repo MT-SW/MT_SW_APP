@@ -189,7 +189,11 @@ fun WhatsNewDialog(initialRequest: WhatsNewRequest, onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(modifier = Modifier.fillMaxSize().safeDrawingPadding(), shape = MaterialTheme.shapes.large) {
+        val fade = rememberWindowFade()
+        Surface(
+            modifier = Modifier.fillMaxSize().safeDrawingPadding().then(fade.modifier),
+            shape = MaterialTheme.shapes.large,
+        ) {
             Box(contentAlignment = Alignment.TopCenter) {
                 Column(
                     modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH_DP.dp).fillMaxSize().padding(16.dp),
@@ -272,7 +276,7 @@ fun WhatsNewDialog(initialRequest: WhatsNewRequest, onDismiss: () -> Unit) {
                         TextButton(onClick = { uriHandler.openUri(CHANGELOG_URL) }) {
                             Text(stringResource(Res.string.whats_new_changelog))
                         }
-                        Button(onClick = onDismiss) { Text(stringResource(Res.string.close)) }
+                        Button(onClick = { fade.close(onDismiss) }) { Text(stringResource(Res.string.close)) }
                     }
                 }
             }

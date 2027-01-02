@@ -119,6 +119,7 @@ import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
 import org.meshtastic.core.ui.component.popupRim
+import org.meshtastic.core.ui.component.rememberWindowFade
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
 import org.meshtastic.core.ui.icon.CalendarMonth
@@ -660,9 +661,10 @@ private fun PickerWindow(
 ) {
     val shape = RoundedCornerShape(PICKER_CORNER_DP.dp)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        val fade = rememberWindowFade()
         Surface(
             modifier =
-            Modifier.padding(PICKER_MARGIN_DP.dp).elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
+            Modifier.then(fade.modifier).padding(PICKER_MARGIN_DP.dp).elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
             shape = shape,
             tonalElevation = PICKER_ELEVATION_DP.dp,
         ) {

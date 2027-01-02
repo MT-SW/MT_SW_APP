@@ -169,6 +169,7 @@ import org.meshtastic.core.ui.component.nodeTintedContainer
 import org.meshtastic.core.ui.component.onRightClick
 import org.meshtastic.core.ui.component.popupRim
 import org.meshtastic.core.ui.component.pressSpring
+import org.meshtastic.core.ui.component.rememberWindowFade
 import org.meshtastic.core.ui.component.styledControl
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.emoji.EmojiPickerDialog
@@ -1138,14 +1139,18 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         var scale by remember(imageUrl) { mutableStateOf(1f) }
         var offset by remember(imageUrl) { mutableStateOf(Offset.Zero) }
+        // MT_SW: the picture comes and goes with the fade of our full-screen windows.
+        val fade = rememberWindowFade()
+        val leave = { fade.close(onDismiss) }
         Box(
             modifier =
             Modifier.fillMaxSize()
+                .then(fade.modifier)
                 .background(Color.Black)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                    onClick = onDismiss,
+                    onClick = leave,
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -1173,7 +1178,7 @@ private fun FullScreenImageViewer(imageUrl: String, onDismiss: () -> Unit) {
             )
             // MT_SW: save stands right beside the cross; for the left-handed both are at the left and change places.
             val close: @Composable () -> Unit = {
-                IconButton(onClick = onDismiss) {
+                IconButton(onClick = leave) {
                     Icon(
                         imageVector = MeshtasticIcons.Close,
                         contentDescription = stringResource(Res.string.close),
